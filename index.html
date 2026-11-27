@@ -10,63 +10,151 @@
             background: #101827;
             color: white;
             text-align: center;
-            padding: 30px 15px;
+            padding: 20px;
         }
-        h1 {
-            color: #00e6a0;
-            font-size: 40px;
-        }
+        h1 { color: #00e6a0; font-size: 38px; }
         button {
             background: #00e6a0;
-            padding: 14px 25px;
+            color: #101827;
+            padding: 13px 22px;
             border: none;
             border-radius: 8px;
-            margin: 10px;
-            font-size: 16px;
+            margin: 8px;
             font-weight: bold;
         }
-        .option {
-            border: 1px solid #00e6a0;
-            padding: 20px;
-            border-radius: 12px;
-            margin: 15px auto;
-            max-width: 300px;
+        input {
+            display: block;
+            width: 85%;
+            max-width: 350px;
+            margin: 12px auto;
+            padding: 13px;
+            border-radius: 7px;
+            border: none;
         }
+        .box {
+            border: 1px solid #00e6a0;
+            border-radius: 12px;
+            padding: 18px;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+        #registration { display: none; }
     </style>
 </head>
 <body>
 
-    <h1>SMART</h1>
-    <h2>Find Work. Earn Money.</h2>
-    <p>India's Digital Work Platform</p>
+<h1>SMART</h1>
+<h2>Find Work. Earn Money.</h2>
+<p>India's Digital Work Platform</p>
 
-    <button onclick="showOptions()">Get Started</button>
+<button onclick="setLanguage('en')">English</button>
+<button onclick="setLanguage('ta')">தமிழ்</button>
 
-    <div id="options" style="display:none">
-        <h2>Join Smartwork</h2>
+<h2 id="welcome">Welcome to Smartwork</h2>
 
-        <div class="option">
-            <h3>I Want to Work</h3>
-            <p>Find jobs, showcase your skills and earn money.</p>
-            <button onclick="alert('Worker selected!')">
-                Find Work
-            </button>
-        </div>
+<div id="home">
+    <button onclick="openForm('worker')">I Want to Work</button>
+    <button onclick="openForm('client')">I Want to Hire</button>
+</div>
 
-        <div class="option">
-            <h3>I Want to Hire</h3>
-            <p>Post jobs and hire talented professionals.</p>
-            <button onclick="alert('Client selected!')">
-                Hire Talent
-            </button>
-        </div>
+<div id="registration" class="box">
+    <h2 id="formTitle">Registration</h2>
+
+    <input id="name" placeholder="Full Name">
+    <input id="mobile" placeholder="Mobile Number" type="tel">
+    <input id="email" placeholder="Email Address" type="email">
+    <input id="password" placeholder="Create Password" type="password">
+
+    <button onclick="sendOTP()" id="otpButton">
+        Send OTP
+    </button>
+
+    <div id="otpArea" style="display:none">
+        <input id="otp" placeholder="Enter OTP">
+        <button onclick="verifyOTP()">Verify OTP</button>
     </div>
 
-    <script>
-        function showOptions() {
-            document.getElementById("options").style.display = "block";
-        }
-    </script>
+    <p id="message"></p>
+    <button onclick="goBack()">Back</button>
+</div>
+
+<script>
+let role = "";
+let language = "en";
+
+function setLanguage(lang) {
+    language = lang;
+
+    document.getElementById("welcome").innerText =
+        lang === "ta" ? "Smartwork-க்கு வரவேற்கிறோம்" :
+        "Welcome to Smartwork";
+
+    if (role) updateFormText();
+}
+
+function openForm(selectedRole) {
+    role = selectedRole;
+    document.getElementById("home").style.display = "none";
+    document.getElementById("registration").style.display = "block";
+    document.getElementById("otpArea").style.display = "none";
+    updateFormText();
+}
+
+function updateFormText() {
+    let ta = language === "ta";
+    document.getElementById("formTitle").innerText =
+        role === "worker"
+        ? (ta ? "வேலை தேடுபவர் பதிவு" : "Worker Registration")
+        : (ta ? "வேலை வழங்குபவர் பதிவு" : "Client Registration");
+
+    document.getElementById("name").placeholder =
+        ta ? "முழு பெயர்" : "Full Name";
+    document.getElementById("mobile").placeholder =
+        ta ? "மொபைல் எண்" : "Mobile Number";
+    document.getElementById("email").placeholder =
+        ta ? "மின்னஞ்சல்" : "Email Address";
+    document.getElementById("password").placeholder =
+        ta ? "கடவுச்சொல்" : "Create Password";
+    document.getElementById("otpButton").innerText =
+        ta ? "OTP அனுப்பு" : "Send OTP";
+}
+
+function sendOTP() {
+    let name = document.getElementById("name").value;
+    let mobile = document.getElementById("mobile").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    if (!name || !mobile || !email || !password) {
+        alert("Please fill all details");
+        return;
+    }
+
+    if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+        alert("Enter a valid 10-digit Indian mobile number");
+        return;
+    }
+
+    if (password.length < 8) {
+        alert("Password must be at least 8 characters");
+        return;
+    }
+
+    document.getElementById("otpArea").style.display = "block";
+    document.getElementById("message").innerText =
+        "Demo only: Real OTP service is not connected yet.";
+}
+
+function verifyOTP() {
+    alert("Real OTP verification will be connected later.");
+}
+
+function goBack() {
+    document.getElementById("registration").style.display = "none";
+    document.getElementById("home").style.display = "block";
+    role = "";
+}
+</script>
 
 </body>
 </html>
