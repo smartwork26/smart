@@ -1,1 +1,107 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smartwork26 - Post a Job</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    padding: 20px;
+}
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: #1c293b;
+    padding: 20px;
+    border-radius: 12px;
+}
+h1 { color: #00e6a0; text-align: center; }
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 7px;
+}
+button {
+    width: 100%;
+    padding: 13px;
+    background: #00e6a0;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+label { color: #00e6a0; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>SMARTWORK26</h1>
+<h2>Post a Job / வேலை பதிவு செய்</h2>
+
+<form onsubmit="postJob(event)">
+
+<label>Job Title / வேலை பெயர்</label>
+<input type="text" id="title" required>
+
+<label>Job Category / வேலை வகை</label>
+<select id="category">
+<option>Data Entry</option>
+<option>Programming</option>
+<option>Video Editing</option>
+<option>Graphic Design</option>
+<option>Construction</option>
+<option>Delivery</option>
+<option>Loading & Packing</option>
+<option>Cleaning</option>
+<option>Factory Work</option>
+<option>Electrician & Plumbing</option>
+</select>
+
+<label>Job Description / வேலை விவரம்</label>
+<textarea id="description" required></textarea>
+
+<label>Location / இடம்</label>
+<input type="text" id="location" placeholder="City / District" required>
+
+<label>Salary / சம்பளம் (₹)</label>
+<input type="number" id="salary" required>
+
+<label>Salary Type / சம்பள முறை</label>
+<select id="salaryType">
+<option>Daily</option>
+<option>Weekly</option>
+<option>Monthly</option>
+<option>Fixed Price</option>
+</select>
+
+<label>Required Workers / ஆட்கள் எண்ணிக்கை</label>
+<input type="number" id="workers" min="1" required>
+
+<button type="submit">Post Job</button>
+
+</form>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+function postJob(event) {
+    event.preventDefault();
+
+    document.getElementById("message").innerText =
+    "Job details entered successfully! Backend connection is not ready yet.";
+}
+</script>
+
+</body>
+</html>
