@@ -1,1 +1,122 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smartwork26 - Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    padding: 20px;
+}
+.container {
+    max-width: 420px;
+    margin: 40px auto;
+    background: #1c293b;
+    padding: 25px;
+    border-radius: 15px;
+}
+h1 {
+    text-align: center;
+    color: #00e6a0;
+}
+h2 { text-align: center; }
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 7px;
+}
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    background: #00e6a0;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+.switch {
+    background: transparent;
+    color: #00e6a0;
+    border: 1px solid #00e6a0;
+}
+#message {
+    text-align: center;
+    color: #00e6a0;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>SMARTWORK26</h1>
+<h2 id="heading">Login / உள்நுழை</h2>
+
+<form id="authForm" onsubmit="handleSubmit(event)">
+
+<input type="text" id="name"
+placeholder="Your Name / பெயர்" hidden>
+
+<input type="tel" id="mobile"
+placeholder="Mobile Number / கைபேசி எண்"
+pattern="[0-9]{10}" maxlength="10" required>
+
+<input type="email" id="email"
+placeholder="Email Address / மின்னஞ்சல்">
+
+<input type="password" id="password"
+placeholder="Password / கடவுச்சொல்"
+minlength="6" required>
+
+<button type="submit" id="submitBtn">Login / உள்நுழை</button>
+</form>
+
+<button class="switch" onclick="toggleMode()"
+id="switchBtn">Create New Account / புதிய கணக்கு</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+let isSignup = false;
+
+function toggleMode() {
+    isSignup = !isSignup;
+
+    document.getElementById("name").hidden = !isSignup;
+    document.getElementById("email").required = isSignup;
+
+    document.getElementById("heading").innerText =
+        isSignup ? "Signup / பதிவு செய்" : "Login / உள்நுழை";
+
+    document.getElementById("submitBtn").innerText =
+        isSignup ? "Create Account / கணக்கு உருவாக்கு" : "Login / உள்நுழை";
+
+    document.getElementById("switchBtn").innerText =
+        isSignup ? "Already have an account? Login" : "Create New Account / புதிய கணக்கு";
+
+    document.getElementById("message").innerText = "";
+}
+
+function handleSubmit(event) {
+    event.preventDefault();
+
+    document.getElementById("message").innerText =
+        "Demo only! Real account creation and login need a secure backend.";
+}
+</script>
+
+</body>
+</html>
