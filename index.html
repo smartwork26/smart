@@ -1,160 +1,92 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Smartwork26</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #101827;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-        h1 { color: #00e6a0; font-size: 38px; }
-        button {
-            background: #00e6a0;
-            color: #101827;
-            padding: 13px 22px;
-            border: none;
-            border-radius: 8px;
-            margin: 8px;
-            font-weight: bold;
-        }
-        input {
-            display: block;
-            width: 85%;
-            max-width: 350px;
-            margin: 12px auto;
-            padding: 13px;
-            border-radius: 7px;
-            border: none;
-        }
-        .box {
-            border: 1px solid #00e6a0;
-            border-radius: 12px;
-            padding: 18px;
-            max-width: 400px;
-            margin: 20px auto;
-        }
-        #registration { display: none; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMARTWORK26</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+header {
+    background: #1c293b;
+    padding: 18px;
+    text-align: center;
+}
+h1 { color: #00e6a0; }
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+}
+nav a {
+    color: #00e6a0;
+    text-decoration: none;
+    border: 1px solid #00e6a0;
+    padding: 10px;
+    border-radius: 7px;
+}
+.hero {
+    text-align: center;
+    padding: 45px 20px;
+}
+.hero h2 { font-size: 30px; }
+.hero p { color: #cbd5e1; }
+.buttons a {
+    display: inline-block;
+    margin: 8px;
+    padding: 13px 18px;
+    background: #00e6a0;
+    color: #101827;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #9ca3af;
+}
+</style>
 </head>
 <body>
 
-<h1>SMART</h1>
+<header>
+<h1>SMARTWORK26</h1>
+<p>Work for Everyone | அனைவருக்கும் வேலை</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="job-list.html">Find Jobs</a>
+<a href="jobs.html">Post a Job</a>
+<a href="login.html">Login</a>
+<a href="profile.html">My Profile</a>
+</nav>
+
+<section class="hero">
 <h2>Find Work. Earn Money.</h2>
 <p>India's Digital Work Platform</p>
+<p>Online Jobs + Offline Jobs</p>
 
-<button onclick="setLanguage('en')">English</button>
-<button onclick="setLanguage('ta')">தமிழ்</button>
-
-<h2 id="welcome">Welcome to Smartwork</h2>
-
-<div id="home">
-    <button onclick="openForm('worker')">I Want to Work</button>
-    <button onclick="openForm('client')">I Want to Hire</button>
+<div class="buttons">
+<a href="job-list.html">Find Work</a>
+<a href="jobs.html">Hire Workers</a>
+<a href="login.html">Join Now</a>
 </div>
+</section>
 
-<div id="registration" class="box">
-    <h2 id="formTitle">Registration</h2>
-
-    <input id="name" placeholder="Full Name">
-    <input id="mobile" placeholder="Mobile Number" type="tel">
-    <input id="email" placeholder="Email Address" type="email">
-    <input id="password" placeholder="Create Password" type="password">
-
-    <button onclick="sendOTP()" id="otpButton">
-        Send OTP
-    </button>
-
-    <div id="otpArea" style="display:none">
-        <input id="otp" placeholder="Enter OTP">
-        <button onclick="verifyOTP()">Verify OTP</button>
-    </div>
-
-    <p id="message"></p>
-    <button onclick="goBack()">Back</button>
-</div>
-
-<script>
-let role = "";
-let language = "en";
-
-function setLanguage(lang) {
-    language = lang;
-
-    document.getElementById("welcome").innerText =
-        lang === "ta" ? "Smartwork-க்கு வரவேற்கிறோம்" :
-        "Welcome to Smartwork";
-
-    if (role) updateFormText();
-}
-
-function openForm(selectedRole) {
-    role = selectedRole;
-    document.getElementById("home").style.display = "none";
-    document.getElementById("registration").style.display = "block";
-    document.getElementById("otpArea").style.display = "none";
-    updateFormText();
-}
-
-function updateFormText() {
-    let ta = language === "ta";
-    document.getElementById("formTitle").innerText =
-        role === "worker"
-        ? (ta ? "வேலை தேடுபவர் பதிவு" : "Worker Registration")
-        : (ta ? "வேலை வழங்குபவர் பதிவு" : "Client Registration");
-
-    document.getElementById("name").placeholder =
-        ta ? "முழு பெயர்" : "Full Name";
-    document.getElementById("mobile").placeholder =
-        ta ? "மொபைல் எண்" : "Mobile Number";
-    document.getElementById("email").placeholder =
-        ta ? "மின்னஞ்சல்" : "Email Address";
-    document.getElementById("password").placeholder =
-        ta ? "கடவுச்சொல்" : "Create Password";
-    document.getElementById("otpButton").innerText =
-        ta ? "OTP அனுப்பு" : "Send OTP";
-}
-
-function sendOTP() {
-    let name = document.getElementById("name").value;
-    let mobile = document.getElementById("mobile").value;
-    let email = document.getElementById("email").value;
-    let password = document.getElementById("password").value;
-
-    if (!name || !mobile || !email || !password) {
-        alert("Please fill all details");
-        return;
-    }
-
-    if (!/^[6-9][0-9]{9}$/.test(mobile)) {
-        alert("Enter a valid 10-digit Indian mobile number");
-        return;
-    }
-
-    if (password.length < 8) {
-        alert("Password must be at least 8 characters");
-        return;
-    }
-
-    document.getElementById("otpArea").style.display = "block";
-    document.getElementById("message").innerText =
-        "Demo only: Real OTP service is not connected yet.";
-}
-
-function verifyOTP() {
-    alert("Real OTP verification will be connected later.");
-}
-
-function goBack() {
-    document.getElementById("registration").style.display = "none";
-    document.getElementById("home").style.display = "block";
-    role = "";
-}
-</script>
+<footer>
+<p>SMARTWORK26 © 2026</p>
+<p>Connecting Workers Across India</p>
+</footer>
 
 </body>
 </html>
