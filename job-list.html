@@ -1,1 +1,118 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smartwork26 - Find Jobs</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+    padding: 20px;
+}
+.container {
+    max-width: 600px;
+    margin: auto;
+}
+h1 { color: #00e6a0; text-align: center; }
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 7px;
+}
+.job {
+    background: #1c293b;
+    padding: 16px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+.job h3 { color: #00e6a0; }
+.salary { color: #ffd166; }
+button {
+    background: #00e6a0;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>SMARTWORK26</h1>
+<h2>Find Jobs / வேலை தேடு</h2>
+
+<input type="text" id="search" placeholder="Search job or location..." oninput="filterJobs()">
+
+<select id="category" onchange="filterJobs()">
+<option value="all">All Jobs</option>
+<option>Data Entry</option>
+<option>Programming</option>
+<option>Video Editing</option>
+<option>Construction</option>
+<option>Delivery</option>
+<option>Cleaning</option>
+<option>Factory Work</option>
+<option>Electrician & Plumbing</option>
+</select>
+
+<div id="jobs">
+
+<div class="job" data-category="Delivery">
+<h3>Delivery Worker</h3>
+<p>Location: Chennai</p>
+<p class="salary">₹700 / Daily</p>
+<button onclick="applyJob('Delivery Worker')">Apply Now</button>
+</div>
+
+<div class="job" data-category="Data Entry">
+<h3>Data Entry Operator</h3>
+<p>Location: Coimbatore</p>
+<p class="salary">₹12,000 / Monthly</p>
+<button onclick="applyJob('Data Entry Operator')">Apply Now</button>
+</div>
+
+<div class="job" data-category="Construction">
+<h3>Construction Helper</h3>
+<p>Location: Madurai</p>
+<p class="salary">₹800 / Daily</p>
+<button onclick="applyJob('Construction Helper')">Apply Now</button>
+</div>
+
+<div class="job" data-category="Video Editing">
+<h3>Video Editor</h3>
+<p>Location: Remote</p>
+<p class="salary">₹5,000 / Fixed Price</p>
+<button onclick="applyJob('Video Editor')">Apply Now</button>
+</div>
+
+</div>
+<p id="message"></p>
+</div>
+
+<script>
+function filterJobs() {
+    let search = document.getElementById("search").value.toLowerCase();
+    let category = document.getElementById("category").value;
+
+    document.querySelectorAll(".job").forEach(job => {
+        let matchesText = job.innerText.toLowerCase().includes(search);
+        let matchesCategory = category === "all" || job.dataset.category === category;
+        job.style.display = matchesText && matchesCategory ? "block" : "none";
+    });
+}
+
+function applyJob(name) {
+    document.getElementById("message").innerText =
+    "You selected: " + name + ". Real applications will work after backend setup.";
+}
+</script>
+</body>
+</html>
