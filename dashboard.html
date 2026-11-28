@@ -276,7 +276,7 @@ onAuthStateChanged(auth, async (user) => {
     if (userDoc.exists()) {
       const data = userDoc.data();
       name = data.name || name;
-      mobile = data.mobile || "";
+      mobile = String(data.mobile || data.mobileNumber || data.phone || "");;
     }
 
   } catch (error) {
