@@ -59,7 +59,7 @@ nav a:hover {
     color: #20d68a;
 }
 
-/* HERO */
+/* HERO SECTION */
 
 .hero {
     min-height: calc(100vh - 85px);
@@ -67,15 +67,15 @@ nav a:hover {
     align-items: center;
     justify-content: space-between;
     padding: 55px 5%;
+    gap: 35px;
     overflow: hidden;
-    position: relative;
     background:
         radial-gradient(circle at 80% 50%, #168c59, transparent 45%),
         linear-gradient(120deg, #03251f, #07533d);
 }
 
 .hero-content {
-    width: 62%;
+    width: 55%;
     position: relative;
     z-index: 2;
 }
@@ -117,19 +117,21 @@ nav a:hover {
 
 /* HERO IMAGE */
 
-hero-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 25px;
+.hero-image {
+    width: 42%;
+    height: 480px;
+    margin-left: auto;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: right center;
+    object-position: center;
+    border-radius: 25px;
 }
 
 /* FOOTER */
@@ -193,6 +195,7 @@ footer {
     .hero-image {
         width: 100%;
         height: 260px;
+        margin-left: 0;
     }
 }
 </style>
