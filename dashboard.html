@@ -5,36 +5,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMARTWORK26 Dashboard</title>
+
 <style>
-* { box-sizing: border-box; }
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 25px;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
+  font-family: 'Roboto', Arial, sans-serif;
+  background: #E8E1D5;
+  color: #183B36;
 }
+
 .container {
   max-width: 600px;
   margin: 40px auto;
 }
-h1 { color: #00e6a0; }
-.card {
-  background: #1c293b;
-  padding: 22px;
-  margin: 18px 0;
-  border-radius: 12px;
+
+h1 {
+  color: #183B36;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
+
+h2, h3 {
+  font-family: 'Montserrat', sans-serif;
+  color: #183B36;
+}
+
+.card {
+  background: #FFFFFF;
+  padding: 25px;
+  margin: 18px 0;
+  border-radius: 15px;
+  border: 1px solid #D8CDBD;
+  box-shadow: 0 6px 20px rgba(24, 59, 54, 0.08);
+}
+
+.card p {
+  color: #52645D;
+  line-height: 1.6;
+}
+
 button {
-  background: #00e6a0;
-  color: #101827;
+  background: #183B36;
+  color: #FFFFFF;
   border: 0;
-  padding: 13px 22px;
-  border-radius: 8px;
+  padding: 14px 24px;
+  border-radius: 9px;
   font-weight: bold;
   cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #C18B55;
 }
 </style>
+
 </head>
 <body>
 <div class="container">
