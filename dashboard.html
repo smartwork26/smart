@@ -9,9 +9,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap');
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -21,10 +19,7 @@ body {
   color: #183B36;
 }
 
-.container {
-  max-width: 600px;
-  margin: 40px auto;
-}
+.container { max-width: 600px; margin: 40px auto; }
 
 .topbar {
   display: flex;
@@ -83,13 +78,9 @@ button {
   font-size: 15px;
 }
 
-button:hover {
-  background: #C18B55;
-}
+button:hover { background: #C18B55; }
 
-.card a {
-  text-decoration: none;
-}
+.card a { text-decoration: none; }
 
 .modal {
   display: none;
@@ -142,9 +133,7 @@ button:hover {
   word-break: break-all;
 }
 
-#message {
-  color: #A66B3F;
-}
+#message { color: #A66B3F; }
 
 #logoutBtn {
   width: 100%;
@@ -152,17 +141,9 @@ button:hover {
 }
 
 @media (max-width: 500px) {
-  body {
-    padding: 15px;
-  }
-
-  .container {
-    margin: 20px auto;
-  }
-
-  h1 {
-    font-size: 21px;
-  }
+  body { padding: 15px; }
+  .container { margin: 20px auto; }
+  h1 { font-size: 21px; }
 }
 </style>
 </head>
@@ -188,6 +169,15 @@ button:hover {
     <p>Discover new work opportunities and start earning.</p>
     <a href="find-work.html">
       <button type="button">Explore Work</button>
+    </a>
+  </div>
+
+  <!-- GIVE WORK -->
+  <div class="card">
+    <h3>Give Work</h3>
+    <p>Have a job or task? Post your work and connect with people.</p>
+    <a href="give-work.html">
+      <button type="button">Post Work</button>
     </a>
   </div>
 
@@ -261,7 +251,6 @@ import {
   getDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-
 const firebaseConfig = {
   apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
   authDomain: "smartwork26.firebaseapp.com",
@@ -275,7 +264,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
 
 // PROFILE POPUP
 
@@ -294,7 +282,6 @@ profileModal.addEventListener("click", (event) => {
     profileModal.style.display = "none";
   }
 });
-
 
 // USER LOGIN AND PROFILE DATA
 
@@ -319,7 +306,6 @@ onAuthStateChanged(auth, async (user) => {
     if (userDoc.exists()) {
 
       const data = userDoc.data();
-
       name = data.name || name;
 
       const savedMobile =
@@ -350,15 +336,11 @@ onAuthStateChanged(auth, async (user) => {
 
   }
 
-  // DASHBOARD DETAILS
-
   document.getElementById("welcome").textContent =
     "Welcome, " + name + "!";
 
   document.getElementById("email").textContent = email;
   document.getElementById("mobile").textContent = mobile;
-
-  // PROFILE DETAILS
 
   document.getElementById("profileName").textContent = name;
   document.getElementById("profileEmail").textContent = email;
@@ -367,7 +349,6 @@ onAuthStateChanged(auth, async (user) => {
     mobile || "Not added";
 
 });
-
 
 // LOGOUT
 
