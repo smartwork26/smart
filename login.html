@@ -163,8 +163,9 @@ form.addEventListener("submit", async function(event) {
 
    message.innerText = "Account and Profile created successfully!";
   } else {
-   await signInWithEmailAndPassword(auth, email, password);
+   await signInWithEmailAndPassword(auth, email, password); 
    message.innerText = "Login successful! Welcome to SMARTWORK26!";
+   window.location.href = "dashboard.html";
   }
 
  } catch (error) {
