@@ -41,6 +41,11 @@ h1 {
   font-size: 25px;
 }
 
+h2, h3 {
+  font-family: 'Montserrat', sans-serif;
+  color: #183B36;
+}
+
 .profile-icon {
   width: 45px;
   height: 45px;
@@ -52,32 +57,24 @@ h1 {
   cursor: pointer;
 }
 
-.profile-icon:hover {
-  background: #C18B55;
-}
-
-h2, h3 {
-  font-family: 'Montserrat', sans-serif;
-  color: #183B36;
-}
-
 .card {
   background: #FFFFFF;
   padding: 25px;
   margin: 18px 0;
   border-radius: 15px;
   border: 1px solid #D8CDBD;
-  box-shadow: 0 6px 20px rgba(24, 59, 54, 0.08);
+  box-shadow: 0 6px 20px rgba(24,59,54,0.08);
 }
 
 .card p {
   color: #52645D;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 button {
   background: #183B36;
-  color: #FFFFFF;
+  color: white;
   border: 0;
   padding: 14px 24px;
   border-radius: 9px;
@@ -88,6 +85,10 @@ button {
 
 button:hover {
   background: #C18B55;
+}
+
+.card a {
+  text-decoration: none;
 }
 
 .modal {
@@ -107,7 +108,8 @@ button:hover {
   max-width: 380px;
   padding: 25px;
   border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  max-height: 85vh;
+  overflow-y: auto;
 }
 
 .modal-header {
@@ -140,6 +142,15 @@ button:hover {
   word-break: break-all;
 }
 
+#message {
+  color: #A66B3F;
+}
+
+#logoutBtn {
+  width: 100%;
+  background: #A33D32;
+}
+
 @media (max-width: 500px) {
   body {
     padding: 15px;
@@ -163,7 +174,7 @@ button:hover {
   <div class="topbar">
     <h1>SMARTWORK26</h1>
     <button class="profile-icon" id="profileBtn"
-      type="button" aria-label="Open profile">👤</button>
+      type="button">👤</button>
   </div>
 
   <div class="card">
@@ -174,9 +185,9 @@ button:hover {
 
   <div class="card">
     <h3>Find Work</h3>
-    <p>Discover new job opportunities and start earning.</p>
+    <p>Discover new work opportunities and start earning.</p>
     <a href="find-work.html">
-      <button>Explore Work</button>
+      <button type="button">Explore Work</button>
     </a>
   </div>
 
@@ -184,11 +195,12 @@ button:hover {
     <h3>My Applications</h3>
     <p>Track your work applications and check their status.</p>
     <a href="my-applications.html">
-      <button>View Applications</button>
+      <button type="button">View Applications</button>
     </a>
   </div>
 
-  <button id="logoutBtn">Logout</button>
+  <p id="message"></p>
+  <button id="logoutBtn" type="button">Logout</button>
 
 </div>
 
@@ -219,7 +231,7 @@ button:hover {
     </div>
 
     <div class="profile-detail">
-      <strong>Firebase UID (Temporary Check)</strong>
+      <strong>Firebase UID</strong>
       <span id="profileUid">Loading...</span>
     </div>
 
@@ -233,7 +245,9 @@ button:hover {
 
 <script type="module">
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
   getAuth,
@@ -257,7 +271,6 @@ const firebaseConfig = {
   appId: "1:616191630483:web:6a6e4d58719c21fc744166",
   measurementId: "G-C6E06WXKSY"
 };
-
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -296,7 +309,6 @@ onAuthStateChanged(auth, async (user) => {
   let name = user.displayName || "User";
   let mobile = "";
 
-  // Show Firebase UID for checking
   document.getElementById("profileUid").textContent = user.uid;
 
   try {
@@ -304,21 +316,15 @@ onAuthStateChanged(auth, async (user) => {
     const userRef = doc(db, "users", user.uid);
     const userDoc = await getDoc(userRef);
 
-    console.log("Logged-in UID:", user.uid);
-    console.log("Document exists:", userDoc.exists());
-
     if (userDoc.exists()) {
 
       const data = userDoc.data();
 
-      console.log("Firestore data:", data);
-      console.log("Mobile field:", data.Mobile);
-
       name = data.name || name;
 
       const savedMobile =
-        data.Mobile ??
         data.mobile ??
+        data.Mobile ??
         data.mobileNumber ??
         data.phone ??
         "";
@@ -331,7 +337,7 @@ onAuthStateChanged(auth, async (user) => {
     } else {
 
       document.getElementById("documentStatus").textContent =
-        "Document not found for this UID";
+        "Document not found";
 
     }
 
@@ -343,7 +349,6 @@ onAuthStateChanged(auth, async (user) => {
       "Error: " + error.message;
 
   }
-
 
   // DASHBOARD DETAILS
 
@@ -368,8 +373,12 @@ onAuthStateChanged(auth, async (user) => {
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
 
-  await signOut(auth);
-  window.location.href = "login.html";
+  try {
+    await signOut(auth);
+    window.location.href = "login.html";
+  } catch (error) {
+    document.getElementById("message").textContent = error.message;
+  }
 
 });
 
