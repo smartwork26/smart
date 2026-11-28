@@ -4,123 +4,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Find Work - SMARTWORK26</title>
+<title>SMARTWORK26 - Find Work</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap');
-
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
-    margin: 0;
-    padding: 20px;
-    font-family: 'Roboto', Arial, sans-serif;
-    background: #E8E1D5;
-    color: #183B36;
-}
-
-header {
-    text-align: center;
-    background: #183B36;
-    color: white;
-    padding: 25px;
-    border-radius: 15px;
-}
-
-header h1 {
-    font-family: 'Montserrat', sans-serif;
-    margin: 0;
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #E8E1D5;
+  color: #183B36;
 }
 
 .container {
-    max-width: 650px;
-    margin: 30px auto;
+  max-width: 650px;
+  margin: 20px auto;
 }
 
-h2 {
-    font-family: 'Montserrat', sans-serif;
-    text-align: center;
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
 
-.category {
-    background: white;
-    padding: 25px;
-    margin: 20px 0;
-    border-radius: 15px;
-    border: 1px solid #D8CDBD;
-    box-shadow: 0 6px 20px rgba(24,59,54,0.08);
+h1, h2, h3 {
+  font-family: Arial, sans-serif;
 }
 
-.category h3 {
-    color: #183B36;
-    font-family: 'Montserrat', sans-serif;
-}
-
-.category p {
-    color: #52645D;
-    line-height: 1.6;
+h1 {
+  font-size: 23px;
+  font-weight: 800;
 }
 
 button {
-    background: #183B36;
-    color: white;
-    border: none;
-    padding: 13px 22px;
-    border-radius: 9px;
-    font-weight: bold;
-    cursor: pointer;
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+  font-weight: bold;
 }
 
-button:hover {
-    background: #C18B55;
+.language {
+  background: #C18B55;
+  color: white;
 }
 
 .back {
-    display: block;
-    text-align: center;
-    margin: 25px;
-    color: #183B36;
-    font-weight: bold;
-    text-decoration: none;
+  background: #183B36;
+  color: white;
+  text-decoration: none;
+  padding: 11px 17px;
+  border-radius: 9px;
+  display: inline-block;
+}
+
+.intro {
+  margin-top: 25px;
+}
+
+.intro p {
+  color: #52645D;
+  line-height: 1.6;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.category {
+  background: white;
+  padding: 25px 12px;
+  border: 2px solid #D8CDBD;
+  border-radius: 14px;
+  text-align: center;
+  color: #183B36;
+  font-size: 16px;
+}
+
+.category.active {
+  border-color: #087C5B;
+  background: #E5F3EB;
+}
+
+.category span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.search {
+  width: 100%;
+  padding: 15px;
+  margin-top: 25px;
+  border: 1px solid #D8CDBD;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+}
+
+.search:focus {
+  border-color: #087C5B;
+}
+
+.work-area {
+  background: white;
+  margin-top: 20px;
+  padding: 25px;
+  border-radius: 14px;
+  text-align: center;
+  border: 1px solid #D8CDBD;
+}
+
+.work-area p {
+  color: #52645D;
+  line-height: 1.6;
+}
+
+@media(max-width: 400px) {
+  .categories {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>SMARTWORK26</h1>
-    <p>Find Work. Start Earning.</p>
-</header>
-
 <div class="container">
 
-    <h2>Choose Your Work</h2>
+  <div class="header">
+    <h1>SMARTWORK26</h1>
+    <button class="language" id="languageBtn">
+      தமிழ்
+    </button>
+  </div>
 
-    <div class="category">
-        <h3>Field Work</h3>
-        <p>Find work opportunities near your location.</p>
-        <button onclick="chooseWork('Field Work')">
-            Explore Field Work
-        </button>
-    </div>
+  <a href="dashboard.html" class="back" id="backBtn">
+    ← Dashboard
+  </a>
 
-    <div class="category">
-        <h3>Remote Work</h3>
-        <p>Find work opportunities you can do online.</p>
-        <button onclick="chooseWork('Remote Work')">
-            Explore Remote Work
-        </button>
-    </div>
+  <div class="intro">
+    <h2 id="heading">Find Work</h2>
+    <p id="description">
+      Discover opportunities and find work that matches your skills.
+    </p>
+  </div>
+
+  <div class="categories">
+
+    <button class="category active" id="fieldBtn">
+      <span>🏗️</span>
+      <span id="fieldText">Field Work</span>
+    </button>
+
+    <button class="category" id="remoteBtn">
+      <span>💻</span>
+      <span id="remoteText">Remote Work</span>
+    </button>
+
+  </div>
+
+  <input
+    type="search"
+    class="search"
+    id="searchInput"
+    placeholder="Search work..."
+  >
+
+  <div class="work-area">
+    <h3 id="resultHeading">Field Work</h3>
+
+    <p id="emptyMessage">
+      No work opportunities available yet.
+      Please check again soon!
+    </p>
+  </div>
 
 </div>
 
-<a class="back" href="dashboard.html">← Back to Dashboard</a>
-
 <script>
-function chooseWork(category) {
-    alert(category + " selected! Work listings coming soon.");
+
+let tamil = false;
+let selectedCategory = "field";
+
+const languageBtn = document.getElementById("languageBtn");
+const fieldBtn = document.getElementById("fieldBtn");
+const remoteBtn = document.getElementById("remoteBtn");
+
+function updateCategory() {
+
+  fieldBtn.classList.toggle(
+    "active", selectedCategory === "field"
+  );
+
+  remoteBtn.classList.toggle(
+    "active", selectedCategory === "remote"
+  );
+
+  document.getElementById("resultHeading").textContent =
+    selectedCategory === "field"
+      ? (tamil ? "களப்பணி" : "Field Work")
+      : (tamil ? "தொலைநிலை வேலை" : "Remote Work");
+
 }
+
+fieldBtn.addEventListener("click", () => {
+  selectedCategory = "field";
+  updateCategory();
+});
+
+remoteBtn.addEventListener("click", () => {
+  selectedCategory = "remote";
+  updateCategory();
+});
+
+languageBtn.addEventListener("click", () => {
+
+  tamil = !tamil;
+
+  languageBtn.textContent = tamil ? "English" : "தமிழ்";
+
+  document.getElementById("heading").textContent =
+    tamil ? "வேலை தேடுங்கள்" : "Find Work";
+
+  document.getElementById("description").textContent =
+    tamil
+    ? "உங்கள் திறமைக்கு ஏற்ற வேலை வாய்ப்புகளைக் கண்டறியுங்கள்."
+    : "Discover opportunities and find work that matches your skills.";
+
+  document.getElementById("fieldText").textContent =
+    tamil ? "களப்பணி" : "Field Work";
+
+  document.getElementById("remoteText").textContent =
+    tamil ? "தொலைநிலை வேலை" : "Remote Work";
+
+  document.getElementById("backBtn").textContent =
+    tamil ? "← முகப்பு" : "← Dashboard";
+
+  document.getElementById("searchInput").placeholder =
+    tamil ? "வேலை தேடுங்கள்..." : "Search work...";
+
+  document.getElementById("emptyMessage").textContent =
+    tamil
+    ? "தற்போது வேலை வாய்ப்புகள் இல்லை. மீண்டும் பார்க்கவும்!"
+    : "No work opportunities available yet. Please check again soon!";
+
+  updateCategory();
+
+});
+
 </script>
 
 </body>
