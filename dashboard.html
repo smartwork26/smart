@@ -26,11 +26,34 @@ body {
   margin: 40px auto;
 }
 
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 h1 {
   color: #183B36;
   font-family: 'Montserrat', sans-serif;
   font-weight: 800;
   letter-spacing: 1px;
+  font-size: 25px;
+}
+
+.profile-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #183B36;
+  color: white;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.profile-icon:hover {
+  background: #C18B55;
 }
 
 h2, h3 {
@@ -66,47 +89,146 @@ button {
 button:hover {
   background: #C18B55;
 }
-</style>
 
+/* PROFILE POPUP */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  width: 100%;
+  max-width: 380px;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-btn {
+  background: transparent;
+  color: #183B36;
+  font-size: 25px;
+  padding: 5px 10px;
+}
+
+.profile-detail {
+  padding: 12px 0;
+  border-bottom: 1px solid #D8CDBD;
+  overflow-wrap: anywhere;
+}
+
+.profile-detail strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+@media (max-width: 500px) {
+  body {
+    padding: 15px;
+  }
+
+  .container {
+    margin: 20px auto;
+  }
+
+  h1 {
+    font-size: 21px;
+  }
+}
+</style>
 </head>
+
 <body>
+
 <div class="container">
-  <h1>SMARTWORK26</h1>
+
+  <div class="topbar">
+    <h1>SMARTWORK26</h1>
+    <button class="profile-icon" id="profileBtn"
+      type="button" aria-label="Open profile">👤</button>
+  </div>
+
   <div class="card">
     <h2 id="welcome">Welcome!</h2>
     <p id="email">Loading...</p>
     <p id="mobile"></p>
   </div>
-  
-<div class="card">
-  <h3>Find Work</h3>
-  <p>Discover new job opportunities and start earning.</p>
-  <a href="find-work.html">
-    <button>Explore Work</button>
-  </a>
-</div>
 
+  <div class="card">
+    <h3>Find Work</h3>
+    <p>Discover new job opportunities and start earning.</p>
+    <a href="find-work.html">
+      <button>Explore Work</button>
+    </a>
+  </div>
 
-<div class="card">
-  <h3>My Applications</h3>
-  <p>Track your work applications and check their status.</p>
-  <a href="my-applications.html">
-    <button>View Applications</button>
-  </a>
-</div>
+  <div class="card">
+    <h3>My Applications</h3>
+    <p>Track your work applications and check their status.</p>
+    <a href="my-applications.html">
+      <button>View Applications</button>
+    </a>
+  </div>
+
   <button id="logoutBtn">Logout</button>
+
+</div>
+
+<!-- PROFILE POPUP -->
+
+<div class="modal" id="profileModal">
+  <div class="modal-content">
+
+    <div class="modal-header">
+      <h2>My Profile</h2>
+      <button class="close-btn" id="closeProfile"
+        type="button">×</button>
+    </div>
+
+    <div class="profile-detail">
+      <strong>Name</strong>
+      <span id="profileName">Loading...</span>
+    </div>
+
+    <div class="profile-detail">
+      <strong>Email</strong>
+      <span id="profileEmail">Loading...</span>
+    </div>
+
+    <div class="profile-detail">
+      <strong>Mobile Number</strong>
+      <span id="profileMobile">Loading...</span>
+    </div>
+
+  </div>
 </div>
 
 <script type="module">
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
 import {
   getAuth, onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
 import {
   getFirestore, doc, getDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-// login.html-ல் இருக்கும் அதே Firebase config-ஐ இங்கே paste செய்
 const firebaseConfig = {
  apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
  authDomain: "smartwork26.firebaseapp.com",
@@ -121,38 +243,64 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+const profileModal = document.getElementById("profileModal");
+
+document.getElementById("profileBtn").addEventListener("click", () => {
+  profileModal.style.display = "flex";
+});
+
+document.getElementById("closeProfile").addEventListener("click", () => {
+  profileModal.style.display = "none";
+});
+
+profileModal.addEventListener("click", (event) => {
+  if (event.target === profileModal) {
+    profileModal.style.display = "none";
+  }
+});
+
 onAuthStateChanged(auth, async (user) => {
+
   if (!user) {
     window.location.href = "login.html";
     return;
   }
 
-  document.getElementById("email").textContent = user.email || "";
+  const email = user.email || "";
+  let name = user.displayName || "User";
+  let mobile = "";
 
   try {
     const userDoc = await getDoc(doc(db, "users", user.uid));
 
     if (userDoc.exists()) {
       const data = userDoc.data();
-      document.getElementById("welcome").textContent =
-        "Welcome, " + (data.name || "User") + "!";
-      document.getElementById("mobile").textContent =
-        data.mobile || "";
-    } else {
-      document.getElementById("welcome").textContent =
-        "Welcome, " + (user.displayName || "User") + "!";
+      name = data.name || name;
+      mobile = data.mobile || "";
     }
+
   } catch (error) {
-    document.getElementById("welcome").textContent = "Welcome!";
     console.error(error);
   }
+
+  document.getElementById("welcome").textContent =
+    "Welcome, " + name + "!";
+
+  document.getElementById("email").textContent = email;
+  document.getElementById("mobile").textContent = mobile;
+
+  document.getElementById("profileName").textContent = name;
+  document.getElementById("profileEmail").textContent = email;
+  document.getElementById("profileMobile").textContent =
+    mobile || "Not added";
 });
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   await signOut(auth);
   window.location.href = "login.html";
 });
+
 </script>
+
 </body>
 </html>
-
