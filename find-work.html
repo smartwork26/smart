@@ -146,9 +146,22 @@ async function showWork(work){
  card.append(title,category,description,location,payment,button);
  workList.appendChild(card);
 
- if(work.createdBy===currentUser.uid){
-  button.textContent="Your Posted Work";
-  button.disabled=true;
+ if(work.createdBy === currentUser.uid){
+
+  const badge = document.createElement("p");
+  badge.textContent = "✓ You Posted This Work";
+  badge.style.background = "#E2F2E9";
+  badge.style.color = "#183B36";
+  badge.style.padding = "10px";
+  badge.style.borderRadius = "8px";
+  badge.style.fontWeight = "bold";
+  badge.style.textAlign = "center";
+
+  button.textContent = "Your Posted Work";
+  button.disabled = true;
+
+  card.insertBefore(badge, button);
+
   return;
  }
 
