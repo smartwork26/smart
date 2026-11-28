@@ -90,8 +90,6 @@ button:hover {
   background: #C18B55;
 }
 
-/* PROFILE POPUP */
-
 .modal {
   display: none;
   position: fixed;
@@ -134,6 +132,12 @@ button:hover {
 .profile-detail strong {
   display: block;
   margin-bottom: 5px;
+}
+
+#profileUid {
+  font-size: 12px;
+  color: #777;
+  word-break: break-all;
 }
 
 @media (max-width: 500px) {
@@ -214,6 +218,16 @@ button:hover {
       <span id="profileMobile">Loading...</span>
     </div>
 
+    <div class="profile-detail">
+      <strong>Firebase UID (Temporary Check)</strong>
+      <span id="profileUid">Loading...</span>
+    </div>
+
+    <div class="profile-detail">
+      <strong>Firestore Document Status</strong>
+      <span id="documentStatus">Checking...</span>
+    </div>
+
   </div>
 </div>
 
@@ -222,26 +236,35 @@ button:hover {
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
-  getAuth, onAuthStateChanged, signOut
+  getAuth,
+  onAuthStateChanged,
+  signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
-  getFirestore, doc, getDoc
+  getFirestore,
+  doc,
+  getDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
+
 const firebaseConfig = {
- apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
- authDomain: "smartwork26.firebaseapp.com",
- projectId: "smartwork26",
- storageBucket: "smartwork26.firebasestorage.app",
- messagingSenderId: "616191630483",
- appId: "1:616191630483:web:6a6e4d58719c21fc744166",
- measurementId: "G-C6E06WXKSY"
+  apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+  authDomain: "smartwork26.firebaseapp.com",
+  projectId: "smartwork26",
+  storageBucket: "smartwork26.firebasestorage.app",
+  messagingSenderId: "616191630483",
+  appId: "1:616191630483:web:6a6e4d58719c21fc744166",
+  measurementId: "G-C6E06WXKSY"
 };
+
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+
+// PROFILE POPUP
 
 const profileModal = document.getElementById("profileModal");
 
@@ -259,6 +282,9 @@ profileModal.addEventListener("click", (event) => {
   }
 });
 
+
+// USER LOGIN AND PROFILE DATA
+
 onAuthStateChanged(auth, async (user) => {
 
   if (!user) {
@@ -270,18 +296,56 @@ onAuthStateChanged(auth, async (user) => {
   let name = user.displayName || "User";
   let mobile = "";
 
+  // Show Firebase UID for checking
+  document.getElementById("profileUid").textContent = user.uid;
+
   try {
-    const userDoc = await getDoc(doc(db, "users", user.uid));
+
+    const userRef = doc(db, "users", user.uid);
+    const userDoc = await getDoc(userRef);
+
+    console.log("Logged-in UID:", user.uid);
+    console.log("Document exists:", userDoc.exists());
 
     if (userDoc.exists()) {
+
       const data = userDoc.data();
+
+      console.log("Firestore data:", data);
+      console.log("Mobile field:", data.Mobile);
+
       name = data.name || name;
-      mobile = String(data.Mobile || data.mobile || data.mobileNumber || data.phone || "");
+
+      const savedMobile =
+        data.Mobile ??
+        data.mobile ??
+        data.mobileNumber ??
+        data.phone ??
+        "";
+
+      mobile = String(savedMobile).trim();
+
+      document.getElementById("documentStatus").textContent =
+        "Document found";
+
+    } else {
+
+      document.getElementById("documentStatus").textContent =
+        "Document not found for this UID";
+
     }
 
   } catch (error) {
-    console.error(error);
+
+    console.error("Profile loading error:", error);
+
+    document.getElementById("documentStatus").textContent =
+      "Error: " + error.message;
+
   }
+
+
+  // DASHBOARD DETAILS
 
   document.getElementById("welcome").textContent =
     "Welcome, " + name + "!";
@@ -289,15 +353,24 @@ onAuthStateChanged(auth, async (user) => {
   document.getElementById("email").textContent = email;
   document.getElementById("mobile").textContent = mobile;
 
+  // PROFILE DETAILS
+
   document.getElementById("profileName").textContent = name;
   document.getElementById("profileEmail").textContent = email;
+
   document.getElementById("profileMobile").textContent =
     mobile || "Not added";
+
 });
 
+
+// LOGOUT
+
 document.getElementById("logoutBtn").addEventListener("click", async () => {
+
   await signOut(auth);
   window.location.href = "login.html";
+
 });
 
 </script>
