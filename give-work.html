@@ -7,7 +7,9 @@
 <title>Give Work - SMARTWORK26</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -158,6 +160,7 @@ textarea {
 
 <div class="topbar">
     <button class="lang-button" id="langButton" type="button">த</button>
+
     <div class="lang-menu" id="langMenu">
         <button type="button" onclick="changeLanguage('en')">English</button>
         <button type="button" onclick="changeLanguage('ta')">தமிழ்</button>
@@ -170,41 +173,72 @@ textarea {
 </header>
 
 <div class="container">
+
     <h2 id="pageTitle">Post Your Work</h2>
 
     <form id="workForm">
 
         <label id="titleLabel" for="workTitle">Work Title</label>
-        <input id="workTitle" type="text" required
-               placeholder="Example: Need a delivery person">
+        <input
+            id="workTitle"
+            type="text"
+            required
+            placeholder="Example: Need a delivery person"
+        >
 
         <label id="categoryLabel" for="category">Work Category</label>
+
         <select id="category" required>
             <option value="">Select Category</option>
             <option value="Field Work">Field Work</option>
             <option value="Remote Work">Remote Work</option>
         </select>
 
-        <div id="locationGroup">
+        <div id="locationGroup" style="display:none;">
+
             <label id="locationLabel" for="location">Work Location</label>
-            <input id="location" type="text"
-                   placeholder="Enter work location">
+
+            <input
+                id="location"
+                type="text"
+                placeholder="Enter work location"
+            >
+
         </div>
 
-        <label id="descriptionLabel" for="description">Work Description</label>
-        <textarea id="description" required
-                  placeholder="Explain the work details"></textarea>
+        <label id="descriptionLabel" for="description">
+            Work Description
+        </label>
 
-        <label id="paymentLabel" for="payment">Payment Amount (₹)</label>
-        <input id="payment" type="number" min="0"
-               placeholder="Enter amount">
+        <textarea
+            id="description"
+            required
+            placeholder="Explain the work details"
+        ></textarea>
 
-        <button class="submit-button" id="submitButton" type="submit">
+        <label id="paymentLabel" for="payment">
+            Payment Amount (₹)
+        </label>
+
+        <input
+            id="payment"
+            type="number"
+            min="0"
+            placeholder="Enter amount"
+        >
+
+        <button
+            class="submit-button"
+            id="submitButton"
+            type="submit"
+        >
             Post Work
         </button>
+
     </form>
 
     <p id="message"></p>
+
 </div>
 
 <a class="back" id="backLink" href="dashboard.html">
@@ -212,201 +246,378 @@ textarea {
 </a>
 
 <script>
+
+// LANGUAGE DATA
+
 const translations = {
+
     en: {
         tagline: "Give Work. Create Opportunities.",
         pageTitle: "Post Your Work",
+
         titleLabel: "Work Title",
         titlePlaceholder: "Example: Need a delivery person",
+
         categoryLabel: "Work Category",
         categoryDefault: "Select Category",
+
         field: "Field Work",
         remote: "Remote Work",
+
         locationLabel: "Work Location",
         locationPlaceholder: "Enter work location",
+
         descriptionLabel: "Work Description",
         descriptionPlaceholder: "Explain the work details",
+
         paymentLabel: "Payment Amount (₹)",
         paymentPlaceholder: "Enter amount",
+
         submit: "Post Work",
         back: "← Back to Dashboard",
+
         selectCategory: "Please select a work category.",
         locationRequired: "Please enter the work location.",
+
         success: "Work posted successfully!",
         error: "Unable to post work. Please try again.",
+
         login: "Please login first.",
         posting: "Posting..."
     },
+
     ta: {
         tagline: "வேலை கொடு. வாய்ப்புகளை உருவாக்கு.",
         pageTitle: "வேலை பதிவு செய்",
+
         titleLabel: "வேலையின் பெயர்",
         titlePlaceholder: "உதாரணம்: டெலிவரி நபர் தேவை",
+
         categoryLabel: "வேலை வகை",
         categoryDefault: "வேலை வகையை தேர்வு செய்",
+
         field: "நேரடி வேலை",
         remote: "ஆன்லைன் வேலை",
+
         locationLabel: "வேலை செய்யும் இடம்",
         locationPlaceholder: "வேலை செய்யும் இடத்தை உள்ளிடு",
+
         descriptionLabel: "வேலை விவரங்கள்",
         descriptionPlaceholder: "வேலை பற்றிய விவரங்களை எழுதுங்கள்",
+
         paymentLabel: "சம்பளத் தொகை (₹)",
         paymentPlaceholder: "தொகையை உள்ளிடு",
+
         submit: "வேலையை பதிவு செய்",
         back: "← Dashboard-க்கு திரும்பு",
+
         selectCategory: "வேலை வகையை தேர்வு செய்.",
         locationRequired: "வேலை செய்யும் இடத்தை உள்ளிடு.",
+
         success: "வேலை வெற்றிகரமாக பதிவு செய்யப்பட்டது!",
         error: "வேலையை பதிவு செய்ய முடியவில்லை. மீண்டும் முயற்சி செய்.",
+
         login: "முதலில் Login செய்யவும்.",
         posting: "பதிவு செய்கிறது..."
     }
+
 };
 
-let currentLanguage = localStorage.getItem("smartwork26Language") || "en";
+// MAKE LANGUAGE DATA AVAILABLE TO FIREBASE SCRIPT
+
+window.translations = translations;
+
+window.currentLanguage =
+    localStorage.getItem("smartwork26Language") || "en";
+
+
+// CHANGE LANGUAGE FUNCTION
 
 function changeLanguage(language) {
-    currentLanguage = language;
+
+    window.currentLanguage = language;
+
     localStorage.setItem("smartwork26Language", language);
 
-    const t = translations[language];
+    const t = window.translations[language];
 
     document.documentElement.lang = language;
+
     document.getElementById("tagline").textContent = t.tagline;
+
     document.getElementById("pageTitle").textContent = t.pageTitle;
+
     document.getElementById("titleLabel").textContent = t.titleLabel;
-    document.getElementById("workTitle").placeholder = t.titlePlaceholder;
-    document.getElementById("categoryLabel").textContent = t.categoryLabel;
-    document.querySelector('#category option[value=""]').textContent = t.categoryDefault;
-    document.querySelector('#category option[value="Field Work"]').textContent = t.field;
-    document.querySelector('#category option[value="Remote Work"]').textContent = t.remote;
-    document.getElementById("locationLabel").textContent = t.locationLabel;
-    document.getElementById("location").placeholder = t.locationPlaceholder;
-    document.getElementById("descriptionLabel").textContent = t.descriptionLabel;
-    document.getElementById("description").placeholder = t.descriptionPlaceholder;
-    document.getElementById("paymentLabel").textContent = t.paymentLabel;
-    document.getElementById("payment").placeholder = t.paymentPlaceholder;
-    document.getElementById("submitButton").textContent = t.submit;
-    document.getElementById("backLink").textContent = t.back;
+
+    document.getElementById("workTitle").placeholder =
+        t.titlePlaceholder;
+
+    document.getElementById("categoryLabel").textContent =
+        t.categoryLabel;
+
+    document.querySelector('#category option[value=""]').textContent =
+        t.categoryDefault;
+
+    document.querySelector('#category option[value="Field Work"]').textContent =
+        t.field;
+
+    document.querySelector('#category option[value="Remote Work"]').textContent =
+        t.remote;
+
+    document.getElementById("locationLabel").textContent =
+        t.locationLabel;
+
+    document.getElementById("location").placeholder =
+        t.locationPlaceholder;
+
+    document.getElementById("descriptionLabel").textContent =
+        t.descriptionLabel;
+
+    document.getElementById("description").placeholder =
+        t.descriptionPlaceholder;
+
+    document.getElementById("paymentLabel").textContent =
+        t.paymentLabel;
+
+    document.getElementById("payment").placeholder =
+        t.paymentPlaceholder;
+
+    document.getElementById("submitButton").textContent =
+        t.submit;
+
+    document.getElementById("backLink").textContent =
+        t.back;
+
     document.getElementById("langMenu").style.display = "none";
+
 }
 
+
+// LANGUAGE BUTTON
+
 document.getElementById("langButton").addEventListener("click", () => {
+
     const menu = document.getElementById("langMenu");
-    menu.style.display = menu.style.display === "block" ? "none" : "block";
+
+    menu.style.display =
+        menu.style.display === "block" ? "none" : "block";
+
 });
 
+
+// CATEGORY CHANGE
+
 document.getElementById("category").addEventListener("change", function() {
+
     const isField = this.value === "Field Work";
+
     const group = document.getElementById("locationGroup");
+
     const location = document.getElementById("location");
 
     group.style.display = isField ? "block" : "none";
+
     location.required = isField;
 
-    if (!isField) location.value = "";
+    if (!isField) {
+        location.value = "";
+    }
+
 });
 
-changeLanguage(currentLanguage);
-document.getElementById("locationGroup").style.display = "none";
+
+// LOAD SAVED LANGUAGE
+
+changeLanguage(window.currentLanguage);
+
 </script>
 
+
+<!-- FIREBASE CONNECTION -->
+
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
 import {
     getAuth,
     onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 import {
     getFirestore,
     collection,
     addDoc,
     serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+// FIREBASE CONFIG
 
 const firebaseConfig = {
+
     apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+
     authDomain: "smartwork26.firebaseapp.com",
+
     projectId: "smartwork26",
+
     storageBucket: "smartwork26.firebasestorage.app",
+
     messagingSenderId: "616191630483",
+
     appId: "1:616191630483:web:6a6e4d58719c21fc744166",
+
     measurementId: "G-C6E06WXKSY"
+
 };
 
+
+// INITIALIZE FIREBASE
+
 const app = initializeApp(firebaseConfig);
+
 const auth = getAuth(app);
+
 const db = getFirestore(app);
 
 let currentUser = null;
 
+
+// CHECK LOGIN
+
 onAuthStateChanged(auth, (user) => {
+
     currentUser = user;
 
+    const t = window.translations[window.currentLanguage];
+
     if (!user) {
-        document.getElementById("message").textContent =
-            translations[currentLanguage].login;
+
+        document.getElementById("message").textContent = t.login;
+
         document.getElementById("submitButton").disabled = true;
+
+    } else {
+
+        document.getElementById("submitButton").disabled = false;
+
+        document.getElementById("message").textContent = "";
+
     }
+
 });
 
+
+// POST WORK
+
 document.getElementById("workForm").addEventListener("submit", async (event) => {
+
     event.preventDefault();
 
-    const t = translations[currentLanguage];
+    const t = window.translations[window.currentLanguage];
+
     const title = document.getElementById("workTitle").value.trim();
+
     const category = document.getElementById("category").value;
+
     const location = document.getElementById("location").value.trim();
+
     const description = document.getElementById("description").value.trim();
+
     const payment = document.getElementById("payment").value;
 
     const message = document.getElementById("message");
+
     const submitButton = document.getElementById("submitButton");
 
+
     if (!currentUser) {
+
         message.textContent = t.login;
+
         return;
+
     }
 
     if (!category) {
+
         message.textContent = t.selectCategory;
+
         return;
+
     }
 
     if (category === "Field Work" && !location) {
+
         message.textContent = t.locationRequired;
+
         return;
+
     }
+
 
     submitButton.disabled = true;
+
     submitButton.textContent = t.posting;
+
     message.textContent = "";
 
+
     try {
+
         await addDoc(collection(db, "works"), {
+
             title: title,
+
             category: category,
+
             location: category === "Field Work" ? location : "",
+
             description: description,
+
             payment: payment === "" ? null : Number(payment),
+
             createdBy: currentUser.uid,
+
             createdByEmail: currentUser.email || "",
+
             createdAt: serverTimestamp(),
+
             status: "open"
+
         });
 
+
         message.textContent = t.success;
+
         document.getElementById("workForm").reset();
+
         document.getElementById("locationGroup").style.display = "none";
 
+        document.getElementById("location").required = false;
+
+
     } catch (error) {
-        console.error(error);
+
+        console.error("Work posting error:", error);
+
         message.textContent = t.error;
+
     } finally {
+
         submitButton.disabled = false;
-        submitButton.textContent = t.submit;
+
+        submitButton.textContent =
+            window.translations[window.currentLanguage].submit;
+
     }
+
 });
+
 </script>
 
 </body>
