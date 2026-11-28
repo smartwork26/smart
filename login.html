@@ -1,15 +1,12 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smartwork26 - Login</title>
-
+<title>SMARTWORK26 - Login</title>
 <style>
 * { box-sizing: border-box; }
-
 body {
     font-family: Arial, sans-serif;
     background: #101827;
@@ -23,12 +20,8 @@ body {
     padding: 25px;
     border-radius: 15px;
 }
-h1 {
-    text-align: center;
-    color: #00e6a0;
-}
+h1 { text-align: center; color: #00e6a0; }
 h2 { text-align: center; }
-
 input {
     width: 100%;
     padding: 13px;
@@ -50,30 +43,25 @@ button {
     color: #00e6a0;
     border: 1px solid #00e6a0;
 }
-#message {
-    text-align: center;
-    color: #00e6a0;
-}
+#message { text-align: center; color: #00e6a0; }
 </style>
 </head>
-
 <body>
 <div class="container">
 
 <h1>SMARTWORK26</h1>
 <h2 id="heading">Login / உள்நுழை</h2>
 
-<form id="authForm" onsubmit="handleSubmit(event)">
-
+<form id="authForm">
 <input type="text" id="name"
 placeholder="Your Name / பெயர்" hidden>
 
 <input type="tel" id="mobile"
 placeholder="Mobile Number / கைபேசி எண்"
-pattern="[0-9]{10}" maxlength="10" required>
+pattern="[0-9]{10}" maxlength="10">
 
 <input type="email" id="email"
-placeholder="Email Address / மின்னஞ்சல்">
+placeholder="Email Address / மின்னஞ்சல்" required>
 
 <input type="password" id="password"
 placeholder="Password / கடவுச்சொல்"
@@ -82,41 +70,100 @@ minlength="6" required>
 <button type="submit" id="submitBtn">Login / உள்நுழை</button>
 </form>
 
-<button class="switch" onclick="toggleMode()"
-id="switchBtn">Create New Account / புதிய கணக்கு</button>
+<button class="switch" type="button"
+onclick="toggleMode()" id="switchBtn">
+Create New Account / புதிய கணக்கு
+</button>
 
-<p id="message"></p>
-
+<p id="message" aria-live="polite"></p>
 </div>
 
-<script>
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+updateProfile
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+authDomain: "smartwork26.firebaseapp.com",
+projectId: "smartwork26",
+storageBucket: "smartwork26.firebasestorage.app",
+messagingSenderId: "616191630483",
+appId: "1:616191630483:web:6a6e4d58719c21fc744166",
+measurementId: "G-C6E06WXKSY"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
 let isSignup = false;
 
-function toggleMode() {
+const form = document.getElementById("authForm");
+const message = document.getElementById("message");
+
+window.toggleMode = function() {
     isSignup = !isSignup;
 
     document.getElementById("name").hidden = !isSignup;
-    document.getElementById("email").required = isSignup;
+    document.getElementById("name").required = isSignup;
+    document.getElementById("mobile").required = isSignup;
 
     document.getElementById("heading").innerText =
-        isSignup ? "Signup / பதிவு செய்" : "Login / உள்நுழை";
+    isSignup ? "Signup / பதிவு செய்" : "Login / உள்நுழை";
 
     document.getElementById("submitBtn").innerText =
-        isSignup ? "Create Account / கணக்கு உருவாக்கு" : "Login / உள்நுழை";
+    isSignup ? "Create Account / கணக்கு உருவாக்கு" : "Login / உள்நுழை";
 
     document.getElementById("switchBtn").innerText =
-        isSignup ? "Already have an account? Login" : "Create New Account / புதிய கணக்கு";
+    isSignup ? "Already have an account? Login" : "Create New Account / புதிய கணக்கு";
 
-    document.getElementById("message").innerText = "";
-}
+    message.innerText = "";
+};
 
-function handleSubmit(event) {
+form.addEventListener("submit", async function(event) {
     event.preventDefault();
+    message.innerText = "Please wait...";
 
-    document.getElementById("message").innerText =
-        "Demo only! Real account creation and login need a secure backend.";
-}
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const name = document.getElementById("name").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+
+    try {
+        if (isSignup) {
+            const result = await createUserWithEmailAndPassword(
+                auth, email, password
+            );
+
+            await updateProfile(result.user, {
+                displayName: name
+            });
+
+            message.innerText = "Account created successfully! Welcome!";
+        } else {
+            await signInWithEmailAndPassword(auth, email, password);
+
+            message.innerText = "Login successful! Welcome to SMARTWORK26!";
+        }
+    } catch (error) {
+        const errors = {
+            "auth/email-already-in-use": "Email already registered.",
+            "auth/invalid-email": "Invalid email address.",
+            "auth/weak-password": "Password must have 6 characters.",
+            "auth/invalid-credential": "Incorrect email or password.",
+            "auth/network-request-failed": "Check your internet connection."
+        };
+
+        message.innerText =
+        errors[error.code] || "Error: " + error.message;
+    }
+});
 </script>
-
 </body>
 </html>
