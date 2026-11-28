@@ -5,20 +5,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMARTWORK26</title>
+
 <style>
 * { box-sizing: border-box; }
+
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #101827;
     color: white;
 }
+
 header {
     background: #1c293b;
     padding: 18px;
     text-align: center;
 }
+
 h1 { color: #00e6a0; }
+
 nav {
     display: flex;
     flex-wrap: wrap;
@@ -26,6 +31,7 @@ nav {
     gap: 10px;
     padding: 15px;
 }
+
 nav a {
     color: #00e6a0;
     text-decoration: none;
@@ -33,12 +39,15 @@ nav a {
     padding: 10px;
     border-radius: 7px;
 }
+
 .hero {
     text-align: center;
     padding: 45px 20px;
 }
+
 .hero h2 { font-size: 30px; }
 .hero p { color: #cbd5e1; }
+
 .buttons a {
     display: inline-block;
     margin: 8px;
@@ -49,6 +58,7 @@ nav a {
     border-radius: 7px;
     font-weight: bold;
 }
+
 footer {
     text-align: center;
     padding: 25px;
@@ -56,6 +66,7 @@ footer {
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -87,6 +98,29 @@ footer {
 <p>SMARTWORK26 © 2026</p>
 <p>Connecting Workers Across India</p>
 </footer>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import { getAnalytics }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+  authDomain: "smartwork26.firebaseapp.com",
+  projectId: "smartwork26",
+  storageBucket: "smartwork26.firebasestorage.app",
+  messagingSenderId: "616191630483",
+  appId: "1:616191630483:web:6a6e4d58719c21fc744166",
+  measurementId: "G-C6E06WXKSY"
+};
+
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+
+console.log("SMARTWORK26 Firebase Connected!");
+</script>
 
 </body>
 </html>
