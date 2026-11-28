@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Give Work - SMARTWORK26</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #E8E1D5;
+    color: #183B36;
+}
+
+.topbar {
+    max-width: 650px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.lang-button {
+    background: #183B36;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.lang-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 48px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+    overflow: hidden;
+    z-index: 10;
+    min-width: 130px;
+}
+
+.lang-menu button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: white;
+    color: #183B36;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.lang-menu button:hover {
+    background: #E8E1D5;
+}
+
+header {
+    max-width: 650px;
+    margin: auto;
+    text-align: center;
+    background: #183B36;
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 25px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #D8CDBD;
+    box-shadow: 0 6px 20px rgba(24,59,54,0.08);
+}
+
+h2 {
+    text-align: center;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #CFC8BC;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+    color: #183B36;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.submit-button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    background: #183B36;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #C18B55;
+}
+
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin: 25px auto;
+    color: #183B36;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <button class="lang-button" id="langButton" type="button">த</button>
+    <div class="lang-menu" id="langMenu">
+        <button type="button" onclick="changeLanguage('en')">English</button>
+        <button type="button" onclick="changeLanguage('ta')">தமிழ்</button>
+    </div>
+</div>
+
+<header>
+    <h1>SMARTWORK26</h1>
+    <p id="tagline">Give Work. Create Opportunities.</p>
+</header>
+
+<div class="container">
+    <h2 id="pageTitle">Post Your Work</h2>
+
+    <form id="workForm">
+
+        <label id="titleLabel" for="workTitle">Work Title</label>
+        <input id="workTitle" type="text" required
+               placeholder="Example: Need a delivery person">
+
+        <label id="categoryLabel" for="category">Work Category</label>
+        <select id="category" required>
+            <option value="">Select Category</option>
+            <option value="Field Work">Field Work</option>
+            <option value="Remote Work">Remote Work</option>
+        </select>
+
+        <div id="locationGroup">
+            <label id="locationLabel" for="location">Work Location</label>
+            <input id="location" type="text"
+                   placeholder="Enter work location">
+        </div>
+
+        <label id="descriptionLabel" for="description">Work Description</label>
+        <textarea id="description" required
+                  placeholder="Explain the work details"></textarea>
+
+        <label id="paymentLabel" for="payment">Payment Amount (₹)</label>
+        <input id="payment" type="number" min="0"
+               placeholder="Enter amount">
+
+        <button class="submit-button" id="submitButton" type="submit">
+            Post Work
+        </button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<a class="back" id="backLink" href="dashboard.html">
+    ← Back to Dashboard
+</a>
+
+<script>
+const translations = {
+    en: {
+        tagline: "Give Work. Create Opportunities.",
+        pageTitle: "Post Your Work",
+        titleLabel: "Work Title",
+        titlePlaceholder: "Example: Need a delivery person",
+        categoryLabel: "Work Category",
+        categoryDefault: "Select Category",
+        field: "Field Work",
+        remote: "Remote Work",
+        locationLabel: "Work Location",
+        locationPlaceholder: "Enter work location",
+        descriptionLabel: "Work Description",
+        descriptionPlaceholder: "Explain the work details",
+        paymentLabel: "Payment Amount (₹)",
+        paymentPlaceholder: "Enter amount",
+        submit: "Post Work",
+        back: "← Back to Dashboard",
+        selectCategory: "Please select a work category.",
+        locationRequired: "Please enter the work location.",
+        success: "Work posted successfully!",
+        error: "Unable to post work. Please try again.",
+        login: "Please login first.",
+        posting: "Posting..."
+    },
+    ta: {
+        tagline: "வேலை கொடு. வாய்ப்புகளை உருவாக்கு.",
+        pageTitle: "வேலை பதிவு செய்",
+        titleLabel: "வேலையின் பெயர்",
+        titlePlaceholder: "உதாரணம்: டெலிவரி நபர் தேவை",
+        categoryLabel: "வேலை வகை",
+        categoryDefault: "வேலை வகையை தேர்வு செய்",
+        field: "நேரடி வேலை",
+        remote: "ஆன்லைன் வேலை",
+        locationLabel: "வேலை செய்யும் இடம்",
+        locationPlaceholder: "வேலை செய்யும் இடத்தை உள்ளிடு",
+        descriptionLabel: "வேலை விவரங்கள்",
+        descriptionPlaceholder: "வேலை பற்றிய விவரங்களை எழுதுங்கள்",
+        paymentLabel: "சம்பளத் தொகை (₹)",
+        paymentPlaceholder: "தொகையை உள்ளிடு",
+        submit: "வேலையை பதிவு செய்",
+        back: "← Dashboard-க்கு திரும்பு",
+        selectCategory: "வேலை வகையை தேர்வு செய்.",
+        locationRequired: "வேலை செய்யும் இடத்தை உள்ளிடு.",
+        success: "வேலை வெற்றிகரமாக பதிவு செய்யப்பட்டது!",
+        error: "வேலையை பதிவு செய்ய முடியவில்லை. மீண்டும் முயற்சி செய்.",
+        login: "முதலில் Login செய்யவும்.",
+        posting: "பதிவு செய்கிறது..."
+    }
+};
+
+let currentLanguage = localStorage.getItem("smartwork26Language") || "en";
+
+function changeLanguage(language) {
+    currentLanguage = language;
+    localStorage.setItem("smartwork26Language", language);
+
+    const t = translations[language];
+
+    document.documentElement.lang = language;
+    document.getElementById("tagline").textContent = t.tagline;
+    document.getElementById("pageTitle").textContent = t.pageTitle;
+    document.getElementById("titleLabel").textContent = t.titleLabel;
+    document.getElementById("workTitle").placeholder = t.titlePlaceholder;
+    document.getElementById("categoryLabel").textContent = t.categoryLabel;
+    document.querySelector('#category option[value=""]').textContent = t.categoryDefault;
+    document.querySelector('#category option[value="Field Work"]').textContent = t.field;
+    document.querySelector('#category option[value="Remote Work"]').textContent = t.remote;
+    document.getElementById("locationLabel").textContent = t.locationLabel;
+    document.getElementById("location").placeholder = t.locationPlaceholder;
+    document.getElementById("descriptionLabel").textContent = t.descriptionLabel;
+    document.getElementById("description").placeholder = t.descriptionPlaceholder;
+    document.getElementById("paymentLabel").textContent = t.paymentLabel;
+    document.getElementById("payment").placeholder = t.paymentPlaceholder;
+    document.getElementById("submitButton").textContent = t.submit;
+    document.getElementById("backLink").textContent = t.back;
+    document.getElementById("langMenu").style.display = "none";
+}
+
+document.getElementById("langButton").addEventListener("click", () => {
+    const menu = document.getElementById("langMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+});
+
+document.getElementById("category").addEventListener("change", function() {
+    const isField = this.value === "Field Work";
+    const group = document.getElementById("locationGroup");
+    const location = document.getElementById("location");
+
+    group.style.display = isField ? "block" : "none";
+    location.required = isField;
+
+    if (!isField) location.value = "";
+});
+
+changeLanguage(currentLanguage);
+document.getElementById("locationGroup").style.display = "none";
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+    getAuth,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+    authDomain: "smartwork26.firebaseapp.com",
+    projectId: "smartwork26",
+    storageBucket: "smartwork26.firebasestorage.app",
+    messagingSenderId: "616191630483",
+    appId: "1:616191630483:web:6a6e4d58719c21fc744166",
+    measurementId: "G-C6E06WXKSY"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+
+onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+
+    if (!user) {
+        document.getElementById("message").textContent =
+            translations[currentLanguage].login;
+        document.getElementById("submitButton").disabled = true;
+    }
+});
+
+document.getElementById("workForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const t = translations[currentLanguage];
+    const title = document.getElementById("workTitle").value.trim();
+    const category = document.getElementById("category").value;
+    const location = document.getElementById("location").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const payment = document.getElementById("payment").value;
+
+    const message = document.getElementById("message");
+    const submitButton = document.getElementById("submitButton");
+
+    if (!currentUser) {
+        message.textContent = t.login;
+        return;
+    }
+
+    if (!category) {
+        message.textContent = t.selectCategory;
+        return;
+    }
+
+    if (category === "Field Work" && !location) {
+        message.textContent = t.locationRequired;
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = t.posting;
+    message.textContent = "";
+
+    try {
+        await addDoc(collection(db, "works"), {
+            title: title,
+            category: category,
+            location: category === "Field Work" ? location : "",
+            description: description,
+            payment: payment === "" ? null : Number(payment),
+            createdBy: currentUser.uid,
+            createdByEmail: currentUser.email || "",
+            createdAt: serverTimestamp(),
+            status: "open"
+        });
+
+        message.textContent = t.success;
+        document.getElementById("workForm").reset();
+        document.getElementById("locationGroup").style.display = "none";
+
+    } catch (error) {
+        console.error(error);
+        message.textContent = t.error;
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = t.submit;
+    }
+});
+</script>
+
+</body>
+</html>
