@@ -149,21 +149,24 @@ async function showWork(work){
  if(work.createdBy === currentUser.uid){
 
   const badge = document.createElement("p");
-  badge.textContent = "✓ You Posted This Work";
+  badge.textContent = "✓ YOUR POST";
   badge.style.background = "#E2F2E9";
   badge.style.color = "#183B36";
-  badge.style.padding = "10px";
+  badge.style.padding = "12px";
   badge.style.borderRadius = "8px";
   badge.style.fontWeight = "bold";
   badge.style.textAlign = "center";
+  badge.style.border = "1px solid #A8D5B8";
 
-  button.textContent = "Your Posted Work";
+  button.textContent = "Posted by You";
   button.disabled = true;
+  button.style.background = "#879B91";
+  button.style.opacity = "1";
 
   card.insertBefore(badge, button);
 
   return;
- }
+}
 
  const applicationId=work.id+"_"+currentUser.uid;
 
