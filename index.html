@@ -18,6 +18,9 @@ body {
     font-family: Arial, sans-serif;
     background: #03251f;
     color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* HEADER */
@@ -53,38 +56,37 @@ nav a {
     text-decoration: none;
     font-size: 17px;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 nav a:hover {
     color: #20d68a;
 }
 
-/* HERO SECTION */
+/* HERO */
 
 .hero {
-    min-height: calc(100vh - 85px);
+    flex: 1;
+    min-height: calc(100vh - 145px);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 55px 5%;
-    gap: 35px;
-    overflow: hidden;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 7%;
     background:
-        radial-gradient(circle at 80% 50%, #168c59, transparent 45%),
+        radial-gradient(circle at 50% 45%, #087c5b 0%, transparent 55%),
         linear-gradient(120deg, #03251f, #07533d);
 }
 
 .hero-content {
-    width: 55%;
-    position: relative;
-    z-index: 2;
+    max-width: 900px;
 }
 
 .hero-content h1 {
-    font-size: clamp(35px, 5.5vw, 72px);
+    font-size: clamp(42px, 7vw, 82px);
     line-height: 1.15;
     font-weight: 900;
-    margin-bottom: 18px;
+    margin-bottom: 25px;
 }
 
 .hero-content h1 span {
@@ -92,18 +94,21 @@ nav a:hover {
 }
 
 .hero-content p {
-    font-size: clamp(19px, 3vw, 34px);
+    font-size: clamp(19px, 3vw, 30px);
     color: #f3f5f2;
-    margin-bottom: 35px;
+    margin-bottom: 40px;
+    line-height: 1.5;
 }
+
+/* JOIN BUTTON */
 
 .join-btn {
     display: inline-block;
-    padding: 19px 48px;
+    padding: 18px 48px;
     background: linear-gradient(120deg, #9affad, #20e995);
     color: #03251f;
     text-decoration: none;
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 900;
     border-radius: 50px;
     box-shadow: 0 0 22px rgba(32, 233, 149, 0.35);
@@ -113,25 +118,6 @@ nav a:hover {
 .join-btn:hover {
     transform: translateY(-4px);
     box-shadow: 0 0 30px rgba(32, 233, 149, 0.6);
-}
-
-/* HERO IMAGE */
-
-.hero-image {
-    width: 42%;
-    height: 480px;
-    margin-left: auto;
-    flex-shrink: 0;
-    position: relative;
-    z-index: 1;
-}
-
-.hero-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 25px;
 }
 
 /* FOOTER */
@@ -166,36 +152,22 @@ footer {
     }
 
     .hero {
-        min-height: calc(100vh - 70px);
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        padding: 55px 7%;
-        gap: 35px;
-    }
-
-    .hero-content {
-        width: 100%;
+        min-height: calc(100vh - 130px);
+        padding: 40px 7%;
     }
 
     .hero-content h1 {
-        font-size: 38px;
+        font-size: 42px;
     }
 
     .hero-content p {
-        font-size: 20px;
-        line-height: 1.5;
+        font-size: 19px;
+        margin-bottom: 32px;
     }
 
     .join-btn {
         padding: 15px 32px;
         font-size: 19px;
-    }
-
-    .hero-image {
-        width: 100%;
-        height: 260px;
-        margin-left: 0;
     }
 }
 </style>
@@ -204,6 +176,7 @@ footer {
 <body>
 
 <header>
+
     <div class="logo">
         SMARTWORK<span>26</span>
     </div>
@@ -212,6 +185,7 @@ footer {
         <a href="index.html">Home</a>
         <a href="login.html">Login</a>
     </nav>
+
 </header>
 
 <main class="hero">
@@ -229,11 +203,6 @@ footer {
             JOIN NOW &nbsp; →
         </a>
 
-    </div>
-
-    <div class="hero-image">
-        <img src="hero.png"
-             alt="SMARTWORK26 work platform">
     </div>
 
 </main>
