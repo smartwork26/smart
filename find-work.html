@@ -216,11 +216,14 @@ async function showWork(work){
     "Your application has been sent to the work owner.";
 
   }catch(error){
-   console.error("Apply error:",error);
-   button.disabled=false;
-   button.textContent="Apply for this Work";
-   message.textContent=
-    "Unable to apply. Please try again.";
+   console.error("Apply error:", error);
+
+   button.disabled = false;
+   button.textContent = "Apply for this Work";
+
+   message.style.color = "red";
+   message.textContent =
+    "Error: " + error.code + " - " + error.message;
   }
  });
 }
