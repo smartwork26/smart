@@ -4,263 +4,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMARTWORK26 - Find Work</title>
-
+<title>Find Work - SMARTWORK26</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-  background: #E8E1D5;
-  color: #183B36;
-}
-
-.container {
-  max-width: 650px;
-  margin: 20px auto;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-h1, h2, h3 {
-  font-family: Arial, sans-serif;
-}
-
-h1 {
-  font-size: 23px;
-  font-weight: 800;
-}
-
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 9px;
-  padding: 12px 18px;
-  font-weight: bold;
-}
-
-.language {
-  background: #C18B55;
-  color: white;
-}
-
-.back {
-  background: #183B36;
-  color: white;
-  text-decoration: none;
-  padding: 11px 17px;
-  border-radius: 9px;
-  display: inline-block;
-}
-
-.intro {
-  margin-top: 25px;
-}
-
-.intro p {
-  color: #52645D;
-  line-height: 1.6;
-}
-
-.categories {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 25px;
-}
-
-.category {
-  background: white;
-  padding: 25px 12px;
-  border: 2px solid #D8CDBD;
-  border-radius: 14px;
-  text-align: center;
-  color: #183B36;
-  font-size: 16px;
-}
-
-.category.active {
-  border-color: #087C5B;
-  background: #E5F3EB;
-}
-
-.category span {
-  display: block;
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-.search {
-  width: 100%;
-  padding: 15px;
-  margin-top: 25px;
-  border: 1px solid #D8CDBD;
-  border-radius: 9px;
-  font-size: 15px;
-  outline: none;
-}
-
-.search:focus {
-  border-color: #087C5B;
-}
-
-.work-area {
-  background: white;
-  margin-top: 20px;
-  padding: 25px;
-  border-radius: 14px;
-  text-align: center;
-  border: 1px solid #D8CDBD;
-}
-
-.work-area p {
-  color: #52645D;
-  line-height: 1.6;
-}
-
-@media(max-width: 400px) {
-  .categories {
-    grid-template-columns: 1fr;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;font-family:Arial;background:#E8E1D5;color:#183B36}
+header{max-width:650px;margin:auto;background:#183B36;color:white;text-align:center;padding:23px;border-radius:15px}
+.container{max-width:650px;margin:22px auto}
+.work-card{background:white;padding:18px;margin-bottom:15px;border-radius:13px;border:1px solid #D8CDBD;box-shadow:0 4px 12px #183b3610}
+.work-card h3{margin:0 0 10px}
+.work-card p{line-height:1.5;overflow-wrap:anywhere}
+.category{font-size:13px;font-weight:bold;color:#C18B55}
+.apply{width:100%;padding:13px;background:#183B36;color:white;border:0;border-radius:8px;font-weight:bold;font-size:16px}
+.apply:disabled{opacity:.5}
+.back{display:block;text-align:center;margin:25px;color:#183B36;font-weight:bold;text-decoration:none}
+#message{text-align:center;font-weight:bold;margin:20px}
 </style>
 </head>
-
 <body>
 
+<header>
+<h1>SMARTWORK26</h1>
+<p>Find Work. Start Earning.</p>
+</header>
+
 <div class="container">
-
-  <div class="header">
-    <h1>SMARTWORK26</h1>
-    <button class="language" id="languageBtn">
-      தமிழ்
-    </button>
-  </div>
-
-  <a href="dashboard.html" class="back" id="backBtn">
-    ← Dashboard
-  </a>
-
-  <div class="intro">
-    <h2 id="heading">Find Work</h2>
-    <p id="description">
-      Discover opportunities and find work that matches your skills.
-    </p>
-  </div>
-
-  <div class="categories">
-
-    <button class="category active" id="fieldBtn">
-      <span>🏗️</span>
-      <span id="fieldText">Field Work</span>
-    </button>
-
-    <button class="category" id="remoteBtn">
-      <span>💻</span>
-      <span id="remoteText">Remote Work</span>
-    </button>
-
-  </div>
-
-  <input
-    type="search"
-    class="search"
-    id="searchInput"
-    placeholder="Search work..."
-  >
-
-  <div class="work-area">
-    <h3 id="resultHeading">Field Work</h3>
-
-    <p id="emptyMessage">
-      No work opportunities available yet.
-      Please check again soon!
-    </p>
-  </div>
-
+<h2>Available Work</h2>
+<div id="message">Loading works...</div>
+<div id="workList"></div>
 </div>
 
-<script>
+<a class="back" href="dashboard.html">← Back to Dashboard</a>
 
-let tamil = false;
-let selectedCategory = "field";
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-const languageBtn = document.getElementById("languageBtn");
-const fieldBtn = document.getElementById("fieldBtn");
-const remoteBtn = document.getElementById("remoteBtn");
+import {getAuth,onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-function updateCategory() {
+import {
+ getFirestore,collection,getDocs,query,where,
+ doc,setDoc,getDoc,serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-  fieldBtn.classList.toggle(
-    "active", selectedCategory === "field"
+const firebaseConfig={
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+let currentUser=null;
+let allWorks=[];
+
+const message=document.getElementById("message");
+const workList=document.getElementById("workList");
+
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+
+ if(!user){
+  message.textContent="Please login first.";
+  workList.innerHTML="";
+  return;
+ }
+
+ await loadWorks();
+});
+
+async function loadWorks(){
+ message.textContent="Loading works...";
+ workList.innerHTML="";
+
+ try{
+  const q=query(
+   collection(db,"works"),
+   where("status","==","open")
   );
 
-  remoteBtn.classList.toggle(
-    "active", selectedCategory === "remote"
-  );
+  const snapshot=await getDocs(q);
+  allWorks=[];
 
-  document.getElementById("resultHeading").textContent =
-    selectedCategory === "field"
-      ? (tamil ? "களப்பணி" : "Field Work")
-      : (tamil ? "தொலைநிலை வேலை" : "Remote Work");
+  snapshot.forEach(item=>{
+   allWorks.push({id:item.id,...item.data()});
+  });
 
+  if(allWorks.length===0){
+   message.textContent="No work available right now.";
+   return;
+  }
+
+  message.textContent=allWorks.length+" works available.";
+
+  for(const work of allWorks){
+   await showWork(work);
+  }
+
+ }catch(error){
+  console.error(error);
+  message.textContent="Unable to load works. Please try again.";
+ }
 }
 
-fieldBtn.addEventListener("click", () => {
-  selectedCategory = "field";
-  updateCategory();
-});
+async function showWork(work){
+ const card=document.createElement("div");
+ card.className="work-card";
 
-remoteBtn.addEventListener("click", () => {
-  selectedCategory = "remote";
-  updateCategory();
-});
+ const title=document.createElement("h3");
+ title.textContent=work.title||"Untitled Work";
 
-languageBtn.addEventListener("click", () => {
+ const category=document.createElement("div");
+ category.className="category";
+ category.textContent=work.category||"Work";
 
-  tamil = !tamil;
+ const description=document.createElement("p");
+ description.textContent=work.description||"";
 
-  languageBtn.textContent = tamil ? "English" : "தமிழ்";
+ const location=document.createElement("p");
+ location.textContent=work.location
+  ? "📍 "+work.location
+  : "📍 Remote Work";
 
-  document.getElementById("heading").textContent =
-    tamil ? "வேலை தேடுங்கள்" : "Find Work";
+ const payment=document.createElement("p");
+ payment.textContent=work.payment!==null &&
+ work.payment!==undefined
+  ? "💰 ₹"+work.payment
+  : "Payment details not specified";
 
-  document.getElementById("description").textContent =
-    tamil
-    ? "உங்கள் திறமைக்கு ஏற்ற வேலை வாய்ப்புகளைக் கண்டறியுங்கள்."
-    : "Discover opportunities and find work that matches your skills.";
+ const button=document.createElement("button");
+ button.className="apply";
+ button.textContent="Apply for this Work";
 
-  document.getElementById("fieldText").textContent =
-    tamil ? "களப்பணி" : "Field Work";
+ card.append(title,category,description,location,payment,button);
+ workList.appendChild(card);
 
-  document.getElementById("remoteText").textContent =
-    tamil ? "தொலைநிலை வேலை" : "Remote Work";
+ if(work.createdBy===currentUser.uid){
+  button.textContent="Your Posted Work";
+  button.disabled=true;
+  return;
+ }
 
-  document.getElementById("backBtn").textContent =
-    tamil ? "← முகப்பு" : "← Dashboard";
+ const applicationId=work.id+"_"+currentUser.uid;
 
-  document.getElementById("searchInput").placeholder =
-    tamil ? "வேலை தேடுங்கள்..." : "Search work...";
+ try{
+  const existing=await getDoc(
+   doc(db,"applications",applicationId)
+  );
 
-  document.getElementById("emptyMessage").textContent =
-    tamil
-    ? "தற்போது வேலை வாய்ப்புகள் இல்லை. மீண்டும் பார்க்கவும்!"
-    : "No work opportunities available yet. Please check again soon!";
+  if(existing.exists()){
+   button.textContent="Already Applied";
+   button.disabled=true;
+  }
+ }catch(error){
+  console.error("Application check:",error);
+ }
 
-  updateCategory();
+ button.addEventListener("click",async()=>{
+  if(!currentUser)return;
 
-});
+  button.disabled=true;
+  button.textContent="Applying...";
 
+  try{
+   const applicationRef=doc(
+    db,"applications",applicationId
+   );
+
+   const existing=await getDoc(applicationRef);
+
+   if(existing.exists()){
+    button.textContent="Already Applied";
+    return;
+   }
+
+   await setDoc(applicationRef,{
+    workId:work.id,
+    workTitle:work.title||"",
+    userId:currentUser.uid,
+    userEmail:currentUser.email||"",
+    ownerId:work.createdBy,
+    status:"pending",
+    appliedAt:serverTimestamp()
+   });
+
+   button.textContent="Applied Successfully!";
+   message.textContent=
+    "Your application has been sent to the work owner.";
+
+  }catch(error){
+   console.error("Apply error:",error);
+   button.disabled=false;
+   button.textContent="Apply for this Work";
+   message.textContent=
+    "Unable to apply. Please try again.";
+  }
+ });
+}
 </script>
-
 </body>
 </html>
