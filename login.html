@@ -79,28 +79,37 @@ Create New Account / புதிய கணக்கு
 </div>
 
 <script type="module">
+
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
-getAuth,
-createUserWithEmailAndPassword,
-signInWithEmailAndPassword,
-updateProfile
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ updateProfile
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
+import {
+ getFirestore,
+ doc,
+ setDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
 const firebaseConfig = {
-apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
-authDomain: "smartwork26.firebaseapp.com",
-projectId: "smartwork26",
-storageBucket: "smartwork26.firebasestorage.app",
-messagingSenderId: "616191630483",
-appId: "1:616191630483:web:6a6e4d58719c21fc744166",
-measurementId: "G-C6E06WXKSY"
+ apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain: "smartwork26.firebaseapp.com",
+ projectId: "smartwork26",
+ storageBucket: "smartwork26.firebasestorage.app",
+ messagingSenderId: "616191630483",
+ appId: "1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId: "G-C6E06WXKSY"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
 let isSignup = false;
 
@@ -108,62 +117,70 @@ const form = document.getElementById("authForm");
 const message = document.getElementById("message");
 
 window.toggleMode = function() {
-    isSignup = !isSignup;
+ isSignup = !isSignup;
 
-    document.getElementById("name").hidden = !isSignup;
-    document.getElementById("name").required = isSignup;
-    document.getElementById("mobile").required = isSignup;
+ document.getElementById("name").hidden = !isSignup;
+ document.getElementById("name").required = isSignup;
+ document.getElementById("mobile").required = isSignup;
 
-    document.getElementById("heading").innerText =
-    isSignup ? "Signup / பதிவு செய்" : "Login / உள்நுழை";
+ document.getElementById("heading").innerText =
+ isSignup ? "Signup / பதிவு செய்" : "Login / உள்நுழை";
 
-    document.getElementById("submitBtn").innerText =
-    isSignup ? "Create Account / கணக்கு உருவாக்கு" : "Login / உள்நுழை";
+ document.getElementById("submitBtn").innerText =
+ isSignup ? "Create Account / கணக்கு உருவாக்கு" : "Login / உள்நுழை";
 
-    document.getElementById("switchBtn").innerText =
-    isSignup ? "Already have an account? Login" : "Create New Account / புதிய கணக்கு";
+ document.getElementById("switchBtn").innerText =
+ isSignup ? "Already have an account? Login" : "Create New Account / புதிய கணக்கு";
 
-    message.innerText = "";
+ message.innerText = "";
 };
 
 form.addEventListener("submit", async function(event) {
-    event.preventDefault();
-    message.innerText = "Please wait...";
+ event.preventDefault();
+ message.innerText = "Please wait...";
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const name = document.getElementById("name").value.trim();
-    const mobile = document.getElementById("mobile").value.trim();
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ const name = document.getElementById("name").value.trim();
+ const mobile = document.getElementById("mobile").value.trim();
 
-    try {
-        if (isSignup) {
-            const result = await createUserWithEmailAndPassword(
-                auth, email, password
-            );
+ try {
+  if (isSignup) {
+   const result = await createUserWithEmailAndPassword(
+    auth, email, password
+   );
 
-            await updateProfile(result.user, {
-                displayName: name
-            });
+   await updateProfile(result.user, {
+    displayName: name
+   });
 
-            message.innerText = "Account created successfully! Welcome!";
-        } else {
-            await signInWithEmailAndPassword(auth, email, password);
+   await setDoc(doc(db, "users", result.user.uid), {
+    name: name,
+    email: email,
+    mobile: mobile,
+    createdAt: serverTimestamp()
+   });
 
-            message.innerText = "Login successful! Welcome to SMARTWORK26!";
-        }
-    } catch (error) {
-        const errors = {
-            "auth/email-already-in-use": "Email already registered.",
-            "auth/invalid-email": "Invalid email address.",
-            "auth/weak-password": "Password must have 6 characters.",
-            "auth/invalid-credential": "Incorrect email or password.",
-            "auth/network-request-failed": "Check your internet connection."
-        };
+   message.innerText = "Account and Profile created successfully!";
+  } else {
+   await signInWithEmailAndPassword(auth, email, password);
+   message.innerText = "Login successful! Welcome to SMARTWORK26!";
+  }
 
-        message.innerText =
-        errors[error.code] || "Error: " + error.message;
-    }
+ } catch (error) {
+  const errors = {
+   "auth/email-already-in-use": "Email already registered.",
+   "auth/invalid-email": "Invalid email address.",
+   "auth/weak-password": "Password must have 6 characters.",
+   "auth/invalid-credential": "Incorrect email or password.",
+   "auth/network-request-failed": "Check your internet connection.",
+   "permission-denied": "Database permission denied. Check Firestore Rules."
+  };
+
+  message.innerText = errors[error.code] || error.message;
+ }
 });
 </script>
+
 </body>
 </html>
