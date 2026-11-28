@@ -1,1 +1,110 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMARTWORK26 Dashboard</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+}
+h1 { color: #00e6a0; }
+.card {
+  background: #1c293b;
+  padding: 22px;
+  margin: 18px 0;
+  border-radius: 12px;
+}
+button {
+  background: #00e6a0;
+  color: #101827;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>SMARTWORK26</h1>
+  <div class="card">
+    <h2 id="welcome">Welcome!</h2>
+    <p id="email">Loading...</p>
+    <p id="mobile"></p>
+  </div>
+  <div class="card">
+    <h3>Find Work</h3>
+    <p>Discover freelancing opportunities.</p>
+  </div>
+  <div class="card">
+    <h3>My Applications</h3>
+    <p>Your job applications will appear here.</p>
+  </div>
+  <button id="logoutBtn">Logout</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// login.html-ல் இருக்கும் அதே Firebase config-ஐ இங்கே paste செய்
+const firebaseConfig = {
+  // உங்கள் Firebase config values இங்கே
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  document.getElementById("email").textContent = user.email || "";
+
+  try {
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+
+    if (userDoc.exists()) {
+      const data = userDoc.data();
+      document.getElementById("welcome").textContent =
+        "Welcome, " + (data.name || "User") + "!";
+      document.getElementById("mobile").textContent =
+        data.mobile || "";
+    } else {
+      document.getElementById("welcome").textContent =
+        "Welcome, " + (user.displayName || "User") + "!";
+    }
+  } catch (error) {
+    document.getElementById("welcome").textContent = "Welcome!";
+    console.error(error);
+  }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+  window.location.href = "login.html";
+});
+</script>
+</body>
+</html>
+
