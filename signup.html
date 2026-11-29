@@ -9,74 +9,36 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- padding:25px 16px;
- font-family:Arial,sans-serif;
- background:#E8E1D5;
- color:#183B36;
+ margin:0;padding:25px 16px;font-family:Arial,sans-serif;
+ background:#E8E1D5;color:#183B36;
 }
 .container{
- max-width:430px;
- margin:20px auto;
- background:white;
- padding:28px 22px;
- border-radius:18px;
+ max-width:430px;margin:20px auto;background:white;
+ padding:28px 22px;border-radius:18px;
  box-shadow:0 5px 20px #00000015;
 }
-.logo{
- text-align:center;
- font-size:30px;
- font-weight:900;
- letter-spacing:2px;
-}
-.subtitle{
- text-align:center;
- margin:8px 0 25px;
- color:#66736D;
-}
-label{
- display:block;
- font-weight:bold;
- margin:15px 0 7px;
-}
+.logo{text-align:center;font-size:30px;font-weight:900;letter-spacing:2px}
+.subtitle{text-align:center;margin:8px 0 25px;color:#66736D}
+label{display:block;font-weight:bold;margin:15px 0 7px}
 input{
- width:100%;
- padding:13px;
- border:1px solid #C9C9C9;
- border-radius:9px;
- font-size:15px;
- outline:none;
+ width:100%;padding:13px;border:1px solid #C9C9C9;
+ border-radius:9px;font-size:15px;outline:none;
 }
 input:focus{border-color:#183B36}
 button{
- width:100%;
- padding:14px;
- margin-top:23px;
- background:#183B36;
- color:white;
- border:0;
- border-radius:9px;
- font-size:16px;
- font-weight:bold;
+ width:100%;padding:14px;margin-top:23px;
+ background:#183B36;color:white;border:0;
+ border-radius:9px;font-size:16px;font-weight:bold;
  cursor:pointer;
 }
 button:disabled{opacity:.6}
-.message{
- margin-top:15px;
- text-align:center;
- font-size:14px;
- line-height:1.5;
-}
-.login{
- text-align:center;
- margin-top:20px;
-}
+.message{margin-top:15px;text-align:center;font-size:14px;line-height:1.5}
+.login{text-align:center;margin-top:20px}
 a{color:#183B36;font-weight:bold}
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <div class="logo">SMARTWORK26</div>
@@ -89,11 +51,11 @@ a{color:#183B36;font-weight:bold}
 
 <label>Mobile Number</label>
 <input id="mobile" type="tel" required maxlength="10"
-placeholder="Enter 10 digit mobile number">
+inputmode="numeric" placeholder="Enter 10 digit mobile number">
 
 <label>Confirm Mobile Number</label>
 <input id="confirmMobile" type="tel" required maxlength="10"
-placeholder="Re-enter mobile number">
+inputmode="numeric" placeholder="Re-enter mobile number">
 
 <label>Email Address</label>
 <input id="email" type="email" required placeholder="Enter your email">
@@ -107,7 +69,6 @@ placeholder="Create password">
 placeholder="Re-enter password">
 
 <button id="signupBtn" type="submit">Create Account</button>
-
 <div id="message" class="message"></div>
 
 </form>
@@ -127,14 +88,15 @@ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
  getAuth,
  createUserWithEmailAndPassword,
- updateProfile
+ updateProfile,
+ deleteUser
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
  getFirestore,
  doc,
- setDoc,
+ writeBatch,
  serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -190,17 +152,33 @@ form.addEventListener("submit", async (e) => {
  button.textContent="Creating Account...";
  message.textContent="";
 
+ let newUser = null;
+
  try{
 
+  // Create Firebase Authentication account
   const result = await createUserWithEmailAndPassword(
    auth,email,password
   );
 
-  const user = result.user;
+  newUser = result.user;
 
-  await updateProfile(user,{displayName:name});
+  await updateProfile(newUser,{
+   displayName:name
+  });
 
-  await setDoc(doc(db,"users",user.uid),{
+  // Create mobile reservation and user profile together
+  const batch = writeBatch(db);
+
+  const mobileRef = doc(db,"mobileNumbers",mobile);
+  const userRef = doc(db,"users",newUser.uid);
+
+  batch.set(mobileRef,{
+   uid:newUser.uid,
+   mobile:mobile
+  });
+
+  batch.set(userRef,{
 
    name:name,
    mobile:mobile,
@@ -225,6 +203,8 @@ form.addEventListener("submit", async (e) => {
 
   });
 
+  await batch.commit();
+
   message.style.color="green";
   message.textContent="Account created successfully! Redirecting...";
 
@@ -236,6 +216,15 @@ form.addEventListener("submit", async (e) => {
 
   console.error(error);
 
+  // Remove newly created Auth account if Firestore registration fails
+  if(newUser){
+   try{
+    await deleteUser(newUser);
+   }catch(cleanupError){
+    console.error("Account cleanup error:",cleanupError);
+   }
+  }
+
   message.style.color="red";
 
   if(error.code==="auth/email-already-in-use"){
@@ -244,8 +233,10 @@ form.addEventListener("submit", async (e) => {
    message.textContent="Password must contain at least 6 characters.";
   }else if(error.code==="auth/invalid-email"){
    message.textContent="Please enter a valid email.";
+  }else if(error.code==="permission-denied"){
+   message.textContent="Mobile number already registered. Please use another number.";
   }else{
-   message.textContent="Error: "+error.message;
+   message.textContent="Registration failed. Please try again.";
   }
 
  }finally{
