@@ -9,497 +9,321 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 25px;
-  font-family: 'Roboto', 'Noto Sans Tamil', Arial, sans-serif;
-  background: #E8E1D5;
-  color: #183B36;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:25px;
+ font-family:Roboto,'Noto Sans Tamil',Arial,sans-serif;
+ background:#E8E1D5;color:#183B36
 }
-
-.container { max-width: 600px; margin: 40px auto; }
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+.container{max-width:600px;margin:40px auto}
+.topbar{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap
 }
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.top-actions{display:flex;align-items:center;gap:12px}
+h1,h2,h3{font-family:Montserrat,'Noto Sans Tamil',sans-serif}
+h1{font-weight:800;letter-spacing:1px;font-size:25px}
+.card{
+ background:white;padding:25px;margin:18px 0;
+ border-radius:15px;border:1px solid #D8CDBD;
+ box-shadow:0 6px 20px rgba(24,59,54,.08)
 }
-
-h1 {
-  color: #183B36;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 800;
-  letter-spacing: 1px;
-  font-size: 25px;
+.card p{color:#52645D;line-height:1.6;overflow-wrap:anywhere}
+.language{
+ display:flex;gap:4px;background:#183B36;
+ padding:4px;border-radius:22px
 }
-
-h2, h3 {
-  font-family: 'Montserrat', sans-serif;
-  color: #183B36;
+.language button{
+ background:transparent;color:white;border:0;
+ padding:8px 11px;border-radius:18px;font-size:12px;margin:0
 }
-
-.language {
-  display: flex;
-  gap: 4px;
-  background: #183B36;
-  padding: 4px;
-  border-radius: 22px;
+.language button.active{background:#20d68a;color:#183B36}
+.profile-icon{
+ width:45px;height:45px;border-radius:50%;
+ background:#183B36;color:white;border:0;
+ font-size:22px;cursor:pointer;padding:0;margin:0
 }
-
-.language button {
-  background: transparent;
-  color: white;
-  border: none;
-  padding: 8px 11px;
-  border-radius: 18px;
-  font-size: 12px;
-  margin: 0;
+button{
+ background:#183B36;color:white;border:0;
+ padding:14px 24px;border-radius:9px;
+ font-weight:bold;cursor:pointer;font-size:15px
 }
-
-.language button.active {
-  background: #20d68a;
-  color: #183B36;
+button:hover{background:#24534B}
+.card a{text-decoration:none}
+.modal{
+ display:none;position:fixed;inset:0;
+ background:rgba(0,0,0,.55);z-index:10;
+ align-items:center;justify-content:center;padding:20px
 }
-
-.profile-icon {
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  background: #183B36;
-  color: white;
-  border: none;
-  font-size: 22px;
-  cursor: pointer;
-  padding: 0;
-  margin: 0;
+.modal-content{
+ background:white;width:100%;max-width:380px;
+ padding:25px;border-radius:16px;
+ max-height:85vh;overflow-y:auto
 }
-
-.card {
-  background: #FFFFFF;
-  padding: 25px;
-  margin: 18px 0;
-  border-radius: 15px;
-  border: 1px solid #D8CDBD;
-  box-shadow: 0 6px 20px rgba(24,59,54,0.08);
+.modal-header{
+ display:flex;justify-content:space-between;align-items:center
 }
-
-.card p {
-  color: #52645D;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+.close-btn{
+ background:transparent;color:#183B36;
+ font-size:25px;padding:5px 10px
 }
-
-button {
-  background: #183B36;
-  color: white;
-  border: 0;
-  padding: 14px 24px;
-  border-radius: 9px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 15px;
+.profile-detail{
+ padding:12px 0;border-bottom:1px solid #D8CDBD;
+ overflow-wrap:anywhere
 }
-
-button:hover { background: #24534B; }
-
-.card a { text-decoration: none; }
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.55);
-  z-index: 10;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.modal-content {
-  background: white;
-  width: 100%;
-  max-width: 380px;
-  padding: 25px;
-  border-radius: 16px;
-  max-height: 85vh;
-  overflow-y: auto;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.close-btn {
-  background: transparent;
-  color: #183B36;
-  font-size: 25px;
-  padding: 5px 10px;
-}
-
-.profile-detail {
-  padding: 12px 0;
-  border-bottom: 1px solid #D8CDBD;
-  overflow-wrap: anywhere;
-}
-
-.profile-detail strong {
-  display: block;
-  margin-bottom: 5px;
-}
-
-#profileUid {
-  font-size: 12px;
-  color: #777;
-  word-break: break-all;
-}
-
-#message { color: #A66B3F; }
-
-#logoutBtn {
-  width: 100%;
-  background: #A33D32;
-}
-
-@media (max-width: 500px) {
-  body { padding: 15px; }
-  .container { margin: 20px auto; }
-  h1 { font-size: 20px; }
-  .card { padding: 20px; }
-  .top-actions { gap: 7px; }
+.profile-detail strong{display:block;margin-bottom:5px}
+#profileUid{font-size:12px;color:#777;word-break:break-all}
+#message{color:#A33D32;overflow-wrap:anywhere}
+#logoutBtn{width:100%;background:#A33D32}
+@media(max-width:500px){
+ body{padding:15px}
+ .container{margin:20px auto}
+ h1{font-size:20px}
+ .card{padding:20px}
+ .top-actions{gap:7px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-  <div class="topbar">
-    <h1>SMARTWORK26</h1>
-
-    <div class="top-actions">
-
-      <div class="language">
-        <button type="button" id="englishBtn"
-        onclick="changeLanguage('en')">EN</button>
-
-        <button type="button" id="tamilBtn"
-        onclick="changeLanguage('ta')">தமிழ்</button>
-      </div>
-
-      <button class="profile-icon" id="profileBtn"
-      type="button">👤</button>
-
-    </div>
+ <div class="topbar">
+  <h1>SMARTWORK26</h1>
+  <div class="top-actions">
+   <div class="language">
+    <button type="button" id="englishBtn" onclick="changeLanguage('en')">EN</button>
+    <button type="button" id="tamilBtn" onclick="changeLanguage('ta')">தமிழ்</button>
+   </div>
+   <button class="profile-icon" id="profileBtn" type="button">👤</button>
   </div>
+ </div>
 
-  <div class="card">
-    <h2 id="welcome">Welcome!</h2>
-    <p id="email">Loading...</p>
-    <p id="mobile"></p>
-  </div>
+ <div class="card">
+  <h2 id="welcome">Welcome!</h2>
+  <p id="email">Loading...</p>
+  <p id="mobile"></p>
+ </div>
 
-  <div class="card">
-    <h3 data-en="Find Work" data-ta="வேலை தேடுங்கள்">Find Work</h3>
-    <p data-en="Discover new work opportunities and start earning."
-       data-ta="புதிய வேலை வாய்ப்புகளைக் கண்டறிந்து சம்பாதிக்கத் தொடங்குங்கள்.">
-       Discover new work opportunities and start earning.
-    </p>
-    <a href="find-work.html">
-      <button type="button"
-      data-en="Explore Work" data-ta="வேலைகளைப் பாருங்கள்">
-      Explore Work</button>
-    </a>
-  </div>
+ <div class="card">
+  <h3 data-en="Find Work" data-ta="வேலை தேடுங்கள்">Find Work</h3>
+  <p data-en="Discover new work opportunities and start earning."
+     data-ta="புதிய வேலை வாய்ப்புகளைக் கண்டறிந்து சம்பாதிக்கத் தொடங்குங்கள்.">Discover new work opportunities and start earning.</p>
+  <a href="find-work.html"><button type="button" data-en="Explore Work" data-ta="வேலைகளைப் பாருங்கள்">Explore Work</button></a>
+ </div>
 
-  <div class="card">
-    <h3 data-en="Give Work" data-ta="வேலை வழங்குங்கள்">Give Work</h3>
-    <p data-en="Have a job or task? Post your work and connect with people."
-       data-ta="உங்களிடம் வேலை அல்லது பணி உள்ளதா? அதை பதிவிட்டு மக்களுடன் இணையுங்கள்.">
-       Have a job or task? Post your work and connect with people.
-    </p>
-    <a href="give-work.html">
-      <button type="button"
-      data-en="Post Work" data-ta="வேலையைப் பதிவிடுங்கள்">
-      Post Work</button>
-    </a>
-  </div>
+ <div class="card">
+  <h3 data-en="Give Work" data-ta="வேலை வழங்குங்கள்">Give Work</h3>
+  <p data-en="Have a job or task? Post your work and connect with people."
+     data-ta="உங்களிடம் வேலை அல்லது பணி உள்ளதா? அதை பதிவிட்டு மக்களுடன் இணையுங்கள்.">Have a job or task? Post your work and connect with people.</p>
+  <a href="give-work.html"><button type="button" data-en="Post Work" data-ta="வேலையைப் பதிவிடுங்கள்">Post Work</button></a>
+ </div>
 
-  <div class="card">
-    <h3 data-en="My Work Applicants"
-        data-ta="எனது வேலைக்கு விண்ணப்பித்தவர்கள்">
-        My Work Applicants
-    </h3>
-    <p data-en="View people who applied for your posted work."
-       data-ta="நீங்கள் பதிவிட்ட வேலைக்கு விண்ணப்பித்தவர்களைப் பாருங்கள்.">
-       View people who applied for your posted work.
-    </p>
-    <a href="applicants.html">
-      <button type="button"
-      data-en="View Applicants" data-ta="விண்ணப்பித்தவர்களைப் பாருங்கள்">
-      View Applicants</button>
-    </a>
-  </div>
+ <div class="card">
+  <h3 data-en="My Work Applicants" data-ta="எனது வேலைக்கு விண்ணப்பித்தவர்கள்">My Work Applicants</h3>
+  <p data-en="View people who applied for your posted work."
+     data-ta="நீங்கள் பதிவிட்ட வேலைக்கு விண்ணப்பித்தவர்களைப் பாருங்கள்.">View people who applied for your posted work.</p>
+  <a href="applicants.html"><button type="button" data-en="View Applicants" data-ta="விண்ணப்பித்தவர்களைப் பாருங்கள்">View Applicants</button></a>
+ </div>
 
-  <div class="card">
-    <h3 data-en="My Applications" data-ta="எனது விண்ணப்பங்கள்">
-      My Applications
-    </h3>
-    <p data-en="Track your work applications and check their status."
-       data-ta="உங்கள் வேலை விண்ணப்பங்களையும் அவற்றின் நிலையையும் பாருங்கள்.">
-       Track your work applications and check their status.
-    </p>
-    <a href="my-applications.html">
-      <button type="button"
-      data-en="View Applications" data-ta="விண்ணப்பங்களைப் பாருங்கள்">
-      View Applications</button>
-    </a>
-  </div>
+ <div class="card">
+  <h3 data-en="My Applications" data-ta="எனது விண்ணப்பங்கள்">My Applications</h3>
+  <p data-en="Track your work applications and check their status."
+     data-ta="உங்கள் வேலை விண்ணப்பங்களையும் அவற்றின் நிலையையும் பாருங்கள்.">Track your work applications and check their status.</p>
+  <a href="my-applications.html"><button type="button" data-en="View Applications" data-ta="விண்ணப்பங்களைப் பாருங்கள்">View Applications</button></a>
+ </div>
 
-  <p id="message"></p>
-
-  <button id="logoutBtn" type="button"
-  data-en="Logout" data-ta="வெளியேறு">
-  Logout</button>
-
+ <p id="message"></p>
+ <button id="logoutBtn" type="button" data-en="Logout" data-ta="வெளியேறு">Logout</button>
 </div>
-
-<!-- PROFILE POPUP -->
 
 <div class="modal" id="profileModal">
-  <div class="modal-content">
-
-    <div class="modal-header">
-      <h2 data-en="My Profile" data-ta="எனது சுயவிவரம்">
-        My Profile
-      </h2>
-      <button class="close-btn" id="closeProfile"
-      type="button">×</button>
-    </div>
-
-    <div class="profile-detail">
-      <strong data-en="Name" data-ta="பெயர்">Name</strong>
-      <span id="profileName">Loading...</span>
-    </div>
-
-    <div class="profile-detail">
-      <strong>Email</strong>
-      <span id="profileEmail">Loading...</span>
-    </div>
-
-    <div class="profile-detail">
-      <strong data-en="Mobile Number" data-ta="கைபேசி எண்">
-        Mobile Number
-      </strong>
-      <span id="profileMobile">Loading...</span>
-    </div>
-
-    <div class="profile-detail">
-      <strong>Firebase UID</strong>
-      <span id="profileUid">Loading...</span>
-    </div>
-
-    <div class="profile-detail">
-      <strong data-en="Firestore Document Status"
-      data-ta="Firestore ஆவண நிலை">
-        Firestore Document Status
-      </strong>
-      <span id="documentStatus">Checking...</span>
-    </div>
-
+ <div class="modal-content">
+  <div class="modal-header">
+   <h2 data-en="My Profile" data-ta="எனது சுயவிவரம்">My Profile</h2>
+   <button class="close-btn" id="closeProfile" type="button">×</button>
   </div>
+
+  <div class="profile-detail">
+   <strong data-en="Name" data-ta="பெயர்">Name</strong>
+   <span id="profileName">Loading...</span>
+  </div>
+  <div class="profile-detail">
+   <strong>Email</strong>
+   <span id="profileEmail">Loading...</span>
+  </div>
+  <div class="profile-detail">
+   <strong data-en="Mobile Number" data-ta="கைபேசி எண்">Mobile Number</strong>
+   <span id="profileMobile">Loading...</span>
+  </div>
+  <div class="profile-detail">
+   <strong>Firebase UID</strong>
+   <span id="profileUid">Loading...</span>
+  </div>
+  <div class="profile-detail">
+   <strong data-en="Firestore Document Status" data-ta="Firestore ஆவண நிலை">Firestore Document Status</strong>
+   <span id="documentStatus">Checking...</span>
+  </div>
+ </div>
 </div>
 
-<script>
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-// LANGUAGE SYSTEM
+import {
+ getAuth,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-let currentLanguage =
-localStorage.getItem("sw26_language") || "en";
+import {
+ getFirestore,doc,getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-function tr(en, ta) {
-  return currentLanguage === "ta" ? ta : en;
-}
-
-window.changeLanguage = function(lang) {
-
-  currentLanguage = lang;
-
-  localStorage.setItem("sw26_language", lang);
-
-  document.documentElement.lang = lang;
-
-  document.querySelectorAll("[data-en]").forEach(el => {
-    el.textContent = el.getAttribute("data-" + lang);
-  });
-
-  document.getElementById("englishBtn")
-  .classList.toggle("active", lang === "en");
-
-  document.getElementById("tamilBtn")
-  .classList.toggle("active", lang === "ta");
-
-  if (currentUserName) {
-    document.getElementById("welcome").textContent =
-      tr("Welcome, " + currentUserName + "!",
-         "வரவேற்கிறோம், " + currentUserName + "!");
-  }
+const firebaseConfig={
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
 };
 
-// PROFILE POPUP
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const profileModal = document.getElementById("profileModal");
+const $=id=>document.getElementById(id);
+let currentLanguage=localStorage.getItem("sw26_language")||"en";
+let currentUserName="";
 
-document.getElementById("profileBtn").addEventListener("click", () => {
-  profileModal.style.display = "flex";
-});
+const tr=(en,ta)=>currentLanguage==="ta"?ta:en;
 
-document.getElementById("closeProfile").addEventListener("click", () => {
-  profileModal.style.display = "none";
-});
+window.changeLanguage=function(lang){
+ currentLanguage=lang;
+ localStorage.setItem("sw26_language",lang);
+ document.documentElement.lang=lang;
 
-profileModal.addEventListener("click", event => {
-  if (event.target === profileModal) {
-    profileModal.style.display = "none";
-  }
-});
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent=el.getAttribute("data-"+lang);
+ });
 
-// FIREBASE
+ $("englishBtn").classList.toggle("active",lang==="en");
+ $("tamilBtn").classList.toggle("active",lang==="ta");
 
-import {
-  initializeApp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
-import {
-  getAuth,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-import {
-  getFirestore,
-  doc,
-  getDoc
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
-  authDomain: "smartwork26.firebaseapp.com",
-  projectId: "smartwork26",
-  storageBucket: "smartwork26.firebasestorage.app",
-  messagingSenderId: "616191630483",
-  appId: "1:616191630483:web:6a6e4d58719c21fc744166",
-  measurementId: "G-C6E06WXKSY"
+ if(currentUserName){
+  $("welcome").textContent=tr(
+   "Welcome, "+currentUserName+"!",
+   "வரவேற்கிறோம், "+currentUserName+"!"
+  );
+ }
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const profileModal=$("profileModal");
 
-let currentUserName = "";
-
-// USER LOGIN AND PROFILE DATA
-
-onAuthStateChanged(auth, async user => {
-
-  if (!user) {
-    window.location.href = "login.html";
-    return;
-  }
-
-  const email = user.email || "";
-  let name = user.displayName || "User";
-  let mobile = "";
-
-  document.getElementById("profileUid").textContent = user.uid;
-
-  try {
-
-    const userRef = doc(db, "users", user.uid);
-    const userDoc = await getDoc(userRef);
-
-    if (userDoc.exists()) {
-
-      const data = userDoc.data();
-
-      name = data.name || name;
-
-      const savedMobile =
-        data.mobile ??
-        data.Mobile ??
-        data.mobileNumber ??
-        data.phone ??
-        "";
-
-      mobile = String(savedMobile).trim();
-
-      document.getElementById("documentStatus").textContent =
-        tr("Document found", "ஆவணம் கிடைத்தது");
-
-    } else {
-
-      document.getElementById("documentStatus").textContent =
-        tr("Document not found", "ஆவணம் கிடைக்கவில்லை");
-
-    }
-
-  } catch (error) {
-
-    console.error("Profile loading error:", error);
-
-    document.getElementById("documentStatus").textContent =
-      tr("Error: ", "பிழை: ") + error.message;
-
-  }
-
-  currentUserName = name;
-
-  document.getElementById("welcome").textContent =
-    tr("Welcome, " + name + "!",
-       "வரவேற்கிறோம், " + name + "!");
-
-  document.getElementById("email").textContent = email;
-  document.getElementById("mobile").textContent =
-    mobile ? tr("Mobile: ", "கைபேசி: ") + mobile : "";
-
-  document.getElementById("profileName").textContent = name;
-  document.getElementById("profileEmail").textContent = email;
-
-  document.getElementById("profileMobile").textContent =
-    mobile || tr("Not added", "சேர்க்கப்படவில்லை");
-
+$("profileBtn").addEventListener("click",()=>{
+ profileModal.style.display="flex";
 });
 
-// LOGOUT
-
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-
-  try {
-    await signOut(auth);
-    window.location.href = "login.html";
-  } catch (error) {
-    document.getElementById("message").textContent = error.message;
-  }
-
+$("closeProfile").addEventListener("click",()=>{
+ profileModal.style.display="none";
 });
 
-// LOAD SAVED LANGUAGE
+profileModal.addEventListener("click",event=>{
+ if(event.target===profileModal){
+  profileModal.style.display="none";
+ }
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape") profileModal.style.display="none";
+});
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  window.location.href="login.html";
+  return;
+ }
+
+ const email=user.email||"";
+ let name=user.displayName||"User";
+
+ $("email").textContent=email||tr("Email unavailable","மின்னஞ்சல் கிடைக்கவில்லை");
+ $("profileEmail").textContent=email||tr("Not available","கிடைக்கவில்லை");
+ $("profileUid").textContent=user.uid;
+ $("profileName").textContent=name;
+ $("profileMobile").textContent=tr("Loading...","ஏற்றப்படுகிறது...");
+ $("documentStatus").textContent=tr("Checking...","சரிபார்க்கிறது...");
+
+ currentUserName=name;
+ changeLanguage(currentLanguage);
+
+ $("welcome").textContent=tr(
+  "Welcome, "+name+"!",
+  "வரவேற்கிறோம், "+name+"!"
+ );
+
+ try{
+  const userDoc=await getDoc(doc(db,"users",user.uid));
+
+  if(userDoc.exists()){
+   const data=userDoc.data();
+   name=data.name||name;
+
+   const mobile=data.mobile??
+    data.Mobile??
+    data.mobileNumber??
+    data.phone??"";
+
+   $("documentStatus").textContent=tr(
+    "Document found","ஆவணம் கிடைத்தது"
+   );
+
+   $("profileMobile").textContent=String(mobile).trim()||
+    tr("Not added","சேர்க்கப்படவில்லை");
+
+   $("mobile").textContent=mobile?
+    tr("Mobile: ","கைபேசி: ")+mobile:"";
+
+  }else{
+   $("documentStatus").textContent=tr(
+    "Document not found","ஆவணம் கிடைக்கவில்லை"
+   );
+   $("profileMobile").textContent=tr(
+    "Not added","சேர்க்கப்படவில்லை"
+   );
+  }
+
+ }catch(error){
+  console.error("Profile loading error:",error);
+
+  $("documentStatus").textContent=
+   tr("Error: ","பிழை: ")+error.message;
+
+  $("profileMobile").textContent=
+   tr("Unable to load","ஏற்ற முடியவில்லை");
+ }
+
+ currentUserName=name;
+
+ $("welcome").textContent=tr(
+  "Welcome, "+name+"!",
+  "வரவேற்கிறோம், "+name+"!"
+ );
+
+ $("profileName").textContent=name;
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+ try{
+  await signOut(auth);
+  window.location.href="login.html";
+ }catch(error){
+  $("message").textContent=error.message;
+ }
+});
 
 changeLanguage(currentLanguage);
-
 </script>
-
 </body>
 </html>
