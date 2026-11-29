@@ -6,15 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMARTWORK26 Dashboard</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap');
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+<style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
   padding: 25px;
-  font-family: 'Roboto', Arial, sans-serif;
+  font-family: 'Roboto', 'Noto Sans Tamil', Arial, sans-serif;
   background: #E8E1D5;
   color: #183B36;
 }
@@ -25,6 +25,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
   gap: 12px;
 }
 
@@ -41,6 +48,29 @@ h2, h3 {
   color: #183B36;
 }
 
+.language {
+  display: flex;
+  gap: 4px;
+  background: #183B36;
+  padding: 4px;
+  border-radius: 22px;
+}
+
+.language button {
+  background: transparent;
+  color: white;
+  border: none;
+  padding: 8px 11px;
+  border-radius: 18px;
+  font-size: 12px;
+  margin: 0;
+}
+
+.language button.active {
+  background: #20d68a;
+  color: #183B36;
+}
+
 .profile-icon {
   width: 45px;
   height: 45px;
@@ -50,6 +80,8 @@ h2, h3 {
   border: none;
   font-size: 22px;
   cursor: pointer;
+  padding: 0;
+  margin: 0;
 }
 
 .card {
@@ -78,7 +110,7 @@ button {
   font-size: 15px;
 }
 
-button:hover { background: #C18B55; }
+button:hover { background: #24534B; }
 
 .card a { text-decoration: none; }
 
@@ -143,7 +175,9 @@ button:hover { background: #C18B55; }
 @media (max-width: 500px) {
   body { padding: 15px; }
   .container { margin: 20px auto; }
-  h1 { font-size: 21px; }
+  h1 { font-size: 20px; }
+  .card { padding: 20px; }
+  .top-actions { gap: 7px; }
 }
 </style>
 </head>
@@ -154,8 +188,21 @@ button:hover { background: #C18B55; }
 
   <div class="topbar">
     <h1>SMARTWORK26</h1>
-    <button class="profile-icon" id="profileBtn"
+
+    <div class="top-actions">
+
+      <div class="language">
+        <button type="button" id="englishBtn"
+        onclick="changeLanguage('en')">EN</button>
+
+        <button type="button" id="tamilBtn"
+        onclick="changeLanguage('ta')">தமிழ்</button>
+      </div>
+
+      <button class="profile-icon" id="profileBtn"
       type="button">👤</button>
+
+    </div>
   </div>
 
   <div class="card">
@@ -165,38 +212,67 @@ button:hover { background: #C18B55; }
   </div>
 
   <div class="card">
-    <h3>Find Work</h3>
-    <p>Discover new work opportunities and start earning.</p>
+    <h3 data-en="Find Work" data-ta="வேலை தேடுங்கள்">Find Work</h3>
+    <p data-en="Discover new work opportunities and start earning."
+       data-ta="புதிய வேலை வாய்ப்புகளைக் கண்டறிந்து சம்பாதிக்கத் தொடங்குங்கள்.">
+       Discover new work opportunities and start earning.
+    </p>
     <a href="find-work.html">
-      <button type="button">Explore Work</button>
+      <button type="button"
+      data-en="Explore Work" data-ta="வேலைகளைப் பாருங்கள்">
+      Explore Work</button>
     </a>
   </div>
 
-  <!-- GIVE WORK -->
   <div class="card">
-    <h3>Give Work</h3>
-    <p>Have a job or task? Post your work and connect with people.</p>
+    <h3 data-en="Give Work" data-ta="வேலை வழங்குங்கள்">Give Work</h3>
+    <p data-en="Have a job or task? Post your work and connect with people."
+       data-ta="உங்களிடம் வேலை அல்லது பணி உள்ளதா? அதை பதிவிட்டு மக்களுடன் இணையுங்கள்.">
+       Have a job or task? Post your work and connect with people.
+    </p>
     <a href="give-work.html">
-      <button type="button">Post Work</button>
+      <button type="button"
+      data-en="Post Work" data-ta="வேலையைப் பதிவிடுங்கள்">
+      Post Work</button>
     </a>
   </div>
+
   <div class="card">
-  <h3>My Work Applicants</h3>
-  <p>View people who applied for your posted work.</p>
-  <a href="applicants.html">
-    <button type="button">View Applicants</button>
-  </a>
-</div>
+    <h3 data-en="My Work Applicants"
+        data-ta="எனது வேலைக்கு விண்ணப்பித்தவர்கள்">
+        My Work Applicants
+    </h3>
+    <p data-en="View people who applied for your posted work."
+       data-ta="நீங்கள் பதிவிட்ட வேலைக்கு விண்ணப்பித்தவர்களைப் பாருங்கள்.">
+       View people who applied for your posted work.
+    </p>
+    <a href="applicants.html">
+      <button type="button"
+      data-en="View Applicants" data-ta="விண்ணப்பித்தவர்களைப் பாருங்கள்">
+      View Applicants</button>
+    </a>
+  </div>
+
   <div class="card">
-    <h3>My Applications</h3>
-    <p>Track your work applications and check their status.</p>
+    <h3 data-en="My Applications" data-ta="எனது விண்ணப்பங்கள்">
+      My Applications
+    </h3>
+    <p data-en="Track your work applications and check their status."
+       data-ta="உங்கள் வேலை விண்ணப்பங்களையும் அவற்றின் நிலையையும் பாருங்கள்.">
+       Track your work applications and check their status.
+    </p>
     <a href="my-applications.html">
-      <button type="button">View Applications</button>
+      <button type="button"
+      data-en="View Applications" data-ta="விண்ணப்பங்களைப் பாருங்கள்">
+      View Applications</button>
     </a>
   </div>
 
   <p id="message"></p>
-  <button id="logoutBtn" type="button">Logout</button>
+
+  <button id="logoutBtn" type="button"
+  data-en="Logout" data-ta="வெளியேறு">
+  Logout</button>
 
 </div>
 
@@ -206,13 +282,15 @@ button:hover { background: #C18B55; }
   <div class="modal-content">
 
     <div class="modal-header">
-      <h2>My Profile</h2>
+      <h2 data-en="My Profile" data-ta="எனது சுயவிவரம்">
+        My Profile
+      </h2>
       <button class="close-btn" id="closeProfile"
-        type="button">×</button>
+      type="button">×</button>
     </div>
 
     <div class="profile-detail">
-      <strong>Name</strong>
+      <strong data-en="Name" data-ta="பெயர்">Name</strong>
       <span id="profileName">Loading...</span>
     </div>
 
@@ -222,7 +300,9 @@ button:hover { background: #C18B55; }
     </div>
 
     <div class="profile-detail">
-      <strong>Mobile Number</strong>
+      <strong data-en="Mobile Number" data-ta="கைபேசி எண்">
+        Mobile Number
+      </strong>
       <span id="profileMobile">Loading...</span>
     </div>
 
@@ -232,14 +312,71 @@ button:hover { background: #C18B55; }
     </div>
 
     <div class="profile-detail">
-      <strong>Firestore Document Status</strong>
+      <strong data-en="Firestore Document Status"
+      data-ta="Firestore ஆவண நிலை">
+        Firestore Document Status
+      </strong>
       <span id="documentStatus">Checking...</span>
     </div>
 
   </div>
 </div>
 
-<script type="module">
+<script>
+
+// LANGUAGE SYSTEM
+
+let currentLanguage =
+localStorage.getItem("sw26_language") || "en";
+
+function tr(en, ta) {
+  return currentLanguage === "ta" ? ta : en;
+}
+
+window.changeLanguage = function(lang) {
+
+  currentLanguage = lang;
+
+  localStorage.setItem("sw26_language", lang);
+
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.textContent = el.getAttribute("data-" + lang);
+  });
+
+  document.getElementById("englishBtn")
+  .classList.toggle("active", lang === "en");
+
+  document.getElementById("tamilBtn")
+  .classList.toggle("active", lang === "ta");
+
+  if (currentUserName) {
+    document.getElementById("welcome").textContent =
+      tr("Welcome, " + currentUserName + "!",
+         "வரவேற்கிறோம், " + currentUserName + "!");
+  }
+};
+
+// PROFILE POPUP
+
+const profileModal = document.getElementById("profileModal");
+
+document.getElementById("profileBtn").addEventListener("click", () => {
+  profileModal.style.display = "flex";
+});
+
+document.getElementById("closeProfile").addEventListener("click", () => {
+  profileModal.style.display = "none";
+});
+
+profileModal.addEventListener("click", event => {
+  if (event.target === profileModal) {
+    profileModal.style.display = "none";
+  }
+});
+
+// FIREBASE
 
 import {
   initializeApp
@@ -271,27 +408,11 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// PROFILE POPUP
-
-const profileModal = document.getElementById("profileModal");
-
-document.getElementById("profileBtn").addEventListener("click", () => {
-  profileModal.style.display = "flex";
-});
-
-document.getElementById("closeProfile").addEventListener("click", () => {
-  profileModal.style.display = "none";
-});
-
-profileModal.addEventListener("click", (event) => {
-  if (event.target === profileModal) {
-    profileModal.style.display = "none";
-  }
-});
+let currentUserName = "";
 
 // USER LOGIN AND PROFILE DATA
 
-onAuthStateChanged(auth, async (user) => {
+onAuthStateChanged(auth, async user => {
 
   if (!user) {
     window.location.href = "login.html";
@@ -312,6 +433,7 @@ onAuthStateChanged(auth, async (user) => {
     if (userDoc.exists()) {
 
       const data = userDoc.data();
+
       name = data.name || name;
 
       const savedMobile =
@@ -324,12 +446,12 @@ onAuthStateChanged(auth, async (user) => {
       mobile = String(savedMobile).trim();
 
       document.getElementById("documentStatus").textContent =
-        "Document found";
+        tr("Document found", "ஆவணம் கிடைத்தது");
 
     } else {
 
       document.getElementById("documentStatus").textContent =
-        "Document not found";
+        tr("Document not found", "ஆவணம் கிடைக்கவில்லை");
 
     }
 
@@ -338,21 +460,25 @@ onAuthStateChanged(auth, async (user) => {
     console.error("Profile loading error:", error);
 
     document.getElementById("documentStatus").textContent =
-      "Error: " + error.message;
+      tr("Error: ", "பிழை: ") + error.message;
 
   }
 
+  currentUserName = name;
+
   document.getElementById("welcome").textContent =
-    "Welcome, " + name + "!";
+    tr("Welcome, " + name + "!",
+       "வரவேற்கிறோம், " + name + "!");
 
   document.getElementById("email").textContent = email;
-  document.getElementById("mobile").textContent = mobile;
+  document.getElementById("mobile").textContent =
+    mobile ? tr("Mobile: ", "கைபேசி: ") + mobile : "";
 
   document.getElementById("profileName").textContent = name;
   document.getElementById("profileEmail").textContent = email;
 
   document.getElementById("profileMobile").textContent =
-    mobile || "Not added";
+    mobile || tr("Not added", "சேர்க்கப்படவில்லை");
 
 });
 
@@ -368,6 +494,10 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
   }
 
 });
+
+// LOAD SAVED LANGUAGE
+
+changeLanguage(currentLanguage);
 
 </script>
 
