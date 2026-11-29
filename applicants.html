@@ -8,95 +8,164 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
-  margin:0;padding:18px;
-  font-family:Arial,sans-serif;
-  background:#E8E1D5;color:#183B36
+ margin:0;
+ padding:18px;
+ font-family:Arial,sans-serif;
+ background:#E8E1D5;
+ color:#183B36
 }
+
 header{
-  max-width:650px;margin:auto;
-  background:#183B36;color:white;
-  text-align:center;padding:22px;
-  border-radius:15px
+ max-width:650px;
+ margin:auto;
+ background:#183B36;
+ color:white;
+ text-align:center;
+ padding:22px;
+ border-radius:15px
 }
-.container{max-width:650px;margin:22px auto}
+
+.container{
+ max-width:650px;
+ margin:22px auto
+}
+
 .app-card{
-  background:white;padding:18px;
-  margin-bottom:15px;border-radius:13px;
-  border:1px solid #D8CDBD;
-  box-shadow:0 4px 12px #183b3610
+ background:white;
+ padding:18px;
+ margin-bottom:15px;
+ border-radius:13px;
+ border:1px solid #D8CDBD;
+ box-shadow:0 4px 12px #183b3610
 }
+
 .app-card h3{margin-top:0}
-.app-card p{overflow-wrap:anywhere;line-height:1.5}
+
+.app-card p{
+ overflow-wrap:anywhere;
+ line-height:1.5
+}
+
 .status{
-  padding:9px;border-radius:7px;
-  font-weight:bold;text-align:center;
-  background:#F2EEE6;margin-top:12px
+ padding:10px;
+ border-radius:7px;
+ font-weight:bold;
+ text-align:center;
+ background:#F2EEE6;
+ margin-top:12px
 }
-.actions{display:flex;gap:10px;margin-top:12px}
+
+.actions{
+ display:flex;
+ gap:10px;
+ margin-top:12px
+}
+
 .actions button{
-  flex:1;padding:12px;border:0;
-  border-radius:8px;color:white;font-weight:bold
+ flex:1;
+ padding:12px;
+ border:0;
+ border-radius:8px;
+ color:white;
+ font-weight:bold
 }
+
 .accept{background:#23764B}
 .reject{background:#A33D32}
+
 .actions button:disabled{opacity:.5}
+
 .profile-btn{
-  width:100%;padding:12px;margin-top:12px;
-  background:#183B36;color:white;border:0;
-  border-radius:8px;font-weight:bold
+ width:100%;
+ padding:12px;
+ margin-top:12px;
+ background:#183B36;
+ color:white;
+ border:0;
+ border-radius:8px;
+ font-weight:bold
 }
+
 .profile-details{
-  display:none;background:#F7F4EE;
-  padding:14px;border-radius:10px;margin-top:12px
+ display:none;
+ background:#F7F4EE;
+ padding:14px;
+ border-radius:10px;
+ margin-top:12px
 }
+
 .profile-details p{margin:8px 0}
+
 .back{
-  display:block;text-align:center;
-  margin:25px;color:#183B36;font-weight:bold;
-  text-decoration:none
+ display:block;
+ text-align:center;
+ margin:25px;
+ color:#183B36;
+ font-weight:bold;
+ text-decoration:none
 }
-#message{text-align:center;font-weight:bold;margin:20px}
+
+#message{
+ text-align:center;
+ font-weight:bold;
+ margin:20px;
+ overflow-wrap:anywhere
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>SMARTWORK26</h1>
-  <p>Manage Your Applicants</p>
+ <h1>SMARTWORK26</h1>
+ <p>Manage Your Applicants</p>
 </header>
 
 <div class="container">
-  <h2>Applications Received</h2>
-  <div id="message">Loading applications...</div>
-  <div id="applicationList"></div>
+
+ <h2>Applications Received</h2>
+
+ <div id="message">Loading applications...</div>
+
+ <div id="applicationList"></div>
+
 </div>
 
-<a class="back" href="dashboard.html">← Back to Dashboard</a>
+<a class="back" href="dashboard.html">
+ ← Back to Dashboard
+</a>
 
 <script type="module">
 
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-import {getAuth,onAuthStateChanged}
+import {
+ getAuth,onAuthStateChanged
+}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
-  getFirestore,collection,getDocs,query,where,
-  doc,updateDoc,getDoc
+ getFirestore,
+ collection,
+ getDocs,
+ query,
+ where,
+ doc,
+ updateDoc
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
-  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
-  authDomain:"smartwork26.firebaseapp.com",
-  projectId:"smartwork26",
-  storageBucket:"smartwork26.firebasestorage.app",
-  messagingSenderId:"616191630483",
-  appId:"1:616191630483:web:6a6e4d58719c21fc744166",
-  measurementId:"G-C6E06WXKSY"
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
 };
 
 const app=initializeApp(firebaseConfig);
@@ -107,192 +176,232 @@ const message=document.getElementById("message");
 const applicationList=document.getElementById("applicationList");
 
 onAuthStateChanged(auth,async user=>{
-  if(!user){
-    message.textContent="Please login first.";
-    return;
-  }
-  await loadApplications(user);
+
+ if(!user){
+  message.textContent="Please login first.";
+  return;
+ }
+
+ await loadApplications(user);
+
 });
 
 async function loadApplications(user){
 
-  message.textContent="Loading applications...";
-  applicationList.innerHTML="";
+ message.textContent="Loading applications...";
+ applicationList.innerHTML="";
 
-  try{
-    const q=query(
-      collection(db,"applications"),
-      where("ownerId","==",user.uid)
-    );
+ try{
 
-    const snapshot=await getDocs(q);
+  const q=query(
+   collection(db,"applications"),
+   where("ownerId","==",user.uid)
+  );
 
-    if(snapshot.empty){
-      message.textContent="No applications received yet.";
-      return;
-    }
+  const snapshot=await getDocs(q);
 
-    message.textContent=
-      snapshot.size+" application(s) received.";
-
-    for(const item of snapshot.docs){
-      await showApplication(item.id,item.data());
-    }
-
-  }catch(error){
-    console.error(error);
-    message.textContent=
-      "Unable to load applications: "+error.message;
+  if(snapshot.empty){
+   message.textContent="No applications received yet.";
+   return;
   }
+
+  message.textContent=
+   snapshot.size+" application(s) received.";
+
+  snapshot.forEach(item=>{
+   showApplication(item.id,item.data());
+  });
+
+ }catch(error){
+
+  console.error(error);
+
+  message.textContent=
+   "Unable to load applications: "+error.message;
+
+ }
+
 }
 
-async function showApplication(applicationId,data){
+function addDetail(container,label,value){
 
-  const card=document.createElement("div");
-  card.className="app-card";
+ const p=document.createElement("p");
 
-  const title=document.createElement("h3");
-  title.textContent=data.workTitle||"Work Application";
+ p.textContent=
+  label+": "+
+  (
+   value!==undefined &&
+   value!==null &&
+   String(value).trim()!==""
+    ?String(value)
+    :"Not provided"
+  );
 
-  const email=document.createElement("p");
-  email.textContent="Applicant Email: "+
-    (data.userEmail||"Not available");
+ container.appendChild(p);
 
-  const status=document.createElement("div");
-  status.className="status";
+}
 
-  const profileButton=document.createElement("button");
-  profileButton.className="profile-btn";
-  profileButton.textContent="View Full Profile";
+function showApplication(applicationId,data){
 
-  const details=document.createElement("div");
-  details.className="profile-details";
-  details.textContent="Loading profile...";
+ const card=document.createElement("div");
+ card.className="app-card";
 
-  profileButton.addEventListener("click",async()=>{
+ const title=document.createElement("h3");
+ title.textContent=data.workTitle||"Work Application";
 
-    if(details.style.display==="block"){
-      details.style.display="none";
-      profileButton.textContent="View Full Profile";
-      return;
-    }
+ const email=document.createElement("p");
+ email.textContent=
+  "Applicant Email: "+(data.userEmail||"Not available");
 
-    details.style.display="block";
-    profileButton.textContent="Hide Profile";
+ const profileButton=document.createElement("button");
+ profileButton.className="profile-btn";
+ profileButton.textContent="View Full Profile";
 
-    if(details.dataset.loaded==="yes") return;
+ const details=document.createElement("div");
+ details.className="profile-details";
 
-    try{
+ const profile=data.applicantProfile||null;
 
-      const profileRef=doc(db,"users",data.userId);
-      const profileSnap=await getDoc(profileRef);
+ profileButton.addEventListener("click",()=>{
 
-      details.innerHTML="";
+  if(details.style.display==="block"){
 
-      if(!profileSnap.exists()){
-        details.textContent="Profile not available.";
-        return;
-      }
+   details.style.display="none";
+   profileButton.textContent="View Full Profile";
+   return;
 
-      const profile=profileSnap.data();
-
-      function addDetail(label,value){
-        const p=document.createElement("p");
-        p.textContent=label+": "+(value||"Not provided");
-        details.appendChild(p);
-      }
-
-      addDetail("Name",profile.name);
-      addDetail("Mobile",profile.mobile);
-      addDetail("Email",profileSnap.exists()
-        ? (profile.email||data.userEmail) : data.userEmail);
-      addDetail("City / District",profile.city);
-      addDetail("Profession",profile.profession);
-      addDetail("Work Category",profile.workCategory);
-      addDetail("Education",profile.education);
-      addDetail("Course",profile.course);
-      addDetail("Skills",profile.skills);
-      addDetail("Experience",profile.experience);
-      addDetail("About",profile.about);
-
-      addDetail("Completed Works",
-        Number.isFinite(profile.completedWorks)
-          ? profile.completedWorks : "Not verified yet");
-
-      addDetail("Average Rating",
-        Number.isFinite(profile.averageRating)
-          ? profile.averageRating+"/5"
-          : "Not rated yet");
-
-      details.dataset.loaded="yes";
-
-    }catch(error){
-      console.error(error);
-      details.textContent=
-        "Unable to load profile. Check Firestore permissions.";
-    }
-  });
-
-  const actions=document.createElement("div");
-  actions.className="actions";
-
-  const accept=document.createElement("button");
-  accept.className="accept";
-  accept.textContent="Accept";
-
-  const reject=document.createElement("button");
-  reject.className="reject";
-  reject.textContent="Reject";
-
-  function displayStatus(value){
-    status.textContent="Status: "+value.toUpperCase();
-
-    if(value==="accepted"||value==="rejected"){
-      accept.disabled=true;
-      reject.disabled=true;
-    }else{
-      accept.disabled=false;
-      reject.disabled=false;
-    }
   }
 
-  displayStatus(data.status||"pending");
+  details.style.display="block";
+  profileButton.textContent="Hide Profile";
 
-  accept.addEventListener("click",()=>{
-    changeStatus("accepted");
-  });
+  if(details.dataset.loaded==="yes")return;
 
-  reject.addEventListener("click",()=>{
-    changeStatus("rejected");
-  });
+  details.innerHTML="";
 
-  async function changeStatus(newStatus){
+  if(!profile){
 
-    accept.disabled=true;
-    reject.disabled=true;
-    status.textContent="Updating...";
+   const p=document.createElement("p");
+   p.textContent=
+    "Profile snapshot is not available for this application.";
 
-    try{
-      await updateDoc(
-        doc(db,"applications",applicationId),
-        {status:newStatus}
-      );
+   details.appendChild(p);
+   details.dataset.loaded="yes";
+   return;
 
-      displayStatus(newStatus);
-
-    }catch(error){
-      console.error(error);
-      status.textContent="Update failed: "+error.message;
-      accept.disabled=false;
-      reject.disabled=false;
-    }
   }
 
-  actions.append(accept,reject);
-  card.append(title,email,profileButton,details,status,actions);
-  applicationList.appendChild(card);
+  addDetail(details,"Name",profile.name);
+  addDetail(details,"Mobile",profile.mobile);
+  addDetail(details,"Email",data.userEmail);
+  addDetail(details,"City / District",profile.city);
+  addDetail(details,"Profession",profile.profession);
+  addDetail(details,"Work Category",profile.workCategory);
+  addDetail(details,"Education",profile.education);
+  addDetail(details,"Course",profile.course);
+  addDetail(details,"Skills",profile.skills);
+  addDetail(details,"Experience",profile.experience);
+  addDetail(details,"About",profile.about);
+
+  const privacy=document.createElement("p");
+  privacy.textContent=
+   "Completed work details are private.";
+
+  privacy.style.fontWeight="bold";
+  details.appendChild(privacy);
+
+  details.dataset.loaded="yes";
+
+ });
+
+ const status=document.createElement("div");
+ status.className="status";
+
+ const actions=document.createElement("div");
+ actions.className="actions";
+
+ const accept=document.createElement("button");
+ accept.className="accept";
+ accept.textContent="Accept";
+
+ const reject=document.createElement("button");
+ reject.className="reject";
+ reject.textContent="Reject";
+
+ function displayStatus(value){
+
+  status.textContent="Status: "+value.toUpperCase();
+
+  if(value==="accepted"||value==="rejected"){
+
+   accept.disabled=true;
+   reject.disabled=true;
+
+  }else{
+
+   accept.disabled=false;
+   reject.disabled=false;
+
+  }
+
+ }
+
+ displayStatus(data.status||"pending");
+
+ accept.addEventListener("click",()=>{
+  changeStatus("accepted");
+ });
+
+ reject.addEventListener("click",()=>{
+  changeStatus("rejected");
+ });
+
+ async function changeStatus(newStatus){
+
+  accept.disabled=true;
+  reject.disabled=true;
+
+  status.textContent="Updating...";
+
+  try{
+
+   await updateDoc(
+    doc(db,"applications",applicationId),
+    {status:newStatus}
+   );
+
+   displayStatus(newStatus);
+
+  }catch(error){
+
+   console.error(error);
+
+   status.textContent=
+    "Update failed: "+error.message;
+
+   accept.disabled=false;
+   reject.disabled=false;
+
+  }
+
+ }
+
+ actions.append(accept,reject);
+
+ card.append(
+  title,
+  email,
+  profileButton,
+  details,
+  status,
+  actions
+ );
+
+ applicationList.appendChild(card);
+
 }
 
 </script>
+
 </body>
 </html>
