@@ -6,155 +6,153 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMARTWORK26 - Login</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-    margin: 0;
-    padding: 20px;
-    font-family: 'Roboto', 'Noto Sans Tamil', Arial, sans-serif;
-    background: #E8E1D5;
-    color: #183B36;
+body{
+ margin:0;
+ padding:20px;
+ font-family:Roboto,'Noto Sans Tamil',Arial,sans-serif;
+ background:#E8E1D5;
+ color:#183B36;
 }
 
-.topbar {
-    max-width: 420px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.topbar{
+ max-width:420px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
 
-.home-btn {
-    display: inline-block;
-    padding: 8px 14px;
-    background: #087c5b;
-    color: white;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-    border-radius: 20px;
+.home-btn{
+ padding:8px 14px;
+ background:#087c5b;
+ color:white;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:bold;
+ border-radius:20px;
 }
 
-.language {
-    display: flex;
-    gap: 5px;
-    background: #183B36;
-    padding: 4px;
-    border-radius: 20px;
+.language{
+ display:flex;
+ gap:5px;
+ background:#183B36;
+ padding:4px;
+ border-radius:20px;
 }
 
-.language button {
-    width: auto;
-    margin: 0;
-    padding: 7px 12px;
-    border-radius: 18px;
-    background: transparent;
-    color: white;
-    font-size: 12px;
+.language button{
+ width:auto;
+ margin:0;
+ padding:7px 12px;
+ border-radius:18px;
+ background:transparent;
+ color:white;
+ font-size:12px;
 }
 
-.language button.active {
-    background: #20d68a;
-    color: #183B36;
+.language button.active{
+ background:#20d68a;
+ color:#183B36;
 }
 
-.container {
-    max-width: 420px;
-    margin: 30px auto;
-    background: white;
-    padding: 30px 25px;
-    border-radius: 18px;
-    border: 1px solid #D8CDBD;
-    box-shadow: 0 10px 30px rgba(24,59,54,0.10);
+.container{
+ max-width:420px;
+ margin:35px auto;
+ background:white;
+ padding:30px 25px;
+ border-radius:18px;
+ border:1px solid #D8CDBD;
+ box-shadow:0 10px 30px rgba(24,59,54,.10);
 }
 
-h1 {
-    text-align: center;
-    color: #183B36;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 800;
-    letter-spacing: 1px;
+h1{
+ text-align:center;
+ font-family:Montserrat,sans-serif;
+ font-weight:800;
+ letter-spacing:1px;
 }
 
-h1 span { color: #087c5b; }
+h1 span{color:#087c5b}
 
-h2 {
-    text-align: center;
-    color: #183B36;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 21px;
+h2{
+ text-align:center;
+ font-family:Montserrat,sans-serif;
+ font-size:21px;
 }
 
-input {
-    width: 100%;
-    padding: 14px;
-    margin: 10px 0;
-    border: 1px solid #D8CDBD;
-    border-radius: 9px;
-    background: #FAF8F4;
-    color: #183B36;
-    font-size: 15px;
-    outline: none;
+input{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ border:1px solid #D8CDBD;
+ border-radius:9px;
+ background:#FAF8F4;
+ color:#183B36;
+ font-size:15px;
+ outline:none;
 }
 
-input:focus {
-    border-color: #087c5b;
-    box-shadow: 0 0 0 2px rgba(8,124,91,0.12);
+input:focus{
+ border-color:#087c5b;
 }
 
-button {
-    width: 100%;
-    padding: 14px;
-    margin-top: 12px;
-    background: #183B36;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-weight: bold;
-    font-size: 15px;
-    cursor: pointer;
+button{
+ width:100%;
+ padding:14px;
+ margin-top:12px;
+ background:#183B36;
+ color:white;
+ border:none;
+ border-radius:9px;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
 }
 
-button:hover { background: #24534B; }
+button:disabled{opacity:.6}
 
-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+.switch{
+ display:block;
+ text-align:center;
+ margin-top:20px;
+ color:#087c5b;
+ font-weight:bold;
+ text-decoration:none;
 }
 
-.switch {
-    background: transparent;
-    color: #183B36;
-    border: 1px solid #C18B55;
+.small-link{
+ display:block;
+ text-align:right;
+ margin:5px 0;
+ color:#087c5b;
+ font-size:13px;
+ cursor:pointer;
 }
 
-.switch:hover {
-    background: #F3E5CE;
+.note{
+ background:#F3E5CE;
+ padding:12px;
+ border-radius:9px;
+ font-size:13px;
+ line-height:1.6;
+ color:#80521F;
+ margin-top:15px;
 }
 
-#message {
-    text-align: center;
-    color: #A66B3F;
-    font-weight: 500;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
+#message{
+ text-align:center;
+ font-size:14px;
+ line-height:1.6;
+ overflow-wrap:anywhere;
 }
 
-.note {
-    background: #F3E5CE;
-    padding: 12px;
-    border-radius: 9px;
-    font-size: 13px;
-    line-height: 1.6;
-    color: #80521F;
-    margin-top: 12px;
-}
-
-@media(max-width:480px) {
-    .container { margin-top: 25px; }
+@media(max-width:480px){
+ .container{margin-top:25px}
 }
 </style>
 </head>
@@ -163,16 +161,16 @@ button:disabled {
 
 <div class="topbar">
 
-    <a href="index.html" class="home-btn"
-       data-en="← Home" data-ta="← முகப்பு">← Home</a>
+<a href="index.html" class="home-btn"
+data-en="← Home" data-ta="← முகப்பு">← Home</a>
 
-    <div class="language">
-        <button type="button" id="englishBtn"
-        onclick="changeLanguage('en')">EN</button>
+<div class="language">
+<button type="button" id="englishBtn"
+onclick="changeLanguage('en')">EN</button>
 
-        <button type="button" id="tamilBtn"
-        onclick="changeLanguage('ta')">தமிழ்</button>
-    </div>
+<button type="button" id="tamilBtn"
+onclick="changeLanguage('ta')">தமிழ்</button>
+</div>
 
 </div>
 
@@ -180,327 +178,222 @@ button:disabled {
 
 <h1>SMARTWORK<span>26</span></h1>
 
-<h2 id="heading"
-data-en="Login" data-ta="உள்நுழைவு">Login</h2>
+<h2 data-en="Login" data-ta="உள்நுழைவு">Login</h2>
 
-<form id="authForm">
+<form id="loginForm">
 
-    <input type="text"
-    id="name"
-    placeholder="Your Name"
-    data-en-placeholder="Your Name"
-    data-ta-placeholder="உங்கள் பெயர்"
-    autocomplete="name"
-    hidden>
+<input
+type="text"
+id="identifier"
+placeholder="Mobile Number or Email"
+data-en-placeholder="Mobile Number or Email"
+data-ta-placeholder="கைபேசி எண் அல்லது மின்னஞ்சல்"
+autocomplete="username"
+required>
 
-    <input type="text"
-    id="identifier"
-    placeholder="Mobile Number or Email"
-    data-en-placeholder="Mobile Number or Email"
-    data-ta-placeholder="கைபேசி எண் அல்லது மின்னஞ்சல்"
-    autocomplete="username"
-    required>
+<input
+type="password"
+id="password"
+placeholder="Password"
+data-en-placeholder="Password"
+data-ta-placeholder="கடவுச்சொல்"
+autocomplete="current-password"
+required>
 
-    <input type="password"
-    id="password"
-    placeholder="Password"
-    data-en-placeholder="Password"
-    data-ta-placeholder="கடவுச்சொல்"
-    autocomplete="current-password"
-    minlength="6"
-    required>
+<a class="small-link" id="forgotBtn"
+data-en="Forgot Password?"
+data-ta="கடவுச்சொல் மறந்துவிட்டதா?">
+Forgot Password?
+</a>
 
-    <button type="submit" id="submitBtn"
-    data-en="Login" data-ta="உள்நுழைவு">
-    Login
-    </button>
+<button type="submit" id="loginBtn"
+data-en="Login" data-ta="உள்நுழைவு">
+Login
+</button>
 
 </form>
 
-<button class="switch" type="button"
-onclick="toggleMode()" id="switchBtn"
+<a href="signup.html" class="switch"
 data-en="Create New Account"
 data-ta="புதிய கணக்கு உருவாக்கு">
 Create New Account
-</button>
+</a>
 
 <div class="note"
-data-en="Mobile OTP login is coming soon. Email and password login are available now."
-data-ta="கைபேசி OTP உள்நுழைவு விரைவில் வரும். தற்போது மின்னஞ்சல் மற்றும் கடவுச்சொல் மூலம் உள்நுழையலாம்.">
-Mobile OTP login is coming soon. Email and password login are available now.
+data-en="Email and password login is available now. Mobile number login and OTP will be added later."
+data-ta="தற்போது மின்னஞ்சல் மற்றும் கடவுச்சொல் மூலம் உள்நுழையலாம். கைபேசி எண் உள்நுழைவு மற்றும் OTP பின்னர் சேர்க்கப்படும்.">
+Email and password login is available now. Mobile number login and OTP will be added later.
 </div>
 
 <p id="message" aria-live="polite"></p>
 
 </div>
 
-<script>
+<script type="module">
 
-// LANGUAGE SYSTEM
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-let currentLanguage =
-localStorage.getItem("sw26_language") || "en";
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ sendPasswordResetEmail
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-window.changeLanguage = function(lang) {
-
-    currentLanguage = lang;
-
-    localStorage.setItem("sw26_language", lang);
-
-    document.documentElement.lang = lang;
-
-    document.querySelectorAll("[data-en]").forEach(el => {
-        el.textContent = el.getAttribute("data-" + lang);
-    });
-
-    document.querySelectorAll("[data-en-placeholder]").forEach(el => {
-        el.placeholder = el.getAttribute("data-" + lang + "-placeholder");
-    });
-
-    document.getElementById("englishBtn")
-    .classList.toggle("active", lang === "en");
-
-    document.getElementById("tamilBtn")
-    .classList.toggle("active", lang === "ta");
+const firebaseConfig={
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
 };
 
-function msg(en, ta) {
-    return currentLanguage === "ta" ? ta : en;
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+
+let currentLanguage=
+localStorage.getItem("sw26_language")||"en";
+
+function msg(en,ta){
+ return currentLanguage==="ta"?ta:en;
 }
 
-// FIREBASE
+window.changeLanguage=function(lang){
 
-let auth;
-let db;
+ currentLanguage=lang;
+ localStorage.setItem("sw26_language",lang);
 
-let isSignup = false;
+ document.documentElement.lang=lang;
 
-const form = document.getElementById("authForm");
-const message = document.getElementById("message");
-const identifier = document.getElementById("identifier");
-const password = document.getElementById("password");
-const nameInput = document.getElementById("name");
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent=el.getAttribute("data-"+lang);
+ });
 
-function toggleMode() {
+ document.querySelectorAll("[data-en-placeholder]").forEach(el=>{
+  el.placeholder=el.getAttribute("data-"+lang+"-placeholder");
+ });
 
-    isSignup = !isSignup;
+ document.getElementById("englishBtn")
+ .classList.toggle("active",lang==="en");
 
-    nameInput.hidden = !isSignup;
-    nameInput.required = isSignup;
+ document.getElementById("tamilBtn")
+ .classList.toggle("active",lang==="ta");
+};
 
-    password.autocomplete =
-    isSignup ? "new-password" : "current-password";
+const form=document.getElementById("loginForm");
+const message=document.getElementById("message");
+const loginBtn=document.getElementById("loginBtn");
 
-    document.getElementById("heading").textContent =
-    msg("Create Account", "புதிய கணக்கு உருவாக்கு");
+form.addEventListener("submit",async(e)=>{
 
-    if (!isSignup) {
-        document.getElementById("heading").textContent =
-        msg("Login", "உள்நுழைவு");
-    }
+ e.preventDefault();
 
-    document.getElementById("submitBtn").textContent =
-    isSignup
-    ? msg("Create Account", "கணக்கு உருவாக்கு")
-    : msg("Login", "உள்நுழைவு");
+ const value=document.getElementById("identifier").value.trim();
+ const password=document.getElementById("password").value;
 
-    document.getElementById("switchBtn").textContent =
-    isSignup
-    ? msg("Already have an account? Login", "ஏற்கனவே கணக்கு உள்ளதா? உள்நுழைக")
-    : msg("Create New Account", "புதிய கணக்கு உருவாக்கு");
+ const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
-    identifier.value = "";
-    password.value = "";
-    nameInput.value = "";
+ if(!isEmail){
+  message.style.color="red";
+  message.textContent=msg(
+   "Mobile login is not enabled yet. Please enter your registered email.",
+   "கைபேசி உள்நுழைவு இன்னும் செயல்படுத்தப்படவில்லை. பதிவு செய்த மின்னஞ்சலை உள்ளிடவும்."
+  );
+  return;
+ }
 
-    message.textContent = "";
-}
+ loginBtn.disabled=true;
+ loginBtn.textContent=msg("Please wait...","காத்திருக்கவும்...");
+ message.textContent="";
 
-window.toggleMode = toggleMode;
+ try{
 
-// FIREBASE IMPORT AND SETUP
+  await signInWithEmailAndPassword(auth,value,password);
 
-import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js")
-.then(async firebaseApp => {
+  message.style.color="green";
+  message.textContent=msg(
+   "Login successful! Redirecting...",
+   "உள்நுழைவு வெற்றி! செல்கிறது..."
+  );
 
-    const firebaseAuth =
-    await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js");
+  window.location.href="dashboard.html";
 
-    const firebaseStore =
-    await import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js");
+ }catch(error){
 
-    const firebaseConfig = {
-        apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
-        authDomain: "smartwork26.firebaseapp.com",
-        projectId: "smartwork26",
-        storageBucket: "smartwork26.firebasestorage.app",
-        messagingSenderId: "616191630483",
-        appId: "1:616191630483:web:6a6e4d58719c21fc744166",
-        measurementId: "G-C6E06WXKSY"
-    };
+  message.style.color="red";
 
-    const app = firebaseApp.initializeApp(firebaseConfig);
+  if(error.code==="auth/invalid-credential"){
+   message.textContent=msg(
+    "Incorrect email or password.",
+    "மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு."
+   );
+  }else if(error.code==="auth/invalid-email"){
+   message.textContent=msg(
+    "Invalid email address.",
+    "தவறான மின்னஞ்சல் முகவரி."
+   );
+  }else if(error.code==="auth/network-request-failed"){
+   message.textContent=msg(
+    "Check your internet connection.",
+    "இணைய இணைப்பைச் சரிபார்க்கவும்."
+   );
+  }else{
+   message.textContent=msg(
+    "Login failed. Please try again.",
+    "உள்நுழைய முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+   );
+  }
 
-    auth = firebaseAuth.getAuth(app);
-    db = firebaseStore.getFirestore(app);
+  console.error(error);
 
-    const {
-        createUserWithEmailAndPassword,
-        signInWithEmailAndPassword,
-        updateProfile
-    } = firebaseAuth;
+ }finally{
 
-    const {
-        doc,
-        setDoc,
-        serverTimestamp
-    } = firebaseStore;
+  loginBtn.disabled=false;
+  loginBtn.textContent=msg("Login","உள்நுழைவு");
 
-    form.addEventListener("submit", async function(event) {
+ }
 
-        event.preventDefault();
-
-        if (!auth || !db) return;
-
-        message.textContent =
-        msg("Please wait...", "தயவுசெய்து காத்திருக்கவும்...");
-
-        const value = identifier.value.trim();
-        const enteredPassword = password.value;
-        const name = nameInput.value.trim();
-
-        // EMAIL OR MOBILE DETECTION
-
-        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-
-        const isMobile = /^\+?[0-9]{10,15}$/.test(value);
-
-        if (isSignup && !isEmail) {
-            message.textContent = msg(
-                "Please enter a valid email to create an account. Mobile OTP signup is not enabled yet.",
-                "கணக்கு உருவாக்க சரியான மின்னஞ்சலை உள்ளிடவும். கைபேசி OTP பதிவு இன்னும் செயல்படுத்தப்படவில்லை."
-            );
-            return;
-        }
-
-        if (!isSignup && isMobile) {
-            message.textContent = msg(
-                "Mobile OTP login is not available yet. Please use your registered email.",
-                "கைபேசி OTP உள்நுழைவு இன்னும் கிடைக்கவில்லை. பதிவு செய்த மின்னஞ்சலைப் பயன்படுத்தவும்."
-            );
-            return;
-        }
-
-        if (!isEmail) {
-            message.textContent = msg(
-                "Please enter a valid email address.",
-                "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்."
-            );
-            return;
-        }
-
-        if (isSignup && !name) {
-            message.textContent = msg(
-                "Please enter your name.",
-                "உங்கள் பெயரை உள்ளிடவும்."
-            );
-            return;
-        }
-
-        try {
-
-            if (isSignup) {
-
-                const result =
-                await createUserWithEmailAndPassword(
-                    auth,
-                    value,
-                    enteredPassword
-                );
-
-                await updateProfile(result.user, {
-                    displayName: name
-                });
-
-                await setDoc(
-                    doc(db, "users", result.user.uid),
-                    {
-                        name: name,
-                        email: value,
-                        createdAt: serverTimestamp()
-                    }
-                );
-
-                message.textContent = msg(
-                    "Account created successfully! Redirecting...",
-                    "கணக்கு வெற்றிகரமாக உருவாக்கப்பட்டது! செல்கிறது..."
-                );
-
-                window.location.href = "dashboard.html";
-
-            } else {
-
-                await signInWithEmailAndPassword(
-                    auth,
-                    value,
-                    enteredPassword
-                );
-
-                message.textContent = msg(
-                    "Login successful! Welcome!",
-                    "உள்நுழைவு வெற்றி! வரவேற்கிறோம்!"
-                );
-
-                window.location.href = "dashboard.html";
-            }
-
-        } catch(error) {
-
-            const errors = {
-                "auth/email-already-in-use": [
-                    "Email already registered.",
-                    "இந்த மின்னஞ்சல் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது."
-                ],
-
-                "auth/invalid-email": [
-                    "Invalid email address.",
-                    "தவறான மின்னஞ்சல் முகவரி."
-                ],
-
-                "auth/weak-password": [
-                    "Password must have at least 6 characters.",
-                    "கடவுச்சொல்லில் குறைந்தது 6 எழுத்துகள் இருக்க வேண்டும்."
-                ],
-
-                "auth/invalid-credential": [
-                    "Incorrect email or password.",
-                    "மின்னஞ்சல் அல்லது கடவுச்சொல் தவறாக உள்ளது."
-                ],
-
-                "auth/network-request-failed": [
-                    "Check your internet connection.",
-                    "இணைய இணைப்பைச் சரிபார்க்கவும்."
-                ]
-            };
-
-            message.textContent = errors[error.code]
-                ? msg(errors[error.code][0], errors[error.code][1])
-                : msg("Something went wrong. Please try again.",
-                      "ஏதோ தவறு ஏற்பட்டுள்ளது. மீண்டும் முயற்சிக்கவும்.");
-
-            console.error(error);
-        }
-
-    });
-
-})
-.catch(error => {
-    console.error(error);
-    message.textContent =
-    "Firebase connection failed. Please refresh the page.";
 });
 
-// APPLY SAVED LANGUAGE
+document.getElementById("forgotBtn")
+.addEventListener("click",async()=>{
+
+ const email=document.getElementById("identifier").value.trim();
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  message.style.color="red";
+  message.textContent=msg(
+   "Enter your registered email first.",
+   "முதலில் பதிவு செய்த மின்னஞ்சலை உள்ளிடவும்."
+  );
+  return;
+ }
+
+ try{
+
+  await sendPasswordResetEmail(auth,email);
+
+  message.style.color="green";
+  message.textContent=msg(
+   "Password reset email sent. Check your inbox.",
+   "கடவுச்சொல் மாற்றும் மின்னஞ்சல் அனுப்பப்பட்டது. உங்கள் Inbox பார்க்கவும்."
+  );
+
+ }catch(error){
+
+  message.style.color="red";
+  message.textContent=msg(
+   "Unable to send reset email. Please check your email.",
+   "மின்னஞ்சல் அனுப்ப முடியவில்லை. மின்னஞ்சலைச் சரிபார்க்கவும்."
+  );
+
+  console.error(error);
+ }
+
+});
 
 changeLanguage(currentLanguage);
 
