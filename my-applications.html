@@ -7,64 +7,38 @@
 <title>My Applications - SMARTWORK26</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap');
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: 'Roboto', Arial, sans-serif;
-  background: #E8E1D5;
-  color: #183B36;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:18px;font-family:Arial;
+ background:#E8E1D5;color:#183B36
 }
-
-header {
-  background: #183B36;
-  color: white;
-  text-align: center;
-  padding: 25px;
-  border-radius: 15px;
+header{
+ max-width:650px;margin:auto;background:#183B36;
+ color:white;text-align:center;padding:22px;border-radius:15px
 }
-
-h1, h2, h3 {
-  font-family: 'Montserrat', sans-serif;
+.container{max-width:650px;margin:25px auto}
+.card{
+ background:white;padding:20px;margin:15px 0;
+ border-radius:13px;border:1px solid #D8CDBD;
+ box-shadow:0 4px 12px #183b3610
 }
-
-.container {
-  max-width: 650px;
-  margin: 30px auto;
+.card h3{margin-top:0}
+.status{
+ display:inline-block;padding:7px 13px;
+ border-radius:20px;font-size:13px;font-weight:bold
 }
-
-.card {
-  background: white;
-  padding: 22px;
-  margin: 18px 0;
-  border-radius: 15px;
-  border: 1px solid #D8CDBD;
-  box-shadow: 0 6px 20px rgba(24,59,54,0.08);
+.pending{background:#F3E5CE;color:#80521F}
+.accepted{background:#DDF2E4;color:#176B3A}
+.rejected{background:#F8DEDE;color:#A52A2A}
+.back{
+ display:block;text-align:center;margin:25px;
+ color:#183B36;font-weight:bold;text-decoration:none
 }
-
-.card p {
-  color: #52645D;
-}
-
-.status {
-  display: inline-block;
-  padding: 7px 13px;
-  border-radius: 20px;
-  background: #F3E5CE;
-  color: #80521F;
-  font-weight: bold;
-  font-size: 13px;
-}
-
-.back {
-  display: inline-block;
-  margin-top: 15px;
-  color: #183B36;
-  font-weight: bold;
-  text-decoration: none;
+#message{text-align:center;font-weight:bold;margin:20px}
+.lang{
+ padding:8px 13px;border:1px solid white;
+ border-radius:7px;background:transparent;
+ color:white;font-weight:bold;margin:3px
 }
 </style>
 </head>
@@ -72,24 +46,193 @@ h1, h2, h3 {
 <body>
 
 <header>
-  <h1>SMARTWORK26</h1>
-  <p>My Applications</p>
+ <h1>SMARTWORK26</h1>
+ <p id="heading">My Applications</p>
+ <button class="lang" onclick="changeLanguage('en')">English</button>
+ <button class="lang" onclick="changeLanguage('ta')">தமிழ்</button>
 </header>
 
 <div class="container">
-
-  <h2>Your Work Applications</h2>
-
-  <div class="card">
-    <h3>No Applications Yet</h3>
-    <p>When you apply for work, your applications will appear here.</p>
-  </div>
-
-  <a class="back" href="dashboard.html">
-    ← Back to Dashboard
-  </a>
-
+ <h2 id="subheading">Your Work Applications</h2>
+ <div id="message">Loading applications...</div>
+ <div id="applicationList"></div>
+ <a class="back" href="dashboard.html" id="back">← Back to Dashboard</a>
 </div>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {getAuth,onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,collection,query,where,onSnapshot
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const message=document.getElementById("message");
+const list=document.getElementById("applicationList");
+
+let lang=localStorage.getItem("sw26_language")||"en";
+let unsubscribe=null;
+
+const words={
+ en:{
+  heading:"My Applications",
+  subheading:"Your Work Applications",
+  loading:"Loading applications...",
+  login:"Please login first.",
+  empty:"No Applications Yet",
+  emptyText:"When you apply for work, your applications will appear here.",
+  pending:"Pending",
+  accepted:"Accepted",
+  rejected:"Rejected",
+  unknown:"Status: ",
+  work:"Work",
+  applied:"Applied",
+  back:"← Back to Dashboard",
+  error:"Unable to load applications. Please try again."
+ },
+ ta:{
+  heading:"எனது விண்ணப்பங்கள்",
+  subheading:"உங்கள் வேலை விண்ணப்பங்கள்",
+  loading:"விண்ணப்பங்கள் ஏற்றப்படுகிறது...",
+  login:"முதலில் Login செய்யவும்.",
+  empty:"இன்னும் விண்ணப்பங்கள் இல்லை",
+  emptyText:"நீங்கள் வேலைக்கு விண்ணப்பித்தால் இங்கே தெரியும்.",
+  pending:"பரிசீலனையில் உள்ளது",
+  accepted:"ஏற்றுக்கொள்ளப்பட்டது",
+  rejected:"நிராகரிக்கப்பட்டது",
+  unknown:"நிலை: ",
+  work:"வேலை",
+  applied:"விண்ணப்பித்த நாள்",
+  back:"← Dashboard செல்லவும்",
+  error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+ }
+};
+
+window.changeLanguage=function(value){
+ lang=value;
+ localStorage.setItem("sw26_language",lang);
+ applyLanguage();
+};
+
+function applyLanguage(){
+ const t=words[lang];
+ document.getElementById("heading").textContent=t.heading;
+ document.getElementById("subheading").textContent=t.subheading;
+ document.getElementById("back").textContent=t.back;
+ if(!auth.currentUser){
+  message.textContent=t.login;
+ }
+}
+
+function showApplications(snapshot){
+ const t=words[lang];
+ list.innerHTML="";
+
+ if(snapshot.empty){
+  message.textContent=t.empty;
+  const card=document.createElement("div");
+  card.className="card";
+
+  const h=document.createElement("h3");
+  h.textContent=t.empty;
+
+  const p=document.createElement("p");
+  p.textContent=t.emptyText;
+
+  card.append(h,p);
+  list.appendChild(card);
+  return;
+ }
+
+ message.textContent=snapshot.size+
+  (lang==="ta"?" விண்ணப்பங்கள்":" applications");
+
+ const applications=[];
+ snapshot.forEach(item=>{
+  applications.push({id:item.id,...item.data()});
+ });
+
+ applications.sort((a,b)=>{
+  const da=a.appliedAt?.toMillis?.()||0;
+  const db=b.appliedAt?.toMillis?.()||0;
+  return db-da;
+ });
+
+ applications.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="card";
+
+  const title=document.createElement("h3");
+  title.textContent=item.workTitle||t.work;
+
+  const status=document.createElement("span");
+  const value=String(item.status||"pending").toLowerCase();
+
+  status.className="status "+
+   (value==="accepted"?"accepted":
+    value==="rejected"?"rejected":"pending");
+
+  status.textContent=t[value]||t.unknown+value;
+
+  const date=document.createElement("p");
+  if(item.appliedAt?.toDate){
+   date.textContent=t.applied+": "+
+    item.appliedAt.toDate().toLocaleDateString(
+     lang==="ta"?"ta-IN":"en-IN"
+    );
+  }
+
+  card.append(title,status,date);
+  list.appendChild(card);
+ });
+}
+
+onAuthStateChanged(auth,user=>{
+ if(unsubscribe){
+  unsubscribe();
+  unsubscribe=null;
+ }
+
+ list.innerHTML="";
+
+ if(!user){
+  message.textContent=words[lang].login;
+  return;
+ }
+
+ message.textContent=words[lang].loading;
+
+ const q=query(
+  collection(db,"applications"),
+  where("userId","==",user.uid)
+ );
+
+ unsubscribe=onSnapshot(q,showApplications,error=>{
+  console.error("Applications error:",error);
+  message.textContent=words[lang].error;
+ });
+});
+
+applyLanguage();
+</script>
 
 </body>
 </html>
