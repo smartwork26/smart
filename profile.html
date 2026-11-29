@@ -1,4 +1,373 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile - SMARTWORK26</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:18px;
+ background:#E8E1D5;
+ color:#183B36;
+ font-family:Inter,'Noto Sans Tamil',sans-serif;
+}
+
+.container{
+ max-width:650px;
+ margin:20px auto;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:20px;
+}
+
+.logo{
+ font-size:21px;
+ font-weight:800;
+ letter-spacing:.5px;
+}
+
+.language{
+ display:flex;
+ gap:4px;
+ background:#183B36;
+ padding:4px;
+ border-radius:25px;
+}
+
+.language button{
+ border:0;
+ background:transparent;
+ color:white;
+ padding:8px 12px;
+ border-radius:20px;
+ font-size:12px;
+}
+
+.language button.active{
+ background:#20D68A;
+ color:#183B36;
+}
+
+.card{
+ background:white;
+ padding:23px;
+ margin-bottom:16px;
+ border:1px solid #D8CDBD;
+ border-radius:17px;
+ box-shadow:0 5px 18px rgba(24,59,54,.06);
+}
+
+.profile-top{
+ text-align:center;
+ padding:28px 20px;
+}
+
+.avatar{
+ width:82px;
+ height:82px;
+ border-radius:50%;
+ background:#183B36;
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:34px;
+ font-weight:700;
+ margin:0 auto 14px;
+}
+
+h1{font-size:22px;margin:8px 0}
+h2{font-size:17px;margin:0 0 18px}
+p{color:#64736D;line-height:1.6;font-size:14px}
+
+.progress{
+ height:8px;
+ background:#E8E1D5;
+ border-radius:20px;
+ overflow:hidden;
+ margin-top:12px;
+}
+
+.progress-bar{
+ height:100%;
+ width:0%;
+ background:#159B70;
+ transition:.3s;
+}
+
+.progress-text{
+ font-size:12px;
+ color:#64736D;
+ margin-top:8px;
+}
+
+label{
+ display:block;
+ font-size:13px;
+ font-weight:600;
+ margin:15px 0 7px;
+}
+
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #D8DCD8;
+ border-radius:9px;
+ font-size:14px;
+ font-family:inherit;
+ background:#FFFEFC;
+ color:#183B36;
+ outline:none;
+}
+
+input:focus,select:focus,textarea:focus{
+ border-color:#159B70;
+ box-shadow:0 0 0 2px rgba(21,155,112,.10);
+}
+
+textarea{
+ min-height:95px;
+ resize:vertical;
+}
+
+button{
+ cursor:pointer;
+ font-family:inherit;
+}
+
+.save-btn{
+ width:100%;
+ background:#183B36;
+ color:white;
+ border:0;
+ padding:15px;
+ border-radius:10px;
+ font-weight:700;
+ font-size:15px;
+ margin-top:15px;
+}
+
+.save-btn:hover{background:#24534B}
+.save-btn:disabled{opacity:.6;cursor:not-allowed}
+
+.back-btn{
+ background:transparent;
+ border:1px solid #183B36;
+ color:#183B36;
+ padding:9px 13px;
+ border-radius:8px;
+ font-weight:600;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
+.stat{
+ background:#F5F1E8;
+ padding:17px;
+ border-radius:12px;
+}
+
+.stat strong{
+ display:block;
+ font-size:22px;
+ margin-bottom:5px;
+}
+
+.stat span{
+ color:#64736D;
+ font-size:12px;
+}
+
+#message{
+ font-size:14px;
+ text-align:center;
+ margin-top:12px;
+ overflow-wrap:anywhere;
+}
+
+.note{
+ background:#F5F1E8;
+ padding:12px;
+ border-radius:9px;
+ font-size:12px;
+ color:#52645D;
+ line-height:1.6;
+}
+
+@media(max-width:480px){
+ body{padding:13px}
+ .card{padding:19px}
+ .logo{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">SMARTWORK26</div>
+
+ <div class="language">
+  <button id="englishBtn" onclick="changeLanguage('en')">EN</button>
+  <button id="tamilBtn" onclick="changeLanguage('ta')">தமிழ்</button>
+ </div>
+</header>
+
+<button class="back-btn" onclick="location.href='dashboard.html'">
+ ← <span data-en="Dashboard" data-ta="முகப்பு">Dashboard</span>
+</button>
+
+<div class="card profile-top">
+ <div class="avatar" id="avatar">U</div>
+ <h1 id="displayName">Loading...</h1>
+ <p id="displayProfession">SMARTWORK26 Member</p>
+
+ <div style="text-align:left;margin-top:22px">
+  <strong id="progressLabel">Profile Completion</strong>
+  <div class="progress">
+   <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="progress-text" id="progressText">0% completed</div>
+ </div>
+</div>
+
+<form id="profileForm">
+
+<div class="card">
+ <h2 data-en="Personal Information" data-ta="தனிப்பட்ட விவரங்கள்">Personal Information</h2>
+
+ <label data-en="Full Name *" data-ta="முழுப் பெயர் *">Full Name *</label>
+ <input id="name" required maxlength="70">
+
+ <label data-en="Mobile Number" data-ta="கைபேசி எண்">Mobile Number</label>
+ <input id="mobile" type="tel" maxlength="15">
+
+ <label>Email</label>
+ <input id="email" type="email" readonly>
+
+ <label data-en="City / District" data-ta="நகரம் / மாவட்டம்">City / District</label>
+ <input id="city" maxlength="80">
+
+ <label data-en="Languages Known" data-ta="தெரிந்த மொழிகள்">Languages Known</label>
+ <input id="languages" maxlength="100" placeholder="Tamil, English">
+</div>
+
+<div class="card">
+ <h2 data-en="Professional Information" data-ta="தொழில் விவரங்கள்">Professional Information</h2>
+
+ <label data-en="Profession *" data-ta="தொழில் *">Profession *</label>
+ <input id="profession" required maxlength="80" placeholder="Electrician, Driver, Designer...">
+
+ <label data-en="Work Category" data-ta="வேலை வகை">Work Category</label>
+ <select id="workCategory">
+  <option value="">Select Category</option>
+  <option value="Field Work">Field Work</option>
+  <option value="Remote Work">Remote Work</option>
+ </select>
+
+ <label data-en="Skills" data-ta="திறமைகள்">Skills</label>
+ <textarea id="skills" maxlength="500" placeholder="Enter your skills"></textarea>
+
+ <label data-en="Experience" data-ta="அனுபவம்">Experience</label>
+ <select id="experience">
+  <option value="">Select Experience</option>
+  <option value="Fresher">Fresher</option>
+  <option value="Less than 1 year">Less than 1 year</option>
+  <option value="1–2 years">1–2 years</option>
+  <option value="3–5 years">3–5 years</option>
+  <option value="5+ years">5+ years</option>
+ </select>
+
+ <label data-en="About Me" data-ta="என்னைப் பற்றி">About Me</label>
+ <textarea id="about" maxlength="700" placeholder="Tell people about yourself"></textarea>
+</div>
+
+<div class="card">
+ <h2 data-en="Education Details" data-ta="கல்வி விவரங்கள்">Education Details</h2>
+
+ <label data-en="Education Level" data-ta="கல்வித் தகுதி">Education Level</label>
+ <select id="education">
+  <option value="">Select Education</option>
+  <option value="Below 10th">Below 10th</option>
+  <option value="10th">10th</option>
+  <option value="12th">12th</option>
+  <option value="ITI">ITI</option>
+  <option value="Diploma">Diploma</option>
+  <option value="UG">Undergraduate</option>
+  <option value="PG">Postgraduate</option>
+  <option value="Other">Other</option>
+ </select>
+
+ <label data-en="Course / Qualification" data-ta="படிப்பு / பாடநெறி">Course / Qualification</label>
+ <input id="course" maxlength="100">
+
+ <label data-en="College / Institution" data-ta="கல்லூரி / நிறுவனம்">College / Institution</label>
+ <input id="institution" maxlength="120">
+
+ <label data-en="Passing Year" data-ta="தேர்ச்சி பெற்ற ஆண்டு">Passing Year</label>
+ <input id="passingYear" type="number" min="1950" max="2100">
+</div>
+
+<div class="card">
+ <h2 data-en="Work Experience Details" data-ta="பணி அனுபவ விவரங்கள்">Work Experience Details</h2>
+
+ <label data-en="Previous Job Role" data-ta="முந்தைய வேலை">Previous Job Role</label>
+ <input id="previousRole" maxlength="100">
+
+ <label data-en="Previous Employer" data-ta="முந்தைய நிறுவனம்">Previous Employer</label>
+ <input id="previousEmployer" maxlength="120">
+
+ <label data-en="Previous Work Description" data-ta="முந்தைய பணி விளக்கம்">Previous Work Description</label>
+ <textarea id="previousDescription" maxlength="500"></textarea>
+</div>
+
+<div class="card">
+ <h2 data-en="Work Performance" data-ta="பணி செயல்திறன்">Work Performance</h2>
+
+ <div class="stats">
+  <div class="stat">
+   <strong id="completedWorks">—</strong>
+   <span data-en="Completed Works" data-ta="முடித்த வேலைகள்">Completed Works</span>
+  </div>
+
+  <div class="stat">
+   <strong id="rating">—</strong>
+   <span data-en="Average Rating" data-ta="சராசரி மதிப்பீடு">Average Rating</span>
+  </div>
+ </div>
+
+ <p class="note"
+ data-en="Completed work count and ratings are calculated from work records. Work details are not displayed here."
+ data-ta="முடித்த வேலைகளும் மதிப்பீடும் வேலைப் பதிவுகளிலிருந்து கணக்கிடப்படும். வேலை விவரங்கள் இங்கு காட்டப்படாது.">
+ Completed work count and ratings are calculated from work records. Work details are not displayed here.
+ </p>
+</div>
+
+<div class="card">
+ <button class="save-btn" id="saveBtn" type="submit">Save Profile</button>
+ <div id="message"></div>
+</div>
+
+</form>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -37,6 +406,10 @@ const $ = id => document.getElementById(id);
 
 let currentUser = null;
 let language = localStorage.getItem("sw26_language") || "en";
+
+if (language !== "en" && language !== "ta") {
+ language = "en";
+}
 
 const fields = [
  "name","mobile","city","languages",
@@ -82,12 +455,16 @@ window.changeLanguage = function(lang) {
 
  $("progressLabel").textContent = t("complete");
  $("saveBtn").textContent = t("save");
+
+ updateProgress();
 };
 
 function updateHeader() {
  const name = $("name").value.trim() || "User";
+
  $("displayName").textContent = name;
  $("avatar").textContent = name.charAt(0).toUpperCase();
+
  $("displayProfession").textContent =
   $("profession").value.trim() || "SMARTWORK26 Member";
 }
@@ -97,35 +474,42 @@ function updateProgress() {
  const percent = Math.round(filled / fields.length * 100);
 
  $("progressBar").style.width = percent + "%";
+
  $("progressText").textContent =
   percent + (language === "ta" ? "% நிறைவு" : "% completed");
 }
 
 fields.forEach(id => {
  $(id).addEventListener("input", () => {
-  if (id === "name" || id === "profession") updateHeader();
+  if (id === "name" || id === "profession") {
+   updateHeader();
+  }
   updateProgress();
  });
 
  $(id).addEventListener("change", updateProgress);
 });
 
-// Load profile and completed work count
+// Load profile
 onAuthStateChanged(auth, async user => {
+
  if (!user) {
   location.href = "login.html";
   return;
  }
 
  currentUser = user;
+
  $("email").value = user.email || "";
  $("message").textContent = t("loading");
 
  try {
+
   const userRef = doc(db, "users", user.uid);
   const userSnap = await getDoc(userRef);
 
   if (userSnap.exists()) {
+
    const data = userSnap.data();
 
    fields.forEach(id => {
@@ -135,6 +519,7 @@ onAuthStateChanged(auth, async user => {
    });
   }
 
+  // Count only this user's completed applications
   const completedQuery = query(
    collection(db, "applications"),
    where("userId", "==", user.uid),
@@ -144,27 +529,43 @@ onAuthStateChanged(auth, async user => {
   const completedSnapshot = await getDocs(completedQuery);
 
   $("completedWorks").textContent = completedSnapshot.size;
+
+  // Rating system is not implemented yet
   $("rating").textContent = "—";
 
   updateHeader();
   updateProgress();
+
   $("message").textContent = "";
 
  } catch (error) {
+
   console.error("Profile loading error:", error);
+
+  $("message").style.color = "#A33D32";
   $("message").textContent = t("error") + error.message;
  }
+},
+error => {
+ console.error("Authentication error:", error);
+ $("message").textContent = "Login error: " + error.message;
 });
 
 // Save profile
 $("profileForm").addEventListener("submit", async event => {
+
  event.preventDefault();
 
- if (!currentUser) return;
+ if (!currentUser) {
+  $("message").textContent = "Please login again.";
+  return;
+ }
 
  const saveBtn = $("saveBtn");
+
  saveBtn.disabled = true;
  saveBtn.textContent = t("saving");
+
  $("message").textContent = "";
 
  const profileData = {};
@@ -177,6 +578,7 @@ $("profileForm").addEventListener("submit", async event => {
  profileData.updatedAt = serverTimestamp();
 
  try {
+
   await setDoc(
    doc(db, "users", currentUser.uid),
    profileData,
@@ -190,11 +592,14 @@ $("profileForm").addEventListener("submit", async event => {
   updateProgress();
 
  } catch (error) {
+
   console.error("Profile save error:", error);
+
   $("message").style.color = "#A33D32";
   $("message").textContent = t("error") + error.message;
 
  } finally {
+
   saveBtn.disabled = false;
   saveBtn.textContent = t("save");
  }
@@ -202,3 +607,6 @@ $("profileForm").addEventListener("submit", async event => {
 
 changeLanguage(language);
 </script>
+
+</body>
+</html>
