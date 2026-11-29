@@ -380,7 +380,15 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,doc,getDoc,setDoc,serverTimestamp
+ getFirestore,
+doc,
+getDoc,
+setDoc,
+serverTimestamp,
+collection,
+query,
+where,
+getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
@@ -476,9 +484,58 @@ function updateHeader(){
 }
 
 onAuthStateChanged(auth,async user=>{
- if(!user){
-  location.href="login.html";
+ 
+onAuthStateChanged(auth, async user => {
+ if (!user) {
+  location.href = "login.html";
   return;
+ }
+
+ currentUser = user;
+ $("email").value = user.email || "";
+ $("message").textContent = t("loading");
+
+ try {
+  // Load user profile
+  const ref = doc(db, "users", user.uid);
+  const snap = await getDoc(ref);
+
+  if (snap.exists()) {
+   const data = snap.data();
+
+   fields.forEach(id => {
+    if (data[id] !== undefined && data[id] !== null) {
+     $(id).value = String(data[id]);
+    }
+   });
+  }
+
+  // Count only this user's completed applications
+  const completedQuery = query(
+   collection(db, "applications"),
+   where("userId", "==", user.uid),
+   where("status", "==", "completed")
+  );
+
+  const completedSnapshot = await getDocs(completedQuery);
+
+  // Display count only; do not show completed work details
+  $("completedWorks").textContent = completedSnapshot.size;
+
+  // Rating is not calculated because no verified rating
+  // data structure is currently present in this code.
+  $("rating").textContent = "—";
+
+  updateHeader();
+  updateProgress();
+  $("message").textContent = "";
+
+ } catch (error) {
+  console.error("Profile loading error:", error);
+  $("message").textContent = t("error") + error.message;
+ }
+});
+
  }
 
  currentUser=user;
