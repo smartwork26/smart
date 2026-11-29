@@ -10,108 +10,79 @@
 *{box-sizing:border-box}
 
 body{
- margin:0;
- padding:18px;
- font-family:Arial,sans-serif;
- background:#E8E1D5;
- color:#183B36
+ margin:0;padding:18px;font-family:Arial,sans-serif;
+ background:#E8E1D5;color:#183B36
 }
 
 header{
- max-width:650px;
- margin:auto;
- background:#183B36;
- color:white;
- text-align:center;
- padding:22px;
- border-radius:15px
+ max-width:650px;margin:auto;background:#183B36;
+ color:white;text-align:center;padding:22px;border-radius:15px
 }
 
-.container{
- max-width:650px;
- margin:22px auto
-}
+.container{max-width:650px;margin:22px auto}
 
 .app-card{
- background:white;
- padding:18px;
- margin-bottom:15px;
- border-radius:13px;
- border:1px solid #D8CDBD;
+ background:white;padding:18px;margin-bottom:15px;
+ border-radius:13px;border:1px solid #D8CDBD;
  box-shadow:0 4px 12px #183b3610
 }
 
 .app-card h3{margin-top:0}
 
-.app-card p{
- overflow-wrap:anywhere;
- line-height:1.5
-}
+.app-card p{overflow-wrap:anywhere;line-height:1.5}
 
 .status{
- padding:10px;
- border-radius:7px;
- font-weight:bold;
- text-align:center;
- background:#F2EEE6;
- margin-top:12px
+ padding:10px;border-radius:7px;font-weight:bold;
+ text-align:center;background:#F2EEE6;margin-top:12px
 }
 
-.actions{
- display:flex;
- gap:10px;
- margin-top:12px
-}
+.pending{background:#F3E5CE;color:#80521F}
+.accepted{background:#DDF2E4;color:#176B3A}
+.rejected{background:#F8DEDE;color:#A52A2A}
+.progress{background:#DCEBFA;color:#245A91}
+.requested{background:#FCE9CE;color:#80521F}
+.completed{background:#EAEAEA;color:#444}
+
+.actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 
 .actions button{
- flex:1;
- padding:12px;
- border:0;
- border-radius:8px;
- color:white;
- font-weight:bold
+ flex:1;min-width:110px;padding:12px;border:0;
+ border-radius:8px;color:white;font-weight:bold;cursor:pointer
 }
 
-.accept{background:#23764B}
+.accept,.start{background:#23764B}
 .reject{background:#A33D32}
+.confirm{background:#183B36}
 
 .actions button:disabled{opacity:.5}
 
 .profile-btn{
- width:100%;
- padding:12px;
- margin-top:12px;
- background:#183B36;
- color:white;
- border:0;
- border-radius:8px;
- font-weight:bold
+ width:100%;padding:12px;margin-top:12px;
+ background:#183B36;color:white;border:0;
+ border-radius:8px;font-weight:bold
 }
 
 .profile-details{
- display:none;
- background:#F7F4EE;
- padding:14px;
- border-radius:10px;
- margin-top:12px
+ display:none;background:#F7F4EE;padding:14px;
+ border-radius:10px;margin-top:12px
 }
 
 .profile-details p{margin:8px 0}
 
+.lang{
+ padding:8px 13px;border:1px solid white;
+ border-radius:7px;background:transparent;
+ color:white;font-weight:bold;margin:3px
+}
+
 .back{
- display:block;
- text-align:center;
- margin:25px;
- color:#183B36;
- font-weight:bold;
- text-decoration:none
+ display:block;text-align:center;margin:25px;
+ color:#183B36;font-weight:bold;text-decoration:none
 }
 
 #message{
- text-align:center;
- font-weight:bold;
- margin:20px;
- overflow-wrap:anywhere
+ text-align:center;font-weight:bold;
+ margin:20px;overflow-wrap:anywhere
 }
 </style>
 </head>
@@ -120,20 +91,18 @@ header{
 
 <header>
  <h1>SMARTWORK26</h1>
- <p>Manage Your Applicants</p>
+ <p id="heading">Manage Your Applicants</p>
+ <button class="lang" onclick="changeLanguage('en')">English</button>
+ <button class="lang" onclick="changeLanguage('ta')">தமிழ்</button>
 </header>
 
 <div class="container">
-
- <h2>Applications Received</h2>
-
+ <h2 id="subheading">Applications Received</h2>
  <div id="message">Loading applications...</div>
-
  <div id="applicationList"></div>
-
 </div>
 
-<a class="back" href="dashboard.html">
+<a class="back" href="dashboard.html" id="back">
  ← Back to Dashboard
 </a>
 
@@ -142,21 +111,14 @@ header{
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-import {
- getAuth,onAuthStateChanged
-}
+import {getAuth,onAuthStateChanged}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,
- collection,
- getDocs,
- query,
- where,
- doc,
- updateDoc
+ getFirestore,collection,getDocs,query,where,doc,updateDoc
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
@@ -175,10 +137,128 @@ const db=getFirestore(app);
 const message=document.getElementById("message");
 const applicationList=document.getElementById("applicationList");
 
+let lang=localStorage.getItem("sw26_language")||"en";
+
+
+const words={
+
+ en:{
+  heading:"Manage Your Applicants",
+  subheading:"Applications Received",
+  loading:"Loading applications...",
+  login:"Please login first.",
+  empty:"No applications received yet.",
+
+  applicant:"Applicant Email",
+  profile:"View Full Profile",
+  hide:"Hide Profile",
+
+  name:"Name",
+  mobile:"Mobile",
+  email:"Email",
+  city:"City / District",
+  profession:"Profession",
+  category:"Work Category",
+  education:"Education",
+  course:"Course",
+  skills:"Skills",
+  experience:"Experience",
+  about:"About",
+
+  notProvided:"Not provided",
+  noProfile:"Profile snapshot is not available.",
+
+  pending:"PENDING",
+  accepted:"ACCEPTED",
+  rejected:"REJECTED",
+  in_progress:"WORK IN PROGRESS",
+  completion_requested:"COMPLETION REQUESTED",
+  completed:"COMPLETED",
+
+  accept:"Accept",
+  reject:"Reject",
+  start:"Start Work",
+  confirm:"Confirm Completed",
+
+  waiting:"Waiting for worker to finish the work.",
+  completedPrivate:"This completed work record is private.",
+
+  updating:"Updating...",
+  updateFailed:"Update failed: ",
+  error:"Unable to load applications: ",
+  count:" application(s) received."
+ },
+
+ ta:{
+  heading:"விண்ணப்பதாரர்களை நிர்வகிக்கவும்",
+  subheading:"பெறப்பட்ட விண்ணப்பங்கள்",
+  loading:"விண்ணப்பங்கள் ஏற்றப்படுகிறது...",
+  login:"முதலில் Login செய்யவும்.",
+  empty:"இன்னும் விண்ணப்பங்கள் வரவில்லை.",
+
+  applicant:"விண்ணப்பதாரர் Email",
+  profile:"முழு Profile பார்க்க",
+  hide:"Profile மறைக்க",
+
+  name:"பெயர்",
+  mobile:"மொபைல்",
+  email:"Email",
+  city:"நகரம் / மாவட்டம்",
+  profession:"தொழில்",
+  category:"வேலை வகை",
+  education:"கல்வி",
+  course:"படிப்பு",
+  skills:"திறமைகள்",
+  experience:"அனுபவம்",
+  about:"உங்களைப் பற்றி",
+
+  notProvided:"வழங்கப்படவில்லை",
+  noProfile:"Profile விவரங்கள் இல்லை.",
+
+  pending:"நிலுவையில் உள்ளது",
+  accepted:"ஏற்றுக்கொள்ளப்பட்டது",
+  rejected:"நிராகரிக்கப்பட்டது",
+  in_progress:"வேலை நடைபெறுகிறது",
+  completion_requested:"வேலை முடித்ததாகக் கோரிக்கை",
+  completed:"வேலை முடிந்தது",
+
+  accept:"ஏற்றுக்கொள்",
+  reject:"நிராகரி",
+  start:"வேலையைத் தொடங்கு",
+  confirm:"வேலை முடிந்ததை உறுதி செய்",
+
+  waiting:"Worker வேலை முடிக்கக் காத்திருக்கிறது.",
+  completedPrivate:"முடிக்கப்பட்ட வேலை விவரங்கள் தனிப்பட்டவை.",
+
+  updating:"மாற்றப்படுகிறது...",
+  updateFailed:"மாற்ற முடியவில்லை: ",
+  error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை: ",
+  count:" விண்ணப்பங்கள் வந்துள்ளன."
+ }
+
+};
+
+
+window.changeLanguage=function(value){
+ lang=value;
+ localStorage.setItem("sw26_language",lang);
+ document.getElementById("heading").textContent=words[lang].heading;
+ document.getElementById("subheading").textContent=words[lang].subheading;
+ document.getElementById("back").textContent=lang==="ta"
+  ?"← Dashboard செல்லவும்":"← Back to Dashboard";
+
+ loadApplicationsIfLoggedIn();
+};
+
+
+let currentUser=null;
+
 onAuthStateChanged(auth,async user=>{
 
+ currentUser=user;
+
  if(!user){
-  message.textContent="Please login first.";
+  message.textContent=words[lang].login;
   return;
  }
 
@@ -186,9 +266,12 @@ onAuthStateChanged(auth,async user=>{
 
 });
 
+
 async function loadApplications(user){
 
- message.textContent="Loading applications...";
+ const t=words[lang];
+
+ message.textContent=t.loading;
  applicationList.innerHTML="";
 
  try{
@@ -201,12 +284,11 @@ async function loadApplications(user){
   const snapshot=await getDocs(q);
 
   if(snapshot.empty){
-   message.textContent="No applications received yet.";
+   message.textContent=t.empty;
    return;
   }
 
-  message.textContent=
-   snapshot.size+" application(s) received.";
+  message.textContent=snapshot.size+t.count;
 
   snapshot.forEach(item=>{
    showApplication(item.id,item.data());
@@ -215,191 +297,240 @@ async function loadApplications(user){
  }catch(error){
 
   console.error(error);
-
-  message.textContent=
-   "Unable to load applications: "+error.message;
+  message.textContent=t.error+error.message;
 
  }
 
 }
 
+
+function loadApplicationsIfLoggedIn(){
+
+ if(currentUser){
+  loadApplications(currentUser);
+ }
+
+}
+
+
 function addDetail(container,label,value){
 
  const p=document.createElement("p");
 
- p.textContent=
-  label+": "+
+ p.textContent=label+": "+
   (
    value!==undefined &&
    value!==null &&
    String(value).trim()!==""
     ?String(value)
-    :"Not provided"
+    :words[lang].notProvided
   );
 
  container.appendChild(p);
 
 }
 
+
 function showApplication(applicationId,data){
+
+ const t=words[lang];
 
  const card=document.createElement("div");
  card.className="app-card";
 
+ const value=String(data.status||"pending").toLowerCase();
+
+
+ // Completed records reveal no personal or work details.
+ if(value==="completed"){
+
+  const completedStatus=document.createElement("div");
+  completedStatus.className="status completed";
+  completedStatus.textContent=t.completed;
+
+  const privateText=document.createElement("p");
+  privateText.textContent=t.completedPrivate;
+
+  card.append(completedStatus,privateText);
+  applicationList.appendChild(card);
+  return;
+ }
+
+
  const title=document.createElement("h3");
  title.textContent=data.workTitle||"Work Application";
 
+
  const email=document.createElement("p");
- email.textContent=
-  "Applicant Email: "+(data.userEmail||"Not available");
+ email.textContent=t.applicant+": "+(data.userEmail||t.notProvided);
+
 
  const profileButton=document.createElement("button");
  profileButton.className="profile-btn";
- profileButton.textContent="View Full Profile";
+ profileButton.textContent=t.profile;
+
 
  const details=document.createElement("div");
  details.className="profile-details";
 
  const profile=data.applicantProfile||null;
 
+
  profileButton.addEventListener("click",()=>{
 
   if(details.style.display==="block"){
-
    details.style.display="none";
-   profileButton.textContent="View Full Profile";
+   profileButton.textContent=t.profile;
    return;
-
   }
 
   details.style.display="block";
-  profileButton.textContent="Hide Profile";
+  profileButton.textContent=t.hide;
 
   if(details.dataset.loaded==="yes")return;
-
-  details.innerHTML="";
 
   if(!profile){
 
    const p=document.createElement("p");
-   p.textContent=
-    "Profile snapshot is not available for this application.";
-
+   p.textContent=t.noProfile;
    details.appendChild(p);
    details.dataset.loaded="yes";
    return;
-
   }
 
-  addDetail(details,"Name",profile.name);
-  addDetail(details,"Mobile",profile.mobile);
-  addDetail(details,"Email",data.userEmail);
-  addDetail(details,"City / District",profile.city);
-  addDetail(details,"Profession",profile.profession);
-  addDetail(details,"Work Category",profile.workCategory);
-  addDetail(details,"Education",profile.education);
-  addDetail(details,"Course",profile.course);
-  addDetail(details,"Skills",profile.skills);
-  addDetail(details,"Experience",profile.experience);
-  addDetail(details,"About",profile.about);
-
-  const privacy=document.createElement("p");
-  privacy.textContent=
-   "Completed work details are private.";
-
-  privacy.style.fontWeight="bold";
-  details.appendChild(privacy);
+  addDetail(details,t.name,profile.name);
+  addDetail(details,t.mobile,profile.mobile);
+  addDetail(details,t.email,data.userEmail);
+  addDetail(details,t.city,profile.city);
+  addDetail(details,t.profession,profile.profession);
+  addDetail(details,t.category,profile.workCategory);
+  addDetail(details,t.education,profile.education);
+  addDetail(details,t.course,profile.course);
+  addDetail(details,t.skills,profile.skills);
+  addDetail(details,t.experience,profile.experience);
+  addDetail(details,t.about,profile.about);
 
   details.dataset.loaded="yes";
 
  });
 
+
  const status=document.createElement("div");
  status.className="status";
+
 
  const actions=document.createElement("div");
  actions.className="actions";
 
- const accept=document.createElement("button");
- accept.className="accept";
- accept.textContent="Accept";
 
- const reject=document.createElement("button");
- reject.className="reject";
- reject.textContent="Reject";
+ function displayStatus(newValue){
 
- function displayStatus(value){
+  status.className="status";
 
-  status.textContent="Status: "+value.toUpperCase();
-
-  if(value==="accepted"||value==="rejected"){
-
-   accept.disabled=true;
-   reject.disabled=true;
-
-  }else{
-
-   accept.disabled=false;
-   reject.disabled=false;
-
+  if(newValue==="pending"){
+   status.classList.add("pending");
+  }else if(newValue==="accepted"){
+   status.classList.add("accepted");
+  }else if(newValue==="rejected"){
+   status.classList.add("rejected");
+  }else if(newValue==="in_progress"){
+   status.classList.add("progress");
+  }else if(newValue==="completion_requested"){
+   status.classList.add("requested");
   }
+
+  status.textContent=t[newValue]||newValue.toUpperCase();
 
  }
 
- displayStatus(data.status||"pending");
 
- accept.addEventListener("click",()=>{
-  changeStatus("accepted");
- });
+ function createButton(label,className,newStatus){
 
- reject.addEventListener("click",()=>{
-  changeStatus("rejected");
- });
+  const button=document.createElement("button");
+  button.textContent=label;
+  button.className=className;
 
- async function changeStatus(newStatus){
+  button.addEventListener("click",async()=>{
 
-  accept.disabled=true;
-  reject.disabled=true;
+   button.disabled=true;
+   status.textContent=t.updating;
 
-  status.textContent="Updating...";
+   try{
 
-  try{
+    await updateDoc(
+     doc(db,"applications",applicationId),
+     {status:newStatus}
+    );
 
-   await updateDoc(
-    doc(db,"applications",applicationId),
-    {status:newStatus}
-   );
+    await loadApplicationsIfLoggedIn();
 
-   displayStatus(newStatus);
+   }catch(error){
 
-  }catch(error){
+    console.error(error);
 
-   console.error(error);
+    status.textContent=t.updateFailed+error.message;
 
-   status.textContent=
-    "Update failed: "+error.message;
+    button.disabled=false;
 
-   accept.disabled=false;
-   reject.disabled=false;
+   }
 
-  }
+  });
+
+  actions.appendChild(button);
 
  }
 
- actions.append(accept,reject);
+
+ displayStatus(value);
+
+
+ if(value==="pending"){
+
+  createButton(t.accept,"accept","accepted");
+  createButton(t.reject,"reject","rejected");
+
+ }else if(value==="accepted"){
+
+  createButton(t.start,"start","in_progress");
+
+ }else if(value==="in_progress"){
+
+  const waiting=document.createElement("p");
+  waiting.textContent=t.waiting;
+  card.appendChild(waiting);
+
+ }else if(value==="completion_requested"){
+
+  createButton(t.confirm,"confirm","completed");
+
+ }else if(value==="rejected"){
+
+  // No further action.
+
+ }
+
 
  card.append(
   title,
   email,
   profileButton,
   details,
-  status,
-  actions
+  status
  );
+
+ if(actions.children.length>0){
+  card.appendChild(actions);
+ }
 
  applicationList.appendChild(card);
 
 }
+
+
+document.getElementById("heading").textContent=words[lang].heading;
+document.getElementById("subheading").textContent=words[lang].subheading;
+document.getElementById("back").textContent=lang==="ta"
+ ?"← Dashboard செல்லவும்":"← Back to Dashboard";
 
 </script>
 
