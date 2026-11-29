@@ -10,78 +10,58 @@
 *{box-sizing:border-box}
 
 body{
- margin:0;
- padding:18px;
- font-family:Arial,sans-serif;
- background:#E8E1D5;
- color:#183B36;
+ margin:0;padding:18px;font-family:Arial,sans-serif;
+ background:#E8E1D5;color:#183B36
 }
 
 header{
- max-width:650px;
- margin:auto;
- background:#183B36;
- color:white;
- text-align:center;
- padding:22px;
- border-radius:15px;
+ max-width:650px;margin:auto;background:#183B36;
+ color:white;text-align:center;padding:22px;border-radius:15px
 }
 
-.container{
- max-width:650px;
- margin:25px auto;
-}
+.container{max-width:650px;margin:25px auto}
 
 .card{
- background:white;
- padding:20px;
- margin:15px 0;
- border-radius:13px;
- border:1px solid #D8CDBD;
- box-shadow:0 4px 12px #183b3610;
+ background:white;padding:20px;margin:15px 0;
+ border-radius:13px;border:1px solid #D8CDBD;
+ box-shadow:0 4px 12px #183b3610
 }
 
 .card h3{margin-top:0}
 
 .status{
- display:inline-block;
- padding:7px 13px;
- border-radius:20px;
- font-size:13px;
- font-weight:bold;
+ display:inline-block;padding:8px 13px;
+ border-radius:20px;font-size:13px;font-weight:bold
 }
 
 .pending{background:#F3E5CE;color:#80521F}
 .accepted{background:#DDF2E4;color:#176B3A}
 .rejected{background:#F8DEDE;color:#A52A2A}
 .progress{background:#DCEBFA;color:#245A91}
-.completed{background:#DDF2E4;color:#176B3A}
-.unknown{background:#EAEAEA;color:#444}
+.requested{background:#FCE9CE;color:#80521F}
+.completed{background:#EAEAEA;color:#444}
+
+.complete-btn{
+ width:100%;padding:13px;margin-top:15px;
+ border:0;border-radius:8px;
+ background:#23764B;color:white;
+ font-weight:bold;font-size:15px;
+ cursor:pointer
+}
+
+.complete-btn:disabled{opacity:.5}
 
 .back{
- display:block;
- text-align:center;
- margin:25px;
- color:#183B36;
- font-weight:bold;
- text-decoration:none;
+ display:block;text-align:center;margin:25px;
+ color:#183B36;font-weight:bold;text-decoration:none
 }
 
-#message{
- text-align:center;
- font-weight:bold;
- margin:20px;
-}
+#message{text-align:center;font-weight:bold;margin:20px}
 
 .lang{
- padding:8px 13px;
- border:1px solid white;
- border-radius:7px;
- background:transparent;
- color:white;
- font-weight:bold;
- margin:3px;
- cursor:pointer;
+ padding:8px 13px;border:1px solid white;
+ border-radius:7px;background:transparent;
+ color:white;font-weight:bold;margin:3px
 }
 </style>
 </head>
@@ -91,7 +71,6 @@ header{
 <header>
  <h1>SMARTWORK26</h1>
  <p id="heading">My Applications</p>
-
  <button class="lang" onclick="changeLanguage('en')">English</button>
  <button class="lang" onclick="changeLanguage('ta')">தமிழ்</button>
 </header>
@@ -116,8 +95,7 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,
- onAuthStateChanged
+ getAuth,onAuthStateChanged
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -126,7 +104,9 @@ import {
  collection,
  query,
  where,
- onSnapshot
+ onSnapshot,
+ doc,
+ updateDoc
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -167,17 +147,22 @@ const words={
   accepted:"Accepted",
   rejected:"Rejected",
   in_progress:"Work In Progress",
+  completion_requested:"Completion Requested",
   completed:"Completed",
 
-  unknown:"Unknown Status",
   work:"Work",
   applied:"Applied Date",
   back:"← Back to Dashboard",
-
   count:" applications",
+
+  markCompleted:"Mark as Completed",
+  sending:"Sending completion request...",
+  requestSent:"Completion request sent. Waiting for owner confirmation.",
   completedPrivate:"Work completed. Details are private.",
 
-  error:"Unable to load applications. Please try again."
+  unknown:"Unknown Status",
+  error:"Unable to load applications. Please try again.",
+  updateError:"Unable to send completion request: "
  },
 
  ta:{
@@ -192,17 +177,22 @@ const words={
   accepted:"ஏற்றுக்கொள்ளப்பட்டது",
   rejected:"நிராகரிக்கப்பட்டது",
   in_progress:"வேலை நடைபெறுகிறது",
+  completion_requested:"வேலை முடித்ததாக கோரிக்கை அனுப்பப்பட்டது",
   completed:"வேலை முடிந்தது",
 
-  unknown:"தெரியாத நிலை",
   work:"வேலை",
   applied:"விண்ணப்பித்த நாள்",
   back:"← Dashboard செல்லவும்",
-
   count:" விண்ணப்பங்கள்",
+
+  markCompleted:"வேலை முடிந்தது என்று தெரிவி",
+  sending:"கோரிக்கை அனுப்பப்படுகிறது...",
+  requestSent:"வேலை முடித்த கோரிக்கை அனுப்பப்பட்டது. Owner உறுதிப்படுத்த காத்திருக்கவும்.",
   completedPrivate:"வேலை முடிந்தது. தனிப்பட்ட விவரங்கள் மறைக்கப்பட்டுள்ளன.",
 
-  error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+  unknown:"தெரியாத நிலை",
+  error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  updateError:"கோரிக்கை அனுப்ப முடியவில்லை: "
  }
 
 };
@@ -228,9 +218,7 @@ function applyLanguage(){
  const t=words[lang];
 
  document.getElementById("heading").textContent=t.heading;
-
  document.getElementById("subheading").textContent=t.subheading;
-
  document.getElementById("back").textContent=t.back;
 
  if(!auth.currentUser){
@@ -240,47 +228,26 @@ function applyLanguage(){
 }
 
 
-function getStatusClass(value){
+function statusClass(value){
 
- if(value==="pending") return "pending";
+ if(value==="pending")return "pending";
+ if(value==="accepted")return "accepted";
+ if(value==="rejected")return "rejected";
+ if(value==="in_progress"||value==="in-progress")return "progress";
+ if(value==="completion_requested")return "requested";
+ if(value==="completed")return "completed";
 
- if(value==="accepted") return "accepted";
-
- if(value==="rejected") return "rejected";
-
- if(value==="in_progress" || value==="in-progress"){
-  return "progress";
- }
-
- if(value==="completed"){
-  return "completed";
- }
-
- return "unknown";
-
+ return "";
 }
 
 
-function getStatusText(value){
+function statusText(value){
 
  const t=words[lang];
 
- if(value==="pending") return t.pending;
-
- if(value==="accepted") return t.accepted;
-
- if(value==="rejected") return t.rejected;
-
- if(value==="in_progress" || value==="in-progress"){
-  return t.in_progress;
- }
-
- if(value==="completed"){
-  return t.completed;
- }
+ if(t[value])return t[value];
 
  return t.unknown;
-
 }
 
 
@@ -306,7 +273,6 @@ function showApplications(snapshot){
   p.textContent=t.emptyText;
 
   card.append(h,p);
-
   list.appendChild(card);
 
   return;
@@ -344,22 +310,18 @@ function showApplications(snapshot){
 
   const value=String(item.status||"pending").toLowerCase();
 
-  const status=document.createElement("span");
 
-  status.className="status "+getStatusClass(value);
-
-  status.textContent=getStatusText(value);
-
-
-  // Completed work details are kept private.
+  // Completed work: hide all individual work details.
   if(value==="completed"){
 
-   const privateMessage=document.createElement("p");
+   const status=document.createElement("span");
+   status.className="status completed";
+   status.textContent=t.completed;
 
-   privateMessage.textContent=t.completedPrivate;
+   const privacy=document.createElement("p");
+   privacy.textContent=t.completedPrivate;
 
-   card.append(status,privateMessage);
-
+   card.append(status,privacy);
    list.appendChild(card);
 
    return;
@@ -367,8 +329,12 @@ function showApplications(snapshot){
 
 
   const title=document.createElement("h3");
-
   title.textContent=item.workTitle||t.work;
+
+
+  const status=document.createElement("span");
+  status.className="status "+statusClass(value);
+  status.textContent=statusText(value);
 
 
   const date=document.createElement("p");
@@ -389,6 +355,64 @@ function showApplications(snapshot){
    card.appendChild(date);
   }
 
+
+  // Worker can request completion only after work starts.
+  if(value==="in_progress"){
+
+   const button=document.createElement("button");
+
+   button.className="complete-btn";
+   button.textContent=t.markCompleted;
+
+   button.addEventListener("click",async()=>{
+
+    const confirmed=confirm(
+     lang==="ta"
+      ?"இந்த வேலையை முடித்துவிட்டீர்களா? Owner உறுதிப்படுத்திய பிறகே Completed ஆகும்."
+      :"Have you completed this work? It will be completed only after owner confirmation."
+    );
+
+    if(!confirmed)return;
+
+    button.disabled=true;
+    button.textContent=t.sending;
+
+    try{
+
+     await updateDoc(
+      doc(db,"applications",item.id),
+      {status:"completion_requested"}
+     );
+
+    }catch(error){
+
+     console.error(error);
+
+     alert(t.updateError+error.message);
+
+     button.disabled=false;
+     button.textContent=t.markCompleted;
+
+    }
+
+   });
+
+   card.appendChild(button);
+
+  }
+
+
+  if(value==="completion_requested"){
+
+   const info=document.createElement("p");
+
+   info.textContent=t.requestSent;
+
+   card.appendChild(info);
+
+  }
+
+
   list.appendChild(card);
 
  });
@@ -399,24 +423,19 @@ function showApplications(snapshot){
 onAuthStateChanged(auth,user=>{
 
  if(unsubscribe){
-
   unsubscribe();
-
   unsubscribe=null;
-
  }
 
  latestSnapshot=null;
-
  list.innerHTML="";
 
  if(!user){
 
   message.textContent=words[lang].login;
-
   return;
- }
 
+ }
 
  message.textContent=words[lang].loading;
 
@@ -430,9 +449,7 @@ onAuthStateChanged(auth,user=>{
  unsubscribe=onSnapshot(q,
 
   snapshot=>{
-
    showApplications(snapshot);
-
   },
 
   error=>{
