@@ -8,37 +8,80 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;padding:18px;font-family:Arial;
- background:#E8E1D5;color:#183B36
+ margin:0;
+ padding:18px;
+ font-family:Arial,sans-serif;
+ background:#E8E1D5;
+ color:#183B36;
 }
+
 header{
- max-width:650px;margin:auto;background:#183B36;
- color:white;text-align:center;padding:22px;border-radius:15px
+ max-width:650px;
+ margin:auto;
+ background:#183B36;
+ color:white;
+ text-align:center;
+ padding:22px;
+ border-radius:15px;
 }
-.container{max-width:650px;margin:25px auto}
+
+.container{
+ max-width:650px;
+ margin:25px auto;
+}
+
 .card{
- background:white;padding:20px;margin:15px 0;
- border-radius:13px;border:1px solid #D8CDBD;
- box-shadow:0 4px 12px #183b3610
+ background:white;
+ padding:20px;
+ margin:15px 0;
+ border-radius:13px;
+ border:1px solid #D8CDBD;
+ box-shadow:0 4px 12px #183b3610;
 }
+
 .card h3{margin-top:0}
+
 .status{
- display:inline-block;padding:7px 13px;
- border-radius:20px;font-size:13px;font-weight:bold
+ display:inline-block;
+ padding:7px 13px;
+ border-radius:20px;
+ font-size:13px;
+ font-weight:bold;
 }
+
 .pending{background:#F3E5CE;color:#80521F}
 .accepted{background:#DDF2E4;color:#176B3A}
 .rejected{background:#F8DEDE;color:#A52A2A}
+.progress{background:#DCEBFA;color:#245A91}
+.completed{background:#DDF2E4;color:#176B3A}
+.unknown{background:#EAEAEA;color:#444}
+
 .back{
- display:block;text-align:center;margin:25px;
- color:#183B36;font-weight:bold;text-decoration:none
+ display:block;
+ text-align:center;
+ margin:25px;
+ color:#183B36;
+ font-weight:bold;
+ text-decoration:none;
 }
-#message{text-align:center;font-weight:bold;margin:20px}
+
+#message{
+ text-align:center;
+ font-weight:bold;
+ margin:20px;
+}
+
 .lang{
- padding:8px 13px;border:1px solid white;
- border-radius:7px;background:transparent;
- color:white;font-weight:bold;margin:3px
+ padding:8px 13px;
+ border:1px solid white;
+ border-radius:7px;
+ background:transparent;
+ color:white;
+ font-weight:bold;
+ margin:3px;
+ cursor:pointer;
 }
 </style>
 </head>
@@ -48,28 +91,45 @@ header{
 <header>
  <h1>SMARTWORK26</h1>
  <p id="heading">My Applications</p>
+
  <button class="lang" onclick="changeLanguage('en')">English</button>
  <button class="lang" onclick="changeLanguage('ta')">தமிழ்</button>
 </header>
 
 <div class="container">
+
  <h2 id="subheading">Your Work Applications</h2>
+
  <div id="message">Loading applications...</div>
+
  <div id="applicationList"></div>
- <a class="back" href="dashboard.html" id="back">← Back to Dashboard</a>
+
+ <a class="back" href="dashboard.html" id="back">
+  ← Back to Dashboard
+ </a>
+
 </div>
 
 <script type="module">
+
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-import {getAuth,onAuthStateChanged}
+import {
+ getAuth,
+ onAuthStateChanged
+}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,collection,query,where,onSnapshot
+ getFirestore,
+ collection,
+ query,
+ where,
+ onSnapshot
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
@@ -90,8 +150,11 @@ const list=document.getElementById("applicationList");
 
 let lang=localStorage.getItem("sw26_language")||"en";
 let unsubscribe=null;
+let latestSnapshot=null;
+
 
 const words={
+
  en:{
   heading:"My Applications",
   subheading:"Your Work Applications",
@@ -99,15 +162,24 @@ const words={
   login:"Please login first.",
   empty:"No Applications Yet",
   emptyText:"When you apply for work, your applications will appear here.",
+
   pending:"Pending",
   accepted:"Accepted",
   rejected:"Rejected",
-  unknown:"Status: ",
+  in_progress:"Work In Progress",
+  completed:"Completed",
+
+  unknown:"Unknown Status",
   work:"Work",
-  applied:"Applied",
+  applied:"Applied Date",
   back:"← Back to Dashboard",
+
+  count:" applications",
+  completedPrivate:"Work completed. Details are private.",
+
   error:"Unable to load applications. Please try again."
  },
+
  ta:{
   heading:"எனது விண்ணப்பங்கள்",
   subheading:"உங்கள் வேலை விண்ணப்பங்கள்",
@@ -115,39 +187,115 @@ const words={
   login:"முதலில் Login செய்யவும்.",
   empty:"இன்னும் விண்ணப்பங்கள் இல்லை",
   emptyText:"நீங்கள் வேலைக்கு விண்ணப்பித்தால் இங்கே தெரியும்.",
+
   pending:"பரிசீலனையில் உள்ளது",
   accepted:"ஏற்றுக்கொள்ளப்பட்டது",
   rejected:"நிராகரிக்கப்பட்டது",
-  unknown:"நிலை: ",
+  in_progress:"வேலை நடைபெறுகிறது",
+  completed:"வேலை முடிந்தது",
+
+  unknown:"தெரியாத நிலை",
   work:"வேலை",
   applied:"விண்ணப்பித்த நாள்",
   back:"← Dashboard செல்லவும்",
+
+  count:" விண்ணப்பங்கள்",
+  completedPrivate:"வேலை முடிந்தது. தனிப்பட்ட விவரங்கள் மறைக்கப்பட்டுள்ளன.",
+
   error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
  }
+
 };
+
 
 window.changeLanguage=function(value){
+
  lang=value;
+
  localStorage.setItem("sw26_language",lang);
+
  applyLanguage();
+
+ if(latestSnapshot){
+  showApplications(latestSnapshot);
+ }
+
 };
 
+
 function applyLanguage(){
+
  const t=words[lang];
+
  document.getElementById("heading").textContent=t.heading;
+
  document.getElementById("subheading").textContent=t.subheading;
+
  document.getElementById("back").textContent=t.back;
+
  if(!auth.currentUser){
   message.textContent=t.login;
  }
+
 }
 
-function showApplications(snapshot){
+
+function getStatusClass(value){
+
+ if(value==="pending") return "pending";
+
+ if(value==="accepted") return "accepted";
+
+ if(value==="rejected") return "rejected";
+
+ if(value==="in_progress" || value==="in-progress"){
+  return "progress";
+ }
+
+ if(value==="completed"){
+  return "completed";
+ }
+
+ return "unknown";
+
+}
+
+
+function getStatusText(value){
+
  const t=words[lang];
+
+ if(value==="pending") return t.pending;
+
+ if(value==="accepted") return t.accepted;
+
+ if(value==="rejected") return t.rejected;
+
+ if(value==="in_progress" || value==="in-progress"){
+  return t.in_progress;
+ }
+
+ if(value==="completed"){
+  return t.completed;
+ }
+
+ return t.unknown;
+
+}
+
+
+function showApplications(snapshot){
+
+ latestSnapshot=snapshot;
+
+ const t=words[lang];
+
  list.innerHTML="";
 
  if(snapshot.empty){
+
   message.textContent=t.empty;
+
   const card=document.createElement("div");
   card.className="card";
 
@@ -158,80 +306,150 @@ function showApplications(snapshot){
   p.textContent=t.emptyText;
 
   card.append(h,p);
+
   list.appendChild(card);
+
   return;
  }
 
- message.textContent=snapshot.size+
-  (lang==="ta"?" விண்ணப்பங்கள்":" applications");
+
+ message.textContent=snapshot.size+t.count;
 
  const applications=[];
+
  snapshot.forEach(item=>{
-  applications.push({id:item.id,...item.data()});
+
+  applications.push({
+   id:item.id,
+   ...item.data()
+  });
+
  });
+
 
  applications.sort((a,b)=>{
+
   const da=a.appliedAt?.toMillis?.()||0;
   const db=b.appliedAt?.toMillis?.()||0;
+
   return db-da;
+
  });
 
+
  applications.forEach(item=>{
+
   const card=document.createElement("div");
   card.className="card";
 
-  const title=document.createElement("h3");
-  title.textContent=item.workTitle||t.work;
-
-  const status=document.createElement("span");
   const value=String(item.status||"pending").toLowerCase();
 
-  status.className="status "+
-   (value==="accepted"?"accepted":
-    value==="rejected"?"rejected":"pending");
+  const status=document.createElement("span");
 
-  status.textContent=t[value]||t.unknown+value;
+  status.className="status "+getStatusClass(value);
+
+  status.textContent=getStatusText(value);
+
+
+  // Completed work details are kept private.
+  if(value==="completed"){
+
+   const privateMessage=document.createElement("p");
+
+   privateMessage.textContent=t.completedPrivate;
+
+   card.append(status,privateMessage);
+
+   list.appendChild(card);
+
+   return;
+  }
+
+
+  const title=document.createElement("h3");
+
+  title.textContent=item.workTitle||t.work;
+
 
   const date=document.createElement("p");
+
   if(item.appliedAt?.toDate){
+
    date.textContent=t.applied+": "+
     item.appliedAt.toDate().toLocaleDateString(
      lang==="ta"?"ta-IN":"en-IN"
     );
+
   }
 
-  card.append(title,status,date);
+
+  card.append(title,status);
+
+  if(date.textContent){
+   card.appendChild(date);
+  }
+
   list.appendChild(card);
+
  });
+
 }
 
+
 onAuthStateChanged(auth,user=>{
+
  if(unsubscribe){
+
   unsubscribe();
+
   unsubscribe=null;
+
  }
+
+ latestSnapshot=null;
 
  list.innerHTML="";
 
  if(!user){
+
   message.textContent=words[lang].login;
+
   return;
  }
 
+
  message.textContent=words[lang].loading;
+
 
  const q=query(
   collection(db,"applications"),
   where("userId","==",user.uid)
  );
 
- unsubscribe=onSnapshot(q,showApplications,error=>{
-  console.error("Applications error:",error);
-  message.textContent=words[lang].error;
- });
+
+ unsubscribe=onSnapshot(q,
+
+  snapshot=>{
+
+   showApplications(snapshot);
+
+  },
+
+  error=>{
+
+   console.error("Applications error:",error);
+
+   message.textContent=words[lang].error;
+
+  }
+
+ );
+
 });
 
+
 applyLanguage();
+
 </script>
 
 </body>
