@@ -5,46 +5,140 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Find Work - SMARTWORK26</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:18px;font-family:Arial;background:#E8E1D5;color:#183B36}
-header{max-width:650px;margin:auto;background:#183B36;color:white;text-align:center;padding:23px;border-radius:15px}
-.container{max-width:650px;margin:22px auto}
-.work-card{background:white;padding:18px;margin-bottom:15px;border-radius:13px;border:1px solid #D8CDBD;box-shadow:0 4px 12px #183b3610}
+
+body{
+ margin:0;
+ padding:18px;
+ font-family:Arial,sans-serif;
+ background:#E8E1D5;
+ color:#183B36
+}
+
+header{
+ max-width:650px;
+ margin:auto;
+ background:#183B36;
+ color:white;
+ text-align:center;
+ padding:23px;
+ border-radius:15px
+}
+
+.container{
+ max-width:650px;
+ margin:22px auto
+}
+
+.work-card{
+ background:white;
+ padding:18px;
+ margin-bottom:15px;
+ border-radius:13px;
+ border:1px solid #D8CDBD;
+ box-shadow:0 4px 12px #183b3610
+}
+
 .work-card h3{margin:0 0 10px}
-.work-card p{line-height:1.5;overflow-wrap:anywhere}
-.category{font-size:13px;font-weight:bold;color:#C18B55}
-.apply{width:100%;padding:13px;background:#183B36;color:white;border:0;border-radius:8px;font-weight:bold;font-size:16px}
+
+.work-card p{
+ line-height:1.5;
+ overflow-wrap:anywhere
+}
+
+.category{
+ font-size:13px;
+ font-weight:bold;
+ color:#C18B55
+}
+
+.apply{
+ width:100%;
+ padding:13px;
+ background:#183B36;
+ color:white;
+ border:0;
+ border-radius:8px;
+ font-weight:bold;
+ font-size:16px
+}
+
 .apply:disabled{opacity:.5}
-.back{display:block;text-align:center;margin:25px;color:#183B36;font-weight:bold;text-decoration:none}
-#message{text-align:center;font-weight:bold;margin:20px}
+
+.back{
+ display:block;
+ text-align:center;
+ margin:25px;
+ color:#183B36;
+ font-weight:bold;
+ text-decoration:none
+}
+
+#message{
+ text-align:center;
+ font-weight:bold;
+ margin:20px;
+ overflow-wrap:anywhere
+}
+
+.lang{
+ display:block;
+ margin:15px auto;
+ padding:9px 16px;
+ border:0;
+ border-radius:8px;
+ font-weight:bold;
+ background:#D5E8DD;
+ color:#183B36
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>SMARTWORK26</h1>
-<p>Find Work. Start Earning.</p>
+ <h1>SMARTWORK26</h1>
+ <p id="tagline">Find Work. Start Earning.</p>
 </header>
 
+<button class="lang" id="languageBtn">தமிழ்</button>
+
 <div class="container">
-<h2>Available Work</h2>
-<div id="message">Loading works...</div>
-<div id="workList"></div>
+
+ <h2 id="pageTitle">Available Work</h2>
+
+ <div id="message">Loading works...</div>
+
+ <div id="workList"></div>
+
 </div>
 
-<a class="back" href="dashboard.html">← Back to Dashboard</a>
+<a class="back" href="dashboard.html" id="back">
+← Back to Dashboard
+</a>
 
 <script type="module">
+
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-import {getAuth,onAuthStateChanged}
+import {
+ getAuth,onAuthStateChanged
+}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,collection,getDocs,query,where,
- doc,setDoc,getDoc,serverTimestamp
+ getFirestore,
+ collection,
+ getDocs,
+ query,
+ where,
+ doc,
+ setDoc,
+ getDoc,
+ serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -63,58 +157,152 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 
 let currentUser=null;
-let allWorks=[];
+let language=localStorage.getItem("sw26_language")||"en";
 
 const message=document.getElementById("message");
 const workList=document.getElementById("workList");
 
+const translations={
+
+ en:{
+  tagline:"Find Work. Start Earning.",
+  title:"Available Work",
+  loading:"Loading works...",
+  noWork:"No work available right now.",
+  available:"works available.",
+  login:"Please login first.",
+  own:"✓ YOUR POST",
+  ownButton:"Posted by You",
+  apply:"Apply for this Work",
+  already:"Already Applied",
+  applying:"Applying...",
+  success:"Applied Successfully!",
+  sent:"Your application has been sent to the work owner.",
+  error:"Unable to apply. Please try again.",
+  nameMobile:"Please enter your Name and Mobile Number in your Profile before applying.",
+  back:"← Back to Dashboard",
+  payment:"Payment details not specified",
+  field:"Field Work",
+  remote:"Remote Work",
+  category:"Work",
+  missing:"Not provided"
+ },
+
+ ta:{
+  tagline:"வேலை தேடு. வருமானம் ஈட்டு.",
+  title:"கிடைக்கும் வேலைகள்",
+  loading:"வேலைகள் ஏற்றப்படுகின்றன...",
+  noWork:"தற்போது வேலைகள் இல்லை.",
+  available:"வேலைகள் கிடைக்கின்றன.",
+  login:"முதலில் Login செய்யவும்.",
+  own:"✓ நீங்கள் பதிவிட்ட வேலை",
+  ownButton:"நீங்கள் பதிவிட்டது",
+  apply:"இந்த வேலைக்கு விண்ணப்பிக்கவும்",
+  already:"ஏற்கெனவே விண்ணப்பித்துவிட்டீர்கள்",
+  applying:"விண்ணப்பிக்கப்படுகிறது...",
+  success:"விண்ணப்பம் வெற்றிகரமாக அனுப்பப்பட்டது!",
+  sent:"உங்கள் விண்ணப்பம் வேலை உரிமையாளருக்கு அனுப்பப்பட்டது.",
+  error:"விண்ணப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  nameMobile:"விண்ணப்பிக்க Profile-ல் உங்கள் பெயர் மற்றும் மொபைல் எண்ணை நிரப்பவும்.",
+  back:"← Dashboard-க்கு திரும்பு",
+  payment:"சம்பள விவரம் குறிப்பிடப்படவில்லை",
+  field:"Field Work",
+  remote:"Remote Work",
+  category:"வேலை",
+  missing:"குறிப்பிடப்படவில்லை"
+ }
+
+};
+
+function t(key){
+ return translations[language][key]||key;
+}
+
+function applyLanguage(){
+
+ document.getElementById("tagline").textContent=t("tagline");
+ document.getElementById("pageTitle").textContent=t("title");
+ document.getElementById("back").textContent=t("back");
+
+ document.getElementById("languageBtn").textContent=
+  language==="en"?"தமிழ்":"English";
+
+ if(currentUser) loadWorks();
+
+}
+
+document.getElementById("languageBtn").addEventListener("click",()=>{
+
+ language=language==="en"?"ta":"en";
+
+ localStorage.setItem("sw26_language",language);
+
+ applyLanguage();
+
+});
+
 onAuthStateChanged(auth,async user=>{
+
  currentUser=user;
 
  if(!user){
-  message.textContent="Please login first.";
+  message.textContent=t("login");
   workList.innerHTML="";
   return;
  }
 
  await loadWorks();
+
 });
 
 async function loadWorks(){
- message.textContent="Loading works...";
+
+ message.textContent=t("loading");
  workList.innerHTML="";
 
  try{
+
   const q=query(
    collection(db,"works"),
    where("status","==","open")
   );
 
   const snapshot=await getDocs(q);
-  allWorks=[];
+
+  const allWorks=[];
 
   snapshot.forEach(item=>{
-   allWorks.push({id:item.id,...item.data()});
+   allWorks.push({
+    id:item.id,
+    ...item.data()
+   });
   });
 
   if(allWorks.length===0){
-   message.textContent="No work available right now.";
+   message.textContent=t("noWork");
    return;
   }
 
-  message.textContent=allWorks.length+" works available.";
+  message.textContent=
+   allWorks.length+" "+t("available");
 
   for(const work of allWorks){
    await showWork(work);
   }
 
  }catch(error){
+
   console.error(error);
-  message.textContent="Unable to load works. Please try again.";
+
+  message.textContent=
+   "Unable to load works: "+error.message;
+
  }
+
 }
 
 async function showWork(work){
+
  const card=document.createElement("div");
  card.className="work-card";
 
@@ -123,73 +311,157 @@ async function showWork(work){
 
  const category=document.createElement("div");
  category.className="category";
- category.textContent=work.category||"Work";
+
+ category.textContent=
+  work.category==="Field Work"
+   ?t("field")
+   :work.category==="Remote Work"
+    ?t("remote")
+    :work.category||t("category");
 
  const description=document.createElement("p");
  description.textContent=work.description||"";
 
  const location=document.createElement("p");
  location.textContent=work.location
-  ? "📍 "+work.location
-  : "📍 Remote Work";
+  ?"📍 "+work.location
+  :"📍 Remote Work";
 
  const payment=document.createElement("p");
- payment.textContent=work.payment!==null &&
- work.payment!==undefined
-  ? "💰 ₹"+work.payment
-  : "Payment details not specified";
+
+ payment.textContent=
+  work.payment!==null&&work.payment!==undefined
+   ?"💰 ₹"+work.payment
+   :t("payment");
 
  const button=document.createElement("button");
  button.className="apply";
- button.textContent="Apply for this Work";
+ button.textContent=t("apply");
 
- card.append(title,category,description,location,payment,button);
+ card.append(
+  title,
+  category,
+  description,
+  location,
+  payment,
+  button
+ );
+
  workList.appendChild(card);
 
- if(work.createdBy === currentUser.uid){
+ // Own work protection
 
-  const badge = document.createElement("p");
-  badge.textContent = "✓ YOUR POST";
-  badge.style.background = "#E2F2E9";
-  badge.style.color = "#183B36";
-  badge.style.padding = "12px";
-  badge.style.borderRadius = "8px";
-  badge.style.fontWeight = "bold";
-  badge.style.textAlign = "center";
-  badge.style.border = "1px solid #A8D5B8";
+ if(work.createdBy===currentUser.uid){
 
-  button.textContent = "Posted by You";
-  button.disabled = true;
-  button.style.background = "#879B91";
-  button.style.opacity = "1";
+  const badge=document.createElement("p");
 
-  card.insertBefore(badge, button);
+  badge.textContent=t("own");
+  badge.style.background="#E2F2E9";
+  badge.style.padding="12px";
+  badge.style.borderRadius="8px";
+  badge.style.fontWeight="bold";
+  badge.style.textAlign="center";
+
+  button.textContent=t("ownButton");
+  button.disabled=true;
+
+  card.insertBefore(badge,button);
 
   return;
-}
+ }
 
- const applicationId=work.id+"_"+currentUser.uid;
+ const applicationId=
+  work.id+"_"+currentUser.uid;
+
+ // Existing application check
 
  try{
+
   const existing=await getDoc(
    doc(db,"applications",applicationId)
   );
 
   if(existing.exists()){
-   button.textContent="Already Applied";
+
+   button.textContent=t("already");
    button.disabled=true;
+
   }
+
  }catch(error){
+
   console.error("Application check:",error);
+
  }
 
+ // Apply
+
  button.addEventListener("click",async()=>{
+
   if(!currentUser)return;
 
   button.disabled=true;
-  button.textContent="Applying...";
+  button.textContent=t("applying");
 
   try{
+
+   // Get profile
+
+   const profileRef=doc(
+    db,"users",currentUser.uid
+   );
+
+   const profileSnap=await getDoc(profileRef);
+
+   if(!profileSnap.exists()){
+
+    throw new Error(t("nameMobile"));
+
+   }
+
+   const profile=profileSnap.data();
+
+   // Only Name and Mobile are compulsory
+
+   if(
+    typeof profile.name!=="string" ||
+    !profile.name.trim() ||
+    typeof profile.mobile!=="string" ||
+    !profile.mobile.trim()
+   ){
+
+    throw new Error(t("nameMobile"));
+
+   }
+
+   // Optional profile information
+
+   const applicantProfile={
+
+    name:profile.name.trim(),
+
+    mobile:profile.mobile.trim(),
+
+    city:profile.city||"",
+
+    profession:profile.profession||"",
+
+    workCategory:profile.workCategory||"",
+
+    skills:profile.skills||"",
+
+    experience:profile.experience||"",
+
+    about:profile.about||"",
+
+    education:profile.education||"",
+
+    course:profile.course||""
+
+   };
+
+   // Check again
+
    const applicationRef=doc(
     db,"applications",applicationId
    );
@@ -197,36 +469,57 @@ async function showWork(work){
    const existing=await getDoc(applicationRef);
 
    if(existing.exists()){
-    button.textContent="Already Applied";
+
+    button.textContent=t("already");
     return;
+
    }
 
+   // Save application
+
    await setDoc(applicationRef,{
+
     workId:work.id,
+
     workTitle:work.title||"",
+
     userId:currentUser.uid,
+
     userEmail:currentUser.email||"",
+
     ownerId:work.createdBy,
+
+    applicantProfile:applicantProfile,
+
     status:"pending",
+
     appliedAt:serverTimestamp()
+
    });
 
-   button.textContent="Applied Successfully!";
-   message.textContent=
-    "Your application has been sent to the work owner.";
+   button.textContent=t("success");
+
+   message.textContent=t("sent");
 
   }catch(error){
-   console.error("Apply error:", error);
 
-   button.disabled = false;
-   button.textContent = "Apply for this Work";
+   console.error("Apply error:",error);
 
-   message.style.color = "red";
-   message.textContent =
-    "Error: " + error.code + " - " + error.message;
+   button.disabled=false;
+   button.textContent=t("apply");
+
+   message.textContent=
+    error.message||t("error");
+
   }
+
  });
+
 }
+
+applyLanguage();
+
 </script>
+
 </body>
 </html>
