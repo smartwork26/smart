@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account - SMARTWORK26</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:25px 16px;
+ font-family:Arial,sans-serif;
+ background:#E8E1D5;
+ color:#183B36;
+}
+.container{
+ max-width:430px;
+ margin:20px auto;
+ background:white;
+ padding:28px 22px;
+ border-radius:18px;
+ box-shadow:0 5px 20px #00000015;
+}
+.logo{
+ text-align:center;
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.subtitle{
+ text-align:center;
+ margin:8px 0 25px;
+ color:#66736D;
+}
+label{
+ display:block;
+ font-weight:bold;
+ margin:15px 0 7px;
+}
+input{
+ width:100%;
+ padding:13px;
+ border:1px solid #C9C9C9;
+ border-radius:9px;
+ font-size:15px;
+ outline:none;
+}
+input:focus{border-color:#183B36}
+button{
+ width:100%;
+ padding:14px;
+ margin-top:23px;
+ background:#183B36;
+ color:white;
+ border:0;
+ border-radius:9px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.6}
+.message{
+ margin-top:15px;
+ text-align:center;
+ font-size:14px;
+ line-height:1.5;
+}
+.login{
+ text-align:center;
+ margin-top:20px;
+}
+a{color:#183B36;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">SMARTWORK26</div>
+<div class="subtitle">Create Your Account</div>
+
+<form id="signupForm">
+
+<label>Full Name</label>
+<input id="name" type="text" required placeholder="Enter your full name">
+
+<label>Mobile Number</label>
+<input id="mobile" type="tel" required maxlength="10"
+placeholder="Enter 10 digit mobile number">
+
+<label>Confirm Mobile Number</label>
+<input id="confirmMobile" type="tel" required maxlength="10"
+placeholder="Re-enter mobile number">
+
+<label>Email Address</label>
+<input id="email" type="email" required placeholder="Enter your email">
+
+<label>Password</label>
+<input id="password" type="password" required minlength="6"
+placeholder="Create password">
+
+<label>Confirm Password</label>
+<input id="confirmPassword" type="password" required minlength="6"
+placeholder="Re-enter password">
+
+<button id="signupBtn" type="submit">Create Account</button>
+
+<div id="message" class="message"></div>
+
+</form>
+
+<div class="login">
+Already have an account?
+<a href="login.html">Login</a>
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ updateProfile
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ setDoc,
+ serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const form = document.getElementById("signupForm");
+const message = document.getElementById("message");
+const button = document.getElementById("signupBtn");
+
+form.addEventListener("submit", async (e) => {
+
+ e.preventDefault();
+
+ const name = document.getElementById("name").value.trim();
+ const mobile = document.getElementById("mobile").value.trim();
+ const confirmMobile = document.getElementById("confirmMobile").value.trim();
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ const confirmPassword = document.getElementById("confirmPassword").value;
+
+ if(!/^[0-9]{10}$/.test(mobile)){
+  message.style.color="red";
+  message.textContent="Enter a valid 10 digit mobile number.";
+  return;
+ }
+
+ if(mobile !== confirmMobile){
+  message.style.color="red";
+  message.textContent="Mobile numbers do not match.";
+  return;
+ }
+
+ if(password !== confirmPassword){
+  message.style.color="red";
+  message.textContent="Passwords do not match.";
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Creating Account...";
+ message.textContent="";
+
+ try{
+
+  const result = await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+
+  const user = result.user;
+
+  await updateProfile(user,{displayName:name});
+
+  await setDoc(doc(db,"users",user.uid),{
+
+   name:name,
+   mobile:mobile,
+   email:email,
+
+   city:"",
+   languages:"",
+   profession:"",
+   workCategory:"",
+   skills:"",
+   experience:"",
+   about:"",
+   education:"",
+   course:"",
+   institution:"",
+   passingYear:"",
+   previousRole:"",
+   previousEmployer:"",
+   previousDescription:"",
+
+   createdAt:serverTimestamp()
+
+  });
+
+  message.style.color="green";
+  message.textContent="Account created successfully! Redirecting...";
+
+  setTimeout(()=>{
+   window.location.href="dashboard.html";
+  },1200);
+
+ }catch(error){
+
+  console.error(error);
+
+  message.style.color="red";
+
+  if(error.code==="auth/email-already-in-use"){
+   message.textContent="This email is already registered.";
+  }else if(error.code==="auth/weak-password"){
+   message.textContent="Password must contain at least 6 characters.";
+  }else if(error.code==="auth/invalid-email"){
+   message.textContent="Please enter a valid email.";
+  }else{
+   message.textContent="Error: "+error.message;
+  }
+
+ }finally{
+  button.disabled=false;
+  button.textContent="Create Account";
+ }
+
+});
+
+</script>
+</body>
+</html>
