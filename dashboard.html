@@ -928,8 +928,10 @@ function openHistoryDetails(job,type){
 
 function showHistoryJobs(type,scroll=true){
 
- closeMenu();
+ currentHistoryType=type;
 
+ let jobs=[];
+ let heading="";
  currentHistoryType=type;
 
  let jobs=[];
