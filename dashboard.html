@@ -50,6 +50,32 @@ button{
 }
 button:hover{background:#24534B}
 .card a{text-decoration:none}
+.active-card{
+ background:#F7F9F5;
+ border:1px solid #C9DED0;
+ border-radius:12px;
+ padding:16px;margin-top:14px
+}
+.active-card h4{margin:0 0 9px;font-size:17px}
+.active-badge{
+ display:inline-block;
+ background:#DDF2E4;color:#176B3A;
+ padding:6px 12px;border-radius:20px;
+ font-size:12px;font-weight:bold
+}
+.chat-btn{
+ width:100%;margin-top:12px;
+ background:#23764B
+}
+.empty-active{
+ text-align:center;padding:18px;
+ background:#F7F4EE;border-radius:10px;
+ color:#52645D;line-height:1.6
+}
+.section-heading{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;flex-wrap:wrap
+}
 .modal{
  display:none;position:fixed;inset:0;
  background:rgba(0,0,0,.55);z-index:10;
@@ -74,7 +100,7 @@ button:hover{background:#24534B}
 .profile-detail strong{display:block;margin-bottom:5px}
 #profileUid{font-size:12px;color:#777;word-break:break-all}
 #message{color:#A33D32;overflow-wrap:anywhere}
-#logoutBtn{width:100%;background:#A33D32}
+#activeMessage{color:#52645D;font-size:13px}
 @media(max-width:500px){
  body{padding:15px}
  .container{margin:20px auto}
@@ -103,6 +129,25 @@ button:hover{background:#24534B}
   <h2 id="welcome">Welcome!</h2>
   <p id="email">Loading...</p>
   <p id="mobile"></p>
+ </div>
+
+ <!-- ACTIVE WORK SECTION -->
+ <div class="card">
+  <div class="section-heading">
+   <h3 data-en="My Active Work" data-ta="எனது செயலில் உள்ள வேலைகள்">My Active Work</h3>
+   <span class="active-badge" id="activeCount">0 Active</span>
+  </div>
+
+  <p data-en="Your approved and ongoing work appears here."
+     data-ta="உங்களுக்கு ஒப்புதல் அளிக்கப்பட்டு நடைபெறும் வேலைகள் இங்கே தோன்றும்.">
+     Your approved and ongoing work appears here.
+  </p>
+
+  <div id="activeWorkList">
+   <div class="empty-active" id="activeMessage">
+    Loading active work...
+   </div>
+  </div>
  </div>
 
  <div class="card">
@@ -134,7 +179,6 @@ button:hover{background:#24534B}
  </div>
 
  <p id="message"></p>
- <button id="logoutBtn" type="button" data-en="Logout" data-ta="வெளியேறு">Logout</button>
 </div>
 
 <div class="modal" id="profileModal">
@@ -143,7 +187,6 @@ button:hover{background:#24534B}
    <h2 data-en="My Profile" data-ta="எனது சுயவிவரம்">My Profile</h2>
    <button class="close-btn" id="closeProfile" type="button">×</button>
   </div>
-
   <div class="profile-detail">
    <strong data-en="Name" data-ta="பெயர்">Name</strong>
    <span id="profileName">Loading...</span>
@@ -172,11 +215,12 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,onAuthStateChanged,signOut
+ getAuth,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,doc,getDoc
+ getFirestore,doc,getDoc,collection,
+ query,where,getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
@@ -217,29 +261,160 @@ window.changeLanguage=function(lang){
    "வரவேற்கிறோம், "+currentUserName+"!"
   );
  }
+
+ updateActiveLabels();
 };
 
-const profileModal=$("profileModal");
+function updateActiveLabels(){
+ $("activeCount").textContent=
+  activeTotal+" "+tr("Active","செயலில்");
+
+ if(activeTotal===0){
+  $("activeMessage").textContent=tr(
+   "No active work right now.",
+   "தற்போது செயலில் உள்ள வேலைகள் இல்லை."
+  );
+ }
+}
+
+let activeTotal=0;
+
+function openChat(applicationId){
+ alert(tr(
+  "Chat feature will be connected in the next development step.",
+  "Chat வசதி அடுத்த கட்டத்தில் இணைக்கப்படும்."
+ ));
+ console.log("Application ID for chat:",applicationId);
+}
+
+function addActiveCard(data,id,role){
+
+ const card=document.createElement("div");
+ card.className="active-card";
+
+ const title=document.createElement("h4");
+ title.textContent=data.workTitle||"Work";
+
+ const badge=document.createElement("span");
+ badge.className="active-badge";
+ badge.textContent=tr("ACTIVE","செயலில்");
+
+ const info=document.createElement("p");
+ info.style.margin="12px 0";
+ info.textContent=role==="owner"
+ ?tr(
+  "Worker: "+(data.applicantProfile?.name||data.userEmail||"Applicant"),
+  "Worker: "+(data.applicantProfile?.name||data.userEmail||"விண்ணப்பதாரர்")
+ )
+ :tr(
+  "Owner approved your application",
+  "Owner உங்கள் விண்ணப்பத்திற்கு ஒப்புதல் அளித்துள்ளார்"
+ );
+
+ const chat=document.createElement("button");
+ chat.className="chat-btn";
+ chat.textContent=role==="owner"
+ ?tr("Chat with Worker","Worker உடன் Chat")
+ :tr("Chat with Owner","Owner உடன் Chat");
+
+ chat.addEventListener("click",()=>openChat(id));
+
+ card.append(title,badge,info,chat);
+ $("activeWorkList").appendChild(card);
+ activeTotal++;
+}
+
+async function loadActiveWork(user){
+
+ $("activeWorkList").innerHTML="";
+ $("activeWorkList").innerHTML=
+  '<div class="empty-active" id="activeMessage">Loading...</div>';
+
+ activeTotal=0;
+
+ try{
+
+  // Worker: applications belonging to this user
+  const workerQuery=query(
+   collection(db,"applications"),
+   where("userId","==",user.uid)
+  );
+
+  // Owner: applications received for this user's works
+  const ownerQuery=query(
+   collection(db,"applications"),
+   where("ownerId","==",user.uid)
+  );
+
+  const [workerSnapshot,ownerSnapshot]=await Promise.all([
+   getDocs(workerQuery),
+   getDocs(ownerQuery)
+  ]);
+
+  $("activeWorkList").innerHTML="";
+
+  const activeStatuses=["accepted","in_progress"];
+
+  workerSnapshot.forEach(item=>{
+   const data=item.data();
+   const status=String(data.status||"").toLowerCase();
+
+   if(activeStatuses.includes(status)){
+    addActiveCard(data,item.id,"worker");
+   }
+  });
+
+  ownerSnapshot.forEach(item=>{
+   const data=item.data();
+   const status=String(data.status||"").toLowerCase();
+
+   if(activeStatuses.includes(status)){
+    addActiveCard(data,item.id,"owner");
+   }
+  });
+
+  if(activeTotal===0){
+   const empty=document.createElement("div");
+   empty.className="empty-active";
+   empty.id="activeMessage";
+   $("activeWorkList").appendChild(empty);
+  }
+
+  updateActiveLabels();
+
+ }catch(error){
+
+  console.error("Active work error:",error);
+
+  $("activeWorkList").innerHTML=
+   '<div class="empty-active">'+
+   tr("Unable to load active work: ","வேலைகளை ஏற்ற முடியவில்லை: ")+
+   error.message+
+   '</div>';
+
+ }
+}
 
 $("profileBtn").addEventListener("click",()=>{
  window.location.href="profile.html";
 });
 
 $("closeProfile").addEventListener("click",()=>{
- profileModal.style.display="none";
+ $("profileModal").style.display="none";
 });
 
-profileModal.addEventListener("click",event=>{
- if(event.target===profileModal){
-  profileModal.style.display="none";
+$("profileModal").addEventListener("click",event=>{
+ if(event.target===$("profileModal")){
+  $("profileModal").style.display="none";
  }
 });
 
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape") profileModal.style.display="none";
+ if(event.key==="Escape") $("profileModal").style.display="none";
 });
 
 onAuthStateChanged(auth,async user=>{
+
  if(!user){
   window.location.href="login.html";
   return;
@@ -248,8 +423,14 @@ onAuthStateChanged(auth,async user=>{
  const email=user.email||"";
  let name=user.displayName||"User";
 
- $("email").textContent=email||tr("Email unavailable","மின்னஞ்சல் கிடைக்கவில்லை");
- $("profileEmail").textContent=email||tr("Not available","கிடைக்கவில்லை");
+ $("email").textContent=email||tr(
+  "Email unavailable","மின்னஞ்சல் கிடைக்கவில்லை"
+ );
+
+ $("profileEmail").textContent=email||tr(
+  "Not available","கிடைக்கவில்லை"
+ );
+
  $("profileUid").textContent=user.uid;
  $("profileName").textContent=name;
  $("profileMobile").textContent=tr("Loading...","ஏற்றப்படுகிறது...");
@@ -258,15 +439,12 @@ onAuthStateChanged(auth,async user=>{
  currentUserName=name;
  changeLanguage(currentLanguage);
 
- $("welcome").textContent=tr(
-  "Welcome, "+name+"!",
-  "வரவேற்கிறோம், "+name+"!"
- );
-
  try{
+
   const userDoc=await getDoc(doc(db,"users",user.uid));
 
   if(userDoc.exists()){
+
    const data=userDoc.data();
    name=data.name||name;
 
@@ -286,15 +464,19 @@ onAuthStateChanged(auth,async user=>{
     tr("Mobile: ","கைபேசி: ")+mobile:"";
 
   }else{
+
    $("documentStatus").textContent=tr(
     "Document not found","ஆவணம் கிடைக்கவில்லை"
    );
+
    $("profileMobile").textContent=tr(
     "Not added","சேர்க்கப்படவில்லை"
    );
+
   }
 
  }catch(error){
+
   console.error("Profile loading error:",error);
 
   $("documentStatus").textContent=
@@ -302,6 +484,7 @@ onAuthStateChanged(auth,async user=>{
 
   $("profileMobile").textContent=
    tr("Unable to load","ஏற்ற முடியவில்லை");
+
  }
 
  currentUserName=name;
@@ -312,15 +495,9 @@ onAuthStateChanged(auth,async user=>{
  );
 
  $("profileName").textContent=name;
-});
 
-$("logoutBtn").addEventListener("click",async()=>{
- try{
-  await signOut(auth);
-  window.location.href="login.html";
- }catch(error){
-  $("message").textContent=error.message;
- }
+ await loadActiveWork(user);
+
 });
 
 changeLanguage(currentLanguage);
