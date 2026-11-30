@@ -239,9 +239,7 @@ button:hover{background:#24534B}
  border-color:#20d68a;
 }
 
-.history-count{
- font-weight:bold;
-}
+.history-count{font-weight:bold}
 
 .history-job{
  background:var(--active-bg);
@@ -257,9 +255,104 @@ button:hover{background:#24534B}
  overflow-wrap:anywhere;
 }
 
+.history-title-button{
+ width:100%;
+ background:transparent;
+ color:var(--text);
+ padding:0;
+ margin:0;
+ text-align:left;
+ font-size:16px;
+}
+
+.history-title-button:hover{
+ background:transparent;
+ color:#20a875;
+ text-decoration:underline;
+}
+
 #message{
  color:#A33D32;
  overflow-wrap:anywhere;
+}
+
+/* HISTORY POPUP */
+
+.history-modal-overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.65);
+ z-index:100;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+
+.history-modal-overlay.show{
+ display:flex;
+}
+
+.history-modal{
+ width:100%;
+ max-width:480px;
+ max-height:85vh;
+ overflow-y:auto;
+ background:var(--card);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:22px;
+ box-shadow:0 10px 40px rgba(0,0,0,.3);
+}
+
+.history-modal-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-bottom:18px;
+}
+
+.history-modal-header h3{
+ margin:0;
+ overflow-wrap:anywhere;
+}
+
+.history-modal-close{
+ background:transparent;
+ color:var(--text);
+ font-size:27px;
+ padding:3px 10px;
+}
+
+.history-detail{
+ padding:12px;
+ margin:9px 0;
+ border:1px solid var(--border);
+ border-radius:9px;
+ background:var(--active-bg);
+ overflow-wrap:anywhere;
+}
+
+.history-detail-label{
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:5px;
+}
+
+.history-detail-value{
+ font-size:15px;
+ font-weight:500;
+ overflow-wrap:anywhere;
+}
+
+.history-back{
+ background:var(--active-bg);
+ color:var(--text);
+ border:1px solid var(--border);
+ margin-bottom:14px;
+ padding:9px 14px;
 }
 
 @media(max-width:500px){
@@ -267,6 +360,7 @@ button:hover{background:#24534B}
  .container{margin:20px auto}
  h1{font-size:20px}
  .card{padding:20px}
+ .history-modal{padding:18px}
 }
 </style>
 </head>
@@ -373,18 +467,14 @@ button:hover{background:#24534B}
 
  </div>
 
-
  <!-- WELCOME -->
  <div class="card">
 
   <h2 id="welcome">Welcome!</h2>
-
   <p id="email">Loading...</p>
-
   <p id="mobile"></p>
 
  </div>
-
 
  <!-- ACTIVE WORK ON DASHBOARD -->
  <div class="card" id="activeWorkSection" style="display:none">
@@ -408,17 +498,6 @@ button:hover{background:#24534B}
 
  </div>
 
-
- <!-- HISTORY RESULT -->
- <div class="card" id="historyResultSection" style="display:none">
-
-  <h3 id="historyResultHeading">Active Work</h3>
-
-  <div id="historyJobList"></div>
-
- </div>
-
-
  <!-- FIND WORK -->
  <div class="card">
 
@@ -437,7 +516,6 @@ button:hover{background:#24534B}
 
  </div>
 
-
  <!-- GIVE WORK -->
  <div class="card">
 
@@ -455,7 +533,6 @@ button:hover{background:#24534B}
   </a>
 
  </div>
-
 
  <!-- APPLICANTS -->
  <div class="card">
@@ -476,7 +553,6 @@ button:hover{background:#24534B}
   </a>
 
  </div>
-
 
  <!-- MY APPLICATIONS -->
  <div class="card">
@@ -499,6 +575,28 @@ button:hover{background:#24534B}
  </div>
 
  <p id="message"></p>
+
+</div>
+
+
+<!-- HISTORY POPUP -->
+<div class="history-modal-overlay" id="historyModalOverlay">
+
+ <div class="history-modal">
+
+  <div class="history-modal-header">
+
+   <h3 id="historyModalTitle">History</h3>
+
+   <button type="button"
+    class="history-modal-close"
+    id="historyModalClose">×</button>
+
+  </div>
+
+  <div id="historyModalContent"></div>
+
+ </div>
 
 </div>
 
@@ -526,7 +624,7 @@ import {
 
 
 const firebaseConfig={
- apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
  authDomain:"smartwork26.firebaseapp.com",
  projectId:"smartwork26",
  storageBucket:"smartwork26.firebasestorage.app",
@@ -550,6 +648,8 @@ let activeJobs=[];
 let completedJobs=[];
 let rejectedJobs=[];
 
+let currentHistoryType="";
+
 const tr=(en,ta)=>currentLanguage==="ta"?ta:en;
 
 
@@ -569,17 +669,12 @@ $("menuBtn").addEventListener("click",openMenu);
 $("closeMenu").addEventListener("click",closeMenu);
 $("sidebarOverlay").addEventListener("click",closeMenu);
 
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape") closeMenu();
-});
-
 
 // LANGUAGE
 
 function changeLanguage(lang){
 
  currentLanguage=lang;
-
  localStorage.setItem("sw26_language",lang);
 
  document.documentElement.lang=lang;
@@ -600,9 +695,8 @@ function changeLanguage(lang){
 
  updateHistoryCounts();
 
- if($("historyResultSection").style.display!=="none"){
-  const selected=$("historyResultHeading").dataset.type;
-  if(selected) showHistoryJobs(selected,false);
+ if(currentHistoryType){
+  showHistoryJobs(currentHistoryType,false);
  }
 
  renderActiveDashboard();
@@ -628,7 +722,6 @@ $("tamilOption").addEventListener("click",()=>{
 function changeTheme(theme){
 
  currentTheme=theme;
-
  localStorage.setItem("sw26_theme",theme);
 
  document.body.classList.toggle("dark",theme==="dark");
@@ -656,7 +749,7 @@ $("darkOption").addEventListener("click",()=>{
 
 $("homeMenu").addEventListener("click",()=>{
  closeMenu();
- $("historyResultSection").style.display="none";
+ closeHistoryPopup();
  window.scrollTo({top:0,behavior:"smooth"});
 });
 
@@ -691,11 +784,153 @@ function updateHistoryCounts(){
 }
 
 
+// HISTORY POPUP OPEN
+
+function openHistoryPopup(){
+ $("historyModalOverlay").classList.add("show");
+}
+
+function closeHistoryPopup(){
+ $("historyModalOverlay").classList.remove("show");
+ currentHistoryType="";
+}
+
+$("historyModalClose").addEventListener(
+ "click",closeHistoryPopup
+);
+
+$("historyModalOverlay").addEventListener("click",event=>{
+ if(event.target===$("historyModalOverlay")){
+  closeHistoryPopup();
+ }
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"){
+  closeMenu();
+  closeHistoryPopup();
+ }
+});
+
+
+// HISTORY WORK DETAILS
+
+function openHistoryDetails(job,type){
+
+ const content=$("historyModalContent");
+
+ content.innerHTML="";
+
+ $("historyModalTitle").textContent=
+  job.workTitle||"Work";
+
+ // BACK BUTTON
+
+ const back=document.createElement("button");
+ back.type="button";
+ back.className="history-back";
+
+ back.textContent=tr(
+  "← Back to "+type,
+  "← பட்டியலுக்குத் திரும்பு"
+ );
+
+ back.addEventListener("click",()=>{
+  showHistoryJobs(type,false);
+ });
+
+ content.appendChild(back);
+
+
+ function addDetail(label,value){
+
+  if(value===undefined||value===null||value==="") return;
+
+  const item=document.createElement("div");
+  item.className="history-detail";
+
+  const heading=document.createElement("div");
+  heading.className="history-detail-label";
+  heading.textContent=label;
+
+  const valueText=document.createElement("div");
+  valueText.className="history-detail-value";
+  valueText.textContent=String(value);
+
+  item.append(heading,valueText);
+  content.appendChild(item);
+ }
+
+
+ addDetail(
+  tr("Status","நிலை"),
+  type==="active"?"Active":
+  type==="completed"?"Completed":"Rejected"
+ );
+
+
+ // COMPLETED DETAILS MUST REMAIN HIDDEN
+
+ if(type==="completed"){
+
+  const message=document.createElement("p");
+
+  message.textContent=tr(
+   "Completed work details are not available.",
+   "முடிக்கப்பட்ட வேலை விவரங்கள் கிடைக்காது."
+  );
+
+  content.appendChild(message);
+
+ }else{
+
+  addDetail(
+   tr("Work ID","வேலை எண்"),
+   job.workId||job.jobId
+  );
+
+  addDetail(
+   tr("Application ID","விண்ணப்ப எண்"),
+   job.applicationId||job.id
+  );
+
+  addDetail(
+   tr("Description","விளக்கம்"),
+   job.description
+  );
+
+  addDetail(
+   tr("Budget","பட்ஜெட்"),
+   job.budget
+  );
+
+  addDetail(
+   tr("Location","இடம்"),
+   job.location
+  );
+
+  if(type==="active"){
+
+   addDetail(
+    tr("Worker","பணியாளர்"),
+    job.applicantProfile?.name||job.userEmail
+   );
+
+  }
+
+ }
+
+ openHistoryPopup();
+}
+
+
 // SHOW HISTORY JOB TITLES
 
 function showHistoryJobs(type,scroll=true){
 
  closeMenu();
+
+ currentHistoryType=type;
 
  let jobs=[];
  let heading="";
@@ -715,21 +950,21 @@ function showHistoryJobs(type,scroll=true){
   heading=tr("Rejected Work","நிராகரிக்கப்பட்ட வேலைகள்");
  }
 
- $("historyResultHeading").textContent=heading;
- $("historyResultHeading").dataset.type=type;
+ $("historyModalTitle").textContent=heading;
 
- const list=$("historyJobList");
- list.innerHTML="";
+ const content=$("historyModalContent");
+ content.innerHTML="";
 
  if(jobs.length===0){
 
   const empty=document.createElement("p");
+
   empty.textContent=tr(
    "No work found.",
    "வேலைகள் எதுவும் இல்லை."
   );
 
-  list.appendChild(empty);
+  content.appendChild(empty);
 
  }else{
 
@@ -738,24 +973,24 @@ function showHistoryJobs(type,scroll=true){
    const item=document.createElement("div");
    item.className="history-job";
 
-   const title=document.createElement("h4");
+   const title=document.createElement("button");
+
+   title.type="button";
+   title.className="history-title-button";
    title.textContent=job.workTitle||"Work";
 
+   title.addEventListener("click",()=>{
+    openHistoryDetails(job,type);
+   });
+
    item.appendChild(title);
-   list.appendChild(item);
+   content.appendChild(item);
 
   });
 
  }
 
- $("historyResultSection").style.display="block";
-
- if(scroll){
-  $("historyResultSection").scrollIntoView({
-   behavior:"smooth",
-   block:"start"
-  });
- }
+ openHistoryPopup();
 }
 
 $("activeMenu").addEventListener("click",()=>{
@@ -802,15 +1037,19 @@ function addActiveCard(data,id,role){
  info.style.margin="12px 0";
 
  if(role==="owner"){
+
   info.textContent=tr(
    "Worker: "+(data.applicantProfile?.name||data.userEmail||"Applicant"),
    "Worker: "+(data.applicantProfile?.name||data.userEmail||"விண்ணப்பதாரர்")
   );
+
  }else{
+
   info.textContent=tr(
    "Owner approved your application",
    "Owner உங்கள் விண்ணப்பத்திற்கு ஒப்புதல் அளித்துள்ளார்"
   );
+
  }
 
  const chat=document.createElement("button");
@@ -855,12 +1094,14 @@ function renderActiveDashboard(){
 async function loadActiveWork(user){
 
  $("activeWorkList").innerHTML="";
- $("historyResultSection").style.display="none";
  $("activeWorkSection").style.display="none";
 
  activeJobs=[];
  completedJobs=[];
  rejectedJobs=[];
+ currentHistoryType="";
+
+ closeHistoryPopup();
 
  try{
 
@@ -920,7 +1161,6 @@ async function loadActiveWork(user){
   });
 
   renderActiveDashboard();
-
   updateHistoryCounts();
 
  }catch(error){
