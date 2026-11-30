@@ -367,10 +367,8 @@ button:hover{background:#24534B}
 
 <body>
 
-<!-- SIDEBAR OVERLAY -->
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
 
  <div class="sidebar-header">
@@ -383,7 +381,6 @@ button:hover{background:#24534B}
   <span data-en="Home" data-ta="முகப்பு">Home</span>
  </button>
 
- <!-- HISTORY -->
  <button class="menu-item" id="historyMenu" type="button">
   <span>📋</span>
   <span data-en="History" data-ta="வரலாறு">History</span>
@@ -411,7 +408,6 @@ button:hover{background:#24534B}
 
  <hr class="menu-divider">
 
- <!-- PROFILE -->
  <button class="menu-item" id="profileMenu" type="button">
   <span>👤</span>
   <span data-en="My Profile" data-ta="எனது சுயவிவரம்">My Profile</span>
@@ -419,7 +415,6 @@ button:hover{background:#24534B}
 
  <hr class="menu-divider">
 
- <!-- LANGUAGE -->
  <button class="menu-item" id="languageMenu" type="button">
   <span>🌐</span>
   <span data-en="Language" data-ta="மொழி">Language</span>
@@ -431,7 +426,6 @@ button:hover{background:#24534B}
   <button type="button" id="tamilOption">தமிழ்</button>
  </div>
 
- <!-- THEME -->
  <button class="menu-item" id="themeMenu" type="button">
   <span>🌙</span>
   <span data-en="Theme" data-ta="தீம்">Theme</span>
@@ -454,39 +448,27 @@ button:hover{background:#24534B}
 
 </aside>
 
-
-<!-- DASHBOARD -->
 <div class="container">
 
  <div class="topbar">
-
   <button class="menu-btn" id="menuBtn"
    type="button" aria-label="Open menu">⋮</button>
-
   <h1>SMARTWORK26</h1>
-
  </div>
 
- <!-- WELCOME -->
  <div class="card">
-
   <h2 id="welcome">Welcome!</h2>
   <p id="email">Loading...</p>
   <p id="mobile"></p>
-
  </div>
 
- <!-- ACTIVE WORK ON DASHBOARD -->
  <div class="card" id="activeWorkSection" style="display:none">
 
   <div class="section-heading">
-
    <h3 data-en="My Active Work" data-ta="எனது செயலில் உள்ள வேலைகள்">
     My Active Work
    </h3>
-
    <span class="active-badge" id="activeCount">0 Active</span>
-
   </div>
 
   <p data-en="Your approved and ongoing work appears here."
@@ -495,111 +477,82 @@ button:hover{background:#24534B}
   </p>
 
   <div id="activeWorkList"></div>
-
  </div>
 
- <!-- FIND WORK -->
  <div class="card">
-
   <h3 data-en="Find Work" data-ta="வேலை தேடுங்கள்">Find Work</h3>
-
   <p data-en="Discover new work opportunities and start earning."
    data-ta="புதிய வேலை வாய்ப்புகளைக் கண்டறிந்து சம்பாதிக்கத் தொடங்குங்கள்.">
    Discover new work opportunities and start earning.
   </p>
-
   <a href="find-work.html">
    <button type="button" data-en="Explore Work" data-ta="வேலைகளைப் பாருங்கள்">
     Explore Work
    </button>
   </a>
-
  </div>
 
- <!-- GIVE WORK -->
  <div class="card">
-
   <h3 data-en="Give Work" data-ta="வேலை வழங்குங்கள்">Give Work</h3>
-
   <p data-en="Have a job or task? Post your work and connect with people."
    data-ta="உங்களிடம் வேலை அல்லது பணி உள்ளதா? அதை பதிவிட்டு மக்களுடன் இணையுங்கள்.">
    Have a job or task? Post your work and connect with people.
   </p>
-
   <a href="give-work.html">
    <button type="button" data-en="Post Work" data-ta="வேலையைப் பதிவிடுங்கள்">
     Post Work
    </button>
   </a>
-
  </div>
 
- <!-- APPLICANTS -->
  <div class="card">
-
   <h3 data-en="My Work Applicants" data-ta="எனது வேலைக்கு விண்ணப்பித்தவர்கள்">
    My Work Applicants
   </h3>
-
   <p data-en="View people who applied for your posted work."
    data-ta="நீங்கள் பதிவிட்ட வேலைக்கு விண்ணப்பித்தவர்களைப் பாருங்கள்.">
    View people who applied for your posted work.
   </p>
-
   <a href="applicants.html">
    <button type="button" data-en="View Applicants" data-ta="விண்ணப்பித்தவர்களைப் பாருங்கள்">
     View Applicants
    </button>
   </a>
-
  </div>
 
- <!-- MY APPLICATIONS -->
  <div class="card">
-
   <h3 data-en="My Applications" data-ta="எனது விண்ணப்பங்கள்">
    My Applications
   </h3>
-
   <p data-en="Track your work applications and check their status."
    data-ta="உங்கள் வேலை விண்ணப்பங்களையும் அவற்றின் நிலையையும் பாருங்கள்.">
    Track your work applications and check their status.
   </p>
-
   <a href="my-applications.html">
    <button type="button" data-en="View Applications" data-ta="விண்ணப்பங்களைப் பாருங்கள்">
     View Applications
    </button>
   </a>
-
  </div>
 
  <p id="message"></p>
-
 </div>
 
-
-<!-- HISTORY POPUP -->
 <div class="history-modal-overlay" id="historyModalOverlay">
 
  <div class="history-modal">
 
   <div class="history-modal-header">
-
    <h3 id="historyModalTitle">History</h3>
-
    <button type="button"
     class="history-modal-close"
     id="historyModalClose">×</button>
-
   </div>
 
   <div id="historyModalContent"></div>
 
  </div>
-
 </div>
-
 
 <script type="module">
 
@@ -633,7 +586,6 @@ const firebaseConfig={
  measurementId:"G-C6E06WXKSY"
 };
 
-
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
@@ -653,7 +605,7 @@ let currentHistoryType="";
 const tr=(en,ta)=>currentLanguage==="ta"?ta:en;
 
 
-// SIDEBAR OPEN / CLOSE
+// SIDEBAR
 
 function openMenu(){
  $("sidebar").classList.add("open");
@@ -784,7 +736,7 @@ function updateHistoryCounts(){
 }
 
 
-// HISTORY POPUP OPEN
+// HISTORY POPUP
 
 function openHistoryPopup(){
  $("historyModalOverlay").classList.add("show");
@@ -813,18 +765,15 @@ document.addEventListener("keydown",event=>{
 });
 
 
-// HISTORY WORK DETAILS
+// HISTORY DETAILS
 
 function openHistoryDetails(job,type){
 
  const content=$("historyModalContent");
-
  content.innerHTML="";
 
  $("historyModalTitle").textContent=
   job.workTitle||"Work";
-
- // BACK BUTTON
 
  const back=document.createElement("button");
  back.type="button";
@@ -840,7 +789,6 @@ function openHistoryDetails(job,type){
  });
 
  content.appendChild(back);
-
 
  function addDetail(label,value){
 
@@ -861,13 +809,11 @@ function openHistoryDetails(job,type){
   content.appendChild(item);
  }
 
-
  addDetail(
   tr("Status","நிலை"),
   type==="active"?"Active":
   type==="completed"?"Completed":"Rejected"
  );
-
 
  // COMPLETED DETAILS MUST REMAIN HIDDEN
 
@@ -910,14 +856,11 @@ function openHistoryDetails(job,type){
   );
 
   if(type==="active"){
-
    addDetail(
     tr("Worker","பணியாளர்"),
     job.applicantProfile?.name||job.userEmail
    );
-
   }
-
  }
 
  openHistoryPopup();
@@ -928,10 +871,8 @@ function openHistoryDetails(job,type){
 
 function showHistoryJobs(type,scroll=true){
 
- currentHistoryType=type;
+ // Keep sidebar open. Do not call closeMenu() here.
 
- let jobs=[];
- let heading="";
  currentHistoryType=type;
 
  let jobs=[];
@@ -1021,7 +962,7 @@ function openChat(applicationId){
 }
 
 
-// ACTIVE WORK DASHBOARD CARDS
+// ACTIVE WORK CARDS
 
 function addActiveCard(data,id,role){
 
@@ -1091,7 +1032,7 @@ function renderActiveDashboard(){
 }
 
 
-// LOAD ALL WORK STATUS
+// LOAD WORK STATUS
 
 async function loadActiveWork(user){
 
