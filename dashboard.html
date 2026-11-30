@@ -136,6 +136,7 @@ button:hover{background:#24534B}
   <div class="section-heading">
    <h3 data-en="My Active Work" data-ta="எனது செயலில் உள்ள வேலைகள்">My Active Work</h3>
    <span class="active-badge" id="activeCount">0 Active</span>
+  <div class="card" id="activeWorkSection" style="display:none">
   </div>
 
   <p data-en="Your approved and ongoing work appears here."
@@ -263,6 +264,9 @@ window.changeLanguage=function(lang){
  }
 
  updateActiveLabels();
+ if(activeTotal > 0){
+  $("activeWorkSection").style.display="block";
+ }
 };
 
 function updateActiveLabels(){
@@ -331,7 +335,7 @@ async function loadActiveWork(user){
   '<div class="empty-active" id="activeMessage">Loading...</div>';
 
  activeTotal=0;
-
+$("activeWorkSection").style.display="none";
  try{
 
   // Worker: applications belonging to this user
