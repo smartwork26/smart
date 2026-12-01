@@ -375,7 +375,7 @@ button{
 </div>
 
 <!-- LEFT MENU -->
-<div class="overlay" id="menuOverlay" onclick="closeMenu()"></div>
+<div class="overlay" id="menuOverlay"></div>
 
 <nav class="drawer" id="sideDrawer">
   <div class="drawer-head">
@@ -545,6 +545,8 @@ function closeMenu() {
   document.getElementById("sideDrawer").classList.remove("open");
   document.getElementById("menuOverlay").classList.remove("show");
 }
+
+document.getElementById("menuOverlay").addEventListener("click", closeMenu);
 
 function goTo(page) {
   closeMenu();
