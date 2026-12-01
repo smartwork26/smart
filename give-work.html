@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,688 +7,545 @@
 <title>Give Work - SMARTWORK26</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    background: #E8E1D5;
-    color: #183B36;
-}
-
-.topbar {
-    max-width: 650px;
-    margin: 0 auto 15px;
-    display: flex;
-    justify-content: flex-end;
-    position: relative;
-}
-
-.lang-button {
-    background: #183B36;
-    color: white;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 9px;
-    font-size: 20px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.lang-menu {
-    display: none;
-    position: absolute;
-    right: 0;
-    top: 48px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 5px 18px rgba(0,0,0,.15);
-    overflow: hidden;
-    z-index: 10;
-    min-width: 130px;
-}
-
-.lang-menu button {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    background: white;
-    color: #183B36;
-    border: none;
-    text-align: left;
-    cursor: pointer;
-}
-
-header {
-    max-width: 650px;
-    margin: auto;
-    text-align: center;
-    background: #183B36;
-    color: white;
-    padding: 25px;
-    border-radius: 15px;
-}
-
-header h1 {
-    margin: 0;
-    font-size: 28px;
-}
-
-.container {
-    max-width: 600px;
-    margin: 25px auto;
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    border: 1px solid #D8CDBD;
-    box-shadow: 0 6px 20px rgba(24,59,54,.08);
-}
-
-h2 { text-align: center; margin-top: 0; }
-
-.section-title {
-    margin-top: 25px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #ddd;
-    font-size: 17px;
-}
-
-label {
-    display: block;
-    margin: 16px 0 7px;
-    font-weight: bold;
-}
-
-input, textarea, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #CFC8BC;
-    border-radius: 8px;
-    font-size: 15px;
-    background: white;
-    color: #183B36;
-}
-
-textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-.small-note {
-    font-size: 13px;
-    color: #66736e;
-    line-height: 1.5;
-    margin-top: 6px;
-}
-
-.photo-preview {
-    display: none;
-    width: 100%;
-    max-height: 250px;
-    object-fit: contain;
-    margin-top: 12px;
-    border-radius: 10px;
-    background: #eee;
-}
-
-.submit-button {
-    width: 100%;
-    margin-top: 22px;
-    padding: 14px;
-    background: #183B36;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.submit-button:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
-
-.back {
-    display: block;
-    text-align: center;
-    margin: 25px auto;
-    color: #183B36;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-#message {
-    text-align: center;
-    margin-top: 15px;
-    font-weight: bold;
-    line-height: 1.5;
-}
-
-.hidden { display: none; }
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#E8E1D5;color:#183B36}
+.topbar{max-width:650px;margin:0 auto 15px;display:flex;justify-content:flex-end;position:relative}
+.lang-button{background:#183B36;color:white;border:none;padding:10px 16px;border-radius:9px;font-size:20px;font-weight:bold;cursor:pointer}
+.lang-menu{display:none;position:absolute;right:0;top:48px;background:white;border-radius:10px;box-shadow:0 5px 18px rgba(0,0,0,.15);overflow:hidden;z-index:10;min-width:130px}
+.lang-menu button{display:block;width:100%;padding:12px;background:white;color:#183B36;border:none;text-align:left;cursor:pointer}
+header{max-width:650px;margin:auto;text-align:center;background:#183B36;color:white;padding:25px;border-radius:15px}
+header h1{margin:0;font-size:28px}
+.container{max-width:600px;margin:25px auto;background:white;padding:25px;border-radius:15px;border:1px solid #D8CDBD;box-shadow:0 6px 20px rgba(24,59,54,.08)}
+h2{text-align:center;margin-top:0}
+.section-title{margin-top:25px;padding-bottom:8px;border-bottom:1px solid #ddd;font-size:17px}
+label{display:block;margin:16px 0 7px;font-weight:bold}
+input,textarea,select{width:100%;padding:13px;border:1px solid #CFC8BC;border-radius:8px;font-size:15px;background:white;color:#183B36}
+textarea{min-height:110px;resize:vertical}
+.small-note{font-size:13px;color:#66736e;line-height:1.5;margin-top:6px}
+.photo-preview{display:none;width:100%;max-height:250px;object-fit:contain;margin-top:12px;border-radius:10px;background:#eee}
+.submit-button{width:100%;margin-top:22px;padding:14px;background:#183B36;color:white;border:none;border-radius:9px;font-size:16px;font-weight:bold;cursor:pointer}
+.submit-button:disabled{opacity:.6;cursor:not-allowed}
+.back{display:block;text-align:center;margin:25px auto;color:#183B36;font-weight:bold;text-decoration:none}
+#message{text-align:center;margin-top:15px;font-weight:bold;line-height:1.5}
+.hidden{display:none}
 </style>
 </head>
 
 <body>
 
 <div class="topbar">
-    <button class="lang-button" id="langButton" type="button">த</button>
-    <div class="lang-menu" id="langMenu">
-        <button type="button" onclick="changeLanguage('en')">English</button>
-        <button type="button" onclick="changeLanguage('ta')">தமிழ்</button>
-    </div>
+<button class="lang-button" id="langButton" type="button">த</button>
+<div class="lang-menu" id="langMenu">
+<button type="button" onclick="changeLanguage('en')">English</button>
+<button type="button" onclick="changeLanguage('ta')">தமிழ்</button>
+</div>
 </div>
 
 <header>
-    <h1>SMARTWORK26</h1>
-    <p id="tagline">Give Work. Create Opportunities.</p>
+<h1>SMARTWORK26</h1>
+<p id="tagline">Give Work. Create Opportunities.</p>
 </header>
 
 <div class="container">
-
 <h2 id="pageTitle">Post Your Work</h2>
 
 <form id="workForm">
 
-    <label id="titleLabel" for="workTitle">Work Title</label>
-    <input id="workTitle" type="text" required
-           placeholder="Example: Need a delivery person">
+<label id="titleLabel" for="workTitle">Work Title</label>
+<input id="workTitle" type="text" required placeholder="Example: Need a delivery person">
 
-    <label id="categoryLabel" for="category">Work Category</label>
-    <select id="category" required>
-        <option value="">Select Category</option>
-        <option value="Field Work">Field Work</option>
-        <option value="Remote Work">Remote Work</option>
-    </select>
+<label id="categoryLabel" for="category">Work Category</label>
+<select id="category" required>
+<option value="">Select Category</option>
+<option value="Field Work">Field Work</option>
+<option value="Remote Work">Remote Work</option>
+</select>
 
-    <label id="descriptionLabel" for="description">Work Description</label>
-    <textarea id="description" required
-              placeholder="Explain the work details"></textarea>
+<label id="descriptionLabel" for="description">Work Description</label>
+<textarea id="description" required placeholder="Explain the work details"></textarea>
 
-    <label id="paymentLabel" for="payment">Payment Amount (₹)</label>
-    <input id="payment" type="number" min="0"
-           placeholder="Enter amount">
+<h3 class="section-title" id="paymentSectionTitle">Payment Details</h3>
 
-    <!-- FIELD WORK PUBLIC LOCATION -->
+<label id="paymentTypeLabel" for="paymentType">Payment Rate</label>
+<select id="paymentType" required>
+<option value="negotiable">Negotiable</option>
+</select>
+<p class="small-note" id="negotiableNote">Payment can be discussed and agreed between the owner and worker.</p>
 
-    <div id="fieldGroup" class="hidden">
+<label id="paymentLabel" for="payment">Optional Budget Amount (₹)</label>
+<input id="payment" type="number" min="0" step="any" placeholder="Enter budget amount (optional)">
 
-        <h3 class="section-title" id="publicTitle">
-            Public Location
-        </h3>
+<label id="workersLabel" for="numberOfWorkers">Number of Workers (Optional)</label>
+<input id="numberOfWorkers" type="number" min="1" step="1" placeholder="How many workers are needed?">
 
-        <p class="small-note" id="publicNote">
-            Only your area and city will be visible before someone applies.
-        </p>
+<label id="durationLabel" for="workDuration">Work Duration (Optional)</label>
+<input id="workDuration" type="text" placeholder="Example: 3 days, 1 week">
 
-        <label id="areaLabel" for="area">Area / Locality</label>
-        <input id="area" type="text"
-               placeholder="Example: Anna Nagar">
+<!-- FIELD WORK LOCATION -->
 
-        <label id="cityLabel" for="city">City</label>
-        <input id="city" type="text"
-               placeholder="Enter city">
+<div id="fieldGroup" class="hidden">
 
-        <!-- PRIVATE ADDRESS -->
+<h3 class="section-title" id="publicTitle">Public Location</h3>
+<p class="small-note" id="publicNote">Only your area and city will be visible before someone applies.</p>
 
-        <h3 class="section-title" id="privateAddressTitle">
-            Private Full Address
-        </h3>
+<label id="areaLabel" for="area">Area / Locality</label>
+<input id="area" type="text" placeholder="Example: Anna Nagar">
 
-        <p class="small-note" id="privateAddressNote">
-            Only you can see this information for now.
-            It will be shown to the selected applicant after confirmation.
-        </p>
+<label id="cityLabel" for="city">City</label>
+<input id="city" type="text" placeholder="Enter city">
 
-        <label id="streetLabel" for="street">Door No / Street</label>
-        <input id="street" type="text"
-               placeholder="Enter door number and street">
+<h3 class="section-title" id="privateAddressTitle">Private Full Address</h3>
+<p class="small-note" id="privateAddressNote">Only you can see this information for now. It will be shown to the selected applicant after confirmation.</p>
 
-        <label id="districtLabel" for="district">District</label>
-        <input id="district" type="text"
-               placeholder="Enter district">
+<label id="streetLabel" for="street">Door No / Street</label>
+<input id="street" type="text" placeholder="Enter door number and street">
 
-        <label id="pincodeLabel" for="pincode">Pincode</label>
-        <input id="pincode" type="text"
-               inputmode="numeric" maxlength="6"
-               placeholder="6 digit pincode">
+<label id="districtLabel" for="district">District</label>
+<input id="district" type="text" placeholder="Enter district">
 
-        <!-- PHOTO PREVIEW -->
+<label id="pincodeLabel" for="pincode">Pincode</label>
+<input id="pincode" type="text" inputmode="numeric" maxlength="6" placeholder="6 digit pincode">
 
-        <h3 class="section-title" id="photoTitle">Work Photo</h3>
-
-        <label id="photoLabel" for="workPhoto">Choose Photo</label>
-        <input id="workPhoto" type="file"
-               accept="image/*">
-
-        <p class="small-note" id="photoNote">
-            You can select and preview a photo now.
-            Actual upload will be enabled after Firebase Storage is activated.
-        </p>
-
-        <img id="photoPreview" class="photo-preview" alt="Work photo preview">
-
-    </div>
-
-    <!-- PRIVATE CONTACT DETAILS -->
-
-    <h3 class="section-title" id="contactTitle">
-        Private Contact Details
-    </h3>
-
-    <p class="small-note" id="contactNote">
-        Your contact information will not be shown publicly.
-    </p>
-
-    <label id="contactNameLabel" for="contactName">
-        Contact Person Name
-    </label>
-    <input id="contactName" type="text" required
-           placeholder="Enter contact person name">
-
-    <label id="mobileLabel" for="mobile">Mobile Number</label>
-    <input id="mobile" type="tel" inputmode="numeric"
-           maxlength="10" required
-           placeholder="10 digit mobile number">
-
-    <button class="submit-button" id="submitButton" type="submit">
-        Post Work
-    </button>
-
-</form>
-
-<p id="message"></p>
+<h3 class="section-title" id="photoTitle">Work Photo</h3>
+<label id="photoLabel" for="workPhoto">Choose Photo</label>
+<input id="workPhoto" type="file" accept="image/*">
+<p class="small-note" id="photoNote">You can select and preview a photo now. Actual upload will be enabled after Firebase Storage is activated.</p>
+<img id="photoPreview" class="photo-preview" alt="Work photo preview">
 
 </div>
 
-<a class="back" id="backLink" href="dashboard.html">
-    ← Back to Dashboard
-</a>
+<!-- PRIVATE CONTACT DETAILS -->
+
+<h3 class="section-title" id="contactTitle">Private Contact Details</h3>
+<p class="small-note" id="contactNote">Your contact information will not be shown publicly.</p>
+
+<label id="contactNameLabel" for="contactName">Contact Person Name</label>
+<input id="contactName" type="text" required placeholder="Enter contact person name">
+
+<label id="mobileLabel" for="mobile">Mobile Number</label>
+<input id="mobile" type="tel" inputmode="numeric" maxlength="10" required placeholder="10 digit mobile number">
+
+<button class="submit-button" id="submitButton" type="submit">Post Work</button>
+
+</form>
+<p id="message"></p>
+</div>
+
+<a class="back" id="backLink" href="dashboard.html">← Back to Dashboard</a>
 
 <script>
 const translations = {
-en: {
-    tagline: "Give Work. Create Opportunities.",
-    pageTitle: "Post Your Work",
-    titleLabel: "Work Title",
-    titlePlaceholder: "Example: Need a delivery person",
-    categoryLabel: "Work Category",
-    categoryDefault: "Select Category",
-    field: "Field Work",
-    remote: "Remote Work",
-    descriptionLabel: "Work Description",
-    descriptionPlaceholder: "Explain the work details",
-    paymentLabel: "Payment Amount (₹)",
-    paymentPlaceholder: "Enter amount",
-    publicTitle: "Public Location",
-    publicNote: "Only your area and city will be visible before someone applies.",
-    areaLabel: "Area / Locality",
-    areaPlaceholder: "Example: Anna Nagar",
-    cityLabel: "City",
-    cityPlaceholder: "Enter city",
-    privateAddressTitle: "Private Full Address",
-    privateAddressNote: "Only you can see this information for now. It will be shown to the selected applicant after confirmation.",
-    streetLabel: "Door No / Street",
-    streetPlaceholder: "Enter door number and street",
-    districtLabel: "District",
-    districtPlaceholder: "Enter district",
-    pincodeLabel: "Pincode",
-    pincodePlaceholder: "6 digit pincode",
-    photoTitle: "Work Photo",
-    photoLabel: "Choose Photo",
-    photoNote: "You can select and preview a photo now. Actual upload will be enabled after Firebase Storage is activated.",
-    contactTitle: "Private Contact Details",
-    contactNote: "Your contact information will not be shown publicly.",
-    contactNameLabel: "Contact Person Name",
-    contactNamePlaceholder: "Enter contact person name",
-    mobileLabel: "Mobile Number",
-    mobilePlaceholder: "10 digit mobile number",
-    submit: "Post Work",
-    posting: "Posting...",
-    back: "← Back to Dashboard",
-    login: "Please login first.",
-    invalidMobile: "Enter a valid 10-digit mobile number.",
-    invalidPincode: "Enter a valid 6-digit pincode.",
-    addressRequired: "Please fill in all address details.",
-    locationRequired: "Please enter area and city.",
-    success: "Work posted successfully! Your private details are protected.",
-    successPhoto: "Work posted! Photo upload is pending until Storage is activated.",
-    error: "Unable to post work. Please try again."
+en:{
+tagline:"Give Work. Create Opportunities.",
+pageTitle:"Post Your Work",
+titleLabel:"Work Title",
+titlePlaceholder:"Example: Need a delivery person",
+categoryLabel:"Work Category",
+categoryDefault:"Select Category",
+field:"Field Work",
+remote:"Remote Work",
+descriptionLabel:"Work Description",
+descriptionPlaceholder:"Explain the work details",
+paymentSectionTitle:"Payment Details",
+paymentTypeLabel:"Payment Rate",
+negotiable:"Negotiable",
+negotiableNote:"Payment can be discussed and agreed between the owner and worker.",
+paymentLabel:"Optional Budget Amount (₹)",
+paymentPlaceholder:"Enter budget amount (optional)",
+workersLabel:"Number of Workers (Optional)",
+workersPlaceholder:"How many workers are needed?",
+durationLabel:"Work Duration (Optional)",
+durationPlaceholder:"Example: 3 days, 1 week",
+publicTitle:"Public Location",
+publicNote:"Only your area and city will be visible before someone applies.",
+areaLabel:"Area / Locality",
+areaPlaceholder:"Example: Anna Nagar",
+cityLabel:"City",
+cityPlaceholder:"Enter city",
+privateAddressTitle:"Private Full Address",
+privateAddressNote:"Only you can see this information for now. It will be shown to the selected applicant after confirmation.",
+streetLabel:"Door No / Street",
+streetPlaceholder:"Enter door number and street",
+districtLabel:"District",
+districtPlaceholder:"Enter district",
+pincodeLabel:"Pincode",
+pincodePlaceholder:"6 digit pincode",
+photoTitle:"Work Photo",
+photoLabel:"Choose Photo",
+photoNote:"You can select and preview a photo now. Actual upload will be enabled after Firebase Storage is activated.",
+contactTitle:"Private Contact Details",
+contactNote:"Your contact information will not be shown publicly.",
+contactNameLabel:"Contact Person Name",
+contactNamePlaceholder:"Enter contact person name",
+mobileLabel:"Mobile Number",
+mobilePlaceholder:"10 digit mobile number",
+submit:"Post Work",
+posting:"Posting...",
+back:"← Back to Dashboard",
+login:"Please login first.",
+invalidMobile:"Enter a valid 10-digit mobile number.",
+invalidPincode:"Enter a valid 6-digit pincode.",
+locationRequired:"Please enter area and city.",
+addressRequired:"Please fill in all address details.",
+success:"Work posted successfully! Your private details are protected.",
+successPhoto:"Work posted! Photo upload is pending until Storage is activated.",
+workId:"Work ID",
+error:"Unable to post work. Please try again."
 },
-ta: {
-    tagline: "வேலை கொடு. வாய்ப்புகளை உருவாக்கு.",
-    pageTitle: "வேலை பதிவு செய்",
-    titleLabel: "வேலையின் பெயர்",
-    titlePlaceholder: "உதாரணம்: டெலிவரி நபர் தேவை",
-    categoryLabel: "வேலை வகை",
-    categoryDefault: "வேலை வகையை தேர்வு செய்",
-    field: "நேரடி வேலை",
-    remote: "ஆன்லைன் வேலை",
-    descriptionLabel: "வேலை விவரங்கள்",
-    descriptionPlaceholder: "வேலை பற்றிய விவரங்களை எழுதுங்கள்",
-    paymentLabel: "சம்பளத் தொகை (₹)",
-    paymentPlaceholder: "தொகையை உள்ளிடு",
-    publicTitle: "பொதுவான இட விவரம்",
-    publicNote: "Apply செய்வதற்கு முன்பு Area மற்றும் City மட்டும் தெரியும்.",
-    areaLabel: "பகுதி / Area",
-    areaPlaceholder: "உதாரணம்: அண்ணா நகர்",
-    cityLabel: "நகரம்",
-    cityPlaceholder: "நகரத்தின் பெயரை உள்ளிடு",
-    privateAddressTitle: "தனிப்பட்ட முழு முகவரி",
-    privateAddressNote: "இந்த விவரங்களை இப்போது நீங்கள் மட்டுமே பார்க்க முடியும். Confirm செய்த பிறகு தேர்வு செய்யப்பட்ட நபருக்குக் காட்டப்படும்.",
-    streetLabel: "கதவு எண் / தெரு",
-    streetPlaceholder: "கதவு எண் மற்றும் தெருவை உள்ளிடு",
-    districtLabel: "மாவட்டம்",
-    districtPlaceholder: "மாவட்டத்தை உள்ளிடு",
-    pincodeLabel: "அஞ்சல் குறியீடு",
-    pincodePlaceholder: "6 இலக்க PIN Code",
-    photoTitle: "வேலை புகைப்படம்",
-    photoLabel: "புகைப்படத்தை தேர்வு செய்",
-    photoNote: "இப்போது புகைப்படத்தை தேர்வு செய்து preview பார்க்கலாம். Firebase Storage activate செய்த பிறகு upload வசதி இயங்கும்.",
-    contactTitle: "தனிப்பட்ட தொடர்பு விவரங்கள்",
-    contactNote: "உங்கள் Contact விவரங்கள் பொதுவாகக் காட்டப்படாது.",
-    contactNameLabel: "தொடர்பு நபரின் பெயர்",
-    contactNamePlaceholder: "பெயரை உள்ளிடு",
-    mobileLabel: "மொபைல் எண்",
-    mobilePlaceholder: "10 இலக்க மொபைல் எண்",
-    submit: "வேலையை பதிவு செய்",
-    posting: "பதிவு செய்கிறது...",
-    back: "← Dashboard-க்கு திரும்பு",
-    login: "முதலில் Login செய்யவும்.",
-    invalidMobile: "சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடு.",
-    invalidPincode: "சரியான 6 இலக்க PIN Code உள்ளிடு.",
-    addressRequired: "முகவரி விவரங்கள் அனைத்தையும் உள்ளிடு.",
-    locationRequired: "பகுதி மற்றும் நகரத்தை உள்ளிடு.",
-    success: "வேலை வெற்றிகரமாக பதிவு செய்யப்பட்டது! தனிப்பட்ட விவரங்கள் பாதுகாக்கப்பட்டுள்ளன.",
-    successPhoto: "வேலை பதிவு செய்யப்பட்டது! Storage activate செய்யும் வரை Photo upload நிலுவையில் இருக்கும்.",
-    error: "பதிவு செய்ய முடியவில்லை. மீண்டும் முயற்சி செய்."
+ta:{
+tagline:"வேலை கொடு. வாய்ப்புகளை உருவாக்கு.",
+pageTitle:"வேலை பதிவு செய்",
+titleLabel:"வேலையின் பெயர்",
+titlePlaceholder:"உதாரணம்: டெலிவரி நபர் தேவை",
+categoryLabel:"வேலை வகை",
+categoryDefault:"வேலை வகையை தேர்வு செய்",
+field:"நேரடி வேலை",
+remote:"ஆன்லைன் வேலை",
+descriptionLabel:"வேலை விவரங்கள்",
+descriptionPlaceholder:"வேலை பற்றிய விவரங்களை எழுதுங்கள்",
+paymentSectionTitle:"சம்பள விவரங்கள்",
+paymentTypeLabel:"சம்பள முறை",
+negotiable:"பேசித் தீர்மானிக்கலாம்",
+negotiableNote:"வேலை உரிமையாளரும் பணியாளரும் பேசி சம்பளத்தைத் தீர்மானிக்கலாம்.",
+paymentLabel:"விருப்பமான Budget தொகை (₹)",
+paymentPlaceholder:"Budget தொகையை உள்ளிடு (விருப்பம்)",
+workersLabel:"தேவையான பணியாளர்கள் எண்ணிக்கை (விருப்பம்)",
+workersPlaceholder:"எத்தனை பணியாளர்கள் தேவை?",
+durationLabel:"வேலை கால அளவு (விருப்பம்)",
+durationPlaceholder:"உதாரணம்: 3 நாட்கள், 1 வாரம்",
+publicTitle:"பொதுவான இட விவரம்",
+publicNote:"Apply செய்வதற்கு முன்பு Area மற்றும் City மட்டும் தெரியும்.",
+areaLabel:"பகுதி / Area",
+areaPlaceholder:"உதாரணம்: அண்ணா நகர்",
+cityLabel:"நகரம்",
+cityPlaceholder:"நகரத்தின் பெயரை உள்ளிடு",
+privateAddressTitle:"தனிப்பட்ட முழு முகவரி",
+privateAddressNote:"இந்த விவரங்களை இப்போது நீங்கள் மட்டுமே பார்க்க முடியும். Confirm செய்த பிறகு தேர்வு செய்யப்பட்ட நபருக்குக் காட்டப்படும்.",
+streetLabel:"கதவு எண் / தெரு",
+streetPlaceholder:"கதவு எண் மற்றும் தெருவை உள்ளிடு",
+districtLabel:"மாவட்டம்",
+districtPlaceholder:"மாவட்டத்தை உள்ளிடு",
+pincodeLabel:"அஞ்சல் குறியீடு",
+pincodePlaceholder:"6 இலக்க PIN Code",
+photoTitle:"வேலை புகைப்படம்",
+photoLabel:"புகைப்படத்தை தேர்வு செய்",
+photoNote:"இப்போது புகைப்படத்தை தேர்வு செய்து preview பார்க்கலாம். Firebase Storage activate செய்த பிறகு upload வசதி இயங்கும்.",
+contactTitle:"தனிப்பட்ட தொடர்பு விவரங்கள்",
+contactNote:"உங்கள் Contact விவரங்கள் பொதுவாகக் காட்டப்படாது.",
+contactNameLabel:"தொடர்பு நபரின் பெயர்",
+contactNamePlaceholder:"பெயரை உள்ளிடு",
+mobileLabel:"மொபைல் எண்",
+mobilePlaceholder:"10 இலக்க மொபைல் எண்",
+submit:"வேலையை பதிவு செய்",
+posting:"பதிவு செய்கிறது...",
+back:"← Dashboard-க்கு திரும்பு",
+login:"முதலில் Login செய்யவும்.",
+invalidMobile:"சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடு.",
+invalidPincode:"சரியான 6 இலக்க PIN Code உள்ளிடு.",
+locationRequired:"பகுதி மற்றும் நகரத்தை உள்ளிடு.",
+addressRequired:"முகவரி விவரங்கள் அனைத்தையும் உள்ளிடு.",
+success:"வேலை வெற்றிகரமாக பதிவு செய்யப்பட்டது! தனிப்பட்ட விவரங்கள் பாதுகாக்கப்பட்டுள்ளன.",
+successPhoto:"வேலை பதிவு செய்யப்பட்டது! Storage activate செய்யும் வரை Photo upload நிலுவையில் இருக்கும்.",
+workId:"வேலை ID",
+error:"பதிவு செய்ய முடியவில்லை. மீண்டும் முயற்சி செய்."
 }
 };
 
-window.translations = translations;
-window.currentLanguage =
-    localStorage.getItem("smartwork26Language") || "en";
+window.translations=translations;
+window.currentLanguage=localStorage.getItem("smartwork26Language")||"en";
 
-function changeLanguage(language) {
-    window.currentLanguage = language;
-    localStorage.setItem("smartwork26Language", language);
+function changeLanguage(language){
+window.currentLanguage=language;
+localStorage.setItem("smartwork26Language",language);
+const t=translations[language];
+document.documentElement.lang=language;
 
-    const t = translations[language];
-    document.documentElement.lang = language;
+const ids=[
+"tagline","pageTitle","titleLabel","categoryLabel",
+"descriptionLabel","paymentSectionTitle","paymentTypeLabel",
+"negotiableNote","paymentLabel","workersLabel","durationLabel",
+"publicTitle","publicNote","areaLabel","cityLabel",
+"privateAddressTitle","privateAddressNote","streetLabel",
+"districtLabel","pincodeLabel","photoTitle","photoLabel",
+"photoNote","contactTitle","contactNote","contactNameLabel",
+"mobileLabel"
+];
 
-    const ids = {
-        tagline: "tagline",
-        pageTitle: "pageTitle",
-        titleLabel: "titleLabel",
-        categoryLabel: "categoryLabel",
-        descriptionLabel: "descriptionLabel",
-        paymentLabel: "paymentLabel",
-        publicTitle: "publicTitle",
-        publicNote: "publicNote",
-        areaLabel: "areaLabel",
-        cityLabel: "cityLabel",
-        privateAddressTitle: "privateAddressTitle",
-        privateAddressNote: "privateAddressNote",
-        streetLabel: "streetLabel",
-        districtLabel: "districtLabel",
-        pincodeLabel: "pincodeLabel",
-        photoTitle: "photoTitle",
-        photoLabel: "photoLabel",
-        photoNote: "photoNote",
-        contactTitle: "contactTitle",
-        contactNote: "contactNote",
-        contactNameLabel: "contactNameLabel",
-        mobileLabel: "mobileLabel",
-        back: "backLink"
-    };
+ids.forEach(id=>{
+document.getElementById(id).textContent=t[id];
+});
 
-    Object.keys(ids).forEach(key => {
-        document.getElementById(ids[key]).textContent = t[key];
-    });
+const placeholders={
+workTitle:"titlePlaceholder",
+description:"descriptionPlaceholder",
+payment:"paymentPlaceholder",
+numberOfWorkers:"workersPlaceholder",
+workDuration:"durationPlaceholder",
+area:"areaPlaceholder",
+city:"cityPlaceholder",
+street:"streetPlaceholder",
+district:"districtPlaceholder",
+pincode:"pincodePlaceholder",
+contactName:"contactNamePlaceholder",
+mobile:"mobilePlaceholder"
+};
 
-    const placeholders = {
-        workTitle: "titlePlaceholder",
-        description: "descriptionPlaceholder",
-        payment: "paymentPlaceholder",
-        area: "areaPlaceholder",
-        city: "cityPlaceholder",
-        street: "streetPlaceholder",
-        district: "districtPlaceholder",
-        pincode: "pincodePlaceholder",
-        contactName: "contactNamePlaceholder",
-        mobile: "mobilePlaceholder"
-    };
+Object.keys(placeholders).forEach(id=>{
+document.getElementById(id).placeholder=t[placeholders[id]];
+});
 
-    Object.keys(placeholders).forEach(id => {
-        document.getElementById(id).placeholder = t[placeholders[id]];
-    });
+document.querySelector('#category option[value=""]').textContent=t.categoryDefault;
+document.querySelector('#category option[value="Field Work"]').textContent=t.field;
+document.querySelector('#category option[value="Remote Work"]').textContent=t.remote;
 
-    document.querySelector('#category option[value=""]').textContent =
-        t.categoryDefault;
-    document.querySelector('#category option[value="Field Work"]').textContent =
-        t.field;
-    document.querySelector('#category option[value="Remote Work"]').textContent =
-        t.remote;
-
-    document.getElementById("submitButton").textContent = t.submit;
-    document.getElementById("langMenu").style.display = "none";
+document.getElementById("paymentType").options[0].textContent=t.negotiable;
+document.getElementById("submitButton").textContent=t.submit;
+document.getElementById("backLink").textContent=t.back;
+document.getElementById("langMenu").style.display="none";
 }
 
-document.getElementById("langButton").addEventListener("click", () => {
-    const menu = document.getElementById("langMenu");
-    menu.style.display = menu.style.display === "block" ? "none" : "block";
+document.getElementById("langButton").addEventListener("click",()=>{
+const menu=document.getElementById("langMenu");
+menu.style.display=menu.style.display==="block"?"none":"block";
 });
 
-document.getElementById("category").addEventListener("change", function() {
-    const isField = this.value === "Field Work";
-    document.getElementById("fieldGroup").classList.toggle("hidden", !isField);
+document.getElementById("category").addEventListener("change",function(){
+const isField=this.value==="Field Work";
+document.getElementById("fieldGroup").classList.toggle("hidden",!isField);
 
-    ["area", "city", "street", "district", "pincode"].forEach(id => {
-        document.getElementById(id).required = isField;
-    });
-
-    if (!isField) {
-        ["area", "city", "street", "district", "pincode"].forEach(id => {
-            document.getElementById(id).value = "";
-        });
-        document.getElementById("workPhoto").value = "";
-        document.getElementById("photoPreview").style.display = "none";
-    }
+["area","city","street","district","pincode"].forEach(id=>{
+document.getElementById(id).required=isField;
 });
 
-let photoPreviewURL = null;
+if(!isField){
+["area","city","street","district","pincode"].forEach(id=>{
+document.getElementById(id).value="";
+});
+document.getElementById("workPhoto").value="";
+document.getElementById("photoPreview").style.display="none";
+}
+});
 
-document.getElementById("workPhoto").addEventListener("change", function() {
-    const file = this.files[0];
-    const preview = document.getElementById("photoPreview");
+let photoPreviewURL=null;
 
-    if (photoPreviewURL) URL.revokeObjectURL(photoPreviewURL);
-    photoPreviewURL = null;
+document.getElementById("workPhoto").addEventListener("change",function(){
+const file=this.files[0];
+const preview=document.getElementById("photoPreview");
 
-    if (!file) {
-        preview.style.display = "none";
-        return;
-    }
+if(photoPreviewURL)URL.revokeObjectURL(photoPreviewURL);
+photoPreviewURL=null;
 
-    if (!file.type.startsWith("image/")) {
-        this.value = "";
-        preview.style.display = "none";
-        return;
-    }
+if(!file){
+preview.style.display="none";
+return;
+}
 
-    photoPreviewURL = URL.createObjectURL(file);
-    preview.src = photoPreviewURL;
-    preview.style.display = "block";
+if(!file.type.startsWith("image/")){
+this.value="";
+preview.style.display="none";
+return;
+}
+
+photoPreviewURL=URL.createObjectURL(file);
+preview.src=photoPreviewURL;
+preview.style.display="block";
 });
 
 changeLanguage(window.currentLanguage);
 </script>
 
 <script type="module">
-import { initializeApp } from
+import {initializeApp} from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-import {
-    getAuth,
-    onAuthStateChanged
-} from
+import {getAuth,onAuthStateChanged} from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
-    getFirestore,
-    collection,
-    doc,
-    writeBatch,
-    serverTimestamp
+getFirestore,collection,doc,runTransaction,serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig = {
-    apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
-    authDomain: "smartwork26.firebaseapp.com",
-    projectId: "smartwork26",
-    storageBucket: "smartwork26.firebasestorage.app",
-    messagingSenderId: "616191630483",
-    appId: "1:616191630483:web:6a6e4d58719c21fc744166",
-    measurementId: "G-C6E06WXKSY"
+const firebaseConfig={
+apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+authDomain:"smartwork26.firebaseapp.com",
+projectId:"smartwork26",
+storageBucket:"smartwork26.firebasestorage.app",
+messagingSenderId:"616191630483",
+appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+measurementId:"G-C6E06WXKSY"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-let currentUser = null;
+let currentUser=null;
 
-function currentText() {
-    return window.translations[window.currentLanguage];
+function currentText(){
+return window.translations[window.currentLanguage];
 }
 
-onAuthStateChanged(auth, user => {
-    currentUser = user;
-    const button = document.getElementById("submitButton");
+onAuthStateChanged(auth,user=>{
+currentUser=user;
+const button=document.getElementById("submitButton");
 
-    if (!user) {
-        document.getElementById("message").textContent =
-            currentText().login;
-        button.disabled = true;
-    } else {
-        button.disabled = false;
-        document.getElementById("message").textContent = "";
-    }
+if(!user){
+document.getElementById("message").textContent=currentText().login;
+button.disabled=true;
+}else{
+button.disabled=false;
+document.getElementById("message").textContent="";
+}
 });
 
-document.getElementById("workForm").addEventListener("submit", async event => {
-    event.preventDefault();
+document.getElementById("workForm").addEventListener("submit",async event=>{
+event.preventDefault();
 
-    const t = currentText();
-    const message = document.getElementById("message");
-    const button = document.getElementById("submitButton");
+const t=currentText();
+const message=document.getElementById("message");
+const button=document.getElementById("submitButton");
 
-    if (!currentUser) {
-        message.textContent = t.login;
-        return;
-    }
+if(!currentUser){
+message.textContent=t.login;
+return;
+}
 
-    const title = document.getElementById("workTitle").value.trim();
-    const category = document.getElementById("category").value;
-    const description = document.getElementById("description").value.trim();
-    const paymentText = document.getElementById("payment").value;
+const title=document.getElementById("workTitle").value.trim();
+const category=document.getElementById("category").value;
+const description=document.getElementById("description").value.trim();
 
-    const area = document.getElementById("area").value.trim();
-    const city = document.getElementById("city").value.trim();
-    const street = document.getElementById("street").value.trim();
-    const district = document.getElementById("district").value.trim();
-    const pincode = document.getElementById("pincode").value.trim();
+const paymentText=document.getElementById("payment").value.trim();
+const budgetAmount=paymentText===""?null:Number(paymentText);
 
-    const contactName =
-        document.getElementById("contactName").value.trim();
-    const mobile = document.getElementById("mobile").value.trim();
+const numberText=document.getElementById("numberOfWorkers").value.trim();
+const numberOfWorkers=numberText===""?null:Number(numberText);
 
-    const photoFile = document.getElementById("workPhoto").files[0];
+const workDuration=document.getElementById("workDuration").value.trim();
 
-    if (!/^[6-9][0-9]{9}$/.test(mobile)) {
-        message.textContent = t.invalidMobile;
-        return;
-    }
+const area=document.getElementById("area").value.trim();
+const city=document.getElementById("city").value.trim();
+const street=document.getElementById("street").value.trim();
+const district=document.getElementById("district").value.trim();
+const pincode=document.getElementById("pincode").value.trim();
 
-    if (category === "Field Work") {
-        if (!area || !city) {
-            message.textContent = t.locationRequired;
-            return;
-        }
+const contactName=document.getElementById("contactName").value.trim();
+const mobile=document.getElementById("mobile").value.trim();
+const photoFile=document.getElementById("workPhoto").files[0];
 
-        if (!street || !district || !/^[0-9]{6}$/.test(pincode)) {
-            message.textContent = t.invalidPincode;
-            return;
-        }
-    }
+if(!/^[6-9][0-9]{9}$/.test(mobile)){
+message.textContent=t.invalidMobile;
+return;
+}
 
-    button.disabled = true;
-    button.textContent = t.posting;
-    message.textContent = "";
+if(category==="Field Work"){
+if(!area||!city){
+message.textContent=t.locationRequired;
+return;
+}
+if(!street||!district||!/^[0-9]{6}$/.test(pincode)){
+message.textContent=t.invalidPincode;
+return;
+}
+}
 
-    try {
-        const workRef = doc(collection(db, "works"));
-        const privateRef = doc(db, "workPrivate", workRef.id);
+if(paymentText!==""&&(!Number.isFinite(budgetAmount)||budgetAmount<0)){
+message.textContent=t.error;
+return;
+}
 
-        const publicLocation = category === "Field Work"
-            ? `${area}, ${city}`
-            : "";
+if(numberText!==""&&(!Number.isInteger(numberOfWorkers)||numberOfWorkers<1)){
+message.textContent=t.error;
+return;
+}
 
-        const batch = writeBatch(db);
+button.disabled=true;
+button.textContent=t.posting;
+message.textContent="";
 
-        // Public information only
-        batch.set(workRef, {
-            title,
-            category,
-            location: publicLocation,
-            description,
-            payment: paymentText === "" ? null : Number(paymentText),
-            createdBy: currentUser.uid,
-            createdByEmail: currentUser.email || "",
-            createdAt: serverTimestamp(),
-            status: "open",
-            photoStatus: photoFile ? "pending_storage" : "no_photo"
-        });
+try{
+const workRef=doc(collection(db,"works"));
+const privateRef=doc(db,"workPrivate",workRef.id);
+const counterRef=doc(db,"counters","workIdCounter");
 
-        // Private information - separate document
-        batch.set(privateRef, {
-            createdBy: currentUser.uid,
-            contactName,
-            mobile,
-            fullAddress: category === "Field Work" ? {
-                street,
-                area,
-                city,
-                district,
-                pincode
-            } : null,
-            createdAt: serverTimestamp()
-        });
+const publicLocation=category==="Field Work"?`${area}, ${city}`:"";
 
-        await batch.commit();
+const newWorkId=await runTransaction(db,async transaction=>{
 
-        message.textContent = photoFile
-            ? t.successPhoto
-            : t.success;
+const counterSnapshot=await transaction.get(counterRef);
 
-        document.getElementById("workForm").reset();
-        document.getElementById("fieldGroup").classList.add("hidden");
-        document.getElementById("photoPreview").style.display = "none";
+const lastNumber=counterSnapshot.exists()
+?Number(counterSnapshot.data().lastNumber||0)
+:0;
 
-        if (photoPreviewURL) {
-            URL.revokeObjectURL(photoPreviewURL);
-            photoPreviewURL = null;
-        }
+const nextNumber=lastNumber+1;
+const generatedWorkId="W"+String(nextNumber).padStart(4,"0");
 
-    } catch (error) {
-        console.error("Work posting error:", error);
-        message.textContent = t.error;
-    } finally {
-        button.disabled = !currentUser;
-        button.textContent = currentText().submit;
-    }
+transaction.set(counterRef,{
+lastNumber:nextNumber,
+updatedAt:serverTimestamp()
+});
+
+transaction.set(workRef,{
+workId:generatedWorkId,
+title,
+category,
+location:publicLocation,
+description,
+
+// Payment is negotiable. Budget is optional.
+paymentType:"negotiable",
+payment:budgetAmount,
+budgetAmount:budgetAmount,
+
+// Optional work information.
+workDuration:workDuration||null,
+numberOfWorkers:numberOfWorkers,
+
+createdBy:currentUser.uid,
+createdByEmail:currentUser.email||"",
+createdAt:serverTimestamp(),
+status:"open",
+photoStatus:photoFile?"pending_storage":"no_photo"
+});
+
+transaction.set(privateRef,{
+createdBy:currentUser.uid,
+contactName,
+mobile,
+fullAddress:category==="Field Work"?{
+street,
+area,
+city,
+district,
+pincode
+}:null,
+createdAt:serverTimestamp()
+});
+
+return generatedWorkId;
+});
+
+message.textContent=
+(photoFile?t.successPhoto:t.success)+
+" "+t.workId+": "+newWorkId;
+
+document.getElementById("workForm").reset();
+document.getElementById("fieldGroup").classList.add("hidden");
+document.getElementById("photoPreview").style.display="none";
+
+if(photoPreviewURL){
+URL.revokeObjectURL(photoPreviewURL);
+photoPreviewURL=null;
+}
+
+}catch(error){
+console.error("Work posting error:",error);
+message.textContent=t.error;
+}finally{
+button.disabled=!currentUser;
+button.textContent=currentText().submit;
+}
 });
 </script>
 
