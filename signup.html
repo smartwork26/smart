@@ -96,11 +96,12 @@ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
  getFirestore,
  doc,
- writeBatch,
+ runTransaction,
  serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+// FIREBASE CONFIG
 const firebaseConfig = {
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
  authDomain:"smartwork26.firebaseapp.com",
@@ -119,66 +120,51 @@ const form = document.getElementById("signupForm");
 const message = document.getElementById("message");
 const button = document.getElementById("signupBtn");
 
-form.addEventListener("submit", async (e) => {
+// USER ID GENERATOR
+async function createUserProfile(user,name,mobile,email){
 
- e.preventDefault();
+ const mobileRef = doc(db,"mobileNumbers",mobile);
+ const userRef = doc(db,"users",user.uid);
+ const counterRef = doc(db,"counters","userIdCounter");
 
- const name = document.getElementById("name").value.trim();
- const mobile = document.getElementById("mobile").value.trim();
- const confirmMobile = document.getElementById("confirmMobile").value.trim();
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
- const confirmPassword = document.getElementById("confirmPassword").value;
+ const userId = await runTransaction(db,async(transaction)=>{
 
- if(!/^[0-9]{10}$/.test(mobile)){
-  message.style.color="red";
-  message.textContent="Enter a valid 10 digit mobile number.";
-  return;
- }
+  // Read existing mobile reservation and counter
+  const mobileSnap = await transaction.get(mobileRef);
+  const counterSnap = await transaction.get(counterRef);
 
- if(mobile !== confirmMobile){
-  message.style.color="red";
-  message.textContent="Mobile numbers do not match.";
-  return;
- }
+  if(mobileSnap.exists()){
+   throw new Error("MOBILE_ALREADY_REGISTERED");
+  }
 
- if(password !== confirmPassword){
-  message.style.color="red";
-  message.textContent="Passwords do not match.";
-  return;
- }
+  // Get next sequential number
+  let lastNumber = 0;
 
- button.disabled=true;
- button.textContent="Creating Account...";
- message.textContent="";
+  if(counterSnap.exists()){
+   lastNumber = Number(counterSnap.data().lastNumber)||0;
+  }
 
- let newUser = null;
+  const nextNumber = lastNumber+1;
 
- try{
+  // U0001, U0002, U0003...
+  const newUserId = "U"+String(nextNumber).padStart(4,"0");
 
-  // Create Firebase Authentication account
-  const result = await createUserWithEmailAndPassword(
-   auth,email,password
-  );
-
-  newUser = result.user;
-
-  await updateProfile(newUser,{
-   displayName:name
+  // Save counter
+  transaction.set(counterRef,{
+   lastNumber:nextNumber,
+   updatedAt:serverTimestamp()
   });
 
-  // Create mobile reservation and user profile together
-  const batch = writeBatch(db);
-
-  const mobileRef = doc(db,"mobileNumbers",mobile);
-  const userRef = doc(db,"users",newUser.uid);
-
-  batch.set(mobileRef,{
-   uid:newUser.uid,
+  // Reserve mobile number
+  transaction.set(mobileRef,{
+   uid:user.uid,
    mobile:mobile
   });
 
-  batch.set(userRef,{
+  // Save user profile and readable User ID
+  transaction.set(userRef,{
+
+   userId:newUserId,
 
    name:name,
    mobile:mobile,
@@ -203,20 +189,84 @@ form.addEventListener("submit", async (e) => {
 
   });
 
-  await batch.commit();
+  return newUserId;
+
+ });
+
+ return userId;
+}
+
+// SIGNUP
+form.addEventListener("submit",async(e)=>{
+
+ e.preventDefault();
+
+ const name = document.getElementById("name").value.trim();
+ const mobile = document.getElementById("mobile").value.trim();
+ const confirmMobile = document.getElementById("confirmMobile").value.trim();
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ const confirmPassword = document.getElementById("confirmPassword").value;
+
+ // MOBILE VALIDATION
+ if(!/^[0-9]{10}$/.test(mobile)){
+  message.style.color="red";
+  message.textContent="Enter a valid 10 digit mobile number.";
+  return;
+ }
+
+ if(mobile!==confirmMobile){
+  message.style.color="red";
+  message.textContent="Mobile numbers do not match.";
+  return;
+ }
+
+ // PASSWORD VALIDATION
+ if(password!==confirmPassword){
+  message.style.color="red";
+  message.textContent="Passwords do not match.";
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Creating Account...";
+ message.textContent="";
+
+ let newUser=null;
+
+ try{
+
+  // CREATE AUTH ACCOUNT
+  const result=await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+
+  newUser=result.user;
+
+  await updateProfile(newUser,{
+   displayName:name
+  });
+
+  // CREATE UNIQUE USER ID AND PROFILE
+  const userId=await createUserProfile(
+   newUser,name,mobile,email
+  );
+
+  console.log("Created User ID:",userId);
 
   message.style.color="green";
-  message.textContent="Account created successfully! Redirecting...";
+  message.textContent=
+   "Account created successfully! Your User ID is "+userId+". Redirecting...";
 
   setTimeout(()=>{
    window.location.href="dashboard.html";
-  },1200);
+  },1800);
 
  }catch(error){
 
-  console.error(error);
+  console.error("Signup error:",error);
 
-  // Remove newly created Auth account if Firestore registration fails
+  // CLEANUP AUTH ACCOUNT IF PROFILE CREATION FAILS
   if(newUser){
    try{
     await deleteUser(newUser);
@@ -227,21 +277,30 @@ form.addEventListener("submit", async (e) => {
 
   message.style.color="red";
 
-  if(error.code==="auth/email-already-in-use"){
-   message.textContent="This email is already registered.";
-  }else if(error.code==="auth/weak-password"){
-   message.textContent="Password must contain at least 6 characters.";
-  }else if(error.code==="auth/invalid-email"){
-   message.textContent="Please enter a valid email.";
-  }else if(error.code==="permission-denied"){
+  if(error.message==="MOBILE_ALREADY_REGISTERED"){
    message.textContent="Mobile number already registered. Please use another number.";
-  }else{
+  }
+  else if(error.code==="auth/email-already-in-use"){
+   message.textContent="This email is already registered.";
+  }
+  else if(error.code==="auth/weak-password"){
+   message.textContent="Password must contain at least 6 characters.";
+  }
+  else if(error.code==="auth/invalid-email"){
+   message.textContent="Please enter a valid email.";
+  }
+  else if(error.code==="permission-denied"){
+   message.textContent="Database permission denied. Please check Firebase rules.";
+  }
+  else{
    message.textContent="Registration failed. Please try again.";
   }
 
  }finally{
+
   button.disabled=false;
   button.textContent="Create Account";
+
  }
 
 });
