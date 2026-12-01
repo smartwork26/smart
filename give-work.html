@@ -26,7 +26,7 @@ textarea{min-height:110px;resize:vertical}
 .submit-button{width:100%;margin-top:22px;padding:14px;background:#183B36;color:white;border:none;border-radius:9px;font-size:16px;font-weight:bold;cursor:pointer}
 .submit-button:disabled{opacity:.6;cursor:not-allowed}
 .back{display:block;text-align:center;margin:25px auto;color:#183B36;font-weight:bold;text-decoration:none}
-#message{text-align:center;margin-top:15px;font-weight:bold;line-height:1.5}
+#message{text-align:center;margin-top:15px;font-weight:bold;line-height:1.5;overflow-wrap:anywhere}
 .hidden{display:none}
 </style>
 </head>
@@ -81,8 +81,6 @@ textarea{min-height:110px;resize:vertical}
 <label id="durationLabel" for="workDuration">Work Duration (Optional)</label>
 <input id="workDuration" type="text" placeholder="Example: 3 days, 1 week">
 
-<!-- FIELD WORK LOCATION -->
-
 <div id="fieldGroup" class="hidden">
 
 <h3 class="section-title" id="publicTitle">Public Location</h3>
@@ -113,8 +111,6 @@ textarea{min-height:110px;resize:vertical}
 <img id="photoPreview" class="photo-preview" alt="Work photo preview">
 
 </div>
-
-<!-- PRIVATE CONTACT DETAILS -->
 
 <h3 class="section-title" id="contactTitle">Private Contact Details</h3>
 <p class="small-note" id="contactNote">Your contact information will not be shown publicly.</p>
@@ -257,6 +253,7 @@ window.currentLanguage=localStorage.getItem("smartwork26Language")||"en";
 function changeLanguage(language){
 window.currentLanguage=language;
 localStorage.setItem("smartwork26Language",language);
+
 const t=translations[language];
 document.documentElement.lang=language;
 
@@ -311,6 +308,7 @@ menu.style.display=menu.style.display==="block"?"none":"block";
 
 document.getElementById("category").addEventListener("change",function(){
 const isField=this.value==="Field Work";
+
 document.getElementById("fieldGroup").classList.toggle("hidden",!isField);
 
 ["area","city","street","district","pincode"].forEach(id=>{
@@ -321,6 +319,7 @@ if(!isField){
 ["area","city","street","district","pincode"].forEach(id=>{
 document.getElementById(id).value="";
 });
+
 document.getElementById("workPhoto").value="";
 document.getElementById("photoPreview").style.display="none";
 }
@@ -388,6 +387,7 @@ return window.translations[window.currentLanguage];
 
 onAuthStateChanged(auth,user=>{
 currentUser=user;
+
 const button=document.getElementById("submitButton");
 
 if(!user){
@@ -443,6 +443,7 @@ if(!area||!city){
 message.textContent=t.locationRequired;
 return;
 }
+
 if(!street||!district||!/^[0-9]{6}$/.test(pincode)){
 message.textContent=t.invalidPincode;
 return;
@@ -464,6 +465,7 @@ button.textContent=t.posting;
 message.textContent="";
 
 try{
+
 const workRef=doc(collection(db,"works"));
 const privateRef=doc(db,"workPrivate",workRef.id);
 const counterRef=doc(db,"counters","workIdCounter");
@@ -492,16 +494,11 @@ title,
 category,
 location:publicLocation,
 description,
-
-// Payment is negotiable. Budget is optional.
 paymentType:"negotiable",
 payment:budgetAmount,
 budgetAmount:budgetAmount,
-
-// Optional work information.
 workDuration:workDuration||null,
 numberOfWorkers:numberOfWorkers,
-
 createdBy:currentUser.uid,
 createdByEmail:currentUser.email||"",
 createdAt:serverTimestamp(),
@@ -537,15 +534,22 @@ document.getElementById("photoPreview").style.display="none";
 if(photoPreviewURL){
 URL.revokeObjectURL(photoPreviewURL);
 photoPreviewURL=null;
+}
 
 }catch(error){
+
 console.error("Work posting error:",error);
-message.textContent="ERROR: "+error.code+" - "+error.message;
+
+message.textContent=
+"ERROR: "+(error.code||"Unknown error")+" - "+error.message;
 
 }finally{
+
 button.disabled=!currentUser;
 button.textContent=currentText().submit;
+
 }
+
 });
 </script>
 
