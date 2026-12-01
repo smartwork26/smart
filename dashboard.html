@@ -3,365 +3,415 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMARTWORK26 - Dashboard</title>
+<title>SMARTWORK26 Dashboard</title>
 
 <style>
-*{box-sizing:border-box}
-
-:root{
-  --bg:#E8E1D5;
-  --text:#183B36;
-  --card:#FFFFFF;
-  --muted:#52645D;
-  --border:#D8CDBD;
-  --button:#183B36;
-  --buttonText:#FFFFFF;
-  --overlay:rgba(0,0,0,.48);
-  --shadow:0 6px 20px rgba(24,59,54,.08);
+* {
+  box-sizing: border-box;
 }
 
-body.dark{
-  --bg:#101827;
-  --text:#E8F0EC;
-  --card:#1D2939;
-  --muted:#B5C2BC;
-  --border:#39495A;
-  --button:#20A879;
-  --buttonText:#FFFFFF;
-  --overlay:rgba(0,0,0,.68);
-  --shadow:0 6px 20px rgba(0,0,0,.25);
+:root {
+  --bg: #E8E1D5;
+  --text: #183B36;
+  --card: #FFFFFF;
+  --muted: #52645D;
+  --border: #D8CDBD;
+  --button: #183B36;
+  --button-text: #FFFFFF;
+  --overlay: rgba(0,0,0,.55);
+  --shadow: 0 6px 20px rgba(24,59,54,.08);
 }
 
-body{
-  margin:0;
-  padding:16px;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  transition:.25s;
+body.dark {
+  --bg: #101827;
+  --text: #E8F0EC;
+  --card: #1D2939;
+  --muted: #B5C2BC;
+  --border: #39495A;
+  --button: #20A879;
+  --button-text: #FFFFFF;
+  --overlay: rgba(0,0,0,.65);
+  --shadow: 0 6px 20px rgba(0,0,0,.25);
 }
 
-button{
-  font-family:Arial,sans-serif;
-  cursor:pointer;
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .2s, color .2s;
 }
 
-.topbar{
-  max-width:650px;
-  margin:8px auto 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
+button {
+  font-family: Arial, sans-serif;
+  cursor: pointer;
 }
 
-.brand{
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:.5px;
+.topbar {
+  max-width: 650px;
+  margin: 8px auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 10002;
 }
 
-.menu-btn{
-  width:44px;
-  height:44px;
-  border:0;
-  border-radius:10px;
-  background:var(--button);
-  color:white;
-  font-size:25px;
+.brand {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: .5px;
 }
 
-.container{
-  max-width:600px;
-  margin:0 auto;
+.menu-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: var(--button);
+  color: white;
+  font-size: 27px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10004;
+  touch-action: manipulation;
 }
 
-.card{
-  background:var(--card);
-  color:var(--text);
-  padding:20px;
-  margin:16px 0;
-  border-radius:15px;
-  border:1px solid var(--border);
-  box-shadow:var(--shadow);
+.container {
+  max-width: 600px;
+  margin: 0 auto;
 }
 
-.card h2,.card h3{
-  margin:0 0 12px;
+.card {
+  background: var(--card);
+  color: var(--text);
+  padding: 20px;
+  margin: 16px 0;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
 }
 
-.muted{
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.5;
+.card h2,
+.card h3 {
+  margin: 0 0 14px;
 }
 
-.primary-btn{
-  background:var(--button);
-  color:var(--buttonText);
-  border:0;
-  border-radius:9px;
-  padding:13px 18px;
-  font-size:15px;
-  font-weight:bold;
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-.outline-btn{
-  background:transparent;
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:12px 16px;
-  font-size:14px;
-  font-weight:bold;
+.action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
 }
 
-.full-btn{width:100%}
-
-.action-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin:16px 0;
+.action-card {
+  min-height: 105px;
+  padding: 18px 10px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: bold;
 }
 
-.action-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:20px 12px;
-  text-align:center;
-  box-shadow:var(--shadow);
-  cursor:pointer;
-  min-height:105px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:9px;
-  color:var(--text);
-  font-weight:bold;
+.action-icon {
+  font-size: 27px;
 }
 
-.action-icon{
-  font-size:25px;
+.primary-btn {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+  background: var(--button);
+  color: var(--button-text);
+  font-size: 15px;
+  font-weight: bold;
 }
 
-.item-row{
-  padding:13px 0;
-  border-bottom:1px solid var(--border);
+.outline-btn {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 11px 15px;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: bold;
 }
 
-.item-row:last-child{border-bottom:0}
-
-.item-title{
-  font-weight:bold;
-  margin-bottom:5px;
+.full-btn {
+  width: 100%;
 }
 
-.status{
-  display:inline-block;
-  font-size:12px;
-  padding:5px 9px;
-  border-radius:20px;
-  background:rgba(32,168,121,.14);
-  color:#20A879;
-  margin-top:7px;
+.item-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.empty{
-  color:var(--muted);
-  text-align:center;
-  padding:18px 5px;
-  font-size:14px;
+.item-row:last-child {
+  border-bottom: none;
 }
 
-/* LEFT SIDE MENU */
-
-.overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:var(--overlay);
-  z-index:20;
+.item-title {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 6px;
 }
 
-.overlay.show{display:block}
-
-.drawer{
-  position:fixed;
-  top:0;
-  left:-290px;
-  width:270px;
-  max-width:82%;
-  height:100%;
-  overflow-y:auto;
-  background:var(--card);
-  color:var(--text);
-  z-index:21;
-  padding:22px 16px;
-  transition:left .28s ease;
-  box-shadow:8px 0 25px rgba(0,0,0,.2);
+.status {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: rgba(32,168,121,.14);
+  color: #20A879;
+  font-size: 12px;
 }
 
-.drawer.open{left:0}
-
-.drawer-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:22px;
-  font-size:19px;
-  font-weight:bold;
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 18px 5px;
+  font-size: 14px;
 }
 
-.close-menu{
-  background:transparent;
-  border:0;
-  color:var(--text);
-  font-size:25px;
+/* SIDEBAR OVERLAY */
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  z-index: 10000;
 }
 
-.menu-item{
-  width:100%;
-  display:block;
-  text-align:left;
-  padding:14px 12px;
-  margin:5px 0;
-  background:transparent;
-  color:var(--text);
-  border:0;
-  border-radius:9px;
-  font-size:15px;
+.overlay.show {
+  display: block;
+}
+
+/* LEFT SIDEBAR */
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 275px;
+  max-width: 82%;
+  height: 100%;
+  height: 100dvh;
+  overflow-y: auto;
+  background: var(--card);
+  color: var(--text);
+  z-index: 10003;
+  padding: 22px 16px;
+  box-shadow: 8px 0 25px rgba(0,0,0,.25);
+  transform: translateX(-105%);
+  transition: transform .3s ease;
+  visibility: hidden;
+}
+
+.drawer.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 22px;
+}
+
+.close-menu {
+  width: 35px;
+  height: 35px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 27px;
+}
+
+.menu-item {
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 14px 12px;
+  margin: 5px 0;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
 }
 
 .menu-item:active,
-.menu-item:hover{
-  background:var(--bg);
+.menu-item:hover {
+  background: var(--bg);
 }
 
-.menu-divider{
-  border:0;
-  border-top:1px solid var(--border);
-  margin:14px 0;
+.menu-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
 }
 
-.logout-item{color:#E05252}
+.logout-item {
+  color: #E05252;
+}
 
 /* ROLE SWITCH POPUP */
 
-.popup-overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:var(--overlay);
-  z-index:30;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+.popup-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  background: var(--overlay);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
 
-.popup-overlay.show{display:flex}
-
-.role-popup{
-  width:100%;
-  max-width:340px;
-  background:var(--card);
-  color:var(--text);
-  padding:20px;
-  border:1px solid var(--border);
-  border-radius:15px;
-  box-shadow:var(--shadow);
+.popup-overlay.show {
+  display: flex;
 }
 
-.role-popup h3{
-  text-align:center;
-  margin:0 0 18px;
+.role-popup {
+  width: 100%;
+  max-width: 330px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: var(--shadow);
 }
 
-.role-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
+.role-popup h3 {
+  text-align: center;
+  margin: 0 0 18px;
 }
 
-.role-box{
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:var(--bg);
-  color:var(--text);
-  min-height:105px;
-  padding:15px 8px;
-  font-size:15px;
-  font-weight:bold;
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
-.role-box.selected{
-  border:2px solid #20A879;
-  color:#20A879;
+.role-box {
+  min-height: 105px;
+  padding: 15px 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: bold;
 }
 
-.role-icon{
-  display:block;
-  font-size:27px;
-  margin-bottom:9px;
+.role-box.selected {
+  border: 2px solid #20A879;
+  color: #20A879;
+}
+
+.role-icon {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 9px;
 }
 
 /* DETAILS POPUP */
 
-.details-box{
-  width:100%;
-  max-width:420px;
-  max-height:80vh;
-  overflow-y:auto;
-  background:var(--card);
-  color:var(--text);
-  padding:20px;
-  border:1px solid var(--border);
-  border-radius:15px;
+.details-box {
+  width: 100%;
+  max-width: 420px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: var(--card);
+  color: var(--text);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
 }
 
-.details-box h3{margin-top:0}
+.details-box h3 {
+  margin-top: 0;
+}
 
-.hidden{display:none!important}
+.details-line {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
 
-@media(max-width:380px){
-  body{padding:12px}
-  .brand{font-size:20px}
-  .card{padding:16px}
+@media(max-width:380px) {
+  body {
+    padding: 12px;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .card {
+    padding: 16px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="topbar">
+<header class="topbar">
   <div class="brand">SMARTWORK26</div>
-  <button class="menu-btn" onclick="openMenu()">⋮</button>
-</div>
+  <button type="button" class="menu-btn"
+    id="menuButton" aria-label="Open menu">⋮</button>
+</header>
 
-<div class="container">
+<main class="container">
 
   <!-- ACTIVE WORK -->
   <section class="card">
     <h2 id="activeHeading">Active Work</h2>
     <div id="activeWorkList">
-      <div class="empty">Loading active work...</div>
+      <div class="empty">Loading...</div>
     </div>
   </section>
 
-  <!-- GIVE WORK / FIND WORK -->
+  <!-- ROLE-BASED ACTIONS -->
   <div class="action-grid">
-    <button class="action-card" id="mainActionButton"
-      onclick="openMainAction()">
+
+    <button type="button" class="action-card"
+      id="mainActionButton">
       <span class="action-icon" id="mainActionIcon">🔎</span>
       <span id="mainActionText">Find Work</span>
     </button>
 
-    <button class="action-card" id="secondActionButton"
-      onclick="openSecondAction()">
+    <button type="button" class="action-card"
+      id="secondActionButton">
       <span class="action-icon" id="secondActionIcon">📄</span>
       <span id="secondActionText">My Applications</span>
     </button>
+
   </div>
 
   <!-- APPLICATIONS / APPLICANTS -->
@@ -372,94 +422,95 @@ button{
     </div>
   </section>
 
-</div>
+</main>
 
-<!-- LEFT MENU -->
+<!-- SIDEBAR OVERLAY -->
 <div class="overlay" id="menuOverlay"></div>
 
+<!-- SIDEBAR -->
 <nav class="drawer" id="sideDrawer">
+
   <div class="drawer-head">
     <span>SMARTWORK26</span>
-    <button class="close-menu" onclick="closeMenu()">×</button>
+    <button type="button" class="close-menu"
+      id="closeMenuButton">×</button>
   </div>
 
-  <button class="menu-item" onclick="goTo('profile.html')">
-    👤 &nbsp; Profile
-  </button>
+  <button type="button" class="menu-item"
+    data-page="profile.html">👤 &nbsp; Profile</button>
 
-  <button class="menu-item" onclick="goTo('active-work.html')">
-    📂 &nbsp; Active Work
-  </button>
+  <button type="button" class="menu-item"
+    data-page="active-work.html">📂 &nbsp; Active Work</button>
 
-  <button class="menu-item" onclick="goTo('completed.html')">
-    ✅ &nbsp; Completed
-  </button>
+  <button type="button" class="menu-item"
+    data-page="completed.html">✅ &nbsp; Completed</button>
 
-  <button class="menu-item" onclick="goTo('rejected.html')">
-    ❌ &nbsp; Rejected
-  </button>
+  <button type="button" class="menu-item"
+    data-page="rejected.html">❌ &nbsp; Rejected</button>
 
-  <button class="menu-item" onclick="openRolePopup()">
-    🔄 &nbsp; Role Switch
-  </button>
+  <button type="button" class="menu-item"
+    id="roleSwitchButton">🔄 &nbsp; Role Switch</button>
 
-  <button class="menu-item" onclick="toggleTheme()">
-    🌙 &nbsp; Theme
-  </button>
+  <button type="button" class="menu-item"
+    id="themeButton">🌙 &nbsp; Theme</button>
 
-  <button class="menu-item" onclick="changeLanguage()">
-    🌐 &nbsp; Language
-  </button>
+  <button type="button" class="menu-item"
+    id="languageButton">🌐 &nbsp; Language</button>
 
   <hr class="menu-divider">
 
-  <button class="menu-item logout-item" onclick="logout()">
-    🚪 &nbsp; Logout
-  </button>
+  <button type="button" class="menu-item logout-item"
+    id="logoutButton">🚪 &nbsp; Logout</button>
+
 </nav>
 
 <!-- ROLE SWITCH POPUP -->
-<div class="popup-overlay" id="roleOverlay"
-  onclick="closeRolePopup(event)">
-  <div class="role-popup" onclick="event.stopPropagation()">
+<div class="popup-overlay" id="roleOverlay">
+  <div class="role-popup">
+
     <h3 id="rolePopupTitle">Switch Role</h3>
 
     <div class="role-grid">
-      <button class="role-box" id="workerRoleBox"
-        onclick="switchRole('worker')">
+
+      <button type="button" class="role-box"
+        id="workerRoleBox">
         <span class="role-icon">👤</span>
         Worker
       </button>
 
-      <button class="role-box" id="ownerRoleBox"
-        onclick="switchRole('owner')">
+      <button type="button" class="role-box"
+        id="ownerRoleBox">
         <span class="role-icon">💼</span>
         Owner
       </button>
+
     </div>
+
   </div>
 </div>
 
 <!-- WORK DETAILS POPUP -->
-<div class="popup-overlay" id="detailsOverlay"
-  onclick="closeDetails(event)">
-  <div class="details-box" onclick="event.stopPropagation()">
+<div class="popup-overlay" id="detailsOverlay">
+  <div class="details-box">
     <h3 id="detailsTitle">Work Details</h3>
     <div id="detailsContent"></div>
-    <button class="primary-btn full-btn"
-      style="margin-top:15px" onclick="closeDetails()">
+    <button type="button" class="primary-btn full-btn"
+      id="closeDetailsButton" style="margin-top:15px">
       Close
     </button>
   </div>
 </div>
 
-<!-- Firebase libraries -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-// FIREBASE CONFIGURATION
+  // =====================================
+// SMARTWORK26 DASHBOARD JAVASCRIPT
+// =====================================
+
+// FIREBASE CONFIG
 const firebaseConfig = {
   apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
   authDomain: "smartwork26.firebaseapp.com",
@@ -478,16 +529,21 @@ const auth = firebase.auth();
 const db = firebase.firestore();
 
 let currentUser = null;
-let currentRole = localStorage.getItem("sw26_role") || "worker";
+let currentRole = localStorage.getItem("sw26_role") || "";
 let currentLanguage =
-  localStorage.getItem("smartwork26Language") || "English";
+  localStorage.getItem("smartwork26Language") ||
+  localStorage.getItem("sw26_language") ||
+  "English";
 
 let activeWorks = [];
 let applicationRecords = [];
 
 
-// LANGUAGE TEXT
-const translations = {
+// =====================================
+// LANGUAGE
+// =====================================
+
+const words = {
   English: {
     active: "Active Work",
     find: "Find Work",
@@ -505,8 +561,18 @@ const translations = {
     close: "Close",
     loading: "Loading...",
     noActive: "No active work found.",
-    noRecords: "No records found."
+    noRecords: "No records found.",
+    owner: "Owner",
+    worker: "Worker",
+    workTitle: "Work Title",
+    workId: "Work ID",
+    applicationId: "Application ID",
+    description: "Description",
+    category: "Category",
+    budget: "Budget",
+    status: "Status"
   },
+
   Tamil: {
     active: "நடைபெறும் வேலைகள்",
     find: "வேலை தேடு",
@@ -524,201 +590,368 @@ const translations = {
     close: "மூடு",
     loading: "ஏற்றப்படுகிறது...",
     noActive: "நடைபெறும் வேலைகள் இல்லை.",
-    noRecords: "பதிவுகள் எதுவும் இல்லை."
+    noRecords: "பதிவுகள் இல்லை.",
+    owner: "Owner",
+    worker: "Worker",
+    workTitle: "வேலை தலைப்பு",
+    workId: "வேலை எண்",
+    applicationId: "விண்ணப்ப எண்",
+    description: "விளக்கம்",
+    category: "வகை",
+    budget: "பட்ஜெட்",
+    status: "நிலை"
   }
 };
 
 function tr(key) {
-  return (translations[currentLanguage] || translations.English)[key]
-    || translations.English[key]
-    || key;
+  const language = words[currentLanguage] || words.English;
+  return language[key] || words.English[key] || key;
 }
 
 
-// MENU FUNCTIONS
+// =====================================
+// SIDEBAR OPEN / CLOSE
+// =====================================
+
+const menuButton = document.getElementById("menuButton");
+const closeMenuButton = document.getElementById("closeMenuButton");
+const menuOverlay = document.getElementById("menuOverlay");
+const sideDrawer = document.getElementById("sideDrawer");
+
 function openMenu() {
-  document.getElementById("sideDrawer").classList.add("open");
-  document.getElementById("menuOverlay").classList.add("show");
+  sideDrawer.classList.add("open");
+  menuOverlay.classList.add("show");
+  document.body.style.overflow = "hidden";
 }
 
 function closeMenu() {
-  document.getElementById("sideDrawer").classList.remove("open");
-  document.getElementById("menuOverlay").classList.remove("show");
+  sideDrawer.classList.remove("open");
+  menuOverlay.classList.remove("show");
+  document.body.style.overflow = "";
 }
 
-document.getElementById("menuOverlay").addEventListener("click", closeMenu);
+menuButton.addEventListener("click", function(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  openMenu();
+});
 
-function goTo(page) {
+closeMenuButton.addEventListener("click", function(event) {
+  event.preventDefault();
+  event.stopPropagation();
   closeMenu();
-  window.location.href = page;
-}
+});
+
+menuOverlay.addEventListener("click", function() {
+  closeMenu();
+});
 
 
+// =====================================
+// SIDEBAR NAVIGATION
+// =====================================
+
+document.querySelectorAll(".menu-item[data-page]").forEach(button => {
+  button.addEventListener("click", function() {
+    const page = this.getAttribute("data-page");
+    closeMenu();
+    window.location.href = page;
+  });
+});
+
+
+// =====================================
 // ROLE SWITCH POPUP
+// =====================================
+
+const roleOverlay = document.getElementById("roleOverlay");
+
 function openRolePopup() {
   closeMenu();
-
-  document.getElementById("roleOverlay").classList.add("show");
 
   document.getElementById("workerRoleBox")
     .classList.toggle("selected", currentRole === "worker");
 
   document.getElementById("ownerRoleBox")
     .classList.toggle("selected", currentRole === "owner");
+
+  roleOverlay.classList.add("show");
 }
 
-function closeRolePopup(event) {
-  if (!event || event.target.id === "roleOverlay") {
-    document.getElementById("roleOverlay").classList.remove("show");
-  }
+function closeRolePopup() {
+  roleOverlay.classList.remove("show");
 }
+
+document.getElementById("roleSwitchButton")
+  .addEventListener("click", openRolePopup);
+
+roleOverlay.addEventListener("click", function(event) {
+  if (event.target === roleOverlay) {
+    closeRolePopup();
+  }
+});
+
+document.getElementById("workerRoleBox")
+  .addEventListener("click", function() {
+    switchRole("worker");
+  });
+
+document.getElementById("ownerRoleBox")
+  .addEventListener("click", function() {
+    switchRole("owner");
+  });
 
 function switchRole(role) {
   if (role !== "worker" && role !== "owner") return;
 
+  if (role === currentRole) {
+    closeRolePopup();
+    return;
+  }
+
   localStorage.setItem("sw26_role", role);
   currentRole = role;
 
-  document.getElementById("roleOverlay").classList.remove("show");
+  closeRolePopup();
 
-  // Reload dashboard with the newly selected role
+  // Reload with the selected role
   window.location.reload();
 }
 
 
+// =====================================
 // THEME
+// =====================================
+
+function applySavedTheme() {
+  const savedTheme = localStorage.getItem("sw26_theme");
+
+  document.body.classList.toggle(
+    "dark",
+    savedTheme === "dark"
+  );
+}
+
 function toggleTheme() {
-  document.body.classList.toggle("dark");
+  const isDark = document.body.classList.toggle("dark");
 
-  const theme = document.body.classList.contains("dark")
-    ? "dark"
-    : "light";
-
-  localStorage.setItem("sw26_theme", theme);
+  localStorage.setItem(
+    "sw26_theme",
+    isDark ? "dark" : "light"
+  );
 }
 
-if (localStorage.getItem("sw26_theme") === "dark") {
-  document.body.classList.add("dark");
-}
+document.getElementById("themeButton")
+  .addEventListener("click", function() {
+    toggleTheme();
+  });
+
+applySavedTheme();
 
 
-// LANGUAGE
+// =====================================
+// LANGUAGE CHANGE
+// =====================================
+
 function changeLanguage() {
   currentLanguage =
     currentLanguage === "English" ? "Tamil" : "English";
 
-  localStorage.setItem("smartwork26Language", currentLanguage);
+  localStorage.setItem(
+    "smartwork26Language",
+    currentLanguage
+  );
 
-  updateLanguage();
+  localStorage.setItem(
+    "sw26_language",
+    currentLanguage
+  );
+
+  updateDashboardLanguage();
 }
 
-function updateLanguage() {
-  document.getElementById("activeHeading").textContent = tr("active");
+document.getElementById("languageButton")
+  .addEventListener("click", changeLanguage);
 
-  document.getElementById("rolePopupTitle").textContent = tr("role");
+function updateDashboardLanguage() {
+  document.getElementById("activeHeading").textContent =
+    tr("active");
+
+  document.getElementById("rolePopupTitle").textContent =
+    tr("role");
 
   document.getElementById("mainActionText").textContent =
     currentRole === "worker" ? tr("find") : tr("give");
 
   document.getElementById("secondActionText").textContent =
-    currentRole === "worker" ? tr("applications") : tr("applicants");
+    currentRole === "worker"
+      ? tr("applications")
+      : tr("applicants");
 
   document.getElementById("listHeading").textContent =
-    currentRole === "worker" ? tr("applications") : tr("applicants");
+    currentRole === "worker"
+      ? tr("applications")
+      : tr("applicants");
+
+  document.getElementById("themeButton").textContent =
+    "🌙   " + tr("theme");
+
+  document.getElementById("languageButton").textContent =
+    "🌐   " + tr("language");
+
+  document.getElementById("roleSwitchButton").textContent =
+    "🔄   " + tr("role");
+
+  document.getElementById("logoutButton").textContent =
+    "🚪   " + tr("logout");
+
+  document.getElementById("closeDetailsButton").textContent =
+    tr("close");
+
+  renderActiveWorks();
+  renderApplications();
 }
 
 
+// =====================================
 // ROLE-BASED DASHBOARD
+// =====================================
+
 function setupRoleDashboard() {
+
+  const mainButton =
+    document.getElementById("mainActionButton");
+
+  const secondButton =
+    document.getElementById("secondActionButton");
+
   if (currentRole === "worker") {
+
     document.getElementById("mainActionIcon").textContent = "🔎";
     document.getElementById("secondActionIcon").textContent = "📄";
+
+    mainButton.onclick = function() {
+      window.location.href = "find-work.html";
+    };
+
+    secondButton.onclick = function() {
+      window.location.href = "my-applications.html";
+    };
+
   } else {
+
     document.getElementById("mainActionIcon").textContent = "💼";
     document.getElementById("secondActionIcon").textContent = "👥";
+
+    mainButton.onclick = function() {
+      window.location.href = "give-work.html";
+    };
+
+    secondButton.onclick = function() {
+      window.location.href = "my-applicants.html";
+    };
   }
 
-  updateLanguage();
-}
-
-function openMainAction() {
-  if (currentRole === "worker") {
-    window.location.href = "find-work.html";
-  } else {
-    window.location.href = "give-work.html";
-  }
-}
-
-function openSecondAction() {
-  if (currentRole === "worker") {
-    window.location.href = "my-applications.html";
-  } else {
-    window.location.href = "my-applicants.html";
-  }
+  updateDashboardLanguage();
 }
 
 
+// =====================================
 // DETAILS POPUP
+// =====================================
+
 function showDetails(work) {
-  const overlay = document.getElementById("detailsOverlay");
-  const content = document.getElementById("detailsContent");
+  const overlay =
+    document.getElementById("detailsOverlay");
+
+  const content =
+    document.getElementById("detailsContent");
 
   document.getElementById("detailsTitle").textContent =
-    work.title || work.workTitle || "Work Details";
+    work.workTitle || work.title || tr("active");
 
   content.innerHTML = "";
 
   const fields = [
-    ["Work ID", work.workId || work.jobNumber || work.id],
-    ["Application ID", work.applicationId || work.applicationNumber],
-    ["Description", work.description],
-    ["Category", work.category],
-    ["Budget", work.budget],
-    ["Status", work.status],
-    ["Worker Name", work.workerName],
-    ["Owner Name", work.ownerName]
+    [tr("workTitle"), work.workTitle || work.title],
+    [tr("workId"), work.workId || work.jobNumber],
+    [tr("applicationId"),
+      work.applicationId || work.applicationNumber],
+    [tr("description"), work.description],
+    [tr("category"), work.category],
+    [tr("budget"), work.budget],
+    [tr("status"), work.status],
+    [tr("owner"), work.ownerName],
+    [tr("worker"), work.workerName]
   ];
 
-  fields.forEach(([label, value]) => {
-    if (value !== undefined && value !== null && value !== "") {
-      const row = document.createElement("p");
-      const strong = document.createElement("strong");
-      strong.textContent = label + ": ";
-      row.appendChild(strong);
-      row.appendChild(document.createTextNode(String(value)));
-      content.appendChild(row);
+  fields.forEach(function(field) {
+    const label = field[0];
+    const value = field[1];
+
+    if (value === undefined || value === null || value === "") {
+      return;
     }
+
+    const row = document.createElement("div");
+    row.className = "details-line";
+
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+
+    const valueText = document.createTextNode(String(value));
+
+    row.appendChild(strong);
+    row.appendChild(valueText);
+    content.appendChild(row);
   });
 
   overlay.classList.add("show");
 }
 
-function closeDetails(event) {
-  if (!event || event.target.id === "detailsOverlay") {
-    document.getElementById("detailsOverlay").classList.remove("show");
-  }
+function closeDetails() {
+  document.getElementById("detailsOverlay")
+    .classList.remove("show");
 }
 
+document.getElementById("closeDetailsButton")
+  .addEventListener("click", closeDetails);
 
+document.getElementById("detailsOverlay")
+  .addEventListener("click", function(event) {
+    if (event.target === this) {
+      closeDetails();
+    }
+  });
+
+
+// =====================================
 // ACTIVE WORK DISPLAY
+// =====================================
+
 function renderActiveWorks() {
-  const list = document.getElementById("activeWorkList");
+  const list =
+    document.getElementById("activeWorkList");
+
   list.innerHTML = "";
 
   if (!activeWorks.length) {
-    list.innerHTML =
-      `<div class="empty">${tr("noActive")}</div>`;
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = tr("noActive");
+    list.appendChild(empty);
     return;
   }
 
-  activeWorks.forEach(work => {
+  activeWorks.forEach(function(work) {
+
     const item = document.createElement("div");
     item.className = "item-row";
 
     const title = document.createElement("div");
     title.className = "item-title";
     title.textContent =
-      work.title || work.workTitle || "Work";
+      work.workTitle || work.title || "Work";
 
     const status = document.createElement("span");
     status.className = "status";
@@ -729,7 +962,10 @@ function renderActiveWorks() {
     button.style.display = "block";
     button.style.marginTop = "10px";
     button.textContent = tr("details");
-    button.onclick = () => showDetails(work);
+
+    button.addEventListener("click", function() {
+      showDetails(work);
+    });
 
     item.appendChild(title);
     item.appendChild(status);
@@ -740,44 +976,56 @@ function renderActiveWorks() {
 }
 
 
-// APPLICATION / APPLICANT LIST
+// =====================================
+// APPLICATION / APPLICANT DISPLAY
+// =====================================
+
 function renderApplications() {
-  const list = document.getElementById("applicationList");
+  const list =
+    document.getElementById("applicationList");
+
   list.innerHTML = "";
 
   if (!applicationRecords.length) {
-    list.innerHTML =
-      `<div class="empty">${tr("noRecords")}</div>`;
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = tr("noRecords");
+    list.appendChild(empty);
     return;
   }
 
-  applicationRecords.forEach(record => {
+  applicationRecords.forEach(function(record) {
+
     const item = document.createElement("div");
     item.className = "item-row";
 
     const title = document.createElement("div");
     title.className = "item-title";
 
-    if (currentRole === "worker") {
-      title.textContent =
-        record.workTitle || record.title || "Work";
-    } else {
-      title.textContent =
-        record.workTitle || record.title || "Work";
-    }
+    title.textContent =
+      record.workTitle || record.title || "Work";
 
     const person = document.createElement("div");
     person.className = "muted";
 
-    person.textContent = currentRole === "worker"
-      ? "Owner: " + (record.ownerName || "Not available")
-      : "Worker: " + (record.workerName || "Not available");
+    if (currentRole === "worker") {
+      person.textContent =
+        tr("owner") + ": " +
+        (record.ownerName || "Not available");
+    } else {
+      person.textContent =
+        tr("worker") + ": " +
+        (record.workerName || "Not available");
+    }
 
     const button = document.createElement("button");
     button.className = "outline-btn";
     button.style.marginTop = "9px";
     button.textContent = tr("details");
-    button.onclick = () => showDetails(record);
+
+    button.addEventListener("click", function() {
+      showDetails(record);
+    });
 
     item.appendChild(title);
     item.appendChild(person);
@@ -788,30 +1036,37 @@ function renderApplications() {
 }
 
 
-// LOAD FIRESTORE DATA
+// =====================================
+// FIRESTORE DATA
+// =====================================
+
 async function loadDashboardData() {
   if (!currentUser) return;
 
-  const activeList = document.getElementById("activeWorkList");
-  const recordList = document.getElementById("applicationList");
+  const activeList =
+    document.getElementById("activeWorkList");
 
-  activeList.innerHTML =
-    `<div class="empty">${tr("loading")}</div>`;
+  const recordList =
+    document.getElementById("applicationList");
 
-  recordList.innerHTML =
-    `<div class="empty">${tr("loading")}</div>`;
+  activeList.textContent = tr("loading");
+  recordList.textContent = tr("loading");
 
   try {
-    const field = currentRole === "worker" ? "userId" : "ownerId";
 
-    const snapshot = await db.collection("applications")
-      .where(field, "==", currentUser.uid)
+    const userField =
+      currentRole === "worker" ? "userId" : "ownerId";
+
+    const snapshot = await db
+      .collection("applications")
+      .where(userField, "==", currentUser.uid)
       .get();
 
     activeWorks = [];
     applicationRecords = [];
 
-    snapshot.forEach(doc => {
+    snapshot.forEach(function(doc) {
+
       const data = doc.data();
 
       const record = {
@@ -821,9 +1076,14 @@ async function loadDashboardData() {
 
       applicationRecords.push(record);
 
-      const status = String(data.status || "").toLowerCase();
+      const status =
+        String(data.status || "").toLowerCase();
 
-      if (status === "accepted" || status === "in_progress") {
+      if (
+        status === "accepted" ||
+        status === "in_progress" ||
+        status === "active"
+      ) {
         activeWorks.push(record);
       }
     });
@@ -832,24 +1092,31 @@ async function loadDashboardData() {
     renderApplications();
 
   } catch (error) {
-    console.error("Dashboard loading error:", error);
 
-    activeList.innerHTML =
-      `<div class="empty">Unable to load active work.</div>`;
+    console.error("Dashboard Firestore error:", error);
 
-    recordList.innerHTML =
-      `<div class="empty">Unable to load records.</div>`;
+    activeList.textContent =
+      "Unable to load active work.";
+
+    recordList.textContent =
+      "Unable to load applications.";
   }
 }
 
 
+// =====================================
 // LOGOUT
+// =====================================
+
 async function logout() {
-  const confirmLogout = confirm("Do you want to logout?");
+
+  const confirmLogout =
+    confirm("Do you want to logout?");
 
   if (!confirmLogout) return;
 
   try {
+
     await auth.signOut();
 
     localStorage.removeItem("sw26_role");
@@ -857,14 +1124,38 @@ async function logout() {
     window.location.href = "login.html";
 
   } catch (error) {
+
+    console.error("Logout error:", error);
+
     alert("Logout failed. Please try again.");
-    console.error(error);
   }
 }
 
+document.getElementById("logoutButton")
+  .addEventListener("click", logout);
 
-// AUTH CHECK
-auth.onAuthStateChanged(async user => {
+
+// =====================================
+// ESC KEY CLOSE POPUPS
+// =====================================
+
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape") {
+    closeMenu();
+    closeRolePopup();
+    closeDetails();
+  }
+
+});
+
+
+// =====================================
+// FIREBASE LOGIN CHECK
+// =====================================
+
+auth.onAuthStateChanged(async function(user) {
+
   if (!user) {
     window.location.href = "login.html";
     return;
@@ -872,23 +1163,21 @@ auth.onAuthStateChanged(async user => {
 
   currentUser = user;
 
-  if (!localStorage.getItem("sw26_role")) {
+  const savedRole =
+    localStorage.getItem("sw26_role");
+
+  if (
+    savedRole !== "worker" &&
+    savedRole !== "owner"
+  ) {
     window.location.href = "welcome.html";
     return;
   }
 
-  currentRole = localStorage.getItem("sw26_role");
-
-  if (currentRole !== "worker" && currentRole !== "owner") {
-    window.location.href = "welcome.html";
-    return;
-  }
+  currentRole = savedRole;
 
   setupRoleDashboard();
 
   await loadDashboardData();
-});
 
-</script>
-</body>
-</html>
+});
