@@ -10,88 +10,123 @@
 *{box-sizing:border-box}
 
 body{
- margin:0;
- padding:18px;
+ margin:0;padding:18px;
  font-family:Arial,sans-serif;
- background:#E8E1D5;
- color:#183B36
+ background:#E8E1D5;color:#183B36
 }
 
 header{
- max-width:650px;
- margin:auto;
- background:#183B36;
- color:white;
- text-align:center;
- padding:23px;
+ max-width:650px;margin:auto;
+ background:#183B36;color:white;
+ text-align:center;padding:23px;
  border-radius:15px
 }
 
-.container{
- max-width:650px;
- margin:22px auto
-}
+.container{max-width:650px;margin:22px auto}
 
 .work-card{
- background:white;
- padding:18px;
- margin-bottom:15px;
- border-radius:13px;
+ background:white;padding:18px;
+ margin-bottom:15px;border-radius:13px;
  border:1px solid #D8CDBD;
  box-shadow:0 4px 12px #183b3610
 }
 
 .work-card h3{margin:0 0 10px}
-
-.work-card p{
- line-height:1.5;
- overflow-wrap:anywhere
-}
+.work-card p{line-height:1.5;overflow-wrap:anywhere}
 
 .category{
- font-size:13px;
- font-weight:bold;
- color:#C18B55
+ font-size:13px;font-weight:bold;color:#C18B55
 }
 
 .apply{
- width:100%;
- padding:13px;
- background:#183B36;
- color:white;
- border:0;
- border-radius:8px;
- font-weight:bold;
- font-size:16px
+ width:100%;padding:13px;
+ background:#183B36;color:white;
+ border:0;border-radius:8px;
+ font-weight:bold;font-size:16px
 }
 
 .apply:disabled{opacity:.5}
 
 .back{
- display:block;
- text-align:center;
- margin:25px;
- color:#183B36;
- font-weight:bold;
- text-decoration:none
+ display:block;text-align:center;
+ margin:25px;color:#183B36;
+ font-weight:bold;text-decoration:none
 }
 
 #message{
- text-align:center;
- font-weight:bold;
- margin:20px;
- overflow-wrap:anywhere
+ text-align:center;font-weight:bold;
+ margin:20px;overflow-wrap:anywhere
 }
 
 .lang{
- display:block;
- margin:15px auto;
- padding:9px 16px;
- border:0;
- border-radius:8px;
- font-weight:bold;
- background:#D5E8DD;
+ display:block;margin:15px auto;
+ padding:9px 16px;border:0;
+ border-radius:8px;font-weight:bold;
+ background:#D5E8DD;color:#183B36
+}
+
+/* APPLICATION POPUP */
+
+.modal{
+ display:none;
+ position:fixed;inset:0;
+ background:#0009;
+ z-index:1000;
+ padding:15px;
+ overflow-y:auto;
+ align-items:center;
+ justify-content:center
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+ background:#fff;
+ width:100%;max-width:500px;
+ padding:22px;border-radius:15px;
+ max-height:95vh;overflow-y:auto;
  color:#183B36
+}
+
+.modal-box h2{margin-top:0}
+
+.modal-box label{
+ display:block;font-weight:bold;
+ margin:15px 0 7px
+}
+
+.modal-box input,
+.modal-box textarea{
+ width:100%;padding:12px;
+ border:1px solid #C9C9C9;
+ border-radius:8px;font-size:15px;
+ font-family:Arial,sans-serif
+}
+
+.modal-box textarea{
+ min-height:85px;resize:vertical
+}
+
+.required{color:#C0392B}
+
+.submit-btn{
+ width:100%;padding:14px;
+ background:#183B36;color:white;
+ border:0;border-radius:8px;
+ font-size:16px;font-weight:bold;
+ margin-top:18px
+}
+
+.cancel-btn{
+ width:100%;padding:12px;
+ background:#E8E1D5;color:#183B36;
+ border:0;border-radius:8px;
+ margin-top:9px;font-weight:bold
+}
+
+.work-reference{
+ background:#E2F2E9;padding:12px;
+ border-radius:8px;font-size:14px
 }
 </style>
 </head>
@@ -106,18 +141,85 @@ header{
 <button class="lang" id="languageBtn">தமிழ்</button>
 
 <div class="container">
-
  <h2 id="pageTitle">Available Work</h2>
-
  <div id="message">Loading works...</div>
-
  <div id="workList"></div>
-
 </div>
 
 <a class="back" href="dashboard.html" id="back">
-← Back to Dashboard
+ ← Back to Dashboard
 </a>
+
+<!-- APPLICATION FORM POPUP -->
+
+<div class="modal" id="applicationModal">
+ <div class="modal-box">
+
+  <h2 id="formTitle">Submit Your Application</h2>
+
+  <div class="work-reference">
+   <div id="selectedWorkTitle"></div>
+   <div id="selectedWorkId"></div>
+  </div>
+
+  <form id="applicationForm">
+
+   <label id="rateLabel">
+    Expected Rate (₹) <span class="required">*</span>
+   </label>
+
+   <input
+    type="number"
+    id="expectedRate"
+    min="1"
+    step="0.01"
+    required
+    placeholder="Enter your expected amount"
+   >
+
+   <label id="durationLabel">
+    Duration <span class="required">*</span>
+   </label>
+
+   <input
+    type="text"
+    id="duration"
+    required
+    maxlength="100"
+    placeholder="Example: 3 Days / 5 Hours"
+   >
+
+   <label id="toolsLabel">
+    Required Tools / Materials (Optional)
+   </label>
+
+   <textarea
+    id="requiredTools"
+    maxlength="1000"
+    placeholder="What tools or materials do you need?"
+   ></textarea>
+
+   <label id="detailsLabel">
+    Additional Details (Optional)
+   </label>
+
+   <textarea
+    id="additionalDetails"
+    maxlength="2000"
+    placeholder="Explain how you will complete this work..."
+   ></textarea>
+
+   <button type="submit" class="submit-btn" id="submitButton">
+    Submit Application
+   </button>
+
+   <button type="button" class="cancel-btn" id="cancelButton">
+    Cancel
+   </button>
+
+  </form>
+ </div>
+</div>
 
 <script type="module">
 
@@ -138,7 +240,8 @@ import {
  doc,
  setDoc,
  getDoc,
- serverTimestamp
+ serverTimestamp,
+ runTransaction
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -157,10 +260,17 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 
 let currentUser=null;
-let language=localStorage.getItem("sw26_language")||"en";
+let selectedWork=null;
+let selectedButton=null;
+
+let language=
+ localStorage.getItem("sw26_language")||"en";
 
 const message=document.getElementById("message");
 const workList=document.getElementById("workList");
+
+const modal=document.getElementById("applicationModal");
+const applicationForm=document.getElementById("applicationForm");
 
 const translations={
 
@@ -175,7 +285,7 @@ const translations={
   ownButton:"Posted by You",
   apply:"Apply for this Work",
   already:"Already Applied",
-  applying:"Applying...",
+  applying:"Submitting...",
   success:"Applied Successfully!",
   sent:"Your application has been sent to the work owner.",
   error:"Unable to apply. Please try again.",
@@ -185,7 +295,22 @@ const translations={
   field:"Field Work",
   remote:"Remote Work",
   category:"Work",
-  missing:"Not provided"
+  missing:"Not provided",
+  formTitle:"Submit Your Application",
+  rate:"Expected Rate (₹) *",
+  duration:"Duration *",
+  tools:"Required Tools / Materials (Optional)",
+  details:"Additional Details (Optional)",
+  submit:"Submit Application",
+  submitting:"Submitting...",
+  cancel:"Cancel",
+  workId:"Work ID: ",
+  ratePlaceholder:"Enter your expected amount",
+  durationPlaceholder:"Example: 3 Days / 5 Hours",
+  toolsPlaceholder:"What tools or materials do you need?",
+  detailsPlaceholder:"Explain how you will complete this work...",
+  invalidRate:"Please enter a valid Expected Rate.",
+  invalidDuration:"Please enter the Duration."
  },
 
  ta:{
@@ -199,7 +324,7 @@ const translations={
   ownButton:"நீங்கள் பதிவிட்டது",
   apply:"இந்த வேலைக்கு விண்ணப்பிக்கவும்",
   already:"ஏற்கெனவே விண்ணப்பித்துவிட்டீர்கள்",
-  applying:"விண்ணப்பிக்கப்படுகிறது...",
+  applying:"அனுப்பப்படுகிறது...",
   success:"விண்ணப்பம் வெற்றிகரமாக அனுப்பப்பட்டது!",
   sent:"உங்கள் விண்ணப்பம் வேலை உரிமையாளருக்கு அனுப்பப்பட்டது.",
   error:"விண்ணப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
@@ -209,7 +334,22 @@ const translations={
   field:"Field Work",
   remote:"Remote Work",
   category:"வேலை",
-  missing:"குறிப்பிடப்படவில்லை"
+  missing:"குறிப்பிடப்படவில்லை",
+  formTitle:"வேலைக்கான விண்ணப்பம்",
+  rate:"நீங்கள் எதிர்பார்க்கும் சம்பளம் (₹) *",
+  duration:"வேலை முடிக்கத் தேவையான காலம் *",
+  tools:"தேவையான Tools / Materials (விருப்பம்)",
+  details:"கூடுதல் விவரங்கள் (விருப்பம்)",
+  submit:"விண்ணப்பத்தை அனுப்பு",
+  submitting:"அனுப்பப்படுகிறது...",
+  cancel:"ரத்து செய்",
+  workId:"வேலை ID: ",
+  ratePlaceholder:"நீங்கள் எதிர்பார்க்கும் தொகை",
+  durationPlaceholder:"உதாரணம்: 3 நாட்கள் / 5 மணி நேரம்",
+  toolsPlaceholder:"தேவையான கருவிகள் அல்லது பொருட்கள்",
+  detailsPlaceholder:"இந்த வேலையை எப்படி முடிப்பீர்கள்?",
+  invalidRate:"சரியான Expected Rate கொடுக்கவும்.",
+  invalidDuration:"வேலைக்கான கால அளவைக் குறிப்பிடவும்."
  }
 
 };
@@ -224,8 +364,27 @@ function applyLanguage(){
  document.getElementById("pageTitle").textContent=t("title");
  document.getElementById("back").textContent=t("back");
 
+ document.getElementById("formTitle").textContent=t("formTitle");
+ document.getElementById("rateLabel").textContent=t("rate");
+ document.getElementById("durationLabel").textContent=t("duration");
+ document.getElementById("toolsLabel").textContent=t("tools");
+ document.getElementById("detailsLabel").textContent=t("details");
+
+ document.getElementById("expectedRate").placeholder=t("ratePlaceholder");
+ document.getElementById("duration").placeholder=t("durationPlaceholder");
+ document.getElementById("requiredTools").placeholder=t("toolsPlaceholder");
+ document.getElementById("additionalDetails").placeholder=t("detailsPlaceholder");
+
+ document.getElementById("submitButton").textContent=t("submit");
+ document.getElementById("cancelButton").textContent=t("cancel");
+
  document.getElementById("languageBtn").textContent=
   language==="en"?"தமிழ்":"English";
+
+ if(selectedWork){
+  document.getElementById("selectedWorkId").textContent=
+   t("workId")+(selectedWork.workId||selectedWork.id);
+ }
 
  if(currentUser) loadWorks();
 
@@ -339,12 +498,8 @@ async function showWork(work){
  button.textContent=t("apply");
 
  card.append(
-  title,
-  category,
-  description,
-  location,
-  payment,
-  button
+  title,category,description,
+  location,payment,button
  );
 
  workList.appendChild(card);
@@ -370,15 +525,15 @@ async function showWork(work){
   return;
  }
 
- const applicationId=
-  work.id+"_"+currentUser.uid;
-
  // Existing application check
+
+ const applicationDocId=
+  work.id+"_"+currentUser.uid;
 
  try{
 
   const existing=await getDoc(
-   doc(db,"applications",applicationId)
+   doc(db,"applications",applicationDocId)
   );
 
   if(existing.exists()){
@@ -394,102 +549,192 @@ async function showWork(work){
 
  }
 
- // Apply
+ // Open application popup
 
- button.addEventListener("click",async()=>{
+ button.addEventListener("click",()=>{
 
-  if(!currentUser)return;
+  selectedWork=work;
+  selectedButton=button;
 
-  button.disabled=true;
-  button.textContent=t("applying");
+  applicationForm.reset();
 
-  try{
+  document.getElementById("selectedWorkTitle").textContent=
+   work.title||"";
 
-   // Get profile
+  document.getElementById("selectedWorkId").textContent=
+   t("workId")+(work.workId||work.id);
 
-   const profileRef=doc(
-    db,"users",currentUser.uid
-   );
+  modal.classList.add("show");
 
-   const profileSnap=await getDoc(profileRef);
+ });
 
-   if(!profileSnap.exists()){
+}
 
-    throw new Error(t("nameMobile"));
+function closeApplicationForm(){
 
-   }
+ modal.classList.remove("show");
 
-   const profile=profileSnap.data();
+ selectedWork=null;
+ selectedButton=null;
 
-   // Only Name and Mobile are compulsory
+ applicationForm.reset();
 
-   if(
-    typeof profile.name!=="string" ||
-    !profile.name.trim() ||
-    typeof profile.mobile!=="string" ||
-    !profile.mobile.trim()
-   ){
+}
 
-    throw new Error(t("nameMobile"));
+document.getElementById("cancelButton").addEventListener(
+ "click",closeApplicationForm
+);
 
-   }
+// Close popup when clicking outside
 
-   // Optional profile information
+modal.addEventListener("click",event=>{
 
-   const applicantProfile={
+ if(event.target===modal){
+  closeApplicationForm();
+ }
 
-    name:profile.name.trim(),
+});
 
-    mobile:profile.mobile.trim(),
+// Submit application
 
-    city:profile.city||"",
+applicationForm.addEventListener("submit",async event=>{
 
-    profession:profile.profession||"",
+ event.preventDefault();
 
-    workCategory:profile.workCategory||"",
+ if(!currentUser||!selectedWork||!selectedButton)return;
 
-    skills:profile.skills||"",
+ const rate=Number(
+  document.getElementById("expectedRate").value
+ );
 
-    experience:profile.experience||"",
+ const duration=
+  document.getElementById("duration").value.trim();
 
-    about:profile.about||"",
+ const tools=
+  document.getElementById("requiredTools").value.trim();
 
-    education:profile.education||"",
+ const additionalDetails=
+  document.getElementById("additionalDetails").value.trim();
 
-    course:profile.course||""
+ if(!Number.isFinite(rate)||rate<=0){
+  alert(t("invalidRate"));
+  return;
+ }
 
-   };
+ if(!duration){
+  alert(t("invalidDuration"));
+  return;
+ }
 
-   // Check again
+ const submitButton=document.getElementById("submitButton");
 
-   const applicationRef=doc(
-    db,"applications",applicationId
-   );
+ submitButton.disabled=true;
+ submitButton.textContent=t("submitting");
 
-   const existing=await getDoc(applicationRef);
+ try{
+
+  // Get applicant profile
+
+  const profileRef=doc(
+   db,"users",currentUser.uid
+  );
+
+  const profileSnap=await getDoc(profileRef);
+
+  if(!profileSnap.exists()){
+   throw new Error(t("nameMobile"));
+  }
+
+  const profile=profileSnap.data();
+
+  if(
+   typeof profile.name!=="string"||
+   !profile.name.trim()||
+   typeof profile.mobile!=="string"||
+   !profile.mobile.trim()
+  ){
+   throw new Error(t("nameMobile"));
+  }
+
+  const applicantProfile={
+
+   name:profile.name.trim(),
+   mobile:profile.mobile.trim(),
+
+   city:profile.city||"",
+   profession:profile.profession||"",
+   workCategory:profile.workCategory||"",
+   skills:profile.skills||"",
+   experience:profile.experience||"",
+   about:profile.about||"",
+   education:profile.education||"",
+   course:profile.course||""
+
+  };
+
+  // Keep existing application document ID structure
+
+  const applicationDocId=
+   selectedWork.id+"_"+currentUser.uid;
+
+  const applicationRef=doc(
+   db,"applications",applicationDocId
+  );
+
+  // Sequential Application ID counter
+
+  const counterRef=doc(
+   db,"counters","applicationIdCounter"
+  );
+
+  const result=await runTransaction(db,async transaction=>{
+
+   const existing=await transaction.get(applicationRef);
+   const counterSnap=await transaction.get(counterRef);
 
    if(existing.exists()){
-
-    button.textContent=t("already");
-    return;
-
+    return {already:true};
    }
 
-   // Save application
+   const lastNumber=counterSnap.exists()
+    ?Number(counterSnap.data().lastNumber||0)
+    :0;
 
-   await setDoc(applicationRef,{
+   const nextNumber=lastNumber+1;
 
-    workId:work.id,
+   const readableApplicationId=
+    "A"+String(nextNumber).padStart(4,"0");
 
-    workTitle:work.title||"",
+   transaction.set(counterRef,{
+    lastNumber:nextNumber
+   },{merge:true});
+
+   transaction.set(applicationRef,{
+
+    // Readable IDs
+
+    applicationId:readableApplicationId,
+    workId:selectedWork.workId||selectedWork.id,
+
+    // Internal Firestore document ID
+
+    workDocId:selectedWork.id,
+
+    workTitle:selectedWork.title||"",
 
     userId:currentUser.uid,
-
     userEmail:currentUser.email||"",
 
-    ownerId:work.createdBy,
+    ownerId:selectedWork.createdBy,
 
     applicantProfile:applicantProfile,
+
+    // Application form details
+
+    expectedRate:rate,
+    duration:duration,
+    requiredTools:tools,
+    additionalDetails:additionalDetails,
 
     status:"pending",
 
@@ -497,25 +742,47 @@ async function showWork(work){
 
    });
 
-   button.textContent=t("success");
+   return {
+    already:false,
+    applicationId:readableApplicationId
+   };
 
-   message.textContent=t("sent");
+  });
 
-  }catch(error){
+  if(result.already){
 
-   console.error("Apply error:",error);
+   selectedButton.textContent=t("already");
+   selectedButton.disabled=true;
 
-   button.disabled=false;
-   button.textContent=t("apply");
+   closeApplicationForm();
 
-   message.textContent=
-    error.message||t("error");
+   message.textContent=t("already");
+   return;
 
   }
 
- });
+  selectedButton.textContent=t("success");
+  selectedButton.disabled=true;
 
-}
+  closeApplicationForm();
+
+  message.textContent=
+   t("success")+" "+result.applicationId+". "+t("sent");
+
+ }catch(error){
+
+  console.error("Apply error:",error);
+
+  alert(error.message||t("error"));
+
+ }finally{
+
+  submitButton.disabled=false;
+  submitButton.textContent=t("submit");
+
+ }
+
+});
 
 applyLanguage();
 
