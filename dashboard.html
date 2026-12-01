@@ -1,248 +1,465 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMARTWORK26</title>
+<title>SMARTWORK26 - Dashboard</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f5f9;color:#172033;transition:.3s;overflow-x:hidden}
-.container{max-width:1100px;margin:auto;padding:15px}
-.header{display:flex;justify-content:space-between;align-items:center;padding:10px 0 22px}
-.header-left,.header-right{display:flex;align-items:center;gap:12px}
-.logo{color:#059669;font-size:23px;font-weight:bold;letter-spacing:.5px}
-.menu-btn,.header-icon{background:white;color:#172033;border:1px solid #e2e8f0;width:43px;height:43px;border-radius:10px;font-size:23px;cursor:pointer;box-shadow:0 2px 7px #0f172a10}
-.header-icon{font-size:19px}
+*{box-sizing:border-box}
 
-/* SLIDE MENU OVERLAY */
-.drawer-overlay{position:fixed;inset:0;background:rgba(15,23,42,.48);opacity:0;visibility:hidden;transition:.3s;z-index:998}
-.drawer-overlay.show{opacity:1;visibility:visible}
+:root{
+  --bg:#E8E1D5;
+  --text:#183B36;
+  --card:#FFFFFF;
+  --muted:#52645D;
+  --border:#D8CDBD;
+  --button:#183B36;
+  --buttonText:#FFFFFF;
+  --overlay:rgba(0,0,0,.48);
+  --shadow:0 6px 20px rgba(24,59,54,.08);
+}
 
-/* SIDEBAR */
-.sidebar{position:fixed;top:0;left:0;width:285px;max-width:82%;height:100vh;height:100dvh;background:#172033;color:white;padding:22px 16px;z-index:999;transform:translateX(-105%);transition:transform .3s ease;overflow-y:auto;box-shadow:12px 0 35px #0004;border-radius:0 16px 16px 0}
-.sidebar.open{transform:translateX(0)}
-.sidebar-top{display:flex;align-items:center;justify-content:space-between;padding:5px 3px 22px;margin-bottom:12px;border-bottom:1px solid #334155}
-.sidebar-logo{color:#00d99a;font-size:21px;font-weight:bold}
-.close-menu{background:#29364a;color:white;border:0;border-radius:8px;padding:8px 12px;font-size:19px}
-.sidebar button{display:block;width:100%;text-align:left;padding:14px 13px;margin:6px 0;border:0;border-radius:9px;background:transparent;color:#e2e8f0;font-size:15px;cursor:pointer}
-.sidebar button:hover,.sidebar button:active{background:#29364a}
-.sidebar hr{border:0;border-top:1px solid #334155;margin:14px 0}
+body.dark{
+  --bg:#101827;
+  --text:#E8F0EC;
+  --card:#1D2939;
+  --muted:#B5C2BC;
+  --border:#39495A;
+  --button:#20A879;
+  --buttonText:#FFFFFF;
+  --overlay:rgba(0,0,0,.68);
+  --shadow:0 6px 20px rgba(0,0,0,.25);
+}
 
-/* CARDS */
-.card{background:white;padding:19px;border-radius:14px;margin-bottom:16px;border:1px solid #e8edf3;box-shadow:0 3px 12px #0f172a0b}
-.card h2{font-size:19px;margin-bottom:12px;color:#172033}
-.card p{line-height:1.6;color:#64748b}
-button{cursor:pointer}
-.main-btn{background:#00c98b;color:#08251c;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;margin-top:12px}
-.secondary-btn{background:#e2e8f0;color:#172033;border:0;padding:10px 14px;border-radius:8px;margin-top:10px}
+body{
+  margin:0;
+  padding:16px;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.25s;
+}
+
+button{
+  font-family:Arial,sans-serif;
+  cursor:pointer;
+}
+
+.topbar{
+  max-width:650px;
+  margin:8px auto 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.brand{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.menu-btn{
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:10px;
+  background:var(--button);
+  color:white;
+  font-size:25px;
+}
+
+.container{
+  max-width:600px;
+  margin:0 auto;
+}
+
+.card{
+  background:var(--card);
+  color:var(--text);
+  padding:20px;
+  margin:16px 0;
+  border-radius:15px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+
+.card h2,.card h3{
+  margin:0 0 12px;
+}
+
+.muted{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+}
+
+.primary-btn{
+  background:var(--button);
+  color:var(--buttonText);
+  border:0;
+  border-radius:9px;
+  padding:13px 18px;
+  font-size:15px;
+  font-weight:bold;
+}
+
+.outline-btn{
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px 16px;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.full-btn{width:100%}
+
+.action-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin:16px 0;
+}
+
+.action-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px 12px;
+  text-align:center;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  min-height:105px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:9px;
+  color:var(--text);
+  font-weight:bold;
+}
+
+.action-icon{
+  font-size:25px;
+}
+
+.item-row{
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.item-row:last-child{border-bottom:0}
+
+.item-title{
+  font-weight:bold;
+  margin-bottom:5px;
+}
+
+.status{
+  display:inline-block;
+  font-size:12px;
+  padding:5px 9px;
+  border-radius:20px;
+  background:rgba(32,168,121,.14);
+  color:#20A879;
+  margin-top:7px;
+}
+
+.empty{
+  color:var(--muted);
+  text-align:center;
+  padding:18px 5px;
+  font-size:14px;
+}
+
+/* LEFT SIDE MENU */
+
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:var(--overlay);
+  z-index:20;
+}
+
+.overlay.show{display:block}
+
+.drawer{
+  position:fixed;
+  top:0;
+  left:-290px;
+  width:270px;
+  max-width:82%;
+  height:100%;
+  overflow-y:auto;
+  background:var(--card);
+  color:var(--text);
+  z-index:21;
+  padding:22px 16px;
+  transition:left .28s ease;
+  box-shadow:8px 0 25px rgba(0,0,0,.2);
+}
+
+.drawer.open{left:0}
+
+.drawer-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+  font-size:19px;
+  font-weight:bold;
+}
+
+.close-menu{
+  background:transparent;
+  border:0;
+  color:var(--text);
+  font-size:25px;
+}
+
+.menu-item{
+  width:100%;
+  display:block;
+  text-align:left;
+  padding:14px 12px;
+  margin:5px 0;
+  background:transparent;
+  color:var(--text);
+  border:0;
+  border-radius:9px;
+  font-size:15px;
+}
+
+.menu-item:active,
+.menu-item:hover{
+  background:var(--bg);
+}
+
+.menu-divider{
+  border:0;
+  border-top:1px solid var(--border);
+  margin:14px 0;
+}
+
+.logout-item{color:#E05252}
+
+/* ROLE SWITCH POPUP */
+
+.popup-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:var(--overlay);
+  z-index:30;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.popup-overlay.show{display:flex}
+
+.role-popup{
+  width:100%;
+  max-width:340px;
+  background:var(--card);
+  color:var(--text);
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  box-shadow:var(--shadow);
+}
+
+.role-popup h3{
+  text-align:center;
+  margin:0 0 18px;
+}
+
+.role-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.role-box{
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--bg);
+  color:var(--text);
+  min-height:105px;
+  padding:15px 8px;
+  font-size:15px;
+  font-weight:bold;
+}
+
+.role-box.selected{
+  border:2px solid #20A879;
+  color:#20A879;
+}
+
+.role-icon{
+  display:block;
+  font-size:27px;
+  margin-bottom:9px;
+}
+
+/* DETAILS POPUP */
+
+.details-box{
+  width:100%;
+  max-width:420px;
+  max-height:80vh;
+  overflow-y:auto;
+  background:var(--card);
+  color:var(--text);
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:15px;
+}
+
+.details-box h3{margin-top:0}
+
 .hidden{display:none!important}
 
-/* WORK CARDS */
-.work-item{background:#f8fafc;border:1px solid #e2e8f0;padding:15px;border-radius:10px;margin-top:12px}
-.work-item h3{margin-bottom:8px;color:#047857;font-size:17px}
-.work-item p{margin:5px 0;overflow-wrap:anywhere}
-.status{display:inline-block;background:#d1fae5;color:#047857;padding:5px 10px;border-radius:20px;margin:8px 0;font-size:12px}
-
-/* PROFILE */
-.profile-row{margin:15px 0}
-.profile-row label{display:block;margin-bottom:7px;color:#475569}
-.profile-row input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#172033;font-size:15px}
-.profile-row input:disabled{opacity:.8}
-
-/* MODAL */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:15px;z-index:1000}
-.modal-content{background:white;color:#172033;padding:20px;border-radius:14px;width:100%;max-width:500px;max-height:85vh;overflow-y:auto;box-shadow:0 15px 45px #0003}
-.modal-content h2{margin-bottom:15px}
-.modal-content p{margin:12px 0;line-height:1.5;overflow-wrap:anywhere;color:#475569}
-.modal-close{float:right;background:#e2e8f0;color:#172033;border:0;padding:8px 12px;border-radius:6px}
-
-/* DARK THEME */
-body.dark-theme{background:#101827;color:white}
-body.dark-theme .card,body.dark-theme .modal-content{background:#1c293b;color:white;border-color:#334155}
-body.dark-theme .card h2{color:white}
-body.dark-theme .card p,body.dark-theme .modal-content p{color:#cbd5e1}
-body.dark-theme .menu-btn,body.dark-theme .header-icon{background:#263449;color:white;border-color:#334155}
-body.dark-theme .work-item,body.dark-theme .profile-row input{background:#263449;color:white;border-color:#44546a}
-body.dark-theme .work-item p,body.dark-theme .profile-row label{color:#cbd5e1}
-body.dark-theme .secondary-btn{background:#263449;color:white}
-body.dark-theme .status{background:#164e3b;color:#00e6a0}
-
-@media(max-width:600px){
- .container{padding:12px}
- .logo{font-size:20px}
- .header{padding-bottom:17px}
- .card{padding:16px}
+@media(max-width:380px){
+  body{padding:12px}
+  .brand{font-size:20px}
+  .card{padding:16px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="drawer-overlay" id="drawerOverlay"></div>
-
-<!-- LEFT SLIDE SIDEBAR -->
-<div class="sidebar" id="sidebar">
-  <div class="sidebar-top">
-    <div class="sidebar-logo">SMARTWORK26</div>
-    <button class="close-menu" onclick="closeSidebar()">✕</button>
-  </div>
-
-  <button onclick="showPage('dashboard')">⌂ &nbsp; Home</button>
-  <button onclick="showPage('active')">▣ &nbsp; Active Work</button>
-  <button onclick="showPage('completed')">✓ &nbsp; Completed Work</button>
-  <button onclick="showPage('rejected')">✕ &nbsp; Rejected Work</button>
-  <button onclick="showPage('profile')">♙ &nbsp; My Profile</button>
-
-  <hr>
-  <button onclick="changeLanguage()">文 &nbsp; English / தமிழ்</button>
-  <button onclick="changeTheme()">◐ &nbsp; Dark / Light Theme</button>
+<div class="topbar">
+  <div class="brand">SMARTWORK26</div>
+  <button class="menu-btn" onclick="openMenu()">⋮</button>
 </div>
 
 <div class="container">
 
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-left">
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">⋮</button>
-      <div class="logo">SMARTWORK26</div>
+  <!-- ACTIVE WORK -->
+  <section class="card">
+    <h2 id="activeHeading">Active Work</h2>
+    <div id="activeWorkList">
+      <div class="empty">Loading active work...</div>
     </div>
-    <div class="header-right">
-      <button class="header-icon" onclick="openProfile()" aria-label="Profile">♙</button>
-    </div>
+  </section>
+
+  <!-- GIVE WORK / FIND WORK -->
+  <div class="action-grid">
+    <button class="action-card" id="mainActionButton"
+      onclick="openMainAction()">
+      <span class="action-icon" id="mainActionIcon">🔎</span>
+      <span id="mainActionText">Find Work</span>
+    </button>
+
+    <button class="action-card" id="secondActionButton"
+      onclick="openSecondAction()">
+      <span class="action-icon" id="secondActionIcon">📄</span>
+      <span id="secondActionText">My Applications</span>
+    </button>
   </div>
 
-  <!-- MAIN DASHBOARD -->
-  <div id="dashboardPage">
-
-    <div class="card">
-      <h2 id="homeHeading">Welcome</h2>
-      <p id="homeDescription">Manage your work with SMARTWORK26.</p>
+  <!-- APPLICATIONS / APPLICANTS -->
+  <section class="card">
+    <h3 id="listHeading">My Applications</h3>
+    <div id="applicationList">
+      <div class="empty">Loading...</div>
     </div>
+  </section>
 
-    <div class="card">
-      <h2>Active Work</h2>
-      <div id="activeWorkList"><p>Loading active work...</p></div>
-    </div>
+</div>
 
-    <!-- WORKER OPTIONS -->
-    <div class="card role-worker hidden">
-      <h2>Find Work</h2>
-      <p>Find available jobs and submit your proposals.</p>
-      <button class="main-btn" onclick="openFindWork()">Find Work</button>
-    </div>
+<!-- LEFT MENU -->
+<div class="overlay" id="menuOverlay" onclick="closeMenu()"></div>
 
-    <div class="card role-worker hidden">
-      <h2>My Applications</h2>
-      <p>View your submitted applications and proposals.</p>
-      <button class="main-btn" onclick="openMyApplications()">My Applications</button>
-    </div>
-
-    <!-- OWNER OPTIONS -->
-    <div class="card role-owner hidden">
-      <h2>Give Work</h2>
-      <p>Post your work and receive proposals.</p>
-      <button class="main-btn" onclick="openGiveWork()">Give Work</button>
-    </div>
-
-    <div class="card role-owner hidden">
-      <h2>My Work Applicants</h2>
-      <p>View and manage applications from workers.</p>
-      <button class="main-btn" onclick="openApplicants()">View Applicants</button>
-    </div>
+<nav class="drawer" id="sideDrawer">
+  <div class="drawer-head">
+    <span>SMARTWORK26</span>
+    <button class="close-menu" onclick="closeMenu()">×</button>
   </div>
 
-  <!-- ACTIVE PAGE -->
-  <div class="card hidden" id="activePage">
-    <h2>Active Work</h2>
-    <div id="activeHistoryList"><p>Loading...</p></div>
-  </div>
+  <button class="menu-item" onclick="goTo('profile.html')">
+    👤 &nbsp; Profile
+  </button>
 
-  <!-- COMPLETED PAGE -->
-  <div class="card hidden" id="completedPage">
-    <h2>Completed Work</h2>
-    <div id="completedList"><p>Loading...</p></div>
-  </div>
+  <button class="menu-item" onclick="goTo('active-work.html')">
+    📂 &nbsp; Active Work
+  </button>
 
-  <!-- REJECTED PAGE -->
-  <div class="card hidden" id="rejectedPage">
-    <h2>Rejected Work</h2>
-    <div id="rejectedList"><p>Loading...</p></div>
-  </div>
+  <button class="menu-item" onclick="goTo('completed.html')">
+    ✅ &nbsp; Completed
+  </button>
 
-  <!-- PROFILE PAGE -->
-  <div class="card hidden" id="profilePage">
-    <h2>My Profile</h2>
+  <button class="menu-item" onclick="goTo('rejected.html')">
+    ❌ &nbsp; Rejected
+  </button>
 
-    <div class="profile-row">
-      <label>Full Name</label>
-      <input id="profileName" type="text" disabled>
-    </div>
+  <button class="menu-item" onclick="openRolePopup()">
+    🔄 &nbsp; Role Switch
+  </button>
 
-    <div class="profile-row">
-      <label>Email</label>
-      <input id="profileEmail" type="email" disabled>
-    </div>
+  <button class="menu-item" onclick="toggleTheme()">
+    🌙 &nbsp; Theme
+  </button>
 
-    <div class="profile-row">
-      <label>Mobile Number</label>
-      <input id="profileMobile" type="text" disabled>
-    </div>
+  <button class="menu-item" onclick="changeLanguage()">
+    🌐 &nbsp; Language
+  </button>
 
-    <button class="secondary-btn" id="editProfileBtn" onclick="enableProfileEdit()">✏️ Edit Profile</button>
-    <button class="main-btn hidden" id="saveProfileBtn" onclick="saveProfile()">Save Profile</button>
-    <button class="secondary-btn hidden" id="cancelProfileBtn" onclick="cancelProfileEdit()">Cancel</button>
+  <hr class="menu-divider">
 
-    <hr style="margin:20px 0;border-color:#cbd5e1">
-    <button class="main-btn" onclick="logout()">Logout</button>
-  </div>
+  <button class="menu-item logout-item" onclick="logout()">
+    🚪 &nbsp; Logout
+  </button>
+</nav>
 
-  <!-- WORK DETAILS POPUP -->
-  <div id="detailsModal" class="modal hidden">
-    <div class="modal-content">
-      <button class="modal-close" onclick="closeDetails()">✕</button>
-      <h2 id="detailTitle">Work Details</h2>
-      <p><b>Work ID:</b> <span id="detailWorkId"></span></p>
-      <p><b>Application ID:</b> <span id="detailApplicationId"></span></p>
-      <p><b>Description:</b> <span id="detailDescription"></span></p>
-      <p><b>Category:</b> <span id="detailCategory"></span></p>
-      <p><b>Budget:</b> <span id="detailBudget"></span></p>
-      <p><b>Location:</b> <span id="detailLocation"></span></p>
-      <p><b>Owner:</b> <span id="detailOwner"></span></p>
-      <p><b>Worker:</b> <span id="detailWorker"></span></p>
-      <div id="chatArea"></div>
+<!-- ROLE SWITCH POPUP -->
+<div class="popup-overlay" id="roleOverlay"
+  onclick="closeRolePopup(event)">
+  <div class="role-popup" onclick="event.stopPropagation()">
+    <h3 id="rolePopupTitle">Switch Role</h3>
+
+    <div class="role-grid">
+      <button class="role-box" id="workerRoleBox"
+        onclick="switchRole('worker')">
+        <span class="role-icon">👤</span>
+        Worker
+      </button>
+
+      <button class="role-box" id="ownerRoleBox"
+        onclick="switchRole('owner')">
+        <span class="role-icon">💼</span>
+        Owner
+      </button>
     </div>
   </div>
+</div>
 
- 
-<script type="module">
+<!-- WORK DETAILS POPUP -->
+<div class="popup-overlay" id="detailsOverlay"
+  onclick="closeDetails(event)">
+  <div class="details-box" onclick="event.stopPropagation()">
+    <h3 id="detailsTitle">Work Details</h3>
+    <div id="detailsContent"></div>
+    <button class="primary-btn full-btn"
+      style="margin-top:15px" onclick="closeDetails()">
+      Close
+    </button>
+  </div>
+</div>
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+<!-- Firebase libraries -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-import {
-  getAuth,
-  onAuthStateChanged,
-  signOut,
-  updateProfile
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
-  getFirestore,
-  collection,
-  query,
-  where,
-  getDocs,
-  doc,
-  getDoc
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-
-/* FIREBASE CONFIG */
-
+<script>
+// FIREBASE CONFIGURATION
 const firebaseConfig = {
   apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
   authDomain: "smartwork26.firebaseapp.com",
@@ -253,588 +470,423 @@ const firebaseConfig = {
   measurementId: "G-C6E06WXKSY"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
 
-const $ = id => document.getElementById(id);
-
-const selectedRole = localStorage.getItem("sw26_role");
+const auth = firebase.auth();
+const db = firebase.firestore();
 
 let currentUser = null;
-let currentLanguage = localStorage.getItem("sw26_language") || "en";
-let profileOriginalName = "";
+let currentRole = localStorage.getItem("sw26_role") || "worker";
+let currentLanguage =
+  localStorage.getItem("smartwork26Language") || "English";
+
+let activeWorks = [];
+let applicationRecords = [];
 
 
-/* ROLE CHECK */
+// LANGUAGE TEXT
+const translations = {
+  English: {
+    active: "Active Work",
+    find: "Find Work",
+    give: "Give Work",
+    applications: "My Applications",
+    applicants: "My Work Applicants",
+    profile: "Profile",
+    completed: "Completed",
+    rejected: "Rejected",
+    role: "Switch Role",
+    theme: "Theme",
+    language: "Language",
+    logout: "Logout",
+    details: "View Details",
+    close: "Close",
+    loading: "Loading...",
+    noActive: "No active work found.",
+    noRecords: "No records found."
+  },
+  Tamil: {
+    active: "நடைபெறும் வேலைகள்",
+    find: "வேலை தேடு",
+    give: "வேலை கொடு",
+    applications: "எனது விண்ணப்பங்கள்",
+    applicants: "எனது வேலை விண்ணப்பதாரர்கள்",
+    profile: "சுயவிவரம்",
+    completed: "முடிந்த வேலைகள்",
+    rejected: "நிராகரிக்கப்பட்டவை",
+    role: "Role மாற்று",
+    theme: "Theme",
+    language: "மொழி",
+    logout: "வெளியேறு",
+    details: "விவரங்கள் பார்க்க",
+    close: "மூடு",
+    loading: "ஏற்றப்படுகிறது...",
+    noActive: "நடைபெறும் வேலைகள் இல்லை.",
+    noRecords: "பதிவுகள் எதுவும் இல்லை."
+  }
+};
 
-if(selectedRole !== "owner" && selectedRole !== "worker"){
-  window.location.href = "welcome.html";
+function tr(key) {
+  return (translations[currentLanguage] || translations.English)[key]
+    || translations.English[key]
+    || key;
 }
 
 
-/* THEME - REMEMBER LAST SELECTION */
-
-function applySavedTheme(){
-
-  const savedTheme = localStorage.getItem("sw26_theme") || "light";
-
-  document.body.classList.toggle(
-    "dark-theme",
-    savedTheme === "dark"
-  );
+// MENU FUNCTIONS
+function openMenu() {
+  document.getElementById("sideDrawer").classList.add("open");
+  document.getElementById("menuOverlay").classList.add("show");
 }
 
-applySavedTheme();
-
-function changeTheme(){
-
-  const isDark = document.body.classList.toggle("dark-theme");
-
-  localStorage.setItem(
-    "sw26_theme",
-    isDark ? "dark" : "light"
-  );
+function closeMenu() {
+  document.getElementById("sideDrawer").classList.remove("open");
+  document.getElementById("menuOverlay").classList.remove("show");
 }
 
-window.changeTheme = changeTheme;
-
-
-/* ROLE DASHBOARD */
-
-function setupRoleDashboard(){
-
-  document.querySelectorAll(".role-worker").forEach(card=>{
-    card.classList.toggle("hidden",selectedRole !== "worker");
-  });
-
-  document.querySelectorAll(".role-owner").forEach(card=>{
-    card.classList.toggle("hidden",selectedRole !== "owner");
-  });
-
+function goTo(page) {
+  closeMenu();
+  window.location.href = page;
 }
 
-setupRoleDashboard();
 
+// ROLE SWITCH POPUP
+function openRolePopup() {
+  closeMenu();
 
-/* SLIDE SIDEBAR */
+  document.getElementById("roleOverlay").classList.add("show");
 
-function openSidebar(){
+  document.getElementById("workerRoleBox")
+    .classList.toggle("selected", currentRole === "worker");
 
-  $("sidebar").classList.add("open");
-  $("drawerOverlay").classList.add("show");
-
-  document.body.style.overflow = "hidden";
+  document.getElementById("ownerRoleBox")
+    .classList.toggle("selected", currentRole === "owner");
 }
 
-function closeSidebar(){
-
-  $("sidebar").classList.remove("open");
-  $("drawerOverlay").classList.remove("show");
-
-  document.body.style.overflow = "";
+function closeRolePopup(event) {
+  if (!event || event.target.id === "roleOverlay") {
+    document.getElementById("roleOverlay").classList.remove("show");
+  }
 }
 
-$("menuBtn").addEventListener("click",openSidebar);
+function switchRole(role) {
+  if (role !== "worker" && role !== "owner") return;
 
-$("drawerOverlay").addEventListener("click",closeSidebar);
+  localStorage.setItem("sw26_role", role);
+  currentRole = role;
 
-window.closeSidebar = closeSidebar;
+  document.getElementById("roleOverlay").classList.remove("show");
+
+  // Reload dashboard with the newly selected role
+  window.location.reload();
+}
 
 
-/* ESCAPE KEY CLOSE */
+// THEME
+function toggleTheme() {
+  document.body.classList.toggle("dark");
 
-document.addEventListener("keydown",event=>{
+  const theme = document.body.classList.contains("dark")
+    ? "dark"
+    : "light";
 
-  if(event.key === "Escape"){
-    closeSidebar();
-    closeDetails();
+  localStorage.setItem("sw26_theme", theme);
+}
+
+if (localStorage.getItem("sw26_theme") === "dark") {
+  document.body.classList.add("dark");
+}
+
+
+// LANGUAGE
+function changeLanguage() {
+  currentLanguage =
+    currentLanguage === "English" ? "Tamil" : "English";
+
+  localStorage.setItem("smartwork26Language", currentLanguage);
+
+  updateLanguage();
+}
+
+function updateLanguage() {
+  document.getElementById("activeHeading").textContent = tr("active");
+
+  document.getElementById("rolePopupTitle").textContent = tr("role");
+
+  document.getElementById("mainActionText").textContent =
+    currentRole === "worker" ? tr("find") : tr("give");
+
+  document.getElementById("secondActionText").textContent =
+    currentRole === "worker" ? tr("applications") : tr("applicants");
+
+  document.getElementById("listHeading").textContent =
+    currentRole === "worker" ? tr("applications") : tr("applicants");
+}
+
+
+// ROLE-BASED DASHBOARD
+function setupRoleDashboard() {
+  if (currentRole === "worker") {
+    document.getElementById("mainActionIcon").textContent = "🔎";
+    document.getElementById("secondActionIcon").textContent = "📄";
+  } else {
+    document.getElementById("mainActionIcon").textContent = "💼";
+    document.getElementById("secondActionIcon").textContent = "👥";
   }
 
-});
+  updateLanguage();
+}
+
+function openMainAction() {
+  if (currentRole === "worker") {
+    window.location.href = "find-work.html";
+  } else {
+    window.location.href = "give-work.html";
+  }
+}
+
+function openSecondAction() {
+  if (currentRole === "worker") {
+    window.location.href = "my-applications.html";
+  } else {
+    window.location.href = "my-applicants.html";
+  }
+}
 
 
-/* PAGE NAVIGATION */
+// DETAILS POPUP
+function showDetails(work) {
+  const overlay = document.getElementById("detailsOverlay");
+  const content = document.getElementById("detailsContent");
 
-function showPage(page){
+  document.getElementById("detailsTitle").textContent =
+    work.title || work.workTitle || "Work Details";
 
-  const pages = [
-    "dashboardPage",
-    "activePage",
-    "completedPage",
-    "rejectedPage",
-    "profilePage"
+  content.innerHTML = "";
+
+  const fields = [
+    ["Work ID", work.workId || work.jobNumber || work.id],
+    ["Application ID", work.applicationId || work.applicationNumber],
+    ["Description", work.description],
+    ["Category", work.category],
+    ["Budget", work.budget],
+    ["Status", work.status],
+    ["Worker Name", work.workerName],
+    ["Owner Name", work.ownerName]
   ];
 
-  pages.forEach(id=>{
-    $(id).classList.add("hidden");
+  fields.forEach(([label, value]) => {
+    if (value !== undefined && value !== null && value !== "") {
+      const row = document.createElement("p");
+      const strong = document.createElement("strong");
+      strong.textContent = label + ": ";
+      row.appendChild(strong);
+      row.appendChild(document.createTextNode(String(value)));
+      content.appendChild(row);
+    }
   });
 
-  const pageIds = {
-    dashboard:"dashboardPage",
-    active:"activePage",
-    completed:"completedPage",
-    rejected:"rejectedPage",
-    profile:"profilePage"
-  };
-
-  if(!pageIds[page]) return;
-
-  $(pageIds[page]).classList.remove("hidden");
-
-  closeSidebar();
+  overlay.classList.add("show");
 }
 
-window.showPage = showPage;
+function closeDetails(event) {
+  if (!event || event.target.id === "detailsOverlay") {
+    document.getElementById("detailsOverlay").classList.remove("show");
+  }
+}
 
 
-/* LANGUAGE */
+// ACTIVE WORK DISPLAY
+function renderActiveWorks() {
+  const list = document.getElementById("activeWorkList");
+  list.innerHTML = "";
 
-function changeLanguage(){
-
-  currentLanguage = currentLanguage === "en" ? "ta" : "en";
-
-  localStorage.setItem("sw26_language",currentLanguage);
-
-  if(currentLanguage === "ta"){
-
-    $("homeHeading").textContent = "வணக்கம்";
-
-    $("homeDescription").textContent =
-      "SMARTWORK26 மூலம் உங்கள் வேலைகளை நிர்வகிக்கவும்.";
-
-  }else{
-
-    $("homeHeading").textContent = "Welcome";
-
-    $("homeDescription").textContent =
-      "Manage your work with SMARTWORK26.";
-
+  if (!activeWorks.length) {
+    list.innerHTML =
+      `<div class="empty">${tr("noActive")}</div>`;
+    return;
   }
 
-  closeSidebar();
+  activeWorks.forEach(work => {
+    const item = document.createElement("div");
+    item.className = "item-row";
+
+    const title = document.createElement("div");
+    title.className = "item-title";
+    title.textContent =
+      work.title || work.workTitle || "Work";
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = work.status || "Active";
+
+    const button = document.createElement("button");
+    button.className = "outline-btn";
+    button.style.display = "block";
+    button.style.marginTop = "10px";
+    button.textContent = tr("details");
+    button.onclick = () => showDetails(work);
+
+    item.appendChild(title);
+    item.appendChild(status);
+    item.appendChild(button);
+
+    list.appendChild(item);
+  });
 }
 
-window.changeLanguage = changeLanguage;
+
+// APPLICATION / APPLICANT LIST
+function renderApplications() {
+  const list = document.getElementById("applicationList");
+  list.innerHTML = "";
+
+  if (!applicationRecords.length) {
+    list.innerHTML =
+      `<div class="empty">${tr("noRecords")}</div>`;
+    return;
+  }
+
+  applicationRecords.forEach(record => {
+    const item = document.createElement("div");
+    item.className = "item-row";
+
+    const title = document.createElement("div");
+    title.className = "item-title";
+
+    if (currentRole === "worker") {
+      title.textContent =
+        record.workTitle || record.title || "Work";
+    } else {
+      title.textContent =
+        record.workTitle || record.title || "Work";
+    }
+
+    const person = document.createElement("div");
+    person.className = "muted";
+
+    person.textContent = currentRole === "worker"
+      ? "Owner: " + (record.ownerName || "Not available")
+      : "Worker: " + (record.workerName || "Not available");
+
+    const button = document.createElement("button");
+    button.className = "outline-btn";
+    button.style.marginTop = "9px";
+    button.textContent = tr("details");
+    button.onclick = () => showDetails(record);
+
+    item.appendChild(title);
+    item.appendChild(person);
+    item.appendChild(button);
+
+    list.appendChild(item);
+  });
+}
 
 
-/* AUTH CHECK */
+// LOAD FIRESTORE DATA
+async function loadDashboardData() {
+  if (!currentUser) return;
 
-onAuthStateChanged(auth,async user=>{
+  const activeList = document.getElementById("activeWorkList");
+  const recordList = document.getElementById("applicationList");
 
-  if(!user){
+  activeList.innerHTML =
+    `<div class="empty">${tr("loading")}</div>`;
+
+  recordList.innerHTML =
+    `<div class="empty">${tr("loading")}</div>`;
+
+  try {
+    const field = currentRole === "worker" ? "userId" : "ownerId";
+
+    const snapshot = await db.collection("applications")
+      .where(field, "==", currentUser.uid)
+      .get();
+
+    activeWorks = [];
+    applicationRecords = [];
+
+    snapshot.forEach(doc => {
+      const data = doc.data();
+
+      const record = {
+        ...data,
+        id: doc.id
+      };
+
+      applicationRecords.push(record);
+
+      const status = String(data.status || "").toLowerCase();
+
+      if (status === "accepted" || status === "in_progress") {
+        activeWorks.push(record);
+      }
+    });
+
+    renderActiveWorks();
+    renderApplications();
+
+  } catch (error) {
+    console.error("Dashboard loading error:", error);
+
+    activeList.innerHTML =
+      `<div class="empty">Unable to load active work.</div>`;
+
+    recordList.innerHTML =
+      `<div class="empty">Unable to load records.</div>`;
+  }
+}
+
+
+// LOGOUT
+async function logout() {
+  const confirmLogout = confirm("Do you want to logout?");
+
+  if (!confirmLogout) return;
+
+  try {
+    await auth.signOut();
+
+    localStorage.removeItem("sw26_role");
+
+    window.location.href = "login.html";
+
+  } catch (error) {
+    alert("Logout failed. Please try again.");
+    console.error(error);
+  }
+}
+
+
+// AUTH CHECK
+auth.onAuthStateChanged(async user => {
+  if (!user) {
     window.location.href = "login.html";
     return;
   }
 
   currentUser = user;
 
-  await loadProfile(user);
-  await loadWork(user);
-
-});
-
-
-/* LOAD PROFILE */
-
-async function loadProfile(user){
-
-  let name = user.displayName || "";
-  let mobile = "";
-
-  try{
-
-    const userRef = doc(db,"users",user.uid);
-    const userSnap = await getDoc(userRef);
-
-    if(userSnap.exists()){
-
-      const data = userSnap.data();
-
-      name = data.fullName || data.name || name;
-      mobile = data.mobile || data.mobileNumber || "";
-
-    }
-
-  }catch(error){
-
-    console.error("Profile loading error:",error);
-
-  }
-
-  $("profileName").value = name;
-  $("profileEmail").value = user.email || "";
-  $("profileMobile").value = mobile;
-
-  profileOriginalName = name;
-}
-
-
-/* EDIT PROFILE */
-
-function enableProfileEdit(){
-
-  $("profileName").disabled = false;
-
-  $("editProfileBtn").classList.add("hidden");
-  $("saveProfileBtn").classList.remove("hidden");
-  $("cancelProfileBtn").classList.remove("hidden");
-}
-
-window.enableProfileEdit = enableProfileEdit;
-
-
-function cancelProfileEdit(){
-
-  $("profileName").value = profileOriginalName;
-  $("profileName").disabled = true;
-
-  $("editProfileBtn").classList.remove("hidden");
-  $("saveProfileBtn").classList.add("hidden");
-  $("cancelProfileBtn").classList.add("hidden");
-}
-
-window.cancelProfileEdit = cancelProfileEdit;
-
-
-async function saveProfile(){
-
-  if(!currentUser) return;
-
-  const name = $("profileName").value.trim();
-
-  if(!name){
-    alert("Please enter your full name.");
+  if (!localStorage.getItem("sw26_role")) {
+    window.location.href = "welcome.html";
     return;
   }
 
-  try{
-
-    await updateProfile(currentUser,{
-      displayName:name
-    });
-
-    profileOriginalName = name;
-
-    $("profileName").disabled = true;
-
-    $("editProfileBtn").classList.remove("hidden");
-    $("saveProfileBtn").classList.add("hidden");
-    $("cancelProfileBtn").classList.add("hidden");
-
-    alert("Profile updated successfully!");
-
-  }catch(error){
-
-    console.error(error);
-    alert("Profile update failed.");
-
-  }
-}
-
-window.saveProfile = saveProfile;
-
-
-/* PROFILE PAGE */
-
-function openProfile(){
-  showPage("profile");
-}
-
-window.openProfile = openProfile;
-
-
-/* LOAD WORK AND HISTORY */
-
-async function loadWork(user){
-
-  $("activeWorkList").innerHTML = "<p>Loading...</p>";
-  $("activeHistoryList").innerHTML = "<p>Loading...</p>";
-  $("completedList").innerHTML = "<p>Loading...</p>";
-  $("rejectedList").innerHTML = "<p>Loading...</p>";
-
-  try{
-
-    const field = selectedRole === "owner" ? "ownerId" : "userId";
-
-    const q = query(
-      collection(db,"applications"),
-      where(field,"==",user.uid)
-    );
-
-    const snapshot = await getDocs(q);
-
-    $("activeWorkList").innerHTML = "";
-    $("activeHistoryList").innerHTML = "";
-    $("completedList").innerHTML = "";
-    $("rejectedList").innerHTML = "";
-
-    let activeCount = 0;
-    let completedCount = 0;
-    let rejectedCount = 0;
-
-    snapshot.forEach(docSnap=>{
-
-      const data = docSnap.data();
-      const id = docSnap.id;
-
-      const status = String(data.status || "").toLowerCase();
-
-      if(status === "accepted" || status === "in_progress"){
-
-        activeCount++;
-
-        $("activeWorkList").appendChild(
-          createWorkCard(id,data,true)
-        );
-
-        $("activeHistoryList").appendChild(
-          createWorkCard(id,data,true)
-        );
-
-      }
-      else if(status === "completed"){
-
-        completedCount++;
-
-        $("completedList").appendChild(
-          createWorkCard(id,data,true)
-        );
-
-      }
-      else if(status === "rejected"){
-
-        rejectedCount++;
-
-        $("rejectedList").appendChild(
-          createWorkCard(id,data,false)
-        );
-
-      }
-
-    });
-
-    if(activeCount === 0){
-
-      $("activeWorkList").innerHTML =
-        "<p>No active work available.</p>";
-
-      $("activeHistoryList").innerHTML =
-        "<p>No active work available.</p>";
-
-    }
-
-    if(completedCount === 0){
-      $("completedList").innerHTML =
-        "<p>No completed work found.</p>";
-    }
-
-    if(rejectedCount === 0){
-      $("rejectedList").innerHTML =
-        "<p>No rejected work found.</p>";
-    }
-
-  }catch(error){
-
-    console.error("Work loading error:",error);
-
-    $("activeWorkList").innerHTML =
-      "<p>Unable to load work.</p>";
-
-    $("activeHistoryList").innerHTML =
-      "<p>Unable to load work.</p>";
-
-    $("completedList").innerHTML =
-      "<p>Unable to load work.</p>";
-
-    $("rejectedList").innerHTML =
-      "<p>Unable to load work.</p>";
-
-  }
-}
-
-
-/* CREATE WORK CARD */
-
-function createWorkCard(id,data,allowChat){
-
-  const card = document.createElement("div");
-  card.className = "work-item";
-
-  const title = document.createElement("h3");
-  title.textContent = data.workTitle || data.title || "Work";
-
-  const status = document.createElement("span");
-  status.className = "status";
-  status.textContent = data.status || "";
-
-  const workId = document.createElement("p");
-  workId.textContent =
-    "Work ID: " + (data.workId || "Not available");
-
-  const applicationId = document.createElement("p");
-  applicationId.textContent =
-    "Application ID: " + (data.applicationId || id);
-
-  const details = document.createElement("button");
-  details.className = "main-btn";
-  details.textContent = "View Full Details";
-
-  details.onclick = ()=>{
-    openDetails(id,data,allowChat);
-  };
-
-  card.append(title,status,workId,applicationId,details);
-
-  if(allowChat){
-
-    const chat = document.createElement("button");
-    chat.className = "secondary-btn";
-
-    chat.textContent =
-      String(data.status).toLowerCase() === "completed"
-      ? "Chat History"
-      : "Open Chat";
-
-    chat.onclick = ()=>{
-      openChat(id,data.status);
-    };
-
-    card.appendChild(chat);
-
+  currentRole = localStorage.getItem("sw26_role");
+
+  if (currentRole !== "worker" && currentRole !== "owner") {
+    window.location.href = "welcome.html";
+    return;
   }
 
-  return card;
-}
+  setupRoleDashboard();
 
-
-/* FULL WORK DETAILS */
-
-function openDetails(id,data,allowChat){
-
-  $("detailTitle").textContent =
-    data.workTitle || data.title || "Work Details";
-
-  $("detailWorkId").textContent =
-    data.workId || "Not available";
-
-  $("detailApplicationId").textContent =
-    data.applicationId || id;
-
-  $("detailDescription").textContent =
-    data.description || "Not available";
-
-  $("detailCategory").textContent =
-    data.category || "Not available";
-
-  $("detailBudget").textContent =
-    data.budget || "Not available";
-
-  $("detailLocation").textContent =
-    data.location || "Not available";
-
-  $("detailOwner").textContent =
-    data.ownerName || "Not available";
-
-  $("detailWorker").textContent =
-    data.workerName || "Not available";
-
-  $("chatArea").innerHTML = "";
-
-  if(allowChat){
-
-    const chat = document.createElement("button");
-    chat.className = "main-btn";
-
-    chat.textContent =
-      String(data.status).toLowerCase() === "completed"
-      ? "View Chat History"
-      : "Open Chat";
-
-    chat.onclick = ()=>{
-      openChat(id,data.status);
-    };
-
-    $("chatArea").appendChild(chat);
-
-  }
-
-  $("detailsModal").classList.remove("hidden");
-}
-
-
-function closeDetails(){
-  $("detailsModal").classList.add("hidden");
-}
-
-window.closeDetails = closeDetails;
-
-
-/* CHAT PLACEHOLDER */
-
-function openChat(id,status){
-
-  alert(
-    "Chat system is not connected yet.\nApplication ID: " + id
-  );
-
-}
-
-window.openChat = openChat;
-
-
-/* OTHER DASHBOARD OPTIONS */
-
-function openFindWork(){
-  window.location.href = "find-work.html";
-}
-
-function openMyApplications(){
-  window.location.href = "my-applications.html";
-}
-
-function openGiveWork(){
-  window.location.href = "give-work.html";
-}
-
-function openApplicants(){
-  window.location.href = "applicants.html";
-}
-
-window.openFindWork = openFindWork;
-window.openMyApplications = openMyApplications;
-window.openGiveWork = openGiveWork;
-window.openApplicants = openApplicants;
-
-
-/* LOGOUT - PROFILE PAGE ONLY */
-
-async function logout(){
-
-  const confirmed = confirm("Are you sure you want to logout?");
-
-  if(!confirmed) return;
-
-  try{
-
-    await signOut(auth);
-
-    localStorage.removeItem("sw26_role");
-
-    window.location.href = "login.html";
-
-  }catch(error){
-
-    console.error(error);
-    alert("Logout failed.");
-
-  }
-}
-
-window.logout = logout;
+  await loadDashboardData();
+});
 
 </script>
-
-</div>
 </body>
 </html>
