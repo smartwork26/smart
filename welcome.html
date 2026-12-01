@@ -1,1 +1,664 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMARTWORK26 - Welcome</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Roboto,'Noto Sans Tamil',Arial,sans-serif;
+ background:#E8E1D5;
+ color:#183B36;
+}
+
+.topbar{
+ max-width:1100px;
+ margin:auto;
+ padding:18px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.logo{
+ font-family:Montserrat,sans-serif;
+ font-size:21px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+
+.logo span{color:#087c5b}
+
+.language{
+ display:flex;
+ gap:5px;
+ background:#183B36;
+ padding:4px;
+ border-radius:20px;
+}
+
+.language button{
+ border:0;
+ background:transparent;
+ color:white;
+ padding:7px 12px;
+ border-radius:18px;
+ cursor:pointer;
+}
+
+.language button.active{
+ background:#20d68a;
+ color:#183B36;
+}
+
+.hero{
+ max-width:850px;
+ margin:20px auto 35px;
+ padding:35px 20px;
+ text-align:center;
+}
+
+.hero h1{
+ font-family:Montserrat,sans-serif;
+ font-size:clamp(27px,5vw,42px);
+ margin:5px 0 12px;
+}
+
+.hero h1 span{color:#087c5b}
+
+.hero p{
+ color:#64736C;
+ line-height:1.7;
+}
+
+.role-area{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
+ max-width:760px;
+ margin:30px auto 0;
+}
+
+.role-card{
+ background:white;
+ border:2px solid #D8CDBD;
+ border-radius:18px;
+ padding:28px 15px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.role-card:hover{
+ border-color:#087c5b;
+ transform:translateY(-4px);
+ box-shadow:0 10px 25px rgba(24,59,54,.12);
+}
+
+.role-icon{
+ font-size:43px;
+ margin-bottom:12px;
+}
+
+.role-card h2{
+ font-family:Montserrat,sans-serif;
+ font-size:18px;
+ margin:8px 0;
+}
+
+.role-card p{
+ font-size:13px;
+ color:#718078;
+ line-height:1.6;
+}
+
+.choose-btn{
+ display:block;
+ width:100%;
+ padding:12px;
+ border:0;
+ border-radius:9px;
+ background:#183B36;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:15px;
+}
+
+.categories{
+ background:#fff;
+ padding:35px 20px 50px;
+}
+
+.category-inner{
+ max-width:1100px;
+ margin:auto;
+}
+
+.section-title{
+ text-align:center;
+ font-family:Montserrat,sans-serif;
+ font-size:clamp(22px,4vw,30px);
+}
+
+.section-desc{
+ text-align:center;
+ color:#718078;
+ line-height:1.7;
+ font-size:14px;
+}
+
+.search-box{
+ display:block;
+ width:100%;
+ max-width:550px;
+ margin:25px auto;
+ padding:14px;
+ border:1px solid #D8CDBD;
+ border-radius:10px;
+ font-size:15px;
+ outline:none;
+ background:#FAF8F4;
+}
+
+.search-box:focus{border-color:#087c5b}
+
+.category-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
+}
+
+.category{
+ background:#F5F3EE;
+ border:1px solid #E2DBD0;
+ padding:15px;
+ border-radius:11px;
+ display:flex;
+ align-items:center;
+ gap:11px;
+ min-height:65px;
+}
+
+.category-icon{font-size:24px}
+
+.category-name{
+ font-size:14px;
+ font-weight:600;
+ line-height:1.5;
+}
+
+.category small{
+ display:block;
+ font-size:11px;
+ color:#829087;
+ font-weight:400;
+}
+
+.other-box{
+ margin:25px auto 0;
+ padding:20px;
+ text-align:center;
+ background:#EAF5EF;
+ border:1px solid #C8E5D4;
+ border-radius:12px;
+ line-height:1.7;
+}
+
+.no-results{
+ text-align:center;
+ color:#8A5B36;
+ padding:20px;
+ display:none;
+}
+
+.footer{
+ text-align:center;
+ padding:22px;
+ color:#718078;
+ font-size:12px;
+}
+
+@media(max-width:650px){
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .role-area{gap:10px}
+ .role-card{padding:22px 10px}
+ .role-card h2{font-size:15px}
+}
+
+@media(max-width:360px){
+ .category-grid{grid-template-columns:1fr}
+ .role-area{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="logo">SMARTWORK<span>26</span></div>
+
+ <div class="language">
+  <button id="enBtn" onclick="changeLanguage('en')">EN</button>
+  <button id="taBtn" onclick="changeLanguage('ta')">தமிழ்</button>
+ </div>
+</header>
+
+<section class="hero">
+
+ <h1>
+  <span data-en="Welcome to " data-ta="வரவேற்கிறோம் ">Welcome to </span>
+  <span>SMARTWORK26</span>
+ </h1>
+
+ <p
+ data-en="One Platform. Every Work. Every Skill."
+ data-ta="ஒரே தளம். எல்லா வேலைகளும். எல்லாத் திறமைகளும்.">
+ One Platform. Every Work. Every Skill.
+ </p>
+
+ <h2
+ data-en="Choose Your Role"
+ data-ta="உங்கள் பணியைத் தேர்வு செய்யுங்கள்">
+ Choose Your Role
+ </h2>
+
+ <p
+ data-en="How would you like to use SMARTWORK26?"
+ data-ta="SMARTWORK26-ஐ எப்படிப் பயன்படுத்த விரும்புகிறீர்கள்?">
+ How would you like to use SMARTWORK26?
+ </p>
+
+ <div class="role-area">
+
+  <div class="role-card" onclick="selectRole('owner')">
+   <div class="role-icon">🏢</div>
+
+   <h2 data-en="WORK OWNER"
+       data-ta="வேலை வழங்குபவர்">
+    WORK OWNER
+   </h2>
+
+   <p
+    data-en="Post work, receive applications and hire workers."
+    data-ta="வேலை பதிவிடுங்கள், விண்ணப்பங்களைப் பெற்று பணியாளர்களைத் தேர்வு செய்யுங்கள்.">
+    Post work, receive applications and hire workers.
+   </p>
+
+   <button class="choose-btn"
+    data-en="Continue as Owner"
+    data-ta="Owner ஆக தொடரவும்">
+    Continue as Owner
+   </button>
+  </div>
+
+  <div class="role-card" onclick="selectRole('worker')">
+   <div class="role-icon">👷</div>
+
+   <h2 data-en="WORKER"
+       data-ta="பணியாளர்">
+    WORKER
+   </h2>
+
+   <p
+    data-en="Find available work, submit applications and earn money."
+    data-ta="வேலைகளைத் தேடி, விண்ணப்பித்து வருமானம் பெறுங்கள்.">
+    Find available work, submit applications and earn money.
+   </p>
+
+   <button class="choose-btn"
+    data-en="Continue as Worker"
+    data-ta="Worker ஆக தொடரவும்">
+    Continue as Worker
+   </button>
+  </div>
+
+ </div>
+
+ <p id="roleMessage" aria-live="polite"></p>
+
+</section>
+
+<section class="categories">
+ <div class="category-inner">
+
+  <h2 class="section-title"
+   data-en="Explore All Types of Work"
+   data-ta="அனைத்து வகையான வேலைகளையும் பாருங்கள்">
+   Explore All Types of Work
+  </h2>
+
+  <p class="section-desc"
+   data-en="From everyday jobs to professional careers, explore opportunities across every industry."
+   data-ta="அன்றாட வேலைகள் முதல் தொழில்முறை பணிகள் வரை அனைத்து துறைகளிலும் வாய்ப்புகளைத் தேடுங்கள்.">
+   From everyday jobs to professional careers, explore opportunities across every industry.
+  </p>
+
+  <input
+   type="search"
+   class="search-box"
+   id="categorySearch"
+   placeholder="Search work categories..."
+   data-en-placeholder="Search work categories..."
+   data-ta-placeholder="வேலை வகைகளைத் தேடுங்கள்..."
+   oninput="filterCategories()">
+
+  <div class="category-grid" id="categoryGrid">
+
+   <div class="category" data-search="construction building mason civil carpenter">
+    <span class="category-icon">🏗️</span>
+    <div class="category-name" data-en="Construction & Building" data-ta="கட்டுமானம் மற்றும் கட்டிட வேலை">Construction & Building</div>
+   </div>
+
+   <div class="category" data-search="electrical electrician wiring">
+    <span class="category-icon">⚡</span>
+    <div class="category-name" data-en="Electrical & Wiring" data-ta="மின்சாரம் மற்றும் வயரிங்">Electrical & Wiring</div>
+   </div>
+
+   <div class="category" data-search="plumbing repair maintenance">
+    <span class="category-icon">🔧</span>
+    <div class="category-name" data-en="Plumbing & Repair" data-ta="குழாய் மற்றும் பழுதுபார்ப்பு">Plumbing & Repair</div>
+   </div>
+
+   <div class="category" data-search="driving transport driver">
+    <span class="category-icon">🚗</span>
+    <div class="category-name" data-en="Driving & Transport" data-ta="ஓட்டுநர் மற்றும் போக்குவரத்து">Driving & Transport</div>
+   </div>
+
+   <div class="category" data-search="agriculture farming farmer">
+    <span class="category-icon">🌾</span>
+    <div class="category-name" data-en="Agriculture & Farming" data-ta="விவசாயம்">Agriculture & Farming</div>
+   </div>
+
+   <div class="category" data-search="factory industrial production">
+    <span class="category-icon">🏭</span>
+    <div class="category-name" data-en="Factory & Industrial" data-ta="தொழிற்சாலை மற்றும் தொழில்துறை">Factory & Industrial</div>
+   </div>
+
+   <div class="category" data-search="it software developer computer">
+    <span class="category-icon">💻</span>
+    <div class="category-name" data-en="IT & Software" data-ta="தகவல் தொழில்நுட்பம் மற்றும் மென்பொருள்">IT & Software</div>
+   </div>
+
+   <div class="category" data-search="design graphic creative art">
+    <span class="category-icon">🎨</span>
+    <div class="category-name" data-en="Design & Creative" data-ta="வடிவமைப்பு மற்றும் படைப்பாற்றல்">Design & Creative</div>
+   </div>
+
+   <div class="category" data-search="marketing sales advertising">
+    <span class="category-icon">📢</span>
+    <div class="category-name" data-en="Marketing & Sales" data-ta="சந்தைப்படுத்தல் மற்றும் விற்பனை">Marketing & Sales</div>
+   </div>
+
+   <div class="category" data-search="education teaching tutor">
+    <span class="category-icon">📚</span>
+    <div class="category-name" data-en="Education & Teaching" data-ta="கல்வி மற்றும் கற்பித்தல்">Education & Teaching</div>
+   </div>
+
+   <div class="category" data-search="healthcare medical nursing care">
+    <span class="category-icon">🏥</span>
+    <div class="category-name" data-en="Healthcare & Care" data-ta="மருத்துவம் மற்றும் பராமரிப்பு">Healthcare & Care</div>
+   </div>
+
+   <div class="category" data-search="hotel catering restaurant cooking chef">
+    <span class="category-icon">🍽️</span>
+    <div class="category-name" data-en="Hotel & Catering" data-ta="ஹோட்டல் மற்றும் உணவு சேவை">Hotel & Catering</div>
+   </div>
+
+   <div class="category" data-search="retail shop business">
+    <span class="category-icon">🛍️</span>
+    <div class="category-name" data-en="Retail & Business" data-ta="சில்லறை விற்பனை மற்றும் வணிகம்">Retail & Business</div>
+   </div>
+
+   <div class="category" data-search="photography video editing camera">
+    <span class="category-icon">📸</span>
+    <div class="category-name" data-en="Photography & Video" data-ta="புகைப்படம் மற்றும் வீடியோ">Photography & Video</div>
+   </div>
+
+   <div class="category" data-search="beauty salon tailoring fashion">
+    <span class="category-icon">✂️</span>
+    <div class="category-name" data-en="Beauty & Tailoring" data-ta="அழகுக்கலை மற்றும் தையல்">Beauty & Tailoring</div>
+   </div>
+
+   <div class="category" data-search="office administration receptionist">
+    <span class="category-icon">🏢</span>
+    <div class="category-name" data-en="Office & Administration" data-ta="அலுவலகம் மற்றும் நிர்வாகம்">Office & Administration</div>
+   </div>
+
+   <div class="category" data-search="delivery logistics courier">
+    <span class="category-icon">📦</span>
+    <div class="category-name" data-en="Delivery & Logistics" data-ta="டெலிவரி மற்றும் சரக்கு போக்குவரத்து">Delivery & Logistics</div>
+   </div>
+
+   <div class="category" data-search="events functions wedding">
+    <span class="category-icon">🎉</span>
+    <div class="category-name" data-en="Events & Functions" data-ta="நிகழ்ச்சிகள் மற்றும் விழாக்கள்">Events & Functions</div>
+   </div>
+
+   <div class="category" data-search="security guard safety">
+    <span class="category-icon">🛡️</span>
+    <div class="category-name" data-en="Security & Safety" data-ta="பாதுகாப்பு">Security & Safety</div>
+   </div>
+
+   <div class="category" data-search="household domestic home cleaning">
+    <span class="category-icon">🏠</span>
+    <div class="category-name" data-en="Household Services" data-ta="வீட்டு சேவைகள்">Household Services</div>
+   </div>
+
+   <div class="category" data-search="finance accounting banking">
+    <span class="category-icon">💰</span>
+    <div class="category-name" data-en="Finance & Accounting" data-ta="நிதி மற்றும் கணக்கியல்">Finance & Accounting</div>
+   </div>
+
+   <div class="category" data-search="legal law consulting">
+    <span class="category-icon">⚖️</span>
+    <div class="category-name" data-en="Legal & Consulting" data-ta="சட்டம் மற்றும் ஆலோசனை">Legal & Consulting</div>
+   </div>
+
+   <div class="category" data-search="data entry bpo customer support">
+    <span class="category-icon">⌨️</span>
+    <div class="category-name" data-en="Data Entry & Customer Support" data-ta="தரவு உள்ளீடு மற்றும் வாடிக்கையாளர் சேவை">Data Entry & Customer Support</div>
+   </div>
+
+   <div class="category" data-search="freelancing remote online">
+    <span class="category-icon">🌐</span>
+    <div class="category-name" data-en="Freelancing & Remote Work" data-ta="சுயதொழில் மற்றும் தொலைதூர வேலை">Freelancing & Remote Work</div>
+   </div>
+
+   <div class="category" data-search="part time full time daily wage">
+    <span class="category-icon">🕒</span>
+    <div class="category-name" data-en="Part-time, Full-time & Daily Wage" data-ta="பகுதி நேரம், முழு நேரம் மற்றும் தினக்கூலி">Part-time, Full-time & Daily Wage</div>
+   </div>
+
+   <div class="category" data-search="internship apprenticeship trainee">
+    <span class="category-icon">🎓</span>
+    <div class="category-name" data-en="Internships & Apprenticeships" data-ta="பயிற்சி வேலைகள்">Internships & Apprenticeships</div>
+   </div>
+
+   <div class="category" data-search="manufacturing textile garments">
+    <span class="category-icon">🧵</span>
+    <div class="category-name" data-en="Manufacturing & Textile" data-ta="உற்பத்தி மற்றும் ஜவுளி">Manufacturing & Textile</div>
+   </div>
+
+   <div class="category" data-search="mechanical welding automobile">
+    <span class="category-icon">⚙️</span>
+    <div class="category-name" data-en="Mechanical, Welding & Automobile" data-ta="இயந்திரம், வெல்டிங் மற்றும் வாகனத் துறை">Mechanical, Welding & Automobile</div>
+   </div>
+
+   <div class="category" data-search="cleaning gardening maintenance">
+    <span class="category-icon">🧹</span>
+    <div class="category-name" data-en="Cleaning & Gardening" data-ta="சுத்தம் செய்தல் மற்றும் தோட்டப் பராமரிப்பு">Cleaning & Gardening</div>
+   </div>
+
+   <div class="category" data-search="research science engineering">
+    <span class="category-icon">🔬</span>
+    <div class="category-name" data-en="Research, Science & Engineering" data-ta="ஆராய்ச்சி, அறிவியல் மற்றும் பொறியியல்">Research, Science & Engineering</div>
+   </div>
+
+   <div class="category" data-search="writing translation language">
+    <span class="category-icon">✍️</span>
+    <div class="category-name" data-en="Writing & Translation" data-ta="எழுத்து மற்றும் மொழிபெயர்ப்பு">Writing & Translation</div>
+   </div>
+
+   <div class="category" data-search="real estate property">
+    <span class="category-icon">🏘️</span>
+    <div class="category-name" data-en="Real Estate & Property" data-ta="ரியல் எஸ்டேட் மற்றும் சொத்து">Real Estate & Property</div>
+   </div>
+
+   <div class="category" data-search="beautician personal fitness sports">
+    <span class="category-icon">🏋️</span>
+    <div class="category-name" data-en="Fitness & Sports" data-ta="உடற்பயிற்சி மற்றும் விளையாட்டு">Fitness & Sports</div>
+   </div>
+
+   <div class="category" data-search="animal pet veterinary">
+    <span class="category-icon">🐾</span>
+    <div class="category-name" data-en="Animal & Pet Services" data-ta="விலங்கு மற்றும் செல்லப்பிராணி சேவைகள்">Animal & Pet Services</div>
+   </div>
+
+   <div class="category" data-search="other custom different work">
+    <span class="category-icon">➕</span>
+    <div class="category-name" data-en="Other / Custom Work" data-ta="மற்றவை / தனிப்பயன் வேலை">Other / Custom Work</div>
+   </div>
+
+  </div>
+
+  <p class="no-results" id="noResults"
+   data-en="No matching category found."
+   data-ta="பொருத்தமான வேலை வகை கிடைக்கவில்லை.">
+   No matching category found.
+  </p>
+
+  <div class="other-box">
+   <strong data-en="Can't find your type of work?"
+    data-ta="உங்கள் வேலை வகை இங்கே இல்லையா?">
+    Can't find your type of work?
+   </strong>
+   <br>
+   <span data-en="Choose Other / Custom Work when posting or searching for work. No profession is excluded."
+    data-ta="வேலை பதிவிடும்போதோ தேடும்போதோ மற்றவை / தனிப்பயன் வேலையைத் தேர்வு செய்யலாம். எந்தத் தொழிலும் விடுபடாது.">
+    Choose Other / Custom Work when posting or searching for work. No profession is excluded.
+   </span>
+  </div>
+
+ </div>
+</section>
+
+<footer class="footer">
+ SMARTWORK26 © 2026
+</footer>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {getAuth,onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+
+let currentLanguage=
+ localStorage.getItem("sw26_language")||"en";
+
+let authenticated=false;
+
+onAuthStateChanged(auth,user=>{
+ authenticated=!!user;
+
+ if(!user){
+  window.location.replace("login.html");
+ }
+});
+
+function msg(en,ta){
+ return currentLanguage==="ta"?ta:en;
+}
+
+window.changeLanguage=function(lang){
+
+ currentLanguage=lang;
+
+ localStorage.setItem("sw26_language",lang);
+ document.documentElement.lang=lang;
+
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent=el.getAttribute("data-"+lang);
+ });
+
+ document.querySelectorAll("[data-en-placeholder]").forEach(el=>{
+  el.placeholder=el.getAttribute("data-"+lang+"-placeholder");
+ });
+
+ document.getElementById("enBtn")
+ .classList.toggle("active",lang==="en");
+
+ document.getElementById("taBtn")
+ .classList.toggle("active",lang==="ta");
+};
+
+window.selectRole=function(role){
+
+ if(!authenticated){
+  document.getElementById("roleMessage").textContent=
+   msg("Please wait for login verification.",
+       "உள்நுழைவு சரிபார்ப்புக்காக காத்திருக்கவும்.");
+  return;
+ }
+
+ localStorage.setItem("sw26_role",role);
+
+ window.location.href="dashboard.html";
+};
+
+window.filterCategories=function(){
+
+ const search=document.getElementById("categorySearch")
+ .value.trim().toLowerCase();
+
+ const categories=document.querySelectorAll(".category");
+
+ let visible=0;
+
+ categories.forEach(item=>{
+
+  const name=item.querySelector(".category-name")
+  .textContent.toLowerCase();
+
+  const keywords=item.dataset.search.toLowerCase();
+
+  const match=
+   name.includes(search)||keywords.includes(search);
+
+  item.style.display=match?"flex":"none";
+
+  if(match)visible++;
+ });
+
+ document.getElementById("noResults").style.display=
+  visible===0?"block":"none";
+};
+
+changeLanguage(currentLanguage);
+
+</script>
+
+</body>
+</html>
+
