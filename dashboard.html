@@ -4,460 +4,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMARTWORK26 Dashboard</title>
+<title>SMARTWORK26</title>
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:Arial,sans-serif;
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f5f9;color:#172033;transition:.3s;overflow-x:hidden}
+.container{max-width:1100px;margin:auto;padding:15px}
+.header{display:flex;justify-content:space-between;align-items:center;padding:10px 0 22px}
+.header-left,.header-right{display:flex;align-items:center;gap:12px}
+.logo{color:#059669;font-size:23px;font-weight:bold;letter-spacing:.5px}
+.menu-btn,.header-icon{background:white;color:#172033;border:1px solid #e2e8f0;width:43px;height:43px;border-radius:10px;font-size:23px;cursor:pointer;box-shadow:0 2px 7px #0f172a10}
+.header-icon{font-size:19px}
 
-body{
-  background:#101827;
-  color:white;
-  transition:0.3s;
-}
-
-.container{
-  max-width:1100px;
-  margin:auto;
-  padding:15px;
-}
-
-.header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:12px 0 20px;
-}
-
-.logo{
-  color:#00e6a0;
-  font-size:25px;
-  font-weight:bold;
-}
-
-.menu-btn{
-  background:#263449;
-  color:white;
-  border:0;
-  padding:10px 16px;
-  border-radius:8px;
-  font-size:22px;
-}
-
-.card{
-  background:#1c293b;
-  padding:18px;
-  border-radius:12px;
-  margin-bottom:15px;
-}
-
-.card h2{
-  font-size:19px;
-  margin-bottom:12px;
-}
-
-.card p{
-  line-height:1.6;
-  color:#cbd5e1;
-}
-
-button{
-  cursor:pointer;
-}
-
-.main-btn{
-  background:#00e6a0;
-  color:#101827;
-  border:0;
-  padding:11px 16px;
-  border-radius:8px;
-  font-weight:bold;
-  margin-top:12px;
-}
-
-.secondary-btn{
-  background:#263449;
-  color:white;
-  border:0;
-  padding:10px 14px;
-  border-radius:8px;
-  margin-top:10px;
-}
-
-.hidden{
-  display:none !important;
-}
+/* SLIDE MENU OVERLAY */
+.drawer-overlay{position:fixed;inset:0;background:rgba(15,23,42,.48);opacity:0;visibility:hidden;transition:.3s;z-index:998}
+.drawer-overlay.show{opacity:1;visibility:visible}
 
 /* SIDEBAR */
+.sidebar{position:fixed;top:0;left:0;width:285px;max-width:82%;height:100vh;height:100dvh;background:#172033;color:white;padding:22px 16px;z-index:999;transform:translateX(-105%);transition:transform .3s ease;overflow-y:auto;box-shadow:12px 0 35px #0004;border-radius:0 16px 16px 0}
+.sidebar.open{transform:translateX(0)}
+.sidebar-top{display:flex;align-items:center;justify-content:space-between;padding:5px 3px 22px;margin-bottom:12px;border-bottom:1px solid #334155}
+.sidebar-logo{color:#00d99a;font-size:21px;font-weight:bold}
+.close-menu{background:#29364a;color:white;border:0;border-radius:8px;padding:8px 12px;font-size:19px}
+.sidebar button{display:block;width:100%;text-align:left;padding:14px 13px;margin:6px 0;border:0;border-radius:9px;background:transparent;color:#e2e8f0;font-size:15px;cursor:pointer}
+.sidebar button:hover,.sidebar button:active{background:#29364a}
+.sidebar hr{border:0;border-top:1px solid #334155;margin:14px 0}
 
-.sidebar{
-  background:#1c293b;
-  padding:15px;
-  border-radius:12px;
-  margin-bottom:15px;
-}
-
-.sidebar button{
-  display:block;
-  width:100%;
-  text-align:left;
-  padding:13px;
-  margin:5px 0;
-  border:0;
-  border-radius:7px;
-  background:#263449;
-  color:white;
-  font-size:15px;
-}
-
-.sidebar hr{
-  border:0;
-  border-top:1px solid #44546a;
-  margin:12px 0;
-}
+/* CARDS */
+.card{background:white;padding:19px;border-radius:14px;margin-bottom:16px;border:1px solid #e8edf3;box-shadow:0 3px 12px #0f172a0b}
+.card h2{font-size:19px;margin-bottom:12px;color:#172033}
+.card p{line-height:1.6;color:#64748b}
+button{cursor:pointer}
+.main-btn{background:#00c98b;color:#08251c;border:0;padding:11px 16px;border-radius:8px;font-weight:bold;margin-top:12px}
+.secondary-btn{background:#e2e8f0;color:#172033;border:0;padding:10px 14px;border-radius:8px;margin-top:10px}
+.hidden{display:none!important}
 
 /* WORK CARDS */
-
-.work-item{
-  background:#263449;
-  padding:15px;
-  border-radius:9px;
-  margin-top:12px;
-}
-
-.work-item h3{
-  margin-bottom:8px;
-  color:#00e6a0;
-}
-
-.work-item p{
-  margin:5px 0;
-  overflow-wrap:anywhere;
-}
-
-.status{
-  display:inline-block;
-  background:#164e3b;
-  color:#00e6a0;
-  padding:5px 10px;
-  border-radius:20px;
-  margin:8px 0;
-  font-size:12px;
-}
+.work-item{background:#f8fafc;border:1px solid #e2e8f0;padding:15px;border-radius:10px;margin-top:12px}
+.work-item h3{margin-bottom:8px;color:#047857;font-size:17px}
+.work-item p{margin:5px 0;overflow-wrap:anywhere}
+.status{display:inline-block;background:#d1fae5;color:#047857;padding:5px 10px;border-radius:20px;margin:8px 0;font-size:12px}
 
 /* PROFILE */
-
-.profile-row{
-  margin:15px 0;
-}
-
-.profile-row label{
-  display:block;
-  margin-bottom:7px;
-  color:#cbd5e1;
-}
-
-.profile-row input{
-  width:100%;
-  padding:12px;
-  border:1px solid #44546a;
-  border-radius:8px;
-  background:#263449;
-  color:white;
-  font-size:15px;
-}
-
-.profile-row input:disabled{
-  opacity:0.8;
-}
+.profile-row{margin:15px 0}
+.profile-row label{display:block;margin-bottom:7px;color:#475569}
+.profile-row input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#172033;font-size:15px}
+.profile-row input:disabled{opacity:.8}
 
 /* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:15px;z-index:1000}
+.modal-content{background:white;color:#172033;padding:20px;border-radius:14px;width:100%;max-width:500px;max-height:85vh;overflow-y:auto;box-shadow:0 15px 45px #0003}
+.modal-content h2{margin-bottom:15px}
+.modal-content p{margin:12px 0;line-height:1.5;overflow-wrap:anywhere;color:#475569}
+.modal-close{float:right;background:#e2e8f0;color:#172033;border:0;padding:8px 12px;border-radius:6px}
 
-.modal{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.8);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-  z-index:1000;
-}
-
-.modal-content{
-  background:#1c293b;
-  padding:20px;
-  border-radius:12px;
-  width:100%;
-  max-width:500px;
-  max-height:85vh;
-  overflow-y:auto;
-}
-
-.modal-content h2{
-  margin-bottom:15px;
-}
-
-.modal-content p{
-  margin:12px 0;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
-
-.modal-close{
-  float:right;
-  background:#263449;
-  color:white;
-  border:0;
-  padding:8px 12px;
-  border-radius:6px;
-}
-
-/* LIGHT THEME */
-
-body.light-theme{
-  background:#f1f5f9;
-  color:#172033;
-}
-
-body.light-theme .card,
-body.light-theme .sidebar,
-body.light-theme .modal-content{
-  background:white;
-  color:#172033;
-}
-
-body.light-theme .card p{
-  color:#475569;
-}
-
-body.light-theme .sidebar button,
-body.light-theme .work-item,
-body.light-theme .profile-row input{
-  background:#e2e8f0;
-  color:#172033;
-}
-
-body.light-theme .profile-row label{
-  color:#475569;
-}
+/* DARK THEME */
+body.dark-theme{background:#101827;color:white}
+body.dark-theme .card,body.dark-theme .modal-content{background:#1c293b;color:white;border-color:#334155}
+body.dark-theme .card h2{color:white}
+body.dark-theme .card p,body.dark-theme .modal-content p{color:#cbd5e1}
+body.dark-theme .menu-btn,body.dark-theme .header-icon{background:#263449;color:white;border-color:#334155}
+body.dark-theme .work-item,body.dark-theme .profile-row input{background:#263449;color:white;border-color:#44546a}
+body.dark-theme .work-item p,body.dark-theme .profile-row label{color:#cbd5e1}
+body.dark-theme .secondary-btn{background:#263449;color:white}
+body.dark-theme .status{background:#164e3b;color:#00e6a0}
 
 @media(max-width:600px){
-  .container{
-    padding:12px;
-  }
-
-  .logo{
-    font-size:22px;
-  }
+ .container{padding:12px}
+ .logo{font-size:20px}
+ .header{padding-bottom:17px}
+ .card{padding:16px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="drawer-overlay" id="drawerOverlay"></div>
 
-<!-- HEADER -->
-
-<div class="header">
-  <div class="logo">SMARTWORK26</div>
-  <button class="menu-btn" id="menuBtn">⋮</button>
-</div>
-
-<!-- SIDEBAR -->
-
-<div class="sidebar hidden" id="sidebar">
-
-  <button onclick="showPage('dashboard')">Home</button>
-
-  <button onclick="showPage('active')">Active Work</button>
-
-  <button onclick="showPage('completed')">Completed Work</button>
-
-  <button onclick="showPage('rejected')">Rejected Work</button>
-
-  <button onclick="showPage('profile')">My Profile</button>
-
-  <hr>
-
-  <button onclick="changeLanguage()">English / தமிழ்</button>
-
-  <button onclick="changeTheme()">Dark / Light Theme</button>
-
-</div>
-
-<!-- MAIN DASHBOARD -->
-
-<div id="dashboardPage">
-
-  <div class="card">
-    <h2 id="dashboardTitle">Dashboard</h2>
-    <p id="dashboardDescription">
-      Manage your work with SMARTWORK26.
-    </p>
+<!-- LEFT SLIDE SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-top">
+    <div class="sidebar-logo">SMARTWORK26</div>
+    <button class="close-menu" onclick="closeSidebar()">✕</button>
   </div>
 
-  <!-- ACTIVE WORK -->
+  <button onclick="showPage('dashboard')">⌂ &nbsp; Home</button>
+  <button onclick="showPage('active')">▣ &nbsp; Active Work</button>
+  <button onclick="showPage('completed')">✓ &nbsp; Completed Work</button>
+  <button onclick="showPage('rejected')">✕ &nbsp; Rejected Work</button>
+  <button onclick="showPage('profile')">♙ &nbsp; My Profile</button>
 
-  <div class="card">
-    <h2>Active Work</h2>
-    <div id="activeWorkList">
-      <p>Loading active work...</p>
+  <hr>
+  <button onclick="changeLanguage()">文 &nbsp; English / தமிழ்</button>
+  <button onclick="changeTheme()">◐ &nbsp; Dark / Light Theme</button>
+</div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">⋮</button>
+      <div class="logo">SMARTWORK26</div>
+    </div>
+    <div class="header-right">
+      <button class="header-icon" onclick="openProfile()" aria-label="Profile">♙</button>
     </div>
   </div>
 
-  <!-- WORKER OPTIONS -->
+  <!-- MAIN DASHBOARD -->
+  <div id="dashboardPage">
 
-  <div class="card role-worker hidden">
-    <h2>Find Work</h2>
-    <p>Find available jobs and submit your proposals.</p>
-    <button class="main-btn" onclick="openFindWork()">
-      Find Work
-    </button>
+    <div class="card">
+      <h2 id="homeHeading">Welcome</h2>
+      <p id="homeDescription">Manage your work with SMARTWORK26.</p>
+    </div>
+
+    <div class="card">
+      <h2>Active Work</h2>
+      <div id="activeWorkList"><p>Loading active work...</p></div>
+    </div>
+
+    <!-- WORKER OPTIONS -->
+    <div class="card role-worker hidden">
+      <h2>Find Work</h2>
+      <p>Find available jobs and submit your proposals.</p>
+      <button class="main-btn" onclick="openFindWork()">Find Work</button>
+    </div>
+
+    <div class="card role-worker hidden">
+      <h2>My Applications</h2>
+      <p>View your submitted applications and proposals.</p>
+      <button class="main-btn" onclick="openMyApplications()">My Applications</button>
+    </div>
+
+    <!-- OWNER OPTIONS -->
+    <div class="card role-owner hidden">
+      <h2>Give Work</h2>
+      <p>Post your work and receive proposals.</p>
+      <button class="main-btn" onclick="openGiveWork()">Give Work</button>
+    </div>
+
+    <div class="card role-owner hidden">
+      <h2>My Work Applicants</h2>
+      <p>View and manage applications from workers.</p>
+      <button class="main-btn" onclick="openApplicants()">View Applicants</button>
+    </div>
   </div>
 
-  <div class="card role-worker hidden">
-    <h2>My Applications</h2>
-    <p>View your submitted applications and proposals.</p>
-    <button class="main-btn" onclick="openMyApplications()">
-      My Applications
-    </button>
+  <!-- ACTIVE PAGE -->
+  <div class="card hidden" id="activePage">
+    <h2>Active Work</h2>
+    <div id="activeHistoryList"><p>Loading...</p></div>
   </div>
 
-  <!-- OWNER OPTIONS -->
-
-  <div class="card role-owner hidden">
-    <h2>Give Work</h2>
-    <p>Post your work and receive proposals.</p>
-    <button class="main-btn" onclick="openGiveWork()">
-      Give Work
-    </button>
+  <!-- COMPLETED PAGE -->
+  <div class="card hidden" id="completedPage">
+    <h2>Completed Work</h2>
+    <div id="completedList"><p>Loading...</p></div>
   </div>
 
-  <div class="card role-owner hidden">
-    <h2>My Work Applicants</h2>
-    <p>View and manage applications from workers.</p>
-    <button class="main-btn" onclick="openApplicants()">
-      View Applicants
-    </button>
+  <!-- REJECTED PAGE -->
+  <div class="card hidden" id="rejectedPage">
+    <h2>Rejected Work</h2>
+    <div id="rejectedList"><p>Loading...</p></div>
   </div>
 
-</div>
+  <!-- PROFILE PAGE -->
+  <div class="card hidden" id="profilePage">
+    <h2>My Profile</h2>
 
-<!-- ACTIVE WORK PAGE -->
+    <div class="profile-row">
+      <label>Full Name</label>
+      <input id="profileName" type="text" disabled>
+    </div>
 
-<div class="card hidden" id="activePage">
-  <h2>Active Work</h2>
-  <div id="activeHistoryList">
-    <p>Loading...</p>
-  </div>
-</div>
+    <div class="profile-row">
+      <label>Email</label>
+      <input id="profileEmail" type="email" disabled>
+    </div>
 
-<!-- COMPLETED WORK PAGE -->
+    <div class="profile-row">
+      <label>Mobile Number</label>
+      <input id="profileMobile" type="text" disabled>
+    </div>
 
-<div class="card hidden" id="completedPage">
-  <h2>Completed Work</h2>
-  <div id="completedList">
-    <p>Loading...</p>
-  </div>
-</div>
+    <button class="secondary-btn" id="editProfileBtn" onclick="enableProfileEdit()">✏️ Edit Profile</button>
+    <button class="main-btn hidden" id="saveProfileBtn" onclick="saveProfile()">Save Profile</button>
+    <button class="secondary-btn hidden" id="cancelProfileBtn" onclick="cancelProfileEdit()">Cancel</button>
 
-<!-- REJECTED WORK PAGE -->
-
-<div class="card hidden" id="rejectedPage">
-  <h2>Rejected Work</h2>
-  <div id="rejectedList">
-    <p>Loading...</p>
-  </div>
-</div>
-
-<!-- PROFILE PAGE -->
-
-<div class="card hidden" id="profilePage">
-
-  <h2>My Profile</h2>
-
-  <div class="profile-row">
-    <label>Full Name</label>
-    <input id="profileName" type="text" disabled>
+    <hr style="margin:20px 0;border-color:#cbd5e1">
+    <button class="main-btn" onclick="logout()">Logout</button>
   </div>
 
-  <div class="profile-row">
-    <label>Email</label>
-    <input id="profileEmail" type="email" disabled>
+  <!-- WORK DETAILS POPUP -->
+  <div id="detailsModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeDetails()">✕</button>
+      <h2 id="detailTitle">Work Details</h2>
+      <p><b>Work ID:</b> <span id="detailWorkId"></span></p>
+      <p><b>Application ID:</b> <span id="detailApplicationId"></span></p>
+      <p><b>Description:</b> <span id="detailDescription"></span></p>
+      <p><b>Category:</b> <span id="detailCategory"></span></p>
+      <p><b>Budget:</b> <span id="detailBudget"></span></p>
+      <p><b>Location:</b> <span id="detailLocation"></span></p>
+      <p><b>Owner:</b> <span id="detailOwner"></span></p>
+      <p><b>Worker:</b> <span id="detailWorker"></span></p>
+      <div id="chatArea"></div>
+    </div>
   </div>
 
-  <div class="profile-row">
-    <label>Mobile Number</label>
-    <input id="profileMobile" type="text" disabled>
-  </div>
-
-  <button class="secondary-btn" id="editProfileBtn"
-    onclick="enableProfileEdit()">✏️ Edit Profile</button>
-
-  <button class="main-btn hidden" id="saveProfileBtn"
-    onclick="saveProfile()">Save Profile</button>
-
-  <button class="secondary-btn hidden" id="cancelProfileBtn"
-    onclick="cancelProfileEdit()">Cancel</button>
-
-  <hr style="margin:20px 0;border-color:#44546a">
-
-  <button class="main-btn" onclick="logout()">Logout</button>
-
-</div>
-
-<!-- WORK DETAILS POPUP -->
-
-<div id="detailsModal" class="modal hidden">
-
-  <div class="modal-content">
-
-    <button class="modal-close" onclick="closeDetails()">✕</button>
-
-    <h2 id="detailTitle">Work Details</h2>
-
-    <p><b>Work ID:</b> <span id="detailWorkId"></span></p>
-
-    <p><b>Application ID:</b>
-      <span id="detailApplicationId"></span>
-    </p>
-
-    <p><b>Description:</b>
-      <span id="detailDescription"></span>
-    </p>
-
-    <p><b>Category:</b>
-      <span id="detailCategory"></span>
-    </p>
-
-    <p><b>Budget:</b>
-      <span id="detailBudget"></span>
-    </p>
-
-    <p><b>Location:</b>
-      <span id="detailLocation"></span>
-    </p>
-
-    <p><b>Owner:</b>
-      <span id="detailOwner"></span>
-    </p>
-
-    <p><b>Worker:</b>
-      <span id="detailWorker"></span>
-    </p>
-
-    <div id="chatArea"></div>
-
-  </div>
-
-</div>
-
+ 
 <script type="module">
 
 import { initializeApp }
@@ -504,15 +262,42 @@ const $ = id => document.getElementById(id);
 const selectedRole = localStorage.getItem("sw26_role");
 
 let currentUser = null;
-let currentLanguage = "en";
+let currentLanguage = localStorage.getItem("sw26_language") || "en";
 let profileOriginalName = "";
 
 
-/* CHECK ROLE */
+/* ROLE CHECK */
 
 if(selectedRole !== "owner" && selectedRole !== "worker"){
   window.location.href = "welcome.html";
 }
+
+
+/* THEME - REMEMBER LAST SELECTION */
+
+function applySavedTheme(){
+
+  const savedTheme = localStorage.getItem("sw26_theme") || "light";
+
+  document.body.classList.toggle(
+    "dark-theme",
+    savedTheme === "dark"
+  );
+}
+
+applySavedTheme();
+
+function changeTheme(){
+
+  const isDark = document.body.classList.toggle("dark-theme");
+
+  localStorage.setItem(
+    "sw26_theme",
+    isDark ? "dark" : "light"
+  );
+}
+
+window.changeTheme = changeTheme;
 
 
 /* ROLE DASHBOARD */
@@ -527,22 +312,45 @@ function setupRoleDashboard(){
     card.classList.toggle("hidden",selectedRole !== "owner");
   });
 
-  $("dashboardTitle").textContent =
-    selectedRole === "owner" ? "Owner Dashboard" : "Worker Dashboard";
-
-  $("dashboardDescription").textContent =
-    selectedRole === "owner"
-    ? "Manage your posted work and applicants."
-    : "Find work and manage your applications.";
 }
 
 setupRoleDashboard();
 
 
-/* SIDEBAR */
+/* SLIDE SIDEBAR */
 
-$("menuBtn").addEventListener("click",()=>{
-  $("sidebar").classList.toggle("hidden");
+function openSidebar(){
+
+  $("sidebar").classList.add("open");
+  $("drawerOverlay").classList.add("show");
+
+  document.body.style.overflow = "hidden";
+}
+
+function closeSidebar(){
+
+  $("sidebar").classList.remove("open");
+  $("drawerOverlay").classList.remove("show");
+
+  document.body.style.overflow = "";
+}
+
+$("menuBtn").addEventListener("click",openSidebar);
+
+$("drawerOverlay").addEventListener("click",closeSidebar);
+
+window.closeSidebar = closeSidebar;
+
+
+/* ESCAPE KEY CLOSE */
+
+document.addEventListener("keydown",event=>{
+
+  if(event.key === "Escape"){
+    closeSidebar();
+    closeDetails();
+  }
+
 });
 
 
@@ -570,21 +378,14 @@ function showPage(page){
     profile:"profilePage"
   };
 
+  if(!pageIds[page]) return;
+
   $(pageIds[page]).classList.remove("hidden");
 
-  $("sidebar").classList.add("hidden");
+  closeSidebar();
 }
 
 window.showPage = showPage;
-
-
-/* THEME */
-
-function changeTheme(){
-  document.body.classList.toggle("light-theme");
-}
-
-window.changeTheme = changeTheme;
 
 
 /* LANGUAGE */
@@ -593,15 +394,25 @@ function changeLanguage(){
 
   currentLanguage = currentLanguage === "en" ? "ta" : "en";
 
-  $("dashboardTitle").textContent =
-    currentLanguage === "ta"
-    ? (selectedRole === "owner" ? "உரிமையாளர் Dashboard" : "வேலை செய்பவர் Dashboard")
-    : (selectedRole === "owner" ? "Owner Dashboard" : "Worker Dashboard");
+  localStorage.setItem("sw26_language",currentLanguage);
 
-  $("dashboardDescription").textContent =
-    currentLanguage === "ta"
-    ? "உங்கள் வேலைகளை நிர்வகிக்கவும்."
-    : "Manage your work with SMARTWORK26.";
+  if(currentLanguage === "ta"){
+
+    $("homeHeading").textContent = "வணக்கம்";
+
+    $("homeDescription").textContent =
+      "SMARTWORK26 மூலம் உங்கள் வேலைகளை நிர்வகிக்கவும்.";
+
+  }else{
+
+    $("homeHeading").textContent = "Welcome";
+
+    $("homeDescription").textContent =
+      "Manage your work with SMARTWORK26.";
+
+  }
+
+  closeSidebar();
 }
 
 window.changeLanguage = changeLanguage;
@@ -646,7 +457,9 @@ async function loadProfile(user){
     }
 
   }catch(error){
+
     console.error("Profile loading error:",error);
+
   }
 
   $("profileName").value = name;
@@ -685,6 +498,8 @@ window.cancelProfileEdit = cancelProfileEdit;
 
 
 async function saveProfile(){
+
+  if(!currentUser) return;
 
   const name = $("profileName").value.trim();
 
@@ -800,26 +615,40 @@ async function loadWork(user){
     });
 
     if(activeCount === 0){
-      $("activeWorkList").innerHTML = "<p>No active work available.</p>";
-      $("activeHistoryList").innerHTML = "<p>No active work available.</p>";
+
+      $("activeWorkList").innerHTML =
+        "<p>No active work available.</p>";
+
+      $("activeHistoryList").innerHTML =
+        "<p>No active work available.</p>";
+
     }
 
     if(completedCount === 0){
-      $("completedList").innerHTML = "<p>No completed work found.</p>";
+      $("completedList").innerHTML =
+        "<p>No completed work found.</p>";
     }
 
     if(rejectedCount === 0){
-      $("rejectedList").innerHTML = "<p>No rejected work found.</p>";
+      $("rejectedList").innerHTML =
+        "<p>No rejected work found.</p>";
     }
 
   }catch(error){
 
     console.error("Work loading error:",error);
 
-    $("activeWorkList").innerHTML = "<p>Unable to load work.</p>";
-    $("activeHistoryList").innerHTML = "<p>Unable to load work.</p>";
-    $("completedList").innerHTML = "<p>Unable to load work.</p>";
-    $("rejectedList").innerHTML = "<p>Unable to load work.</p>";
+    $("activeWorkList").innerHTML =
+      "<p>Unable to load work.</p>";
+
+    $("activeHistoryList").innerHTML =
+      "<p>Unable to load work.</p>";
+
+    $("completedList").innerHTML =
+      "<p>Unable to load work.</p>";
+
+    $("rejectedList").innerHTML =
+      "<p>Unable to load work.</p>";
 
   }
 }
@@ -840,7 +669,8 @@ function createWorkCard(id,data,allowChat){
   status.textContent = data.status || "";
 
   const workId = document.createElement("p");
-  workId.textContent = "Work ID: " + (data.workId || "Not available");
+  workId.textContent =
+    "Work ID: " + (data.workId || "Not available");
 
   const applicationId = document.createElement("p");
   applicationId.textContent =
@@ -871,6 +701,7 @@ function createWorkCard(id,data,allowChat){
     };
 
     card.appendChild(chat);
+
   }
 
   return card;
@@ -881,16 +712,32 @@ function createWorkCard(id,data,allowChat){
 
 function openDetails(id,data,allowChat){
 
-  $("detailTitle").textContent = data.workTitle || data.title || "Work Details";
+  $("detailTitle").textContent =
+    data.workTitle || data.title || "Work Details";
 
-  $("detailWorkId").textContent = data.workId || "Not available";
-  $("detailApplicationId").textContent = data.applicationId || id;
-  $("detailDescription").textContent = data.description || "Not available";
-  $("detailCategory").textContent = data.category || "Not available";
-  $("detailBudget").textContent = data.budget || "Not available";
-  $("detailLocation").textContent = data.location || "Not available";
-  $("detailOwner").textContent = data.ownerName || "Not available";
-  $("detailWorker").textContent = data.workerName || "Not available";
+  $("detailWorkId").textContent =
+    data.workId || "Not available";
+
+  $("detailApplicationId").textContent =
+    data.applicationId || id;
+
+  $("detailDescription").textContent =
+    data.description || "Not available";
+
+  $("detailCategory").textContent =
+    data.category || "Not available";
+
+  $("detailBudget").textContent =
+    data.budget || "Not available";
+
+  $("detailLocation").textContent =
+    data.location || "Not available";
+
+  $("detailOwner").textContent =
+    data.ownerName || "Not available";
+
+  $("detailWorker").textContent =
+    data.workerName || "Not available";
 
   $("chatArea").innerHTML = "";
 
@@ -909,10 +756,12 @@ function openDetails(id,data,allowChat){
     };
 
     $("chatArea").appendChild(chat);
+
   }
 
   $("detailsModal").classList.remove("hidden");
 }
+
 
 function closeDetails(){
   $("detailsModal").classList.add("hidden");
@@ -958,7 +807,7 @@ window.openGiveWork = openGiveWork;
 window.openApplicants = openApplicants;
 
 
-/* LOGOUT */
+/* LOGOUT - PROFILE PAGE ONLY */
 
 async function logout(){
 
