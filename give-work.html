@@ -49,7 +49,7 @@ textarea{min-height:110px;resize:vertical}
 <div class="container">
 <h2 id="pageTitle">Post Your Work</h2>
 
-<form id="workForm">
+<form id="workForm" onsubmit="event.preventDefault()">
 
 <label id="titleLabel" for="workTitle">Work Title</label>
 <input id="workTitle" type="text" required placeholder="Example: Need a delivery person">
