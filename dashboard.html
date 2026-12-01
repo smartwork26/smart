@@ -6,1188 +6,986 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMARTWORK26 Dashboard</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-*{box-sizing:border-box}
-
-:root{
- --bg:#E8E1D5;
- --text:#183B36;
- --card:white;
- --muted:#52645D;
- --border:#D8CDBD;
- --accent:#20d68a;
- --active-bg:#F7F9F5;
-}
-
-body.dark{
- --bg:#101827;
- --text:#E8F0EC;
- --card:#1D2939;
- --muted:#B5C2BC;
- --border:#39495A;
- --active-bg:#25372F;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
 }
 
 body{
- margin:0;
- padding:20px;
- font-family:Roboto,'Noto Sans Tamil',Arial,sans-serif;
- background:var(--bg);
- color:var(--text);
- transition:background .2s,color .2s;
+  background:#101827;
+  color:white;
+  transition:0.3s;
 }
 
 .container{
- max-width:600px;
- margin:30px auto;
+  max-width:1100px;
+  margin:auto;
+  padding:15px;
 }
 
-.topbar{
- display:flex;
- align-items:center;
- justify-content:flex-start;
- gap:15px;
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0 20px;
 }
 
-h1,h2,h3{
- font-family:Montserrat,'Noto Sans Tamil',sans-serif;
+.logo{
+  color:#00e6a0;
+  font-size:25px;
+  font-weight:bold;
 }
 
-h1{
- font-weight:800;
- letter-spacing:1px;
- font-size:25px;
- margin:0;
+.menu-btn{
+  background:#263449;
+  color:white;
+  border:0;
+  padding:10px 16px;
+  border-radius:8px;
+  font-size:22px;
 }
 
 .card{
- background:var(--card);
- color:var(--text);
- padding:25px;
- margin:18px 0;
- border-radius:15px;
- border:1px solid var(--border);
- box-shadow:0 6px 20px rgba(24,59,54,.08);
+  background:#1c293b;
+  padding:18px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+.card h2{
+  font-size:19px;
+  margin-bottom:12px;
 }
 
 .card p{
- color:var(--muted);
- line-height:1.6;
- overflow-wrap:anywhere;
+  line-height:1.6;
+  color:#cbd5e1;
 }
 
 button{
- background:#183B36;
- color:white;
- border:0;
- padding:14px 24px;
- border-radius:9px;
- font-weight:bold;
- cursor:pointer;
- font-size:15px;
+  cursor:pointer;
 }
 
-button:hover{background:#24534B}
-
-.card a{text-decoration:none}
-
-.menu-btn{
- width:43px;
- height:43px;
- border-radius:10px;
- background:#183B36;
- color:white;
- border:0;
- font-size:25px;
- cursor:pointer;
- padding:0;
- margin:0;
- flex-shrink:0;
+.main-btn{
+  background:#00e6a0;
+  color:#101827;
+  border:0;
+  padding:11px 16px;
+  border-radius:8px;
+  font-weight:bold;
+  margin-top:12px;
 }
 
-.active-card{
- background:var(--active-bg);
- border:1px solid var(--border);
- border-radius:12px;
- padding:16px;
- margin-top:14px;
+.secondary-btn{
+  background:#263449;
+  color:white;
+  border:0;
+  padding:10px 14px;
+  border-radius:8px;
+  margin-top:10px;
 }
 
-.active-card h4{
- margin:0 0 9px;
- font-size:17px;
- overflow-wrap:anywhere;
-}
-
-.active-badge{
- display:inline-block;
- background:#DDF2E4;
- color:#176B3A;
- padding:6px 12px;
- border-radius:20px;
- font-size:12px;
- font-weight:bold;
-}
-
-.chat-btn{
- width:100%;
- margin-top:12px;
- background:#23764B;
-}
-
-.section-heading{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
- flex-wrap:wrap;
+.hidden{
+  display:none !important;
 }
 
 /* SIDEBAR */
 
-.sidebar-overlay{
- display:none;
- position:fixed;
- inset:0;
- background:rgba(0,0,0,.55);
- z-index:20;
-}
-
 .sidebar{
- position:fixed;
- top:0;
- left:0;
- width:285px;
- max-width:85%;
- height:100%;
- background:var(--card);
- color:var(--text);
- z-index:21;
- padding:22px;
- overflow-y:auto;
- transform:translateX(-110%);
- transition:transform .25s ease;
- box-shadow:5px 0 25px rgba(0,0,0,.18);
+  background:#1c293b;
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:15px;
 }
 
-.sidebar.open{transform:translateX(0)}
-.sidebar-overlay.open{display:block}
-
-.sidebar-header{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:22px;
+.sidebar button{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:13px;
+  margin:5px 0;
+  border:0;
+  border-radius:7px;
+  background:#263449;
+  color:white;
+  font-size:15px;
 }
 
-.sidebar-header h2{font-size:19px}
-
-.sidebar-close{
- background:transparent;
- color:var(--text);
- padding:5px 10px;
- font-size:25px;
+.sidebar hr{
+  border:0;
+  border-top:1px solid #44546a;
+  margin:12px 0;
 }
 
-.menu-item{
- display:flex;
- align-items:center;
- gap:13px;
- width:100%;
- padding:14px 12px;
- margin:5px 0;
- border-radius:9px;
- background:transparent;
- color:var(--text);
- text-align:left;
- font-size:15px;
+/* WORK CARDS */
+
+.work-item{
+  background:#263449;
+  padding:15px;
+  border-radius:9px;
+  margin-top:12px;
 }
 
-.menu-item:hover{background:var(--active-bg)}
-.menu-item span:first-child{font-size:19px}
-.menu-item .arrow{margin-left:auto}
-
-.menu-divider{
- border:0;
- border-top:1px solid var(--border);
- margin:15px 0;
+.work-item h3{
+  margin-bottom:8px;
+  color:#00e6a0;
 }
 
-.submenu{
- display:none;
- padding:4px 0 8px 35px;
+.work-item p{
+  margin:5px 0;
+  overflow-wrap:anywhere;
 }
 
-.submenu.show{display:block}
-
-.submenu button{
- display:block;
- width:100%;
- text-align:left;
- margin:5px 0;
- padding:11px 13px;
- background:var(--active-bg);
- color:var(--text);
- border:1px solid var(--border);
+.status{
+  display:inline-block;
+  background:#164e3b;
+  color:#00e6a0;
+  padding:5px 10px;
+  border-radius:20px;
+  margin:8px 0;
+  font-size:12px;
 }
 
-.submenu button.selected{
- background:#DDF2E4;
- color:#176B3A;
- border-color:#20d68a;
+/* PROFILE */
+
+.profile-row{
+  margin:15px 0;
 }
 
-.history-count{font-weight:bold}
-
-.history-job{
- background:var(--active-bg);
- border:1px solid var(--border);
- border-radius:10px;
- padding:15px;
- margin:10px 0;
+.profile-row label{
+  display:block;
+  margin-bottom:7px;
+  color:#cbd5e1;
 }
 
-.history-job h4{
- margin:0;
- font-size:16px;
- overflow-wrap:anywhere;
+.profile-row input{
+  width:100%;
+  padding:12px;
+  border:1px solid #44546a;
+  border-radius:8px;
+  background:#263449;
+  color:white;
+  font-size:15px;
 }
 
-.history-title-button{
- width:100%;
- background:transparent;
- color:var(--text);
- padding:0;
- margin:0;
- text-align:left;
- font-size:16px;
+.profile-row input:disabled{
+  opacity:0.8;
 }
 
-.history-title-button:hover{
- background:transparent;
- color:#20a875;
- text-decoration:underline;
+/* MODAL */
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  z-index:1000;
 }
 
-#message{
- color:#A33D32;
- overflow-wrap:anywhere;
+.modal-content{
+  background:#1c293b;
+  padding:20px;
+  border-radius:12px;
+  width:100%;
+  max-width:500px;
+  max-height:85vh;
+  overflow-y:auto;
 }
 
-/* HISTORY POPUP */
-
-.history-modal-overlay{
- display:none;
- position:fixed;
- inset:0;
- background:rgba(0,0,0,.65);
- z-index:100;
- align-items:center;
- justify-content:center;
- padding:18px;
+.modal-content h2{
+  margin-bottom:15px;
 }
 
-.history-modal-overlay.show{
- display:flex;
+.modal-content p{
+  margin:12px 0;
+  line-height:1.5;
+  overflow-wrap:anywhere;
 }
 
-.history-modal{
- width:100%;
- max-width:480px;
- max-height:85vh;
- overflow-y:auto;
- background:var(--card);
- color:var(--text);
- border:1px solid var(--border);
- border-radius:16px;
- padding:22px;
- box-shadow:0 10px 40px rgba(0,0,0,.3);
+.modal-close{
+  float:right;
+  background:#263449;
+  color:white;
+  border:0;
+  padding:8px 12px;
+  border-radius:6px;
 }
 
-.history-modal-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- margin-bottom:18px;
+/* LIGHT THEME */
+
+body.light-theme{
+  background:#f1f5f9;
+  color:#172033;
 }
 
-.history-modal-header h3{
- margin:0;
- overflow-wrap:anywhere;
+body.light-theme .card,
+body.light-theme .sidebar,
+body.light-theme .modal-content{
+  background:white;
+  color:#172033;
 }
 
-.history-modal-close{
- background:transparent;
- color:var(--text);
- font-size:27px;
- padding:3px 10px;
+body.light-theme .card p{
+  color:#475569;
 }
 
-.history-detail{
- padding:12px;
- margin:9px 0;
- border:1px solid var(--border);
- border-radius:9px;
- background:var(--active-bg);
- overflow-wrap:anywhere;
+body.light-theme .sidebar button,
+body.light-theme .work-item,
+body.light-theme .profile-row input{
+  background:#e2e8f0;
+  color:#172033;
 }
 
-.history-detail-label{
- color:var(--muted);
- font-size:12px;
- margin-bottom:5px;
+body.light-theme .profile-row label{
+  color:#475569;
 }
 
-.history-detail-value{
- font-size:15px;
- font-weight:500;
- overflow-wrap:anywhere;
-}
+@media(max-width:600px){
+  .container{
+    padding:12px;
+  }
 
-.history-back{
- background:var(--active-bg);
- color:var(--text);
- border:1px solid var(--border);
- margin-bottom:14px;
- padding:9px 14px;
-}
-
-@media(max-width:500px){
- body{padding:15px}
- .container{margin:20px auto}
- h1{font-size:20px}
- .card{padding:20px}
- .history-modal{padding:18px}
+  .logo{
+    font-size:22px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-
-<aside class="sidebar" id="sidebar">
-
- <div class="sidebar-header">
-  <h2>SMARTWORK26</h2>
-  <button class="sidebar-close" id="closeMenu" type="button">×</button>
- </div>
-
- <button class="menu-item" id="homeMenu" type="button">
-  <span>🏠</span>
-  <span data-en="Home" data-ta="முகப்பு">Home</span>
- </button>
-
- <button class="menu-item" id="historyMenu" type="button">
-  <span>📋</span>
-  <span data-en="History" data-ta="வரலாறு">History</span>
-  <span class="arrow" id="historyArrow">⌄</span>
- </button>
-
- <div class="submenu" id="historyOptions">
-
-  <button type="button" id="activeMenu">
-   💼 <span data-en="Active" data-ta="செயலில்">Active</span>
-   (<span class="history-count" id="activeHistoryCount">0</span>)
-  </button>
-
-  <button type="button" id="completedMenu">
-   ✅ <span data-en="Completed" data-ta="முடிக்கப்பட்டது">Completed</span>
-   (<span class="history-count" id="completedHistoryCount">0</span>)
-  </button>
-
-  <button type="button" id="rejectedMenu">
-   ❌ <span data-en="Rejected" data-ta="நிராகரிக்கப்பட்டது">Rejected</span>
-   (<span class="history-count" id="rejectedHistoryCount">0</span>)
-  </button>
-
- </div>
-
- <hr class="menu-divider">
-
- <button class="menu-item" id="profileMenu" type="button">
-  <span>👤</span>
-  <span data-en="My Profile" data-ta="எனது சுயவிவரம்">My Profile</span>
- </button>
-
- <hr class="menu-divider">
-
- <button class="menu-item" id="languageMenu" type="button">
-  <span>🌐</span>
-  <span data-en="Language" data-ta="மொழி">Language</span>
-  <span class="arrow">⌄</span>
- </button>
-
- <div class="submenu" id="languageOptions">
-  <button type="button" id="englishOption">English</button>
-  <button type="button" id="tamilOption">தமிழ்</button>
- </div>
-
- <button class="menu-item" id="themeMenu" type="button">
-  <span>🌙</span>
-  <span data-en="Theme" data-ta="தீம்">Theme</span>
-  <span class="arrow">⌄</span>
- </button>
-
- <div class="submenu" id="themeOptions">
-
-  <button type="button" id="lightOption"
-   data-en="☀️ Light Theme" data-ta="☀️ லைட் தீம்">
-   ☀️ Light Theme
-  </button>
-
-  <button type="button" id="darkOption"
-   data-en="🌙 Dark Theme" data-ta="🌙 டார்க் தீம்">
-   🌙 Dark Theme
-  </button>
-
- </div>
-
-</aside>
-
 <div class="container">
 
- <div class="topbar">
-  <button class="menu-btn" id="menuBtn"
-   type="button" aria-label="Open menu">⋮</button>
-  <h1>SMARTWORK26</h1>
- </div>
+<!-- HEADER -->
 
- <div class="card">
-  <h2 id="welcome">Welcome!</h2>
-  <p id="email">Loading...</p>
-  <p id="mobile"></p>
- </div>
-
- <div class="card" id="activeWorkSection" style="display:none">
-
-  <div class="section-heading">
-   <h3 data-en="My Active Work" data-ta="எனது செயலில் உள்ள வேலைகள்">
-    My Active Work
-   </h3>
-   <span class="active-badge" id="activeCount">0 Active</span>
-  </div>
-
-  <p data-en="Your approved and ongoing work appears here."
-   data-ta="உங்களுக்கு ஒப்புதல் அளிக்கப்பட்டு நடைபெறும் வேலைகள் இங்கே தோன்றும்.">
-   Your approved and ongoing work appears here.
-  </p>
-
-  <div id="activeWorkList"></div>
- </div>
-
- <div class="card">
-  <h3 data-en="Find Work" data-ta="வேலை தேடுங்கள்">Find Work</h3>
-  <p data-en="Discover new work opportunities and start earning."
-   data-ta="புதிய வேலை வாய்ப்புகளைக் கண்டறிந்து சம்பாதிக்கத் தொடங்குங்கள்.">
-   Discover new work opportunities and start earning.
-  </p>
-  <a href="find-work.html">
-   <button type="button" data-en="Explore Work" data-ta="வேலைகளைப் பாருங்கள்">
-    Explore Work
-   </button>
-  </a>
- </div>
-
- <div class="card">
-  <h3 data-en="Give Work" data-ta="வேலை வழங்குங்கள்">Give Work</h3>
-  <p data-en="Have a job or task? Post your work and connect with people."
-   data-ta="உங்களிடம் வேலை அல்லது பணி உள்ளதா? அதை பதிவிட்டு மக்களுடன் இணையுங்கள்.">
-   Have a job or task? Post your work and connect with people.
-  </p>
-  <a href="give-work.html">
-   <button type="button" data-en="Post Work" data-ta="வேலையைப் பதிவிடுங்கள்">
-    Post Work
-   </button>
-  </a>
- </div>
-
- <div class="card">
-  <h3 data-en="My Work Applicants" data-ta="எனது வேலைக்கு விண்ணப்பித்தவர்கள்">
-   My Work Applicants
-  </h3>
-  <p data-en="View people who applied for your posted work."
-   data-ta="நீங்கள் பதிவிட்ட வேலைக்கு விண்ணப்பித்தவர்களைப் பாருங்கள்.">
-   View people who applied for your posted work.
-  </p>
-  <a href="applicants.html">
-   <button type="button" data-en="View Applicants" data-ta="விண்ணப்பித்தவர்களைப் பாருங்கள்">
-    View Applicants
-   </button>
-  </a>
- </div>
-
- <div class="card">
-  <h3 data-en="My Applications" data-ta="எனது விண்ணப்பங்கள்">
-   My Applications
-  </h3>
-  <p data-en="Track your work applications and check their status."
-   data-ta="உங்கள் வேலை விண்ணப்பங்களையும் அவற்றின் நிலையையும் பாருங்கள்.">
-   Track your work applications and check their status.
-  </p>
-  <a href="my-applications.html">
-   <button type="button" data-en="View Applications" data-ta="விண்ணப்பங்களைப் பாருங்கள்">
-    View Applications
-   </button>
-  </a>
- </div>
-
- <p id="message"></p>
+<div class="header">
+  <div class="logo">SMARTWORK26</div>
+  <button class="menu-btn" id="menuBtn">⋮</button>
 </div>
 
-<div class="history-modal-overlay" id="historyModalOverlay">
+<!-- SIDEBAR -->
 
- <div class="history-modal">
+<div class="sidebar hidden" id="sidebar">
 
-  <div class="history-modal-header">
-   <h3 id="historyModalTitle">History</h3>
-   <button type="button"
-    class="history-modal-close"
-    id="historyModalClose">×</button>
+  <button onclick="showPage('dashboard')">Home</button>
+
+  <button onclick="showPage('active')">Active Work</button>
+
+  <button onclick="showPage('completed')">Completed Work</button>
+
+  <button onclick="showPage('rejected')">Rejected Work</button>
+
+  <button onclick="showPage('profile')">My Profile</button>
+
+  <hr>
+
+  <button onclick="changeLanguage()">English / தமிழ்</button>
+
+  <button onclick="changeTheme()">Dark / Light Theme</button>
+
+</div>
+
+<!-- MAIN DASHBOARD -->
+
+<div id="dashboardPage">
+
+  <div class="card">
+    <h2 id="dashboardTitle">Dashboard</h2>
+    <p id="dashboardDescription">
+      Manage your work with SMARTWORK26.
+    </p>
   </div>
 
-  <div id="historyModalContent"></div>
+  <!-- ACTIVE WORK -->
 
- </div>
+  <div class="card">
+    <h2>Active Work</h2>
+    <div id="activeWorkList">
+      <p>Loading active work...</p>
+    </div>
+  </div>
+
+  <!-- WORKER OPTIONS -->
+
+  <div class="card role-worker hidden">
+    <h2>Find Work</h2>
+    <p>Find available jobs and submit your proposals.</p>
+    <button class="main-btn" onclick="openFindWork()">
+      Find Work
+    </button>
+  </div>
+
+  <div class="card role-worker hidden">
+    <h2>My Applications</h2>
+    <p>View your submitted applications and proposals.</p>
+    <button class="main-btn" onclick="openMyApplications()">
+      My Applications
+    </button>
+  </div>
+
+  <!-- OWNER OPTIONS -->
+
+  <div class="card role-owner hidden">
+    <h2>Give Work</h2>
+    <p>Post your work and receive proposals.</p>
+    <button class="main-btn" onclick="openGiveWork()">
+      Give Work
+    </button>
+  </div>
+
+  <div class="card role-owner hidden">
+    <h2>My Work Applicants</h2>
+    <p>View and manage applications from workers.</p>
+    <button class="main-btn" onclick="openApplicants()">
+      View Applicants
+    </button>
+  </div>
+
+</div>
+
+<!-- ACTIVE WORK PAGE -->
+
+<div class="card hidden" id="activePage">
+  <h2>Active Work</h2>
+  <div id="activeHistoryList">
+    <p>Loading...</p>
+  </div>
+</div>
+
+<!-- COMPLETED WORK PAGE -->
+
+<div class="card hidden" id="completedPage">
+  <h2>Completed Work</h2>
+  <div id="completedList">
+    <p>Loading...</p>
+  </div>
+</div>
+
+<!-- REJECTED WORK PAGE -->
+
+<div class="card hidden" id="rejectedPage">
+  <h2>Rejected Work</h2>
+  <div id="rejectedList">
+    <p>Loading...</p>
+  </div>
+</div>
+
+<!-- PROFILE PAGE -->
+
+<div class="card hidden" id="profilePage">
+
+  <h2>My Profile</h2>
+
+  <div class="profile-row">
+    <label>Full Name</label>
+    <input id="profileName" type="text" disabled>
+  </div>
+
+  <div class="profile-row">
+    <label>Email</label>
+    <input id="profileEmail" type="email" disabled>
+  </div>
+
+  <div class="profile-row">
+    <label>Mobile Number</label>
+    <input id="profileMobile" type="text" disabled>
+  </div>
+
+  <button class="secondary-btn" id="editProfileBtn"
+    onclick="enableProfileEdit()">✏️ Edit Profile</button>
+
+  <button class="main-btn hidden" id="saveProfileBtn"
+    onclick="saveProfile()">Save Profile</button>
+
+  <button class="secondary-btn hidden" id="cancelProfileBtn"
+    onclick="cancelProfileEdit()">Cancel</button>
+
+  <hr style="margin:20px 0;border-color:#44546a">
+
+  <button class="main-btn" onclick="logout()">Logout</button>
+
+</div>
+
+<!-- WORK DETAILS POPUP -->
+
+<div id="detailsModal" class="modal hidden">
+
+  <div class="modal-content">
+
+    <button class="modal-close" onclick="closeDetails()">✕</button>
+
+    <h2 id="detailTitle">Work Details</h2>
+
+    <p><b>Work ID:</b> <span id="detailWorkId"></span></p>
+
+    <p><b>Application ID:</b>
+      <span id="detailApplicationId"></span>
+    </p>
+
+    <p><b>Description:</b>
+      <span id="detailDescription"></span>
+    </p>
+
+    <p><b>Category:</b>
+      <span id="detailCategory"></span>
+    </p>
+
+    <p><b>Budget:</b>
+      <span id="detailBudget"></span>
+    </p>
+
+    <p><b>Location:</b>
+      <span id="detailLocation"></span>
+    </p>
+
+    <p><b>Owner:</b>
+      <span id="detailOwner"></span>
+    </p>
+
+    <p><b>Worker:</b>
+      <span id="detailWorker"></span>
+    </p>
+
+    <div id="chatArea"></div>
+
+  </div>
+
 </div>
 
 <script type="module">
 
-import {
- initializeApp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  getAuth,
+  onAuthStateChanged,
+  signOut,
+  updateProfile
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,
- doc,
- getDoc,
- collection,
- query,
- where,
- getDocs
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  getFirestore,
+  collection,
+  query,
+  where,
+  getDocs,
+  doc,
+  getDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-const firebaseConfig={
- apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
- authDomain:"smartwork26.firebaseapp.com",
- projectId:"smartwork26",
- storageBucket:"smartwork26.firebasestorage.app",
- messagingSenderId:"616191630483",
- appId:"1:616191630483:web:6a6e4d58719c21fc744166",
- measurementId:"G-C6E06WXKSY"
+/* FIREBASE CONFIG */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+  authDomain: "smartwork26.firebaseapp.com",
+  projectId: "smartwork26",
+  storageBucket: "smartwork26.firebasestorage.app",
+  messagingSenderId: "616191630483",
+  appId: "1:616191630483:web:6a6e4d58719c21fc744166",
+  measurementId: "G-C6E06WXKSY"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-let currentLanguage=localStorage.getItem("sw26_language")||"en";
-let currentTheme=localStorage.getItem("sw26_theme")||"light";
+const selectedRole = localStorage.getItem("sw26_role");
 
-let currentUserName="";
-let activeJobs=[];
-let completedJobs=[];
-let rejectedJobs=[];
-
-let currentHistoryType="";
-
-const tr=(en,ta)=>currentLanguage==="ta"?ta:en;
+let currentUser = null;
+let currentLanguage = "en";
+let profileOriginalName = "";
 
 
-// SIDEBAR
+/* CHECK ROLE */
 
-function openMenu(){
- $("sidebar").classList.add("open");
- $("sidebarOverlay").classList.add("open");
-}
-
-function closeMenu(){
- $("sidebar").classList.remove("open");
- $("sidebarOverlay").classList.remove("open");
-}
-
-$("menuBtn").addEventListener("click",openMenu);
-$("closeMenu").addEventListener("click",closeMenu);
-$("sidebarOverlay").addEventListener("click",closeMenu);
-
-
-// LANGUAGE
-
-function changeLanguage(lang){
-
- currentLanguage=lang;
- localStorage.setItem("sw26_language",lang);
-
- document.documentElement.lang=lang;
-
- document.querySelectorAll("[data-en]").forEach(el=>{
-  el.textContent=el.getAttribute("data-"+lang);
- });
-
- $("englishOption").classList.toggle("selected",lang==="en");
- $("tamilOption").classList.toggle("selected",lang==="ta");
-
- if(currentUserName){
-  $("welcome").textContent=tr(
-   "Welcome, "+currentUserName+"!",
-   "வரவேற்கிறோம், "+currentUserName+"!"
-  );
- }
-
- updateHistoryCounts();
-
- if(currentHistoryType){
-  showHistoryJobs(currentHistoryType,false);
- }
-
- renderActiveDashboard();
-}
-
-$("languageMenu").addEventListener("click",()=>{
- $("languageOptions").classList.toggle("show");
- $("themeOptions").classList.remove("show");
- $("historyOptions").classList.remove("show");
-});
-
-$("englishOption").addEventListener("click",()=>{
- changeLanguage("en");
-});
-
-$("tamilOption").addEventListener("click",()=>{
- changeLanguage("ta");
-});
-
-
-// THEME
-
-function changeTheme(theme){
-
- currentTheme=theme;
- localStorage.setItem("sw26_theme",theme);
-
- document.body.classList.toggle("dark",theme==="dark");
-
- $("lightOption").classList.toggle("selected",theme==="light");
- $("darkOption").classList.toggle("selected",theme==="dark");
-}
-
-$("themeMenu").addEventListener("click",()=>{
- $("themeOptions").classList.toggle("show");
- $("languageOptions").classList.remove("show");
- $("historyOptions").classList.remove("show");
-});
-
-$("lightOption").addEventListener("click",()=>{
- changeTheme("light");
-});
-
-$("darkOption").addEventListener("click",()=>{
- changeTheme("dark");
-});
-
-
-// HOME
-
-$("homeMenu").addEventListener("click",()=>{
- closeMenu();
- closeHistoryPopup();
- window.scrollTo({top:0,behavior:"smooth"});
-});
-
-
-// HISTORY DROPDOWN
-
-$("historyMenu").addEventListener("click",()=>{
- $("historyOptions").classList.toggle("show");
- $("languageOptions").classList.remove("show");
- $("themeOptions").classList.remove("show");
-});
-
-
-// PROFILE
-
-$("profileMenu").addEventListener("click",()=>{
- closeMenu();
- window.location.href="profile.html";
-});
-
-
-// HISTORY COUNTS
-
-function updateHistoryCounts(){
-
- $("activeHistoryCount").textContent=activeJobs.length;
- $("completedHistoryCount").textContent=completedJobs.length;
- $("rejectedHistoryCount").textContent=rejectedJobs.length;
-
- $("activeCount").textContent=
-  activeJobs.length+" "+tr("Active","செயலில்");
+if(selectedRole !== "owner" && selectedRole !== "worker"){
+  window.location.href = "welcome.html";
 }
 
 
-// HISTORY POPUP
+/* ROLE DASHBOARD */
 
-function openHistoryPopup(){
- $("historyModalOverlay").classList.add("show");
-}
+function setupRoleDashboard(){
 
-function closeHistoryPopup(){
- $("historyModalOverlay").classList.remove("show");
- currentHistoryType="";
-}
-
-$("historyModalClose").addEventListener(
- "click",closeHistoryPopup
-);
-
-$("historyModalOverlay").addEventListener("click",event=>{
- if(event.target===$("historyModalOverlay")){
-  closeHistoryPopup();
- }
-});
-
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape"){
-  closeMenu();
-  closeHistoryPopup();
- }
-});
-
-
-// HISTORY DETAILS
-
-function openHistoryDetails(job,type){
-
- const content=$("historyModalContent");
- content.innerHTML="";
-
- $("historyModalTitle").textContent=
-  job.workTitle||"Work";
-
- const back=document.createElement("button");
- back.type="button";
- back.className="history-back";
-
- back.textContent=tr(
-  "← Back to "+type,
-  "← பட்டியலுக்குத் திரும்பு"
- );
-
- back.addEventListener("click",()=>{
-  showHistoryJobs(type,false);
- });
-
- content.appendChild(back);
-
- function addDetail(label,value){
-
-  if(value===undefined||value===null||value==="") return;
-
-  const item=document.createElement("div");
-  item.className="history-detail";
-
-  const heading=document.createElement("div");
-  heading.className="history-detail-label";
-  heading.textContent=label;
-
-  const valueText=document.createElement("div");
-  valueText.className="history-detail-value";
-  valueText.textContent=String(value);
-
-  item.append(heading,valueText);
-  content.appendChild(item);
- }
-
- addDetail(
-  tr("Status","நிலை"),
-  type==="active"?"Active":
-  type==="completed"?"Completed":"Rejected"
- );
-
- // COMPLETED DETAILS MUST REMAIN HIDDEN
-
- if(type==="completed"){
-
-  const message=document.createElement("p");
-
-  message.textContent=tr(
-   "Completed work details are not available.",
-   "முடிக்கப்பட்ட வேலை விவரங்கள் கிடைக்காது."
-  );
-
-  content.appendChild(message);
-
- }else{
-
-  addDetail(
-   tr("Work ID","வேலை எண்"),
-   job.workId||job.jobId
-  );
-
-  addDetail(
-   tr("Application ID","விண்ணப்ப எண்"),
-   job.applicationId||job.id
-  );
-
-  addDetail(
-   tr("Description","விளக்கம்"),
-   job.description
-  );
-
-  addDetail(
-   tr("Budget","பட்ஜெட்"),
-   job.budget
-  );
-
-  addDetail(
-   tr("Location","இடம்"),
-   job.location
-  );
-
-  if(type==="active"){
-   addDetail(
-    tr("Worker","பணியாளர்"),
-    job.applicantProfile?.name||job.userEmail
-   );
-  }
- }
-
- openHistoryPopup();
-}
-
-
-// SHOW HISTORY JOB TITLES
-
-function showHistoryJobs(type,scroll=true){
-
- // Keep sidebar open. Do not call closeMenu() here.
-
- currentHistoryType=type;
-
- let jobs=[];
- let heading="";
-
- if(type==="active"){
-  jobs=activeJobs;
-  heading=tr("Active Work","செயலில் உள்ள வேலைகள்");
- }
-
- if(type==="completed"){
-  jobs=completedJobs;
-  heading=tr("Completed Work","முடிக்கப்பட்ட வேலைகள்");
- }
-
- if(type==="rejected"){
-  jobs=rejectedJobs;
-  heading=tr("Rejected Work","நிராகரிக்கப்பட்ட வேலைகள்");
- }
-
- $("historyModalTitle").textContent=heading;
-
- const content=$("historyModalContent");
- content.innerHTML="";
-
- if(jobs.length===0){
-
-  const empty=document.createElement("p");
-
-  empty.textContent=tr(
-   "No work found.",
-   "வேலைகள் எதுவும் இல்லை."
-  );
-
-  content.appendChild(empty);
-
- }else{
-
-  jobs.forEach(job=>{
-
-   const item=document.createElement("div");
-   item.className="history-job";
-
-   const title=document.createElement("button");
-
-   title.type="button";
-   title.className="history-title-button";
-   title.textContent=job.workTitle||"Work";
-
-   title.addEventListener("click",()=>{
-    openHistoryDetails(job,type);
-   });
-
-   item.appendChild(title);
-   content.appendChild(item);
-
+  document.querySelectorAll(".role-worker").forEach(card=>{
+    card.classList.toggle("hidden",selectedRole !== "worker");
   });
 
- }
-
- openHistoryPopup();
-}
-
-$("activeMenu").addEventListener("click",()=>{
- showHistoryJobs("active");
-});
-
-$("completedMenu").addEventListener("click",()=>{
- showHistoryJobs("completed");
-});
-
-$("rejectedMenu").addEventListener("click",()=>{
- showHistoryJobs("rejected");
-});
-
-
-// CHAT PLACEHOLDER
-
-function openChat(applicationId){
-
- alert(tr(
-  "Chat feature will be connected in the next development step.",
-  "Chat வசதி அடுத்த கட்டத்தில் இணைக்கப்படும்."
- ));
-
- console.log("Application ID for chat:",applicationId);
-}
-
-
-// ACTIVE WORK CARDS
-
-function addActiveCard(data,id,role){
-
- const card=document.createElement("div");
- card.className="active-card";
-
- const title=document.createElement("h4");
- title.textContent=data.workTitle||"Work";
-
- const badge=document.createElement("span");
- badge.className="active-badge";
- badge.textContent=tr("ACTIVE","செயலில்");
-
- const info=document.createElement("p");
- info.style.margin="12px 0";
-
- if(role==="owner"){
-
-  info.textContent=tr(
-   "Worker: "+(data.applicantProfile?.name||data.userEmail||"Applicant"),
-   "Worker: "+(data.applicantProfile?.name||data.userEmail||"விண்ணப்பதாரர்")
-  );
-
- }else{
-
-  info.textContent=tr(
-   "Owner approved your application",
-   "Owner உங்கள் விண்ணப்பத்திற்கு ஒப்புதல் அளித்துள்ளார்"
-  );
-
- }
-
- const chat=document.createElement("button");
- chat.className="chat-btn";
-
- chat.textContent=role==="owner"
-  ?tr("Chat with Worker","Worker உடன் Chat")
-  :tr("Chat with Owner","Owner உடன் Chat");
-
- chat.addEventListener("click",()=>openChat(id));
-
- card.append(title,badge,info,chat);
-
- $("activeWorkList").appendChild(card);
-}
-
-
-// RENDER ACTIVE WORK
-
-function renderActiveDashboard(){
-
- $("activeWorkList").innerHTML="";
-
- activeJobs.forEach(job=>{
-
-  const role=job.ownerId===auth.currentUser?.uid
-   ?"owner":"worker";
-
-  addActiveCard(job,job.id,role);
-
- });
-
- $("activeWorkSection").style.display=
-  activeJobs.length>0?"block":"none";
-
- updateHistoryCounts();
-}
-
-
-// LOAD WORK STATUS
-
-async function loadActiveWork(user){
-
- $("activeWorkList").innerHTML="";
- $("activeWorkSection").style.display="none";
-
- activeJobs=[];
- completedJobs=[];
- rejectedJobs=[];
- currentHistoryType="";
-
- closeHistoryPopup();
-
- try{
-
-  const workerQuery=query(
-   collection(db,"applications"),
-   where("userId","==",user.uid)
-  );
-
-  const ownerQuery=query(
-   collection(db,"applications"),
-   where("ownerId","==",user.uid)
-  );
-
-  const [workerSnapshot,ownerSnapshot]=await Promise.all([
-   getDocs(workerQuery),
-   getDocs(ownerQuery)
-  ]);
-
-  const allJobs=new Map();
-
-  workerSnapshot.forEach(item=>{
-   allJobs.set(item.id,{
-    ...item.data(),
-    id:item.id,
-    dashboardRole:"worker"
-   });
+  document.querySelectorAll(".role-owner").forEach(card=>{
+    card.classList.toggle("hidden",selectedRole !== "owner");
   });
 
-  ownerSnapshot.forEach(item=>{
-   allJobs.set(item.id,{
-    ...item.data(),
-    id:item.id,
-    dashboardRole:"owner"
-   });
-  });
+  $("dashboardTitle").textContent =
+    selectedRole === "owner" ? "Owner Dashboard" : "Worker Dashboard";
 
-  allJobs.forEach(job=>{
-
-   const status=String(job.status||"")
-    .toLowerCase()
-    .trim();
-
-   if(status==="accepted"||status==="in_progress"){
-
-    activeJobs.push(job);
-
-   }else if(status==="completed"){
-
-    completedJobs.push(job);
-
-   }else if(status==="rejected"){
-
-    rejectedJobs.push(job);
-
-   }
-
-  });
-
-  renderActiveDashboard();
-  updateHistoryCounts();
-
- }catch(error){
-
-  console.error("Work loading error:",error);
-
-  $("activeWorkSection").style.display="none";
-
-  $("message").textContent=tr(
-   "Unable to load work records. Please try again later.",
-   "வேலை விவரங்களை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
-  );
-
- }
-
+  $("dashboardDescription").textContent =
+    selectedRole === "owner"
+    ? "Manage your posted work and applicants."
+    : "Find work and manage your applications.";
 }
 
+setupRoleDashboard();
 
-// AUTH CHECK
+
+/* SIDEBAR */
+
+$("menuBtn").addEventListener("click",()=>{
+  $("sidebar").classList.toggle("hidden");
+});
+
+
+/* PAGE NAVIGATION */
+
+function showPage(page){
+
+  const pages = [
+    "dashboardPage",
+    "activePage",
+    "completedPage",
+    "rejectedPage",
+    "profilePage"
+  ];
+
+  pages.forEach(id=>{
+    $(id).classList.add("hidden");
+  });
+
+  const pageIds = {
+    dashboard:"dashboardPage",
+    active:"activePage",
+    completed:"completedPage",
+    rejected:"rejectedPage",
+    profile:"profilePage"
+  };
+
+  $(pageIds[page]).classList.remove("hidden");
+
+  $("sidebar").classList.add("hidden");
+}
+
+window.showPage = showPage;
+
+
+/* THEME */
+
+function changeTheme(){
+  document.body.classList.toggle("light-theme");
+}
+
+window.changeTheme = changeTheme;
+
+
+/* LANGUAGE */
+
+function changeLanguage(){
+
+  currentLanguage = currentLanguage === "en" ? "ta" : "en";
+
+  $("dashboardTitle").textContent =
+    currentLanguage === "ta"
+    ? (selectedRole === "owner" ? "உரிமையாளர் Dashboard" : "வேலை செய்பவர் Dashboard")
+    : (selectedRole === "owner" ? "Owner Dashboard" : "Worker Dashboard");
+
+  $("dashboardDescription").textContent =
+    currentLanguage === "ta"
+    ? "உங்கள் வேலைகளை நிர்வகிக்கவும்."
+    : "Manage your work with SMARTWORK26.";
+}
+
+window.changeLanguage = changeLanguage;
+
+
+/* AUTH CHECK */
 
 onAuthStateChanged(auth,async user=>{
 
- if(!user){
-  window.location.href="login.html";
-  return;
- }
-
- const email=user.email||"";
- let name=user.displayName||"User";
-
- $("email").textContent=email||tr(
-  "Email unavailable",
-  "மின்னஞ்சல் கிடைக்கவில்லை"
- );
-
- $("mobile").textContent="";
-
- currentUserName=name;
-
- try{
-
-  const userDoc=await getDoc(doc(db,"users",user.uid));
-
-  if(userDoc.exists()){
-
-   const data=userDoc.data();
-
-   name=data.name||name;
-
-   const mobile=
-    data.mobile??
-    data.Mobile??
-    data.mobileNumber??
-    data.phone??"";
-
-   $("mobile").textContent=mobile?
-    tr("Mobile: ","கைபேசி: ")+mobile:"";
-
+  if(!user){
+    window.location.href = "login.html";
+    return;
   }
 
- }catch(error){
+  currentUser = user;
 
-  console.error("Profile loading error:",error);
-
- }
-
- currentUserName=name;
-
- $("welcome").textContent=tr(
-  "Welcome, "+name+"!",
-  "வரவேற்கிறோம், "+name+"!"
- );
-
- await loadActiveWork(user);
+  await loadProfile(user);
+  await loadWork(user);
 
 });
 
 
-// INITIAL SETTINGS
+/* LOAD PROFILE */
 
-changeLanguage(currentLanguage);
-changeTheme(currentTheme);
+async function loadProfile(user){
+
+  let name = user.displayName || "";
+  let mobile = "";
+
+  try{
+
+    const userRef = doc(db,"users",user.uid);
+    const userSnap = await getDoc(userRef);
+
+    if(userSnap.exists()){
+
+      const data = userSnap.data();
+
+      name = data.fullName || data.name || name;
+      mobile = data.mobile || data.mobileNumber || "";
+
+    }
+
+  }catch(error){
+    console.error("Profile loading error:",error);
+  }
+
+  $("profileName").value = name;
+  $("profileEmail").value = user.email || "";
+  $("profileMobile").value = mobile;
+
+  profileOriginalName = name;
+}
+
+
+/* EDIT PROFILE */
+
+function enableProfileEdit(){
+
+  $("profileName").disabled = false;
+
+  $("editProfileBtn").classList.add("hidden");
+  $("saveProfileBtn").classList.remove("hidden");
+  $("cancelProfileBtn").classList.remove("hidden");
+}
+
+window.enableProfileEdit = enableProfileEdit;
+
+
+function cancelProfileEdit(){
+
+  $("profileName").value = profileOriginalName;
+  $("profileName").disabled = true;
+
+  $("editProfileBtn").classList.remove("hidden");
+  $("saveProfileBtn").classList.add("hidden");
+  $("cancelProfileBtn").classList.add("hidden");
+}
+
+window.cancelProfileEdit = cancelProfileEdit;
+
+
+async function saveProfile(){
+
+  const name = $("profileName").value.trim();
+
+  if(!name){
+    alert("Please enter your full name.");
+    return;
+  }
+
+  try{
+
+    await updateProfile(currentUser,{
+      displayName:name
+    });
+
+    profileOriginalName = name;
+
+    $("profileName").disabled = true;
+
+    $("editProfileBtn").classList.remove("hidden");
+    $("saveProfileBtn").classList.add("hidden");
+    $("cancelProfileBtn").classList.add("hidden");
+
+    alert("Profile updated successfully!");
+
+  }catch(error){
+
+    console.error(error);
+    alert("Profile update failed.");
+
+  }
+}
+
+window.saveProfile = saveProfile;
+
+
+/* PROFILE PAGE */
+
+function openProfile(){
+  showPage("profile");
+}
+
+window.openProfile = openProfile;
+
+
+/* LOAD WORK AND HISTORY */
+
+async function loadWork(user){
+
+  $("activeWorkList").innerHTML = "<p>Loading...</p>";
+  $("activeHistoryList").innerHTML = "<p>Loading...</p>";
+  $("completedList").innerHTML = "<p>Loading...</p>";
+  $("rejectedList").innerHTML = "<p>Loading...</p>";
+
+  try{
+
+    const field = selectedRole === "owner" ? "ownerId" : "userId";
+
+    const q = query(
+      collection(db,"applications"),
+      where(field,"==",user.uid)
+    );
+
+    const snapshot = await getDocs(q);
+
+    $("activeWorkList").innerHTML = "";
+    $("activeHistoryList").innerHTML = "";
+    $("completedList").innerHTML = "";
+    $("rejectedList").innerHTML = "";
+
+    let activeCount = 0;
+    let completedCount = 0;
+    let rejectedCount = 0;
+
+    snapshot.forEach(docSnap=>{
+
+      const data = docSnap.data();
+      const id = docSnap.id;
+
+      const status = String(data.status || "").toLowerCase();
+
+      if(status === "accepted" || status === "in_progress"){
+
+        activeCount++;
+
+        $("activeWorkList").appendChild(
+          createWorkCard(id,data,true)
+        );
+
+        $("activeHistoryList").appendChild(
+          createWorkCard(id,data,true)
+        );
+
+      }
+      else if(status === "completed"){
+
+        completedCount++;
+
+        $("completedList").appendChild(
+          createWorkCard(id,data,true)
+        );
+
+      }
+      else if(status === "rejected"){
+
+        rejectedCount++;
+
+        $("rejectedList").appendChild(
+          createWorkCard(id,data,false)
+        );
+
+      }
+
+    });
+
+    if(activeCount === 0){
+      $("activeWorkList").innerHTML = "<p>No active work available.</p>";
+      $("activeHistoryList").innerHTML = "<p>No active work available.</p>";
+    }
+
+    if(completedCount === 0){
+      $("completedList").innerHTML = "<p>No completed work found.</p>";
+    }
+
+    if(rejectedCount === 0){
+      $("rejectedList").innerHTML = "<p>No rejected work found.</p>";
+    }
+
+  }catch(error){
+
+    console.error("Work loading error:",error);
+
+    $("activeWorkList").innerHTML = "<p>Unable to load work.</p>";
+    $("activeHistoryList").innerHTML = "<p>Unable to load work.</p>";
+    $("completedList").innerHTML = "<p>Unable to load work.</p>";
+    $("rejectedList").innerHTML = "<p>Unable to load work.</p>";
+
+  }
+}
+
+
+/* CREATE WORK CARD */
+
+function createWorkCard(id,data,allowChat){
+
+  const card = document.createElement("div");
+  card.className = "work-item";
+
+  const title = document.createElement("h3");
+  title.textContent = data.workTitle || data.title || "Work";
+
+  const status = document.createElement("span");
+  status.className = "status";
+  status.textContent = data.status || "";
+
+  const workId = document.createElement("p");
+  workId.textContent = "Work ID: " + (data.workId || "Not available");
+
+  const applicationId = document.createElement("p");
+  applicationId.textContent =
+    "Application ID: " + (data.applicationId || id);
+
+  const details = document.createElement("button");
+  details.className = "main-btn";
+  details.textContent = "View Full Details";
+
+  details.onclick = ()=>{
+    openDetails(id,data,allowChat);
+  };
+
+  card.append(title,status,workId,applicationId,details);
+
+  if(allowChat){
+
+    const chat = document.createElement("button");
+    chat.className = "secondary-btn";
+
+    chat.textContent =
+      String(data.status).toLowerCase() === "completed"
+      ? "Chat History"
+      : "Open Chat";
+
+    chat.onclick = ()=>{
+      openChat(id,data.status);
+    };
+
+    card.appendChild(chat);
+  }
+
+  return card;
+}
+
+
+/* FULL WORK DETAILS */
+
+function openDetails(id,data,allowChat){
+
+  $("detailTitle").textContent = data.workTitle || data.title || "Work Details";
+
+  $("detailWorkId").textContent = data.workId || "Not available";
+  $("detailApplicationId").textContent = data.applicationId || id;
+  $("detailDescription").textContent = data.description || "Not available";
+  $("detailCategory").textContent = data.category || "Not available";
+  $("detailBudget").textContent = data.budget || "Not available";
+  $("detailLocation").textContent = data.location || "Not available";
+  $("detailOwner").textContent = data.ownerName || "Not available";
+  $("detailWorker").textContent = data.workerName || "Not available";
+
+  $("chatArea").innerHTML = "";
+
+  if(allowChat){
+
+    const chat = document.createElement("button");
+    chat.className = "main-btn";
+
+    chat.textContent =
+      String(data.status).toLowerCase() === "completed"
+      ? "View Chat History"
+      : "Open Chat";
+
+    chat.onclick = ()=>{
+      openChat(id,data.status);
+    };
+
+    $("chatArea").appendChild(chat);
+  }
+
+  $("detailsModal").classList.remove("hidden");
+}
+
+function closeDetails(){
+  $("detailsModal").classList.add("hidden");
+}
+
+window.closeDetails = closeDetails;
+
+
+/* CHAT PLACEHOLDER */
+
+function openChat(id,status){
+
+  alert(
+    "Chat system is not connected yet.\nApplication ID: " + id
+  );
+
+}
+
+window.openChat = openChat;
+
+
+/* OTHER DASHBOARD OPTIONS */
+
+function openFindWork(){
+  window.location.href = "find-work.html";
+}
+
+function openMyApplications(){
+  window.location.href = "my-applications.html";
+}
+
+function openGiveWork(){
+  window.location.href = "give-work.html";
+}
+
+function openApplicants(){
+  window.location.href = "applicants.html";
+}
+
+window.openFindWork = openFindWork;
+window.openMyApplications = openMyApplications;
+window.openGiveWork = openGiveWork;
+window.openApplicants = openApplicants;
+
+
+/* LOGOUT */
+
+async function logout(){
+
+  const confirmed = confirm("Are you sure you want to logout?");
+
+  if(!confirmed) return;
+
+  try{
+
+    await signOut(auth);
+
+    localStorage.removeItem("sw26_role");
+
+    window.location.href = "login.html";
+
+  }catch(error){
+
+    console.error(error);
+    alert("Logout failed.");
+
+  }
+}
+
+window.logout = logout;
 
 </script>
 
+</div>
 </body>
 </html>
