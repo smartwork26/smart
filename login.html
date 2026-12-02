@@ -97,9 +97,7 @@ input{
  outline:none;
 }
 
-input:focus{
- border-color:#087c5b;
-}
+input:focus{border-color:#087c5b}
 
 button{
  width:100%;
@@ -114,7 +112,7 @@ button{
  cursor:pointer;
 }
 
-button:disabled{opacity:.6}
+button:disabled{opacity:.6;cursor:not-allowed}
 
 .switch{
  display:block;
@@ -237,12 +235,23 @@ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
  getAuth,
  signInWithEmailAndPassword,
- sendPasswordResetEmail
+ sendPasswordResetEmail,
+ signOut
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+import {
+ getFirestore,
+ doc,
+ getDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+// FIREBASE CONFIG
+
 const firebaseConfig={
- apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9z",
  authDomain:"smartwork26.firebaseapp.com",
  projectId:"smartwork26",
  storageBucket:"smartwork26.firebasestorage.app",
@@ -253,9 +262,13 @@ const firebaseConfig={
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
+const db=getFirestore(app);
+
+
+// LANGUAGE
 
 let currentLanguage=
-localStorage.getItem("sw26_language")||"en";
+ localStorage.getItem("sw26_language")||"en";
 
 function msg(en,ta){
  return currentLanguage==="ta"?ta:en;
@@ -264,6 +277,7 @@ function msg(en,ta){
 window.changeLanguage=function(lang){
 
  currentLanguage=lang;
+
  localStorage.setItem("sw26_language",lang);
 
  document.documentElement.lang=lang;
@@ -283,92 +297,233 @@ window.changeLanguage=function(lang){
  .classList.toggle("active",lang==="ta");
 };
 
+
+// ELEMENTS
+
 const form=document.getElementById("loginForm");
 const message=document.getElementById("message");
 const loginBtn=document.getElementById("loginBtn");
+
+const identifier=document.getElementById("identifier");
+const passwordInput=document.getElementById("password");
+
+function showMessage(text,color="red"){
+ message.style.color=color;
+ message.textContent=text;
+}
+
+
+// ROLE BASED REDIRECT
+
+async function redirectByRole(user){
+
+ showMessage(
+  msg("Checking your account...","உங்கள் கணக்கைச் சரிபார்க்கிறது..."),
+  "#52645D"
+ );
+
+ const userRef=doc(db,"users",user.uid);
+
+ const userSnap=await getDoc(userRef);
+
+ if(!userSnap.exists()){
+  throw new Error("PROFILE_NOT_FOUND");
+ }
+
+ const userData=userSnap.data();
+
+ const role=userData.role;
+
+ if(role==="worker"){
+
+  showMessage(
+   msg("Welcome Worker! Opening dashboard...","வரவேற்கிறோம்! Dashboard திறக்கப்படுகிறது..."),
+   "green"
+  );
+
+  window.location.replace("worker-dashboard.html");
+
+ }
+ else if(role==="owner"){
+
+  showMessage(
+   msg("Welcome Owner! Opening dashboard...","வரவேற்கிறோம்! Dashboard திறக்கப்படுகிறது..."),
+   "green"
+  );
+
+  window.location.replace("owner-dashboard.html");
+
+ }
+ else if(role===""){
+
+  showMessage(
+   msg("Please select your role.","உங்கள் பணியைத் தேர்வு செய்யவும்."),
+   "#80521F"
+  );
+
+  window.location.replace("welcome.html");
+
+ }
+ else{
+
+  throw new Error("INVALID_ROLE");
+
+ }
+
+}
+
+
+// LOGIN
 
 form.addEventListener("submit",async(e)=>{
 
  e.preventDefault();
 
- const value=document.getElementById("identifier").value.trim();
- const password=document.getElementById("password").value;
+ const value=identifier.value.trim();
+ const password=passwordInput.value;
 
  const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
  if(!isEmail){
-  message.style.color="red";
-  message.textContent=msg(
-   "Mobile login is not enabled yet. Please enter your registered email.",
-   "கைபேசி உள்நுழைவு இன்னும் செயல்படுத்தப்படவில்லை. பதிவு செய்த மின்னஞ்சலை உள்ளிடவும்."
+
+  showMessage(
+   msg(
+    "Mobile login is not enabled yet. Please enter your registered email.",
+    "கைபேசி உள்நுழைவு இன்னும் செயல்படுத்தப்படவில்லை. பதிவு செய்த மின்னஞ்சலை உள்ளிடவும்."
+   )
   );
+
   return;
  }
 
  loginBtn.disabled=true;
- loginBtn.textContent=msg("Please wait...","காத்திருக்கவும்...");
- message.textContent="";
+
+ loginBtn.textContent=msg(
+  "Please wait...",
+  "காத்திருக்கவும்..."
+ );
+
+ showMessage("");
 
  try{
 
-  await signInWithEmailAndPassword(auth,value,password);
-
-  message.style.color="green";
-  message.textContent=msg(
-   "Login successful! Redirecting...",
-   "உள்நுழைவு வெற்றி! செல்கிறது..."
+  const result=await signInWithEmailAndPassword(
+   auth,
+   value.toLowerCase(),
+   password
   );
 
-window.location.href="welcome.html";
+  await redirectByRole(result.user);
 
  }catch(error){
 
-  message.style.color="red";
+  console.error("Login error:",error);
 
   if(error.code==="auth/invalid-credential"){
-   message.textContent=msg(
-    "Incorrect email or password.",
-    "மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு."
+
+   showMessage(
+    msg(
+     "Incorrect email or password.",
+     "மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு."
+    )
    );
-  }else if(error.code==="auth/invalid-email"){
-   message.textContent=msg(
-    "Invalid email address.",
-    "தவறான மின்னஞ்சல் முகவரி."
+
+  }
+  else if(error.code==="auth/invalid-email"){
+
+   showMessage(
+    msg(
+     "Invalid email address.",
+     "தவறான மின்னஞ்சல் முகவரி."
+    )
    );
-  }else if(error.code==="auth/network-request-failed"){
-   message.textContent=msg(
-    "Check your internet connection.",
-    "இணைய இணைப்பைச் சரிபார்க்கவும்."
+
+  }
+  else if(error.code==="auth/network-request-failed"){
+
+   showMessage(
+    msg(
+     "Check your internet connection.",
+     "இணைய இணைப்பைச் சரிபார்க்கவும்."
+    )
    );
-  }else{
-   message.textContent=msg(
-    "Login failed. Please try again.",
-    "உள்நுழைய முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+
+  }
+  else if(error.message==="PROFILE_NOT_FOUND"){
+
+   await signOut(auth);
+
+   showMessage(
+    msg(
+     "Your profile was not found. Please contact support.",
+     "உங்கள் Profile கிடைக்கவில்லை. Support-ஐ தொடர்பு கொள்ளவும்."
+    )
    );
+
+  }
+  else if(error.message==="INVALID_ROLE"){
+
+   await signOut(auth);
+
+   showMessage(
+    msg(
+     "Invalid account role. Please contact support.",
+     "கணக்கு Role தவறாக உள்ளது. Support-ஐ தொடர்பு கொள்ளவும்."
+    )
+   );
+
+  }
+  else if(error.code==="permission-denied"){
+
+   showMessage(
+    msg(
+     "Database permission denied. Check Firestore Rules.",
+     "Database அனுமதி மறுக்கப்பட்டது. Firestore Rules சரிபார்க்கவும்."
+    )
+   );
+
+  }
+  else{
+
+   showMessage(
+    msg(
+     "Login failed. Please try again.",
+     "உள்நுழைய முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+    )
+   );
+
   }
 
-  console.error(error);
-  message.textContent = error.code + " - " + error.message;
  }finally{
 
   loginBtn.disabled=false;
-  loginBtn.textContent=msg("Login","உள்நுழைவு");
+
+  loginBtn.textContent=msg(
+   "Login",
+   "உள்நுழைவு"
+  );
 
  }
 
 });
 
+
+// FORGOT PASSWORD
+
 document.getElementById("forgotBtn")
 .addEventListener("click",async()=>{
 
- const email=document.getElementById("identifier").value.trim();
+ const email=identifier.value.trim().toLowerCase();
 
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  message.style.color="red";
-  message.textContent=msg(
-   "Enter your registered email first.",
-   "முதலில் பதிவு செய்த மின்னஞ்சலை உள்ளிடவும்."
+
+  showMessage(
+   msg(
+    "Enter your registered email first.",
+    "முதலில் பதிவு செய்த மின்னஞ்சலை உள்ளிடவும்."
+   )
   );
+
   return;
  }
 
@@ -376,24 +531,31 @@ document.getElementById("forgotBtn")
 
   await sendPasswordResetEmail(auth,email);
 
-  message.style.color="green";
-  message.textContent=msg(
-   "Password reset email sent. Check your inbox.",
-   "கடவுச்சொல் மாற்றும் மின்னஞ்சல் அனுப்பப்பட்டது. உங்கள் Inbox பார்க்கவும்."
+  showMessage(
+   msg(
+    "Password reset email sent. Check your inbox.",
+    "கடவுச்சொல் மாற்றும் மின்னஞ்சல் அனுப்பப்பட்டது. உங்கள் Inbox பார்க்கவும்."
+   ),
+   "green"
   );
 
  }catch(error){
 
-  message.style.color="red";
-  message.textContent=msg(
-   "Unable to send reset email. Please check your email.",
-   "மின்னஞ்சல் அனுப்ப முடியவில்லை. மின்னஞ்சலைச் சரிபார்க்கவும்."
+  console.error("Password reset error:",error);
+
+  showMessage(
+   msg(
+    "Unable to send reset email. Please try again.",
+    "மின்னஞ்சல் அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+   )
   );
 
-  console.error(error);
  }
 
 });
+
+
+// INITIAL LANGUAGE
 
 changeLanguage(currentLanguage);
 
