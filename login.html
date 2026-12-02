@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>SMARTWORK26 - Login</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -147,9 +148,10 @@ button:disabled{
 
 #message{
  text-align:center;
- font-size:14px;
+ font-size:13px;
  line-height:1.6;
  overflow-wrap:anywhere;
+ white-space:pre-wrap;
 }
 
 @media(max-width:480px){
@@ -274,6 +276,9 @@ const firebaseConfig={
  appId:"1:616191630483:web:6a6e4d58719c21fc744166",
  measurementId:"G-C6E06WXKSY"
 };
+
+
+// FIREBASE INITIALIZATION
 
 const app=initializeApp(firebaseConfig);
 
@@ -481,10 +486,15 @@ form.addEventListener("submit",async(e)=>{
 
   await redirectByRole(result.user);
 
+ }
+ catch(error){
 
- }catch(error){
+  console.error("LOGIN ERROR:",error);
 
-  console.error("Login error:",error);
+  console.error("ERROR CODE:",error.code);
+
+  console.error("ERROR MESSAGE:",error.message);
+
 
   if(error.code==="auth/invalid-credential"){
 
@@ -545,8 +555,9 @@ form.addEventListener("submit",async(e)=>{
 
    try{
     await signOut(auth);
-   }catch(signOutError){
-    console.error(signOutError);
+   }
+   catch(signOutError){
+    console.error("SIGNOUT ERROR:",signOutError);
    }
 
    showMessage(
@@ -562,8 +573,9 @@ form.addEventListener("submit",async(e)=>{
 
    try{
     await signOut(auth);
-   }catch(signOutError){
-    console.error(signOutError);
+   }
+   catch(signOutError){
+    console.error("SIGNOUT ERROR:",signOutError);
    }
 
    showMessage(
@@ -578,31 +590,22 @@ form.addEventListener("submit",async(e)=>{
   else if(error.code==="permission-denied"){
 
    showMessage(
-    msg(
-     "Database permission denied. Check Firestore Rules.",
-     "Database அனுமதி மறுக்கப்பட்டது. Firestore Rules சரிபார்க்கவும்."
-    )
+    "Firestore Error: permission-denied\nCheck Firestore Rules."
    );
 
   }
 
   else{
 
-   console.error("Firebase Error Code:",error.code);
-
-   console.error("Firebase Error Message:",error.message);
-
    showMessage(
-    msg(
-     "Something went wrong. Please try again.",
-     "ஏதோ தவறு ஏற்பட்டுள்ளது. மீண்டும் முயற்சிக்கவும்."
-    )
+    "ERROR CODE: "+(error.code||"UNKNOWN")+
+    "\nERROR MESSAGE: "+(error.message||"Unknown error")
    );
 
   }
 
-
- }finally{
+ }
+ finally{
 
   loginBtn.disabled=false;
 
@@ -663,13 +666,11 @@ forgotBtn.addEventListener("click",async()=>{
  }
  catch(error){
 
-  console.error("Password reset error:",error);
+  console.error("PASSWORD RESET ERROR:",error);
 
   showMessage(
-   msg(
-    "Unable to send reset email. Please try again.",
-    "மின்னஞ்சல் அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
-   )
+   "ERROR CODE: "+(error.code||"UNKNOWN")+
+   "\nERROR MESSAGE: "+(error.message||"Unknown error")
   );
 
  }
