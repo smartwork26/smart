@@ -692,34 +692,23 @@ window.selectRole=async function(role){
 
  const roleMessage=document.getElementById("roleMessage");
 
- if(!authReady || !currentUser){
-
-  roleMessage.textContent=msg(
-   "Please wait for login verification.",
-   "உள்நுழைவு சரிபார்ப்புக்காக காத்திருக்கவும்."
-  );
-
-  return;
- }
-
- if(!["owner","worker"].includes(role)){
-  return;
- }
-
- const cards=document.querySelectorAll(".role-card");
-
- cards.forEach(card=>{
-  card.style.pointerEvents="none";
- });
-
- roleMessage.textContent=msg(
-  "Saving your role...",
-  "உங்கள் பணியைச் சேமிக்கிறது..."
- );
+ let stage="START";
 
  try{
 
+  if(!authReady || !currentUser){
+   throw new Error("AUTH_NOT_READY");
+  }
+
+  if(!["owner","worker"].includes(role)){
+   throw new Error("INVALID_ROLE");
+  }
+
   const userRef=doc(db,"users",currentUser.uid);
+
+  // STEP 1: READ PROFILE
+
+  stage="READ_USER_PROFILE";
 
   const userSnap=await getDoc(userRef);
 
@@ -729,17 +718,56 @@ window.selectRole=async function(role){
 
   const existingRole=userSnap.data().role;
 
-  // Do not allow changing an already selected role
+  console.log("Existing Role:",existingRole);
+  console.log("Selected Role:",role);
+  console.log("Firebase UID:",currentUser.uid);
+
   if(existingRole==="owner" || existingRole==="worker"){
 
    window.location.replace(
     existingRole==="owner"
-     ? "owner-dashboard.html"
-     : "worker-dashboard.html"
+    ? "owner-dashboard.html"
+    : "worker-dashboard.html"
    );
 
    return;
   }
+
+  // STEP 2: UPDATE ROLE
+
+  stage="UPDATE_USER_ROLE";
+
+  await updateDoc(userRef,{
+   role:role,
+   updatedAt:serverTimestamp()
+  });
+
+  console.log("Role saved successfully:",role);
+
+  // STEP 3: REDIRECT
+
+  stage="REDIRECT";
+
+  window.location.replace(
+   role==="owner"
+   ? "owner-dashboard.html"
+   : "worker-dashboard.html"
+  );
+
+ }catch(error){
+
+  console.error("FAILED STAGE:",stage);
+  console.error("ERROR CODE:",error.code);
+  console.error("ERROR MESSAGE:",error.message);
+
+  roleMessage.textContent=
+   "FAILED STAGE: "+stage+
+   "\nERROR: "+(error.code||error.message);
+
+ }
+
+};
+
 
   // SAVE ROLE IN FIRESTORE
 
