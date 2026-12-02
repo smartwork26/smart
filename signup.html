@@ -53,7 +53,6 @@ button{
 }
 
 button:disabled{opacity:.5;cursor:not-allowed}
-
 .small-btn:disabled{opacity:.5}
 
 .message{
@@ -89,21 +88,23 @@ a{color:#183B36;font-weight:bold}
 
 <label>Full Name</label>
 <input id="name" type="text" required
-placeholder="Enter your full name">
+ maxlength="80" autocomplete="name"
+ placeholder="Enter your full name">
 
 <label>Mobile Number</label>
 <input id="mobile" type="tel" required maxlength="10"
-inputmode="numeric" placeholder="Enter 10 digit mobile number">
+ inputmode="numeric" autocomplete="tel"
+ placeholder="Enter 10 digit mobile number">
 
 <label>Confirm Mobile Number</label>
 <input id="confirmMobile" type="tel" required maxlength="10"
-inputmode="numeric" placeholder="Re-enter mobile number">
+ inputmode="numeric" placeholder="Re-enter mobile number">
 
 <label>Email Address</label>
 
 <div class="email-row">
 <input id="email" type="email" required
-placeholder="Enter your email">
+ autocomplete="email" placeholder="Enter your email">
 
 <button class="small-btn" type="button" id="sendOtpBtn">
 Send OTP
@@ -120,7 +121,8 @@ Send OTP
 
 <div class="otp-row">
 <input id="otp" type="text" maxlength="6"
-inputmode="numeric" placeholder="Enter 6-digit OTP">
+ inputmode="numeric" autocomplete="one-time-code"
+ placeholder="Enter 6-digit OTP">
 
 <button class="small-btn" type="button" id="verifyOtpBtn">
 Verify OTP
@@ -131,17 +133,17 @@ Verify OTP
 
 <label>Password</label>
 <input id="password" type="password" required minlength="6"
-placeholder="Create password">
+ autocomplete="new-password" placeholder="Create password">
 
 <label>Confirm Password</label>
 <input id="confirmPassword" type="password" required minlength="6"
-placeholder="Re-enter password">
+ autocomplete="new-password" placeholder="Re-enter password">
 
 <button id="signupBtn" type="submit" disabled>
 Verify Email First
 </button>
 
-<div id="message" class="message"></div>
+<div id="message" class="message" aria-live="polite"></div>
 
 </form>
 
@@ -173,7 +175,7 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// CONFIG
+// FIREBASE CONFIG
 
 const firebaseConfig = {
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
@@ -199,8 +201,13 @@ const API_URL =
 const form = document.getElementById("signupForm");
 const message = document.getElementById("message");
 
+const nameInput = document.getElementById("name");
+const mobileInput = document.getElementById("mobile");
+const confirmMobileInput = document.getElementById("confirmMobile");
 const emailInput = document.getElementById("email");
 const otpInput = document.getElementById("otp");
+const passwordInput = document.getElementById("password");
+const confirmPasswordInput = document.getElementById("confirmPassword");
 
 const sendOtpBtn = document.getElementById("sendOtpBtn");
 const verifyOtpBtn = document.getElementById("verifyOtpBtn");
@@ -210,6 +217,8 @@ const otpSection = document.getElementById("otpSection");
 const verifiedStatus = document.getElementById("verifiedStatus");
 
 let verifiedEmail = null;
+let otpEmail = null;
+let signupInProgress = false;
 
 // MESSAGE
 
@@ -218,46 +227,72 @@ function showMessage(text,color="red"){
  message.textContent=text;
 }
 
+// EMAIL NORMALIZATION
+
+function getEmail(){
+ return emailInput.value.trim().toLowerCase();
+}
+
 // RESET EMAIL VERIFICATION
 
 function resetVerification(){
 
- verifiedEmail=null;
+ verifiedEmail = null;
+ otpEmail = null;
 
- otpSection.style.display="none";
- verifiedStatus.style.display="none";
+ otpSection.style.display = "none";
+ verifiedStatus.style.display = "none";
 
- otpInput.value="";
+ otpInput.value = "";
 
- signupBtn.disabled=true;
- signupBtn.textContent="Verify Email First";
-
+ signupBtn.disabled = true;
+ signupBtn.textContent = "Verify Email First";
 }
+
+// EMAIL CHANGE CHECK
+
+emailInput.addEventListener("input",()=>{
+
+ const currentEmail = getEmail();
+
+ if(
+  (otpEmail && currentEmail !== otpEmail) ||
+  (verifiedEmail && currentEmail !== verifiedEmail)
+ ){
+
+  resetVerification();
+
+  showMessage(
+   "Email changed. Please send and verify a new OTP."
+  );
+ }
+
+});
 
 // SEND OTP
 
 sendOtpBtn.addEventListener("click",async()=>{
 
- const email=emailInput.value.trim().toLowerCase();
+ const email = getEmail();
 
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
   showMessage("Enter a valid email address.");
   return;
  }
 
- if(verifiedEmail===email){
+ if(verifiedEmail === email){
   showMessage("Email already verified.","green");
   return;
  }
 
- sendOtpBtn.disabled=true;
- sendOtpBtn.textContent="Sending...";
+ sendOtpBtn.disabled = true;
+ sendOtpBtn.textContent = "Sending...";
 
  showMessage("Sending verification OTP...","#52645D");
 
  try{
 
-  const response=await fetch(API_URL+"/send-otp",{
+  const response = await fetch(API_URL+"/send-otp",{
    method:"POST",
    headers:{
     "Content-Type":"application/json"
@@ -265,13 +300,32 @@ sendOtpBtn.addEventListener("click",async()=>{
    body:JSON.stringify({email})
   });
 
-  const result=await response.json();
+  const result = await response.json();
 
   if(!response.ok || !result.success){
-   throw new Error(result.debug || result.message || "OTP sending failed");
+   throw new Error(
+    result.message || "OTP sending failed."
+   );
   }
 
-  otpSection.style.display="block";
+  // Prevent an OTP request for an old email
+  // from being applied to a newly entered email.
+
+  if(getEmail() !== email){
+   showMessage(
+    "Email changed. Please send OTP again."
+   );
+   return;
+  }
+
+  otpEmail = email;
+  verifiedEmail = null;
+
+  otpSection.style.display = "block";
+  verifiedStatus.style.display = "none";
+
+  signupBtn.disabled = true;
+  signupBtn.textContent = "Verify Email First";
 
   showMessage(
    "OTP sent successfully. Check your email inbox.",
@@ -281,12 +335,12 @@ sendOtpBtn.addEventListener("click",async()=>{
  }catch(error){
 
   console.error("Send OTP error:",error);
-  showMessage(error.message);
+  showMessage(error.message || "Unable to send OTP.");
 
  }finally{
 
-  sendOtpBtn.disabled=false;
-  sendOtpBtn.textContent="Send OTP";
+  sendOtpBtn.disabled = false;
+  sendOtpBtn.textContent = "Send OTP";
 
  }
 
@@ -296,11 +350,17 @@ sendOtpBtn.addEventListener("click",async()=>{
 
 verifyOtpBtn.addEventListener("click",async()=>{
 
- const email=emailInput.value.trim().toLowerCase();
- const otp=otpInput.value.trim();
+ const email = getEmail();
+ const otp = otpInput.value.trim();
 
- if(!email){
-  showMessage("Enter your email address.");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  showMessage("Enter a valid email address.");
+  return;
+ }
+
+ if(!otpEmail || otpEmail !== email){
+  resetVerification();
+  showMessage("Please send a new OTP for this email.");
   return;
  }
 
@@ -309,14 +369,14 @@ verifyOtpBtn.addEventListener("click",async()=>{
   return;
  }
 
- verifyOtpBtn.disabled=true;
- verifyOtpBtn.textContent="Verifying...";
+ verifyOtpBtn.disabled = true;
+ verifyOtpBtn.textContent = "Verifying...";
 
  showMessage("Verifying email OTP...","#52645D");
 
  try{
 
-  const response=await fetch(API_URL+"/verify-otp",{
+  const response = await fetch(API_URL+"/verify-otp",{
    method:"POST",
    headers:{
     "Content-Type":"application/json"
@@ -327,19 +387,36 @@ verifyOtpBtn.addEventListener("click",async()=>{
    })
   });
 
-  const result=await response.json();
+  const result = await response.json();
 
-  if(!response.ok || !result.success || !result.verified){
-   throw new Error(result.message || "OTP verification failed");
+  if(
+   !response.ok ||
+   !result.success ||
+   !result.verified
+  ){
+   throw new Error(
+    result.message || "OTP verification failed."
+   );
   }
 
-  verifiedEmail=email;
+  // Do not accept verification if the email
+  // changed while the request was running.
 
-  verifiedStatus.style.display="block";
-  otpSection.style.display="none";
+  if(getEmail() !== email || otpEmail !== email){
+   resetVerification();
+   showMessage(
+    "Email changed during verification. Please verify again."
+   );
+   return;
+  }
 
-  signupBtn.disabled=false;
-  signupBtn.textContent="Create Account";
+  verifiedEmail = email;
+
+  verifiedStatus.style.display = "block";
+  otpSection.style.display = "none";
+
+  signupBtn.disabled = false;
+  signupBtn.textContent = "Create Account";
 
   showMessage(
    "Email verified successfully! You can create your account.",
@@ -349,24 +426,13 @@ verifyOtpBtn.addEventListener("click",async()=>{
  }catch(error){
 
   console.error("OTP verification error:",error);
-  showMessage(error.message);
+  showMessage(error.message || "OTP verification failed.");
 
  }finally{
 
-  verifyOtpBtn.disabled=false;
-  verifyOtpBtn.textContent="Verify OTP";
+  verifyOtpBtn.disabled = false;
+  verifyOtpBtn.textContent = "Verify OTP";
 
- }
-
-});
-
-// EMAIL CHANGE RESET
-
-emailInput.addEventListener("input",()=>{
-
- if(verifiedEmail){
-  resetVerification();
-  showMessage("Email changed. Please verify the new email.");
  }
 
 });
@@ -375,38 +441,49 @@ emailInput.addEventListener("input",()=>{
 
 async function createUserProfile(user,name,mobile,email){
 
- const mobileRef=doc(db,"mobileNumbers",mobile);
- const userRef=doc(db,"users",user.uid);
- const counterRef=doc(db,"counters","userIdCounter");
+ const mobileRef = doc(db,"mobileNumbers",mobile);
+ const userRef = doc(db,"users",user.uid);
+ const counterRef = doc(db,"counters","userIdCounter");
 
- const userId=await runTransaction(db,async(transaction)=>{
+ const userId = await runTransaction(db,async(transaction)=>{
 
-  const mobileSnap=await transaction.get(mobileRef);
-  const counterSnap=await transaction.get(counterRef);
+  // Read documents before writing.
+
+  const mobileSnap = await transaction.get(mobileRef);
+  const counterSnap = await transaction.get(counterRef);
 
   if(mobileSnap.exists()){
    throw new Error("MOBILE_ALREADY_REGISTERED");
   }
 
-  let lastNumber=0;
+  let lastNumber = 0;
 
   if(counterSnap.exists()){
-   lastNumber=Number(counterSnap.data().lastNumber)||0;
+   lastNumber =
+    Number(counterSnap.data().lastNumber) || 0;
   }
 
-  const nextNumber=lastNumber+1;
+  const nextNumber = lastNumber + 1;
 
-  const newUserId="U"+String(nextNumber).padStart(4,"0");
+  const newUserId =
+   "U" + String(nextNumber).padStart(4,"0");
+
+  // Update counter.
 
   transaction.set(counterRef,{
    lastNumber:nextNumber,
    updatedAt:serverTimestamp()
   });
 
+  // Save unique mobile mapping.
+
   transaction.set(mobileRef,{
    uid:user.uid,
-   mobile:mobile
+   mobile:mobile,
+   createdAt:serverTimestamp()
   });
+
+  // Create user profile.
 
   transaction.set(userRef,{
 
@@ -415,6 +492,10 @@ async function createUserProfile(user,name,mobile,email){
    name:name,
    mobile:mobile,
    email:email,
+
+   // Role will be saved after Role Selection.
+
+   role:"",
 
    city:"",
    languages:"",
@@ -448,19 +529,30 @@ form.addEventListener("submit",async(e)=>{
 
  e.preventDefault();
 
- const name=document.getElementById("name").value.trim();
- const mobile=document.getElementById("mobile").value.trim();
- const confirmMobile=document.getElementById("confirmMobile").value.trim();
+ if(signupInProgress)return;
 
- const email=emailInput.value.trim().toLowerCase();
+ const name = nameInput.value.trim();
+ const mobile = mobileInput.value.trim();
+ const confirmMobile = confirmMobileInput.value.trim();
 
- const password=document.getElementById("password").value;
- const confirmPassword=document.getElementById("confirmPassword").value;
+ const email = getEmail();
+
+ const password = passwordInput.value;
+ const confirmPassword = confirmPasswordInput.value;
+
+ // NAME VALIDATION
+
+ if(name.length < 2){
+  showMessage("Enter your full name.");
+  return;
+ }
 
  // EMAIL VERIFICATION CHECK
 
- if(verifiedEmail!==email){
-  showMessage("Please verify your email before creating an account.");
+ if(verifiedEmail !== email){
+  showMessage(
+   "Please verify your email before creating an account."
+  );
   return;
  }
 
@@ -471,83 +563,156 @@ form.addEventListener("submit",async(e)=>{
   return;
  }
 
- if(mobile!==confirmMobile){
+ if(mobile !== confirmMobile){
   showMessage("Mobile numbers do not match.");
   return;
  }
 
  // PASSWORD VALIDATION
 
- if(password!==confirmPassword){
+ if(password.length < 6){
+  showMessage("Password must contain at least 6 characters.");
+  return;
+ }
+
+ if(password !== confirmPassword){
   showMessage("Passwords do not match.");
   return;
  }
 
- signupBtn.disabled=true;
- signupBtn.textContent="Creating Account...";
+ signupInProgress = true;
+ signupBtn.disabled = true;
+ sendOtpBtn.disabled = true;
+ verifyOtpBtn.disabled = true;
 
- let newUser=null;
+ signupBtn.textContent = "Creating Account...";
+
+ let newUser = null;
+ let profileCreated = false;
 
  try{
 
-  const result=await createUserWithEmailAndPassword(
+  // Create Firebase Authentication account.
+
+  const result = await createUserWithEmailAndPassword(
    auth,email,password
   );
 
-  newUser=result.user;
+  newUser = result.user;
+
+  // Set display name.
 
   await updateProfile(newUser,{
    displayName:name
   });
 
-  const userId=await createUserProfile(
+  // Create Firestore profile and sequential ID.
+
+  const userId = await createUserProfile(
    newUser,name,mobile,email
   );
+
+  profileCreated = true;
 
   console.log("Created User ID:",userId);
 
   showMessage(
-   "Account created successfully! Your User ID is "+userId+". Redirecting...",
+   "Account created successfully! Your User ID is "+
+   userId+". Redirecting to Role Selection...",
    "green"
   );
 
+  // Go to Role Selection page.
+
   setTimeout(()=>{
-   window.location.href="dashboard.html";
+   window.location.href = "welcome.html";
   },1800);
 
  }catch(error){
 
   console.error("Signup error:",error);
 
-  if(newUser){
+  // Only attempt Auth cleanup if the Firestore
+  // profile transaction was not completed.
+
+  let cleanupFailed = false;
+
+  if(newUser && !profileCreated){
+
    try{
     await deleteUser(newUser);
    }catch(cleanupError){
-    console.error("Account cleanup error:",cleanupError);
+
+    cleanupFailed = true;
+
+    console.error(
+     "Account cleanup error:",
+     cleanupError
+    );
    }
   }
 
-  if(error.message==="MOBILE_ALREADY_REGISTERED"){
-   showMessage("Mobile number already registered. Please use another number.");
+  if(error.message === "MOBILE_ALREADY_REGISTERED"){
+
+   showMessage(
+    "Mobile number already registered. Please use another number."
+   );
+
   }
-  else if(error.code==="auth/email-already-in-use"){
+  else if(error.code === "auth/email-already-in-use"){
+
    showMessage("This email is already registered.");
+
   }
-  else if(error.code==="auth/weak-password"){
-   showMessage("Password must contain at least 6 characters.");
+  else if(error.code === "auth/weak-password"){
+
+   showMessage(
+    "Password must contain at least 6 characters."
+   );
+
   }
-  else if(error.code==="auth/invalid-email"){
+  else if(error.code === "auth/invalid-email"){
+
    showMessage("Please enter a valid email.");
+
   }
-  else if(error.code==="permission-denied"){
-   showMessage("Database permission denied. Please check Firebase rules.");
+  else if(
+   error.code === "permission-denied" ||
+   error.code === "firestore/permission-denied"
+  ){
+
+   showMessage(
+    "Database permission denied. Please check Firebase rules."
+   );
+
+  }
+  else if(cleanupFailed){
+
+   showMessage(
+    "Registration could not finish and account cleanup failed. Please contact support before trying again."
+   );
+
   }
   else{
-   showMessage("Registration failed. Please try again.");
+
+   showMessage(
+    "Registration failed. Please try again."
+   );
+
   }
 
-  signupBtn.disabled=false;
-  signupBtn.textContent="Create Account";
+  signupBtn.disabled = verifiedEmail !== getEmail();
+  signupBtn.textContent =
+   verifiedEmail === getEmail()
+    ? "Create Account"
+    : "Verify Email First";
+
+ }finally{
+
+  signupInProgress = false;
+
+  sendOtpBtn.disabled = false;
+  verifyOtpBtn.disabled = false;
 
  }
 
