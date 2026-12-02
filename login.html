@@ -112,7 +112,10 @@ button{
  cursor:pointer;
 }
 
-button:disabled{opacity:.6;cursor:not-allowed}
+button:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+}
 
 .switch{
  display:block;
@@ -160,23 +163,28 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <div class="topbar">
 
 <a href="index.html" class="home-btn"
-data-en="← Home" data-ta="← முகப்பு">← Home</a>
+data-en="← Home"
+data-ta="← முகப்பு">← Home</a>
 
 <div class="language">
+
 <button type="button" id="englishBtn"
 onclick="changeLanguage('en')">EN</button>
 
 <button type="button" id="tamilBtn"
 onclick="changeLanguage('ta')">தமிழ்</button>
-</div>
 
 </div>
+</div>
+
 
 <div class="container">
 
 <h1>SMARTWORK<span>26</span></h1>
 
-<h2 data-en="Login" data-ta="உள்நுழைவு">Login</h2>
+<h2 data-en="Login"
+data-ta="உள்நுழைவு">Login</h2>
+
 
 <form id="loginForm">
 
@@ -198,18 +206,21 @@ data-ta-placeholder="கடவுச்சொல்"
 autocomplete="current-password"
 required>
 
-<a class="small-link" id="forgotBtn"
+<a class="small-link"
+id="forgotBtn"
 data-en="Forgot Password?"
 data-ta="கடவுச்சொல் மறந்துவிட்டதா?">
 Forgot Password?
 </a>
 
 <button type="submit" id="loginBtn"
-data-en="Login" data-ta="உள்நுழைவு">
+data-en="Login"
+data-ta="உள்நுழைவு">
 Login
 </button>
 
 </form>
+
 
 <a href="signup.html" class="switch"
 data-en="Create New Account"
@@ -217,15 +228,19 @@ data-ta="புதிய கணக்கு உருவாக்கு">
 Create New Account
 </a>
 
+
 <div class="note"
 data-en="Email and password login is available now. Mobile number login and OTP will be added later."
 data-ta="தற்போது மின்னஞ்சல் மற்றும் கடவுச்சொல் மூலம் உள்நுழையலாம். கைபேசி எண் உள்நுழைவு மற்றும் OTP பின்னர் சேர்க்கப்படும்.">
+
 Email and password login is available now. Mobile number login and OTP will be added later.
+
 </div>
 
 <p id="message" aria-live="polite"></p>
 
 </div>
+
 
 <script type="module">
 
@@ -261,7 +276,9 @@ const firebaseConfig={
 };
 
 const app=initializeApp(firebaseConfig);
+
 const auth=getAuth(app);
+
 const db=getFirestore(app);
 
 
@@ -270,9 +287,14 @@ const db=getFirestore(app);
 let currentLanguage=
  localStorage.getItem("sw26_language")||"en";
 
+if(currentLanguage!=="en" && currentLanguage!=="ta"){
+ currentLanguage="en";
+}
+
 function msg(en,ta){
  return currentLanguage==="ta"?ta:en;
 }
+
 
 window.changeLanguage=function(lang){
 
@@ -283,11 +305,15 @@ window.changeLanguage=function(lang){
  document.documentElement.lang=lang;
 
  document.querySelectorAll("[data-en]").forEach(el=>{
+
   el.textContent=el.getAttribute("data-"+lang);
+
  });
 
  document.querySelectorAll("[data-en-placeholder]").forEach(el=>{
+
   el.placeholder=el.getAttribute("data-"+lang+"-placeholder");
+
  });
 
  document.getElementById("englishBtn")
@@ -295,21 +321,31 @@ window.changeLanguage=function(lang){
 
  document.getElementById("tamilBtn")
  .classList.toggle("active",lang==="ta");
+
 };
 
 
 // ELEMENTS
 
 const form=document.getElementById("loginForm");
+
 const message=document.getElementById("message");
+
 const loginBtn=document.getElementById("loginBtn");
 
 const identifier=document.getElementById("identifier");
+
 const passwordInput=document.getElementById("password");
 
+const forgotBtn=document.getElementById("forgotBtn");
+
+
 function showMessage(text,color="red"){
+
  message.style.color=color;
+
  message.textContent=text;
+
 }
 
 
@@ -318,7 +354,10 @@ function showMessage(text,color="red"){
 async function redirectByRole(user){
 
  showMessage(
-  msg("Checking your account...","உங்கள் கணக்கைச் சரிபார்க்கிறது..."),
+  msg(
+   "Checking your account...",
+   "உங்கள் கணக்கைச் சரிபார்க்கிறது..."
+  ),
   "#52645D"
  );
 
@@ -327,52 +366,68 @@ async function redirectByRole(user){
  const userSnap=await getDoc(userRef);
 
  if(!userSnap.exists()){
+
   throw new Error("PROFILE_NOT_FOUND");
+
  }
 
  const userData=userSnap.data();
 
  const role=userData.role;
 
+
+ // WORKER
+
  if(role==="worker"){
 
   showMessage(
-   msg("Welcome Worker! Opening dashboard...","வரவேற்கிறோம்! Dashboard திறக்கப்படுகிறது..."),
+   msg(
+    "Welcome Worker! Opening dashboard...",
+    "வரவேற்கிறோம்! Dashboard திறக்கப்படுகிறது..."
+   ),
    "green"
   );
 
   window.location.replace("worker-dashboard.html");
 
+  return;
+
  }
- else if(role==="owner"){
+
+
+ // OWNER
+
+ if(role==="owner"){
 
   showMessage(
-   msg("Welcome Owner! Opening dashboard...","வரவேற்கிறோம்! Dashboard திறக்கப்படுகிறது..."),
+   msg(
+    "Welcome Owner! Opening dashboard...",
+    "வரவேற்கிறோம்! Dashboard திறக்கப்படுகிறது..."
+   ),
    "green"
   );
 
   window.location.replace("owner-dashboard.html");
 
+  return;
+
  }
- else if(!role || role.trim()===""){
+
+
+ // ROLE NOT SELECTED
+
+ if(!role || (typeof role==="string" && !role.trim())){
 
   window.location.replace("welcome.html");
 
-}
-
-  showMessage(
-   msg("Please select your role.","உங்கள் பணியைத் தேர்வு செய்யவும்."),
-   "#80521F"
-  );
-
-  window.location.replace("welcome.html");
+  return;
 
  }
- else{
 
-  throw new Error("INVALID_ROLE");
 
- }
+ // INVALID ROLE
+
+ throw new Error("INVALID_ROLE");
 
 }
 
@@ -384,9 +439,13 @@ form.addEventListener("submit",async(e)=>{
  e.preventDefault();
 
  const value=identifier.value.trim();
+
  const password=passwordInput.value;
 
  const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+
+ // MOBILE LOGIN DISABLED
 
  if(!isEmail){
 
@@ -398,7 +457,9 @@ form.addEventListener("submit",async(e)=>{
   );
 
   return;
+
  }
+
 
  loginBtn.disabled=true;
 
@@ -409,6 +470,7 @@ form.addEventListener("submit",async(e)=>{
 
  showMessage("");
 
+
  try{
 
   const result=await signInWithEmailAndPassword(
@@ -418,6 +480,7 @@ form.addEventListener("submit",async(e)=>{
   );
 
   await redirectByRole(result.user);
+
 
  }catch(error){
 
@@ -433,6 +496,7 @@ form.addEventListener("submit",async(e)=>{
    );
 
   }
+
   else if(error.code==="auth/invalid-email"){
 
    showMessage(
@@ -443,6 +507,29 @@ form.addEventListener("submit",async(e)=>{
    );
 
   }
+
+  else if(error.code==="auth/user-disabled"){
+
+   showMessage(
+    msg(
+     "This account has been disabled. Contact support.",
+     "இந்தக் கணக்கு முடக்கப்பட்டுள்ளது. Support-ஐ தொடர்பு கொள்ளவும்."
+    )
+   );
+
+  }
+
+  else if(error.code==="auth/too-many-requests"){
+
+   showMessage(
+    msg(
+     "Too many attempts. Please try again later.",
+     "பலமுறை முயற்சி செய்துள்ளீர்கள். சிறிது நேரம் கழித்து முயற்சிக்கவும்."
+    )
+   );
+
+  }
+
   else if(error.code==="auth/network-request-failed"){
 
    showMessage(
@@ -453,9 +540,14 @@ form.addEventListener("submit",async(e)=>{
    );
 
   }
+
   else if(error.message==="PROFILE_NOT_FOUND"){
 
-   await signOut(auth);
+   try{
+    await signOut(auth);
+   }catch(signOutError){
+    console.error(signOutError);
+   }
 
    showMessage(
     msg(
@@ -465,9 +557,14 @@ form.addEventListener("submit",async(e)=>{
    );
 
   }
+
   else if(error.message==="INVALID_ROLE"){
 
-   await signOut(auth);
+   try{
+    await signOut(auth);
+   }catch(signOutError){
+    console.error(signOutError);
+   }
 
    showMessage(
     msg(
@@ -477,6 +574,7 @@ form.addEventListener("submit",async(e)=>{
    );
 
   }
+
   else if(error.code==="permission-denied"){
 
    showMessage(
@@ -487,20 +585,22 @@ form.addEventListener("submit",async(e)=>{
    );
 
   }
+
   else{
 
-   else{
+   console.error("Firebase Error Code:",error.code);
 
-  console.error("Firebase Error Code:",error.code);
-  console.error("Firebase Error Message:",error.message);
+   console.error("Firebase Error Message:",error.message);
 
-  showMessage(
-    "Error: " + (error.code || error.message)
-  );
-
-}
+   showMessage(
+    msg(
+     "Something went wrong. Please try again.",
+     "ஏதோ தவறு ஏற்பட்டுள்ளது. மீண்டும் முயற்சிக்கவும்."
+    )
+   );
 
   }
+
 
  }finally{
 
@@ -518,10 +618,10 @@ form.addEventListener("submit",async(e)=>{
 
 // FORGOT PASSWORD
 
-document.getElementById("forgotBtn")
-.addEventListener("click",async()=>{
+forgotBtn.addEventListener("click",async()=>{
 
  const email=identifier.value.trim().toLowerCase();
+
 
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
 
@@ -533,7 +633,20 @@ document.getElementById("forgotBtn")
   );
 
   return;
+
  }
+
+
+ forgotBtn.style.pointerEvents="none";
+
+ showMessage(
+  msg(
+   "Sending password reset email...",
+   "கடவுச்சொல் மாற்றும் மின்னஞ்சல் அனுப்பப்படுகிறது..."
+  ),
+  "#52645D"
+ );
+
 
  try{
 
@@ -547,7 +660,8 @@ document.getElementById("forgotBtn")
    "green"
   );
 
- }catch(error){
+ }
+ catch(error){
 
   console.error("Password reset error:",error);
 
@@ -557,6 +671,11 @@ document.getElementById("forgotBtn")
     "மின்னஞ்சல் அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
    )
   );
+
+ }
+ finally{
+
+  forgotBtn.style.pointerEvents="auto";
 
  }
 
