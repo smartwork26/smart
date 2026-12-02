@@ -553,49 +553,120 @@ body{
  SMARTWORK26 © 2026
 </footer>
 
-<script type="module">
 
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-import {getAuth,onAuthStateChanged}
+import {
+ getAuth,
+ onAuthStateChanged
+}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ updateDoc,
+ serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+// FIREBASE CONFIG
+
 const firebaseConfig={
- apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ apiKey:"YOUR_FIREBASE_API_KEY",
  authDomain:"smartwork26.firebaseapp.com",
  projectId:"smartwork26",
  storageBucket:"smartwork26.firebasestorage.app",
  messagingSenderId:"616191630483",
- appId:"1:616191630483:web:6a6e4d58719c21fc744166",
- measurementId:"G-C6E06WXKSY"
+ appId:"YOUR_FIREBASE_APP_ID"
 };
+
+
+// INITIALIZE FIREBASE
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
+const db=getFirestore(app);
+
+
+// LANGUAGE
 
 let currentLanguage=
  localStorage.getItem("sw26_language")||"en";
 
-let authenticated=false;
-
-onAuthStateChanged(auth,user=>{
- authenticated=!!user;
-
- if(!user){
-  window.location.replace("login.html");
- }
-});
+if(!["en","ta"].includes(currentLanguage)){
+ currentLanguage="en";
+}
 
 function msg(en,ta){
  return currentLanguage==="ta"?ta:en;
 }
+
+
+// AUTHENTICATION
+
+let currentUser=null;
+let authReady=false;
+
+onAuthStateChanged(auth,async(user)=>{
+
+ currentUser=user;
+ authReady=true;
+
+ if(!user){
+  window.location.replace("login.html");
+  return;
+ }
+
+ try{
+
+  const userRef=doc(db,"users",user.uid);
+  const userSnap=await getDoc(userRef);
+
+  if(!userSnap.exists()){
+   document.getElementById("roleMessage").textContent=
+    msg(
+     "Profile not found. Please contact support.",
+     "Profile கிடைக்கவில்லை. Support-ஐ தொடர்பு கொள்ளவும்."
+    );
+   return;
+  }
+
+  const role=userSnap.data().role;
+
+  if(role==="owner"){
+   window.location.replace("owner-dashboard.html");
+   return;
+  }
+
+  if(role==="worker"){
+   window.location.replace("worker-dashboard.html");
+   return;
+  }
+
+ }catch(error){
+
+  console.error("Profile check error:",error);
+
+  document.getElementById("roleMessage").textContent=
+   "Error: "+(error.code||error.message);
+
+ }
+
+});
+
+
+// LANGUAGE CHANGE
 
 window.changeLanguage=function(lang){
 
  currentLanguage=lang;
 
  localStorage.setItem("sw26_language",lang);
+
  document.documentElement.lang=lang;
 
  document.querySelectorAll("[data-en]").forEach(el=>{
@@ -611,21 +682,109 @@ window.changeLanguage=function(lang){
 
  document.getElementById("taBtn")
  .classList.toggle("active",lang==="ta");
+
 };
 
-window.selectRole=function(role){
 
- if(!authenticated){
-  document.getElementById("roleMessage").textContent=
-   msg("Please wait for login verification.",
-       "உள்நுழைவு சரிபார்ப்புக்காக காத்திருக்கவும்.");
+// ROLE SELECTION
+
+window.selectRole=async function(role){
+
+ const roleMessage=document.getElementById("roleMessage");
+
+ if(!authReady || !currentUser){
+
+  roleMessage.textContent=msg(
+   "Please wait for login verification.",
+   "உள்நுழைவு சரிபார்ப்புக்காக காத்திருக்கவும்."
+  );
+
   return;
  }
 
- localStorage.setItem("sw26_role",role);
+ if(!["owner","worker"].includes(role)){
+  return;
+ }
 
- window.location.href="dashboard.html";
+ const cards=document.querySelectorAll(".role-card");
+
+ cards.forEach(card=>{
+  card.style.pointerEvents="none";
+ });
+
+ roleMessage.textContent=msg(
+  "Saving your role...",
+  "உங்கள் பணியைச் சேமிக்கிறது..."
+ );
+
+ try{
+
+  const userRef=doc(db,"users",currentUser.uid);
+
+  const userSnap=await getDoc(userRef);
+
+  if(!userSnap.exists()){
+   throw new Error("PROFILE_NOT_FOUND");
+  }
+
+  const existingRole=userSnap.data().role;
+
+  // Do not allow changing an already selected role
+  if(existingRole==="owner" || existingRole==="worker"){
+
+   window.location.replace(
+    existingRole==="owner"
+     ? "owner-dashboard.html"
+     : "worker-dashboard.html"
+   );
+
+   return;
+  }
+
+  // SAVE ROLE IN FIRESTORE
+
+  await updateDoc(userRef,{
+   role:role,
+   updatedAt:serverTimestamp()
+  });
+
+  localStorage.setItem("sw26_role",role);
+
+  roleMessage.textContent=msg(
+   "Role saved! Opening dashboard...",
+   "பணி சேமிக்கப்பட்டது! Dashboard திறக்கப்படுகிறது..."
+  );
+
+  // ROLE BASED REDIRECT
+
+  if(role==="owner"){
+
+   window.location.replace("owner-dashboard.html");
+
+  }
+  else{
+
+   window.location.replace("worker-dashboard.html");
+
+  }
+
+ }catch(error){
+
+  console.error("Role selection error:",error);
+
+  roleMessage.textContent=
+   "ERROR: "+(error.code||error.message);
+
+  cards.forEach(card=>{
+   card.style.pointerEvents="auto";
+  });
+
+ }
+
 };
+
+
+// CATEGORY SEARCH
 
 window.filterCategories=function(){
 
@@ -649,16 +808,15 @@ window.filterCategories=function(){
   item.style.display=match?"flex":"none";
 
   if(match)visible++;
+
  });
 
  document.getElementById("noResults").style.display=
   visible===0?"block":"none";
+
 };
 
+
+// INITIAL LANGUAGE
+
 changeLanguage(currentLanguage);
-
-</script>
-
-</body>
-</html>
-
