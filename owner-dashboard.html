@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Dashboard - SMARTWORK26</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f6fb;
+  --card:#fff;
+  --text:#172033;
+  --muted:#788399;
+  --primary:#4263eb;
+  --border:#e8ebf2;
+  --sidebar:#17233d;
+}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+body.dark{
+  --bg:#111827;
+  --card:#1f2937;
+  --text:#f3f4f6;
+  --muted:#aab4c5;
+  --border:#374151;
+  --sidebar:#101827;
+}
+.sidebar{
+  position:fixed;
+  left:0;top:0;bottom:0;
+  width:250px;
+  background:var(--sidebar);
+  color:white;
+  padding:25px 17px;
+  z-index:1000;
+  overflow-y:auto;
+  transition:.3s;
+}
+.brand{
+  font-size:21px;
+  font-weight:bold;
+  padding:5px 10px 30px;
+}
+.brand span{color:#80a4ff}
+.menu-label{
+  font-size:11px;
+  color:#91a0ba;
+  padding:12px 12px 8px;
+  letter-spacing:1px;
+}
+.nav a{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 14px;
+  margin:5px 0;
+  border-radius:9px;
+  color:#cbd5e1;
+  text-decoration:none;
+  font-size:14px;
+}
+.nav a:hover,.nav a.active{
+  background:#30466d;
+  color:white;
+}
+.sidebar-bottom{
+  margin-top:25px;
+  border-top:1px solid #34415a;
+  padding-top:15px;
+}
+.sidebar select{
+  width:100%;
+  padding:10px;
+  margin:7px 0;
+  border:1px solid #45536c;
+  border-radius:8px;
+  background:#263653;
+  color:white;
+}
+.logout{
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:8px;
+  background:#a83243;
+  color:white;
+  margin-top:12px;
+  cursor:pointer;
+}
+.main{
+  margin-left:250px;
+  padding:28px;
+  min-height:100vh;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:28px;
+}
+.top-left{display:flex;align-items:center;gap:14px}
+.menu-btn{
+  display:none;
+  border:0;
+  background:var(--card);
+  color:var(--text);
+  font-size:23px;
+  padding:8px 12px;
+  border-radius:8px;
+}
+h1{font-size:25px;margin:0 0 7px}
+.subtitle{color:var(--muted);font-size:13px}
+.user-chip{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:10px 15px;
+  border-radius:25px;
+  font-size:13px;
+}
+.welcome{
+  padding:25px;
+  border-radius:16px;
+  color:white;
+  background:linear-gradient(120deg,#3457d5,#6485f0);
+  margin-bottom:25px;
+}
+.welcome h2{margin:0 0 9px;font-size:22px}
+.welcome p{margin:0;color:#e7edff;font-size:14px}
+.section-title{
+  font-size:17px;
+  font-weight:bold;
+  margin:25px 0 15px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+}
+.stat,.panel,.work-card,.quick-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:19px;
+}
+.stat .icon{font-size:23px}
+.stat .number{
+  font-size:25px;
+  font-weight:bold;
+  margin:13px 0 5px;
+}
+.stat .label{font-size:13px;color:var(--muted)}
+.quick-actions{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+.quick-card{
+  text-decoration:none;
+  color:var(--text);
+  display:block;
+  transition:.2s;
+}
+.quick-card:hover{transform:translateY(-3px);border-color:var(--primary)}
+.quick-card .icon{font-size:25px}
+.quick-card h3{font-size:15px;margin:12px 0 6px}
+.quick-card p{font-size:12px;color:var(--muted);margin:0}
+.work-list{display:grid;gap:12px}
+.work-card h3{font-size:15px;margin:0 0 8px}
+.work-card p{font-size:12px;color:var(--muted);margin:5px 0}
+.work-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tag{
+  font-size:11px;
+  padding:6px 9px;
+  border-radius:20px;
+  background:#edf1ff;
+  color:#3457d5;
+}
+.empty{
+  color:var(--muted);
+  text-align:center;
+  padding:25px;
+  font-size:13px;
+}
+.view-link{
+  display:inline-block;
+  margin-top:10px;
+  color:var(--primary);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+}
+.overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:900;
+}
+@media(max-width:950px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .sidebar{left:-260px;width:250px}
+  .sidebar.open{left:0}
+  .overlay.show{display:block}
+  .main{margin-left:0;padding:17px}
+  .menu-btn{display:block}
+  h1{font-size:20px}
+  .welcome{padding:20px}
+  .welcome h2{font-size:19px}
+  .quick-actions{grid-template-columns:1fr 1fr}
+  .stat{padding:14px}
+  .stat .number{font-size:22px}
+}
+@media(max-width:380px){
+  .quick-actions{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">SMARTWORK<span>26</span></div>
+
+  <div class="menu-label">OWNER MENU</div>
+  <nav class="nav">
+    <a href="owner-dashboard.html" class="active">🏠 Home</a>
+    <a href="give-work.html">➕ Give Work</a>
+    <a href="jobs.html">📋 My Posted Works</a>
+    <a href="my-applicants.html">👥 Applicants</a>
+    <a href="active-work.html">⚡ Active Work</a>
+    <a href="completed.html">✅ Completed</a>
+    <a href="rejected.html">❌ Rejected</a>
+    <a href="profile.html">👤 My Profile</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="menu-label">PREFERENCES</div>
+    <select id="languageSelect" onchange="changeLanguage(this.value)">
+      <option value="en">🌐 English</option>
+      <option value="ta">🌐 தமிழ்</option>
+    </select>
+
+    <select id="themeSelect" onchange="changeTheme(this.value)">
+      <option value="light">☀️ Light Theme</option>
+      <option value="dark">🌙 Dark Theme</option>
+    </select>
+
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div class="top-left">
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      <div>
+        <h1>Owner Dashboard</h1>
+        <div class="subtitle">Manage your posted work and applicants</div>
+      </div>
+    </div>
+    <div class="user-chip" id="userChip">👤 Owner</div>
+  </div>
+
+  <section class="welcome">
+    <h2 id="welcomeText">Welcome back!</h2>
+    <p>Post work, review applications and manage your work in one place.</p>
+  </section>
+
+  <div class="section-title">Your Overview</div>
+  <section class="stats">
+    <div class="stat">
+      <div class="icon">📋</div>
+      <div class="number" id="totalWorks">0</div>
+      <div class="label">Posted Works</div>
+    </div>
+    <div class="stat">
+      <div class="icon">👥</div>
+      <div class="number" id="totalApplicants">0</div>
+      <div class="label">Total Applicants</div>
+    </div>
+    <div class="stat">
+      <div class="icon">⚡</div>
+      <div class="number" id="activeWorks">0</div>
+      <div class="label">Active Works</div>
+    </div>
+    <div class="stat">
+      <div class="icon">✅</div>
+      <div class="number" id="completedWorks">0</div>
+      <div class="label">Completed Works</div>
+    </div>
+  </section>
+
+  <div class="section-title">Quick Actions</div>
+  <section class="quick-actions">
+    <a class="quick-card" href="give-work.html">
+      <div class="icon">➕</div>
+      <h3>Give Work</h3>
+      <p>Post a new work opportunity</p>
+    </a>
+    <a class="quick-card" href="jobs.html">
+      <div class="icon">📋</div>
+      <h3>My Posted Works</h3>
+      <p>View and manage your work posts</p>
+    </a>
+    <a class="quick-card" href="my-applicants.html">
+      <div class="icon">👥</div>
+      <h3>Applicants</h3>
+      <p>Review people who applied</p>
+    </a>
+    <a class="quick-card" href="active-work.html">
+      <div class="icon">⚡</div>
+      <h3>Active Work</h3>
+      <p>Manage accepted and ongoing work</p>
+    </a>
+  </section>
+
+  <div class="section-title">My Recent Posted Works</div>
+  <section class="panel">
+    <div class="work-list" id="recentWorks">
+      <div class="empty">Loading your works...</div>
+    </div>
+    <a href="jobs.html" class="view-link">View all posted works →</a>
+  </section>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+  authDomain: "smartwork26.firebaseapp.com",
+  projectId: "smartwork26",
+  storageBucket: "smartwork26.firebasestorage.app",
+  messagingSenderId: "616191630483",
+  appId: "1:616191630483:web:6a6e4d58719c21fc744166",
+  measurementId: "G-C6E06WXKSY"
+};
+
+if (!firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("overlay").classList.toggle("show");
+}
+
+function changeTheme(value){
+  document.body.classList.toggle("dark", value === "dark");
+  localStorage.setItem("sw26_theme", value);
+}
+
+function changeLanguage(value){
+  localStorage.setItem("sw26_language", value);
+  document.getElementById("welcomeText").textContent =
+    value === "ta" ? "மீண்டும் வரவேற்கிறோம்!" : "Welcome back!";
+}
+
+function logout(){
+  if(confirm("Are you sure you want to logout?")){
+    auth.signOut().then(()=>{
+      window.location.href = "login.html";
+    }).catch(error=>{
+      alert("Logout failed: " + error.message);
+    });
+  }
+}
+
+const savedTheme = localStorage.getItem("sw26_theme") || "light";
+document.getElementById("themeSelect").value = savedTheme;
+changeTheme(savedTheme);
+
+const savedLanguage = localStorage.getItem("sw26_language") || "en";
+document.getElementById("languageSelect").value = savedLanguage;
+changeLanguage(savedLanguage);
+
+auth.onAuthStateChanged(async user => {
+  if(!user){
+    window.location.href = "login.html";
+    return;
+  }
+
+  try{
+    const userDoc = await db.collection("users").doc(user.uid).get();
+    const userData = userDoc.exists ? userDoc.data() : {};
+
+    const role = (userData.role || localStorage.getItem("sw26_role") || "")
+      .toString().toLowerCase();
+
+    if(role === "worker"){
+      window.location.href = "worker-dashboard.html";
+      return;
+    }
+
+    const ownerName = userData.fullName || userData.name || "Owner";
+    document.getElementById("userChip").textContent = "👤 " + ownerName;
+    document.getElementById("welcomeText").textContent =
+      savedLanguage === "ta"
+        ? "மீண்டும் வரவேற்கிறோம், " + ownerName + "!"
+        : "Welcome back, " + ownerName + "!";
+
+    loadOwnerDashboard(user.uid);
+
+  }catch(error){
+    console.error("User profile error:", error);
+    loadOwnerDashboard(user.uid);
+  }
+});
+
+async function loadOwnerDashboard(uid){
+  const recentBox = document.getElementById("recentWorks");
+
+  try{
+    // Owner's posted works
+    const worksSnapshot = await db.collection("works")
+      .where("ownerId","==",uid)
+      .get();
+
+    let works = [];
+    worksSnapshot.forEach(doc=>{
+      works.push({id:doc.id,...doc.data()});
+    });
+
+    document.getElementById("totalWorks").textContent = works.length;
+
+    // Owner's applications
+    let applications = [];
+    try{
+      const appSnapshot = await db.collection("applications")
+        .where("ownerId","==",uid)
+        .get();
+
+      appSnapshot.forEach(doc=>{
+        applications.push(doc.data());
+      });
+    }catch(appError){
+      console.warn("Applications query unavailable:", appError);
+    }
+
+    document.getElementById("totalApplicants").textContent =
+      applications.length;
+
+    const activeCount = applications.filter(app=>{
+      const status = (app.status || "").toLowerCase();
+      return ["accepted","in_progress","completion_requested"].includes(status);
+    }).length;
+
+    const completedCount = applications.filter(app=>
+      (app.status || "").toLowerCase() === "completed"
+    ).length;
+
+    document.getElementById("activeWorks").textContent = activeCount;
+    document.getElementById("completedWorks").textContent = completedCount;
+
+    // Recent posted works
+    works.sort((a,b)=>{
+      const dateA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
+      const dateB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
+      return dateB-dateA;
+    });
+
+    if(works.length === 0){
+      recentBox.innerHTML =
+        '<div class="empty">You have not posted any work yet.</div>';
+      return;
+    }
+
+    recentBox.innerHTML = "";
+
+    works.slice(0,5).forEach(work=>{
+      const title = escapeHTML(work.workTitle || work.title || "Untitled Work");
+      const workId = escapeHTML(work.workId || "ID not available");
+      const category = escapeHTML(work.category || "Work");
+      const status = escapeHTML(work.status || "Posted");
+
+      const card = document.createElement("div");
+      card.className = "work-card";
+      card.innerHTML = `
+        <h3>${title}</h3>
+        <p>Work ID: ${workId}</p>
+        <div class="work-meta">
+          <span class="tag">${category}</span>
+          <span class="tag">${status}</span>
+        </div>
+      `;
+      recentBox.appendChild(card);
+    });
+
+  }catch(error){
+    console.error("Dashboard loading error:",error);
+    recentBox.innerHTML =
+      '<div class="empty">Unable to load works. Please check Firestore permissions and data.</div>';
+  }
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+</script>
+
+</body>
+</html>
