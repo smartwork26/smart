@@ -354,7 +354,11 @@ async function redirectByRole(user){
   window.location.replace("owner-dashboard.html");
 
  }
- else if(role===""){
+ else if(!role || role.trim()===""){
+
+  window.location.replace("welcome.html");
+
+}
 
   showMessage(
    msg("Please select your role.","உங்கள் பணியைத் தேர்வு செய்யவும்."),
@@ -485,12 +489,16 @@ form.addEventListener("submit",async(e)=>{
   }
   else{
 
-   showMessage(
-    msg(
-     "Login failed. Please try again.",
-     "உள்நுழைய முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
-    )
-   );
+   else{
+
+  console.error("Firebase Error Code:",error.code);
+  console.error("Firebase Error Message:",error.message);
+
+  showMessage(
+    "Error: " + (error.code || error.message)
+  );
+
+}
 
   }
 
