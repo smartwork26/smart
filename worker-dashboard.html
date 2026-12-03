@@ -6,24 +6,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMARTWORK26 | Worker Dashboard</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{
- --navy:#071a36;
- --navy2:#102b52;
+ --navy:#102b52;
  --blue:#2864df;
- --bg:#f3f7fd;
+ --bg:#f1f6fd;
  --text:#10213d;
- --muted:#60718d;
+ --muted:#718099;
  --card:#fff;
- --line:#e3eaf4;
- --shadow:0 5px 18px rgba(24,55,99,.09);
+ --line:#e7edf6;
+ --shadow:0 7px 24px rgba(24,55,99,.09);
 }
 
 *{box-sizing:border-box}
 
 body{
  margin:0;
- font-family:Inter,Segoe UI,Arial,sans-serif;
+ font-family:'Kalam','Inter',sans-serif;
  background:var(--bg);
  color:var(--text);
 }
@@ -35,7 +36,7 @@ a{text-decoration:none;color:inherit}
 
 .sidebar{
  width:258px;
- background:linear-gradient(180deg,var(--navy),#0b2345);
+ background:linear-gradient(180deg,#071a36,#0b2345);
  color:#fff;
  padding:22px 14px;
  display:flex;
@@ -51,34 +52,25 @@ a{text-decoration:none;color:inherit}
 }
 
 .brand-mark{
- width:48px;
- height:48px;
+ width:48px;height:48px;
  border-radius:15px;
  background:linear-gradient(135deg,#42a5ff,#3156d9);
- display:grid;
- place-items:center;
- font-size:26px;
- font-weight:900;
+ display:grid;place-items:center;
+ font-size:26px;font-weight:900;
 }
 
 .brand-name{font-size:19px;font-weight:800}
-.brand-tag{font-size:12px;color:#c7d6ee;margin-top:4px}
+.brand-tag{font-size:12px;color:#c7d6ee}
 
 .nav{display:grid;gap:7px}
 
 .nav a,.nav button{
- display:flex;
- align-items:center;
- gap:13px;
+ display:flex;align-items:center;gap:13px;
  padding:13px 14px;
- border:0;
- border-radius:13px;
- background:transparent;
- color:#edf4ff;
- text-align:left;
- font-size:15px;
- cursor:pointer;
- width:100%;
+ border:0;border-radius:13px;
+ background:transparent;color:#edf4ff;
+ text-align:left;font-size:15px;
+ cursor:pointer;width:100%;
 }
 
 .nav a.active{
@@ -94,112 +86,74 @@ a{text-decoration:none;color:inherit}
  margin:0 0 7px 38px;
  padding-left:12px;
  border-left:2px solid #294466;
- display:grid;
- gap:3px;
+ display:grid;gap:3px;
 }
 
 .subnav[hidden]{display:none}
-
 .subnav a{font-size:13px;padding:8px 9px}
 
-.count{
- margin-left:auto;
- background:#ffffff24;
- border-radius:20px;
- padding:3px 10px;
- font-size:12px;
-}
-
 .side-divider{
- height:1px;
- background:#ffffff36;
+ height:1px;background:#ffffff36;
  margin:22px 12px;
 }
 
 .side-setting{
  padding:8px 12px;
- color:#d7e4f7;
- font-size:13px;
+ color:#d7e4f7;font-size:13px;
 }
 
 .side-setting select{
- display:block;
- width:100%;
+ display:block;width:100%;
  margin-top:9px;
- background:#263e60;
- color:#fff;
- border:0;
- border-radius:25px;
- padding:11px 14px;
- outline:none;
+ background:#263e60;color:#fff;
+ border:0;border-radius:25px;
+ padding:11px 14px;outline:none;
 }
 
 .sidebar-bottom{
- margin-top:auto;
- padding:18px 8px 4px;
- color:#a9c5e9;
- font-size:12px;
- line-height:1.5;
+ margin-top:auto;padding:18px 8px 4px;
+ color:#a9c5e9;font-size:12px;line-height:1.5;
 }
 
 .main{min-width:0;flex:1}
 
 .topbar{
- height:78px;
- background:#fff;
+ height:78px;background:#fff;
  border-bottom:1px solid var(--line);
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 28px;
+ display:flex;align-items:center;
+ justify-content:space-between;padding:0 28px;
 }
 
 .top-left{display:flex;align-items:center;gap:18px}
 
 .menu-btn{
- border:0;
- background:none;
- font-size:25px;
- cursor:pointer;
- color:#172b49;
+ border:0;background:none;font-size:25px;
+ cursor:pointer;color:#172b49;
 }
 
 .top-actions{display:flex;align-items:center;gap:25px}
-
 .bell{font-size:22px;position:relative}
 
 .bell:after{
- content:"";
- position:absolute;
- width:8px;
- height:8px;
- background:#ef4444;
- border-radius:50%;
- right:-2px;
- top:0;
+ content:"";position:absolute;
+ width:8px;height:8px;background:#ef4444;
+ border-radius:50%;right:-2px;top:0;
 }
 
 .user{
- display:flex;
- align-items:center;
- gap:10px;
+ display:flex;align-items:center;gap:10px;
  border-left:1px solid var(--line);
  padding-left:22px;
 }
 
 .avatar{
- width:43px;
- height:43px;
- border-radius:50%;
- background:#3677dc;
- color:#fff;
- display:grid;
- place-items:center;
- font-size:21px;
+ width:43px;height:43px;border-radius:50%;
+ background:#3677dc;color:#fff;
+ display:grid;place-items:center;font-size:21px;
 }
 
 .user strong{display:block;font-size:15px}
-.user small{color:var(--muted)}
+.user small{color:var(--muted);font-size:12px}
 
 .content{
  padding:24px;
@@ -207,53 +161,43 @@ a{text-decoration:none;color:inherit}
  margin:auto;
 }
 
+/* WELCOME */
+
 .hero{
- min-height:166px;
- border-radius:22px;
+ min-height:166px;border-radius:22px;
  background:linear-gradient(105deg,#d9eaff,#b8d5fa);
- overflow:hidden;
- display:flex;
- align-items:center;
- padding:28px 32px;
+ overflow:hidden;display:flex;
+ align-items:center;padding:28px 32px;
  position:relative;
 }
 
 .hero h1{
- font-size:25px;
- margin:0 0 10px;
+ font-size:25px;margin:0 0 10px;
  font-weight:800;
- letter-spacing:-.4px;
 }
 
 .hero p{
- font-size:15px;
- line-height:1.5;
- margin:0;
- color:#203b60;
+ font-size:15px;line-height:1.5;
+ margin:0;color:#203b60;
 }
 
 .hero-art{
- position:absolute;
- right:5%;
- bottom:0;
- font-size:80px;
- opacity:.9;
+ position:absolute;right:5%;bottom:0;
+ font-size:70px;
 }
+
+/* QUICK ACTIONS - THREE CARDS */
 
 .quick-grid{
  display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:16px;
- margin:20px 0;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:16px;margin:20px 0;
 }
 
 .quick{
- min-height:148px;
- border-radius:19px;
- color:#fff;
- padding:19px 21px;
- position:relative;
- box-shadow:var(--shadow);
+ min-height:148px;border-radius:19px;
+ color:#fff;padding:19px 21px;
+ position:relative;box-shadow:var(--shadow);
  transition:transform .18s;
 }
 
@@ -263,150 +207,167 @@ a{text-decoration:none;color:inherit}
 .quick h3{font-size:16px;margin:0 0 7px}
 
 .quick p{
- font-size:12px;
- line-height:1.45;
- margin:0;
- max-width:155px;
- color:#f4f7ff;
+ font-size:12px;line-height:1.45;
+ margin:0;max-width:155px;color:#f4f7ff;
 }
 
 .arrow{
- position:absolute;
- right:16px;
- bottom:14px;
- width:32px;
- height:32px;
- border-radius:50%;
- display:grid;
- place-items:center;
- background:#ffffffbd;
- color:#1d4d9b;
+ position:absolute;right:16px;bottom:14px;
+ width:32px;height:32px;border-radius:50%;
+ display:grid;place-items:center;
+ background:#ffffffbd;color:#1d4d9b;
  font-size:19px;
 }
 
 .blue{background:linear-gradient(135deg,#2872ed,#2454c8)}
 .green{background:linear-gradient(135deg,#16ad79,#07865e)}
 .orange{background:linear-gradient(135deg,#ff9f1c,#e66c13)}
-.purple{background:linear-gradient(135deg,#9b5bea,#6637ca)}
+
+/* STATISTICS */
 
 .stats{
  display:grid;
  grid-template-columns:repeat(4,minmax(0,1fr));
- gap:13px;
- margin-bottom:20px;
+ gap:13px;margin-bottom:20px;
 }
 
 .stat{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:17px;
- padding:15px;
- display:flex;
- align-items:center;
- gap:13px;
+ border-radius:17px;padding:15px;
+ display:flex;align-items:center;gap:13px;
  box-shadow:var(--shadow);
 }
 
 .stat-icon{
- width:48px;
- height:48px;
- border-radius:14px;
- background:#e9f1ff;
- color:#2864df;
- display:grid;
- place-items:center;
- font-size:22px;
+ width:48px;height:48px;
+ border-radius:14px;background:#e9f1ff;
+ color:#2864df;display:grid;
+ place-items:center;font-size:22px;
 }
 
 .stat strong{display:block;font-size:20px}
-
 .stat small{
- display:block;
- color:var(--muted);
- margin-top:3px;
- font-size:12px;
+ display:block;color:var(--muted);
+ margin-top:3px;font-size:12px;
 }
+
+/* PANELS */
 
 .panel{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:20px;
- box-shadow:var(--shadow);
- padding:20px;
- margin-bottom:20px;
+ border-radius:20px;box-shadow:var(--shadow);
+ padding:20px;margin-bottom:20px;
 }
 
 .panel-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin-bottom:15px;
+ display:flex;align-items:center;
+ justify-content:space-between;margin-bottom:15px;
 }
 
 .panel-head h2{font-size:18px;margin:0}
 
 .view-all{
- color:#174fae;
- font-weight:700;
- font-size:13px;
+ color:#174fae;font-weight:700;font-size:13px;
 }
 
-.work-row{
- display:grid;
- grid-template-columns:78px minmax(0,1fr) auto auto;
+/* ACTIVE WORK CARD */
+
+.active-card{
+ border:1px solid var(--line);
+ border-radius:19px;
+ padding:20px;
+ margin-top:12px;
+ background:#fff;
+}
+
+.active-top{
+ display:flex;
  align-items:center;
- gap:15px;
- padding:12px 0;
- border-top:1px solid #edf1f7;
+ justify-content:space-between;
+ gap:10px;margin-bottom:22px;
 }
 
-.work-thumb{
- height:68px;
- border-radius:13px;
- background:linear-gradient(135deg,#d7e8fa,#a8c6e8);
- display:grid;
- place-items:center;
- font-size:28px;
+.active-heading{
+ font-size:21px;font-weight:700;
 }
 
-.work-id{
- display:inline-block;
- background:#e5efff;
- color:#1c5cc8;
- border-radius:20px;
- padding:4px 11px;
- font-weight:800;
- font-size:12px;
- margin-bottom:4px;
+.active-label{
+ background:#d9f7e9;
+ color:#07834e;
+ border-radius:30px;
+ padding:7px 18px;
+ font-size:13px;font-weight:700;
 }
 
-.work-info h3{font-size:15px;margin:0 0 6px}
-.work-info p{margin:0;color:var(--muted);font-size:12px}
+.active-title{
+ font-size:23px;font-weight:700;
+ margin-bottom:10px;
+}
+
+.active-id{
+ font-size:15px;
+ color:var(--muted);
+ margin-bottom:16px;
+}
+
+.active-middle{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;margin-bottom:18px;
+}
 
 .status{
- padding:9px 13px;
- border-radius:12px;
+ display:inline-block;
+ padding:9px 17px;
+ border-radius:25px;
  background:#d9f7e9;
  color:#087b4d;
- font-weight:700;
- font-size:12px;
- white-space:nowrap;
+ font-size:13px;font-weight:700;
 }
 
-.status.approved{
- background:#e0f0ff;
- color:#1763b7;
+.owner-info{
+ font-size:15px;
+ color:#53637c;
 }
 
-.chat{
- border:1px solid #d6e0ee;
- background:#fff;
- border-radius:12px;
- padding:9px 14px;
- font-weight:700;
- color:#1b2e4b;
+.active-buttons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+
+.active-btn{
+ min-height:65px;
+ border:0;border-radius:19px;
+ background:#eaf1fc;
+ color:#164b9d;
+ font-size:18px;font-weight:700;
  cursor:pointer;
+ transition:.2s;
 }
+
+.active-btn:hover{background:#dce9fc}
+
+.chat-btn{
+ background:#e4f7ef;
+ color:#07834e;
+}
+
+.chat-btn:hover{background:#d5f1e5}
+
+.empty{
+ padding:25px 15px;
+ text-align:center;
+ color:var(--muted);
+ font-size:14px;
+}
+
+.error{color:#b42318}
+
+/* LOWER SECTION */
 
 .lower-grid{
  display:grid;
@@ -415,12 +376,10 @@ a{text-decoration:none;color:inherit}
 }
 
 .info-row{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:12px 2px;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:12px 2px;
  border-bottom:1px solid #edf1f7;
- font-size:13px;
+ font-size:14px;
 }
 
 .info-row:last-child{border:0}
@@ -430,8 +389,7 @@ a{text-decoration:none;color:inherit}
 .update{
  display:grid;
  grid-template-columns:34px 1fr auto;
- gap:12px;
- padding:12px 0;
+ gap:12px;padding:12px 0;
  border-bottom:1px solid #edf1f7;
  align-items:start;
 }
@@ -439,29 +397,14 @@ a{text-decoration:none;color:inherit}
 .update:last-child{border:0}
 
 .update-icon{
- width:32px;
- height:32px;
- border-radius:50%;
- display:grid;
- place-items:center;
- background:#e6f7ef;
- font-size:17px;
+ width:32px;height:32px;border-radius:50%;
+ display:grid;place-items:center;
+ background:#e6f7ef;font-size:17px;
 }
 
-.update strong{font-size:13px}
+.update strong{font-size:14px}
 .update p{margin:5px 0 0;color:var(--muted);font-size:12px}
 .update time{font-size:11px;color:var(--muted);white-space:nowrap}
-
-.empty{
- padding:20px;
- text-align:center;
- color:var(--muted);
- font-size:13px;
-}
-
-.error{color:#b42318}
-
-.mobile-overlay{display:none}
 
 /* DARK THEME */
 
@@ -478,72 +421,54 @@ body.dark .topbar{background:#172944}
 body.dark .hero{
  background:linear-gradient(105deg,#193c68,#244d80);
 }
-body.dark .hero h1,
-body.dark .hero p{color:#f0f6ff}
-body.dark .stat-icon,
-body.dark .work-id{
- background:#203e68;
- color:#a9ccff;
-}
-body.dark .work-thumb{
- background:linear-gradient(135deg,#203e68,#315b91);
-}
-body.dark .chat{
- background:#203e68;
- color:#fff;
- border-color:#36577f;
-}
-body.dark .status.approved{
- background:#203e68;
- color:#a9ccff;
-}
-body.dark .info-row,
-body.dark .work-row,
-body.dark .update{
- border-color:var(--line);
-}
+body.dark .hero h1,body.dark .hero p{color:#f0f6ff}
+body.dark .stat-icon{background:#203e68;color:#a9ccff}
+body.dark .active-card{background:#172944}
+body.dark .active-label{background:#123f32;color:#56e4a2}
+body.dark .status{background:#123f32;color:#56e4a2}
+body.dark .active-btn{background:#203e68;color:#c5dcff}
+body.dark .chat-btn{background:#123f32;color:#56e4a2}
+body.dark .info-row,body.dark .update{border-color:var(--line)}
+
+/* MOBILE */
+
+.mobile-overlay{display:none}
 
 @media(max-width:1100px){
- .quick-grid,.stats{
-  grid-template-columns:repeat(2,minmax(0,1fr));
- }
- .hero-art{right:2%;font-size:65px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 @media(max-width:760px){
 
  .sidebar{
-  position:fixed;
-  z-index:10;
-  left:-270px;
-  top:0;
-  bottom:0;
+  position:fixed;z-index:10;
+  left:-270px;top:0;bottom:0;
   transition:left .2s;
  }
 
  .sidebar.open{left:0}
 
  .mobile-overlay.show{
-  display:block;
-  position:fixed;
-  inset:0;
-  background:#071a3677;
-  z-index:9;
+  display:block;position:fixed;inset:0;
+  background:#071a3677;z-index:9;
  }
 
  .topbar{height:66px;padding:0 15px}
  .content{padding:15px}
 
  .hero{
-  padding:23px 20px;
-  min-height:145px;
+  padding:23px 20px;min-height:145px;
  }
 
  .hero h1{font-size:21px}
  .hero p{font-size:13px;max-width:75%}
- .hero-art{font-size:45px;right:3%}
+ .hero-art{font-size:43px;right:3%}
 
- .quick-grid{gap:10px}
+ .quick-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+ }
+
  .quick{padding:15px;min-height:135px}
  .quick h3{font-size:14px}
  .quick p{font-size:11px}
@@ -557,24 +482,29 @@ body.dark .update{
  .panel{padding:15px}
  .panel-head h2{font-size:16px}
 
- .work-row{
-  grid-template-columns:58px 1fr auto;
-  gap:9px;
+ .active-card{padding:15px}
+ .active-heading{font-size:18px}
+ .active-title{font-size:20px}
+ .active-id{font-size:13px}
+ .active-middle{align-items:flex-start}
+ .owner-info{font-size:13px}
+ .active-buttons{gap:9px}
+ .active-btn{
+  min-height:58px;
+  padding:8px;
+  font-size:14px;
  }
 
- .work-thumb{height:58px;font-size:22px}
-
- .work-row .chat{
-  grid-column:2/4;
-  justify-self:end;
- }
-
- .status{font-size:10px;padding:7px 9px}
  .lower-grid{grid-template-columns:1fr}
+
  .user{padding-left:12px}
  .user strong{font-size:12px}
  .user small{font-size:10px}
  .avatar{width:37px;height:37px}
+}
+
+@media(max-width:360px){
+ .active-buttons{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -652,178 +582,181 @@ body.dark .update{
  </div>
 
  <div class="sidebar-bottom">
-  SMARTWORK26<br>
-  Work for Everyone
+  SMARTWORK26<br>Work for Everyone
  </div>
 
 </aside>
 
 <main class="main">
 
- <header class="topbar">
+<header class="topbar">
 
-  <div class="top-left">
-   <button class="menu-btn" onclick="toggleSidebar()" aria-label="Open menu">☰</button>
-  </div>
+ <div class="top-left">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+ </div>
 
-  <div class="top-actions">
-   <span class="bell">♧</span>
+ <div class="top-actions">
+  <span class="bell">♧</span>
 
-   <div class="user">
-    <div class="avatar">♟</div>
-    <div>
-     <strong id="userName">Loading...</strong>
-     <small id="userId">User ID</small>
-    </div>
-   </div>
-  </div>
-
- </header>
-
- <div class="content">
-
-  <section class="hero">
+  <div class="user">
+   <div class="avatar">♟</div>
    <div>
-    <h1 id="welcomeTitle">Welcome Back! 👋</h1>
-    <p>
-     Find work, give work and grow together<br>
-     with SMARTWORK26.
-    </p>
+    <strong id="userName">Loading...</strong>
+    <small id="userId">User ID</small>
    </div>
-   <div class="hero-art" aria-hidden="true">👷🏻‍♂️🤝👨🏻‍💼</div>
-  </section>
+  </div>
+ </div>
 
-  <section class="quick-grid">
+</header>
 
-   <a class="quick blue" href="find-work.html">
-    <div class="qico">⌕</div>
-    <h3>Find Work</h3>
-    <p>Explore and apply for work</p>
-    <span class="arrow">➜</span>
-   </a>
+<div class="content">
 
-   <a class="quick green" href="my-applications.html">
-    <div class="qico">▤</div>
-    <h3>My Applications</h3>
-    <p>Track your applied work status</p>
-    <span class="arrow">➜</span>
-   </a>
+<!-- WELCOME -->
 
-   <a class="quick orange" href="active-work.html">
-    <div class="qico">ϟ</div>
-    <h3>Active Work</h3>
-    <p>View your approved and ongoing work</p>
-    <span class="arrow">➜</span>
-   </a>
+<section class="hero">
+ <div>
+  <h1 id="welcomeTitle">Welcome Back! 👋</h1>
+  <p>
+   Find work, give work and<br>
+   grow together with<br>
+   SMARTWORK26.
+  </p>
+ </div>
+ <div class="hero-art">👷🏻‍♂️🤝👨🏻‍💼</div>
+</section>
 
-   <a class="quick purple" href="profile.html">
-    <div class="qico">♟</div>
-    <h3>My Profile</h3>
-    <p>View and update your profile</p>
-    <span class="arrow">➜</span>
-   </a>
+<!-- THREE QUICK ACTIONS -->
 
-  </section>
+<section class="quick-grid">
 
-  <section class="stats">
+ <a class="quick blue" href="find-work.html">
+  <div class="qico">⌕</div>
+  <h3>Find Work</h3>
+  <p>Explore and apply for work</p>
+  <span class="arrow">➜</span>
+ </a>
 
-   <div class="stat">
-    <div class="stat-icon">♟</div>
-    <div>
-     <strong id="statUserId">—</strong>
-     <small>Your User ID</small>
-    </div>
-   </div>
+ <a class="quick green" href="my-applications.html">
+  <div class="qico">▤</div>
+  <h3>My Applications</h3>
+  <p>Track your applied work status</p>
+  <span class="arrow">➜</span>
+ </a>
 
-   <div class="stat">
-    <div class="stat-icon">▣</div>
-    <div>
-     <strong id="activeCount">0</strong>
-     <small>Active Work</small>
-    </div>
-   </div>
+ <a class="quick orange" href="active-work.html">
+  <div class="qico">ϟ</div>
+  <h3>Active Work</h3>
+  <p>View your approved and ongoing work</p>
+  <span class="arrow">➜</span>
+ </a>
 
-   <div class="stat">
-    <div class="stat-icon">✓</div>
-    <div>
-     <strong id="completedCount">—</strong>
-     <small>Completed Work</small>
-    </div>
-   </div>
+</section>
 
-   <div class="stat">
-    <div class="stat-icon">★</div>
-    <div>
-     <strong id="ratingValue">—</strong>
-     <small>Average Rating</small>
-    </div>
-   </div>
+<!-- STATISTICS -->
 
-  </section>
+<section class="stats">
 
-  <section class="panel">
+ <div class="stat">
+  <div class="stat-icon">♟</div>
+  <div>
+   <strong id="statUserId">—</strong>
+   <small>Your User ID</small>
+  </div>
+ </div>
 
-   <div class="panel-head">
-    <h2>⚡ My Active Work</h2>
-    <a class="view-all" href="active-work.html">View All →</a>
-   </div>
+ <div class="stat">
+  <div class="stat-icon">▣</div>
+  <div>
+   <strong id="activeCount">0</strong>
+   <small>Active Work</small>
+  </div>
+ </div>
 
-   <div id="activeWorkList">
-    <div class="empty">Loading...</div>
-   </div>
+ <div class="stat">
+  <div class="stat-icon">✓</div>
+  <div>
+   <strong id="completedCount">0</strong>
+   <small>Completed Work</small>
+  </div>
+ </div>
 
-  </section>
+ <div class="stat">
+  <div class="stat-icon">★</div>
+  <div>
+   <strong id="ratingValue">—</strong>
+   <small>Average Rating</small>
+  </div>
+ </div>
 
-  <section class="lower-grid">
+</section>
 
-   <div class="panel">
+<!-- ACTIVE WORK -->
 
-    <div class="panel-head">
-     <h2>▥ Quick Info</h2>
-    </div>
+<section class="panel">
 
-    <div class="info-row">
-     <span class="info-label">▤ My Applications</span>
-     <strong id="mainRecordCount">0</strong>
-    </div>
+ <div class="panel-head">
+  <h2>⚡ My Active Work</h2>
+  <a class="view-all" href="active-work.html">View All →</a>
+ </div>
 
-    <div class="info-row">
-     <span class="info-label">♙ Work Results</span>
-     <strong id="secondaryRecordCount">0</strong>
-    </div>
+ <div id="activeWorkList">
+  <div class="empty">Loading active work...</div>
+ </div>
 
-    <div class="info-row">
-     <span class="info-label">⚡ Active Work</span>
-     <strong id="quickActiveCount">0</strong>
-    </div>
+</section>
 
-    <div class="info-row">
-     <span class="info-label">✓ Completed Work</span>
-     <strong id="quickCompletedCount">—</strong>
-    </div>
+<!-- QUICK INFO + RECENT UPDATES -->
 
-    <div class="info-row">
-     <span class="info-label">✕ Rejected</span>
-     <strong id="rejectedCount">0</strong>
-    </div>
+<section class="lower-grid">
 
-   </div>
+ <div class="panel">
 
-   <div class="panel">
+  <div class="panel-head">
+   <h2>▥ Quick Info</h2>
+  </div>
 
-    <div class="panel-head">
-     <h2>♧ Recent Updates</h2>
-    </div>
+  <div class="info-row">
+   <span class="info-label">▤ My Applications</span>
+   <strong id="mainRecordCount">0</strong>
+  </div>
 
-    <div id="recentUpdates">
-     <div class="empty">Your latest updates will appear here.</div>
-    </div>
+  <div class="info-row">
+   <span class="info-label">♙ Work Results</span>
+   <strong id="secondaryRecordCount">0</strong>
+  </div>
 
-   </div>
+  <div class="info-row">
+   <span class="info-label">⚡ Active Work</span>
+   <strong id="quickActiveCount">0</strong>
+  </div>
 
-  </section>
+  <div class="info-row">
+   <span class="info-label">✓ Completed Work</span>
+   <strong id="quickCompletedCount">0</strong>
+  </div>
+
+  <div class="info-row">
+   <span class="info-label">✕ Rejected</span>
+   <strong id="rejectedCount">0</strong>
+  </div>
 
  </div>
+
+ <div class="panel">
+
+  <div class="panel-head">
+   <h2>♧ Recent Updates</h2>
+  </div>
+
+  <div id="recentUpdates">
+   <div class="empty">Your latest updates will appear here.</div>
+  </div>
+
+ </div>
+
+</section>
+
+</div>
 </main>
 </div>
 
@@ -832,6 +765,7 @@ body.dark .update{
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
+
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
  authDomain:"smartwork26.firebaseapp.com",
@@ -907,6 +841,16 @@ function safeText(value){
  return value===undefined||value===null||value===''?'—':String(value);
 }
 
+function getDateValue(value){
+ if(!value)return 0;
+ if(value.toDate)return value.toDate().getTime();
+ if(value instanceof Date)return value.getTime();
+ const parsed=new Date(value).getTime();
+ return Number.isNaN(parsed)?0:parsed;
+}
+
+/* ACTIVE WORK RENDER */
+
 function renderActive(){
 
  const list=document.getElementById('activeWorkList');
@@ -919,53 +863,72 @@ function renderActive(){
 
  activeWorks.forEach(work=>{
 
-  const row=document.createElement('div');
-  row.className='work-row';
+  const card=document.createElement('div');
+  card.className='active-card';
 
-  const thumb=document.createElement('div');
-  thumb.className='work-thumb';
+  const top=document.createElement('div');
+  top.className='active-top';
 
-  thumb.textContent=(
-   String(work.category||'').toLowerCase().includes('remote')
-   ?'💻':'🧱'
+  const heading=document.createElement('div');
+  heading.className='active-heading';
+  heading.textContent='⚡ My Active Jobs';
+
+  const activeLabel=document.createElement('span');
+  activeLabel.className='active-label';
+  activeLabel.textContent='ACTIVE';
+
+  top.append(heading,activeLabel);
+
+  const title=document.createElement('div');
+  title.className='active-title';
+  title.textContent=safeText(
+   work.workTitle||work.title
   );
 
-  const info=document.createElement('div');
-  info.className='work-info';
+  const id=document.createElement('div');
+  id.className='active-id';
+  id.textContent='Work ID: '+safeText(
+   work.workId||work.jobNumber
+  );
 
-  const id=document.createElement('span');
-  id.className='work-id';
-  id.textContent=safeText(work.workId||work.jobNumber);
-
-  const title=document.createElement('h3');
-  title.textContent=safeText(work.workTitle||work.title||'Work');
-
-  const meta=document.createElement('p');
-  meta.textContent='📍 '+safeText(work.area||work.city||work.category||'Work');
-
-  info.append(id,title,meta);
+  const middle=document.createElement('div');
+  middle.className='active-middle';
 
   const status=document.createElement('span');
-
-  status.className='status '+(
+  status.className='status';
+  status.textContent=
    String(work.status||'').toLowerCase()==='accepted'
-   ?'approved':''
-  );
+   ?'Approved'
+   :'In Progress';
 
-  status.textContent=safeText(work.status);
+  const owner=document.createElement('span');
+  owner.className='owner-info';
+
+  const ownerName=work.ownerName||work.ownerFullName;
+
+  owner.textContent=ownerName
+   ?'Owner: '+ownerName
+   :'Owner details';
+
+  middle.append(status,owner);
+
+  const buttons=document.createElement('div');
+  buttons.className='active-buttons';
 
   const details=document.createElement('button');
-  details.className='chat';
+  details.className='active-btn';
   details.textContent='View Details';
 
   details.onclick=()=>{
 
    const lines=[
-    ['Work ID',work.workId],
+    ['Work ID',work.workId||work.jobNumber],
     ['Title',work.workTitle||work.title],
     ['Status',work.status],
+    ['Category',work.category],
     ['Description',work.description],
-    ['Category',work.category]
+    ['Owner',ownerName],
+    ['Location',work.area||work.city]
    ];
 
    alert(
@@ -975,18 +938,34 @@ function renderActive(){
    );
   };
 
-  row.append(thumb,info,status,details);
-  list.appendChild(row);
+  const chat=document.createElement('button');
+  chat.className='active-btn chat-btn';
+  chat.textContent='Chat with Owner';
+
+  chat.onclick=()=>{
+   alert('Owner Chat feature will be connected in the next step.');
+  };
+
+  buttons.append(details,chat);
+
+  card.append(top,title,id,middle,buttons);
+  list.appendChild(card);
 
  });
 }
+
+/* RECENT UPDATES */
 
 function renderUpdates(){
 
  const box=document.getElementById('recentUpdates');
  box.innerHTML='';
 
- const recent=records.slice(0,3);
+ const recent=[...records]
+  .sort((a,b)=>
+   getDateValue(b.createdAt)-getDateValue(a.createdAt)
+  )
+  .slice(0,4);
 
  if(!recent.length){
   box.innerHTML='<div class="empty">No recent updates found.</div>';
@@ -1005,7 +984,9 @@ function renderUpdates(){
   const body=document.createElement('div');
 
   const strong=document.createElement('strong');
-  strong.textContent=safeText(r.workTitle||r.title||'Work application');
+  strong.textContent=safeText(
+   r.workTitle||r.title||'Work application'
+  );
 
   const p=document.createElement('p');
   p.textContent='Status: '+safeText(r.status);
@@ -1013,13 +994,20 @@ function renderUpdates(){
   body.append(strong,p);
 
   const time=document.createElement('time');
-  time.textContent='';
+
+  const date=getDateValue(r.updatedAt||r.createdAt);
+
+  time.textContent=date
+   ?new Date(date).toLocaleDateString()
+   :'';
 
   row.append(icon,body,time);
   box.appendChild(row);
 
  });
 }
+
+/* DASHBOARD DATA */
 
 async function loadDashboard(){
 
@@ -1037,28 +1025,69 @@ async function loadDashboard(){
   snap.forEach(doc=>{
 
    const data=doc.data();
-   const rec={...data,id:doc.id};
+
+   const rec={
+    ...data,
+    id:doc.id
+   };
 
    records.push(rec);
 
-   const status=String(data.status||'').toLowerCase();
+   const status=String(data.status||'')
+    .toLowerCase();
 
-   if(['accepted','in_progress','active'].includes(status)){
+   if([
+    'accepted',
+    'in_progress',
+    'active'
+   ].includes(status)){
     activeWorks.push(rec);
    }
 
   });
 
-  document.getElementById('activeCount').textContent=activeWorks.length;
+  const completed=records.filter(r=>
+   String(r.status||'').toLowerCase()==='completed'
+   && r.verified===true
+  );
 
-  document.getElementById('quickActiveCount').textContent=activeWorks.length;
+  const rejected=records.filter(r=>
+   String(r.status||'').toLowerCase()==='rejected'
+  );
 
-  document.getElementById('mainRecordCount').textContent=records.length;
+  const verifiedRatings=completed
+   .map(r=>Number(r.rating))
+   .filter(r=>Number.isFinite(r)&&r>0);
 
-  document.getElementById('secondaryRecordCount').textContent='—';
+  const average=verifiedRatings.length
+   ?(
+     verifiedRatings.reduce((a,b)=>a+b,0)/
+     verifiedRatings.length
+    ).toFixed(1)
+   :'—';
+
+  document.getElementById('activeCount').textContent=
+   activeWorks.length;
+
+  document.getElementById('quickActiveCount').textContent=
+   activeWorks.length;
+
+  document.getElementById('mainRecordCount').textContent=
+   records.length;
+
+  document.getElementById('secondaryRecordCount').textContent=
+   completed.length+rejected.length;
+
+  document.getElementById('completedCount').textContent=
+   completed.length;
+
+  document.getElementById('quickCompletedCount').textContent=
+   completed.length;
 
   document.getElementById('rejectedCount').textContent=
-   records.filter(r=>String(r.status||'').toLowerCase()==='rejected').length;
+   rejected.length;
+
+  document.getElementById('ratingValue').textContent=average;
 
   renderActive();
   renderUpdates();
@@ -1070,68 +1099,68 @@ async function loadDashboard(){
   document.getElementById('activeWorkList').innerHTML=
    '<div class="empty error">Unable to load dashboard records. Check Firestore rules and console.</div>';
 
+  document.getElementById('recentUpdates').innerHTML=
+   '<div class="empty error">Unable to load updates.</div>';
+
  }
 }
 
-auth.onAuthStateChanged(async user => {
+/* AUTHENTICATION */
 
-  if (!user) {
-    location.replace('login.html');
-    return;
+auth.onAuthStateChanged(async user=>{
+
+ if(!user){
+  location.replace('login.html');
+  return;
+ }
+
+ currentUser=user;
+
+ const savedRole=String(
+  localStorage.getItem('sw26_role')||''
+ ).trim().toLowerCase();
+
+ if(savedRole!==PAGE_ROLE){
+  location.replace('welcome.html');
+  return;
+ }
+
+ document.getElementById('userName').textContent=
+  user.displayName||
+  user.email?.split('@')[0]||
+  'SMARTWORK26 User';
+
+ document.getElementById('userId').textContent='Signed in';
+
+ try{
+
+  const profile=await db.collection('users')
+   .doc(user.uid)
+   .get();
+
+  if(profile.exists){
+
+   const p=profile.data();
+
+   document.getElementById('userName').textContent=
+    p.fullName||p.name||
+    document.getElementById('userName').textContent;
+
+   document.getElementById('statUserId').textContent=
+    p.userId||'—';
+
+   document.getElementById('userId').textContent=
+    p.userId||'SMARTWORK26';
+
   }
 
-  currentUser = user;
+ }catch(error){
+  console.warn('Profile details unavailable:',error);
+ }
 
-  // Temporary role verification using localStorage only
-  const savedRole = String(
-    localStorage.getItem('sw26_role') || ''
-  ).trim().toLowerCase();
-
-  if (savedRole !== PAGE_ROLE) {
-    location.replace('welcome.html');
-    return;
-  }
-
-  document.getElementById('userName').textContent =
-    user.displayName ||
-    user.email?.split('@')[0] ||
-    'SMARTWORK26 User';
-
-  document.getElementById('userId').textContent = 'Signed in';
-
-  document.getElementById('statUserId').textContent = '—';
-
-  try {
-
-    // Read profile details only; do not read or save role
-    const profile = await db.collection('users')
-      .doc(user.uid)
-      .get();
-
-    if (profile.exists) {
-      const p = profile.data();
-
-      document.getElementById('userName').textContent =
-        p.fullName || p.name ||
-        document.getElementById('userName').textContent;
-
-      document.getElementById('statUserId').textContent =
-        p.userId || '—';
-
-      document.getElementById('userId').textContent =
-        p.userId || 'SMARTWORK26';
-    }
-
-  } catch (error) {
-    console.warn('Profile details unavailable:', error);
-  }
-
-  await loadDashboard();
+ await loadDashboard();
 
 });
-
-
-
 
 </script>
 
