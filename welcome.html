@@ -876,12 +876,18 @@ window.selectRole = async function(role) {
 
     // Verify account identity
 
-    if (latestData.userId !== currentUser.uid) {
+   
+const latestData = latestProfile.data();
 
-      throw new Error("USER_ID_MISMATCH");
+const oldRole = latestData.role || "";
 
-    }
+console.log("OLD ROLE:", oldRole);
+console.log("NEW ROLE:", role);
 
+await updateDoc(userRef, {
+  role: role,
+  updatedAt: serverTimestamp()
+});
 
     // Read existing role
 
