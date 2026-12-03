@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Chat - SMARTWORK26</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#E8E1D5;
+ color:#183B36;
+}
+
+.header{
+ background:#183B36;
+ color:white;
+ padding:17px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.back{
+ color:white;
+ text-decoration:none;
+ font-size:24px;
+}
+
+.header h2{
+ margin:0;
+ font-size:19px;
+}
+
+.header small{
+ display:block;
+ margin-top:5px;
+ color:#d5e5df;
+}
+
+.container{
+ max-width:650px;
+ margin:20px auto;
+ padding:0 12px;
+}
+
+.chat-card{
+ background:white;
+ border-radius:14px;
+ overflow:hidden;
+ border:1px solid #D8CDBD;
+ height:calc(100dvh - 145px);
+ min-height:400px;
+ display:flex;
+ flex-direction:column;
+}
+
+.chat-info{
+ padding:12px 15px;
+ border-bottom:1px solid #eee;
+ font-size:13px;
+ color:#778399;
+}
+
+.messages{
+ flex:1;
+ overflow-y:auto;
+ padding:16px;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ background:#F8F7F4;
+}
+
+.empty{
+ margin:auto;
+ text-align:center;
+ color:#778399;
+ font-size:14px;
+}
+
+.bubble{
+ max-width:82%;
+ padding:11px 13px;
+ border-radius:13px;
+ font-size:14px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+
+.mine{
+ align-self:flex-end;
+ background:#183B36;
+ color:white;
+ border-bottom-right-radius:3px;
+}
+
+.theirs{
+ align-self:flex-start;
+ background:white;
+ color:#183B36;
+ border:1px solid #e5e5e5;
+ border-bottom-left-radius:3px;
+}
+
+.sender{
+ display:block;
+ font-size:11px;
+ font-weight:bold;
+ margin-bottom:4px;
+ opacity:.8;
+}
+
+.time{
+ display:block;
+ font-size:10px;
+ margin-top:5px;
+ opacity:.7;
+ text-align:right;
+}
+
+.chat-form{
+ display:flex;
+ gap:8px;
+ padding:12px;
+ border-top:1px solid #eee;
+}
+
+.chat-form input{
+ flex:1;
+ min-width:0;
+ padding:13px;
+ border:1px solid #D8CDBD;
+ border-radius:9px;
+ outline:none;
+ font-size:14px;
+}
+
+.chat-form button{
+ border:0;
+ padding:0 19px;
+ border-radius:9px;
+ background:#23764B;
+ color:white;
+ font-weight:bold;
+}
+
+.chat-form button:disabled{
+ opacity:.5;
+}
+
+#message{
+ text-align:center;
+ padding:20px;
+ color:#80521F;
+ overflow-wrap:anywhere;
+}
+
+@media(max-width:500px){
+ .container{margin:10px auto}
+ .chat-card{height:calc(100dvh - 115px)}
+ .header h2{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <a class="back" href="javascript:history.back()">←</a>
+ <div>
+  <h2 id="workTitle">SMARTWORK26 Chat</h2>
+  <small id="applicationInfo">Loading conversation...</small>
+ </div>
+</div>
+
+<div class="container">
+ <div class="chat-card">
+
+  <div class="chat-info" id="chatInfo">
+   Private conversation
+  </div>
+
+  <div class="messages" id="messages">
+   <div class="empty">Loading messages...</div>
+  </div>
+
+  <div id="message"></div>
+
+  <form class="chat-form" id="chatForm">
+   <input
+    id="chatInput"
+    type="text"
+    maxlength="2000"
+    placeholder="Type your message..."
+    autocomplete="off"
+    required
+   >
+   <button id="sendButton" type="submit">Send</button>
+  </form>
+
+ </div>
+</div>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ collection,
+ query,
+ orderBy,
+ onSnapshot,
+ addDoc,
+ serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+const firebaseConfig={
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+
+const params=new URLSearchParams(location.search);
+
+// IMPORTANT: This must be the Firestore application document ID.
+const applicationDocId=params.get("applicationDocId");
+
+const titleElement=document.getElementById("workTitle");
+const applicationInfo=document.getElementById("applicationInfo");
+const messagesBox=document.getElementById("messages");
+const messageBox=document.getElementById("message");
+const chatForm=document.getElementById("chatForm");
+const chatInput=document.getElementById("chatInput");
+const sendButton=document.getElementById("sendButton");
+
+let currentUser=null;
+let applicationData=null;
+let senderRole="";
+let unsubscribeMessages=null;
+let sending=false;
+
+
+function showError(text){
+ messageBox.textContent=text;
+ chatForm.style.display="none";
+}
+
+
+function showTime(timestamp){
+
+ if(!timestamp?.toDate)return "";
+
+ return timestamp.toDate().toLocaleString("en-IN",{
+  day:"2-digit",
+  month:"short",
+  hour:"2-digit",
+  minute:"2-digit"
+ });
+
+}
+
+
+async function initializeChat(user){
+
+ if(!applicationDocId){
+  showError("Application document ID is missing.");
+  return;
+ }
+
+ try{
+
+  const applicationRef=doc(
+   db,"applications",applicationDocId
+  );
+
+  const applicationSnapshot=await getDoc(applicationRef);
+
+  if(!applicationSnapshot.exists()){
+   showError("Application not found.");
+   return;
+  }
+
+  applicationData=applicationSnapshot.data();
+
+  const ownerUid=applicationData.ownerId;
+  const workerUid=applicationData.userId;
+
+  if(user.uid===ownerUid){
+   senderRole="owner";
+  }
+  else if(user.uid===workerUid){
+   senderRole="worker";
+  }
+  else{
+   showError("You are not authorized to access this chat.");
+   return;
+  }
+
+  const status=String(
+   applicationData.status||""
+  ).toLowerCase();
+
+  if(!["accepted","in_progress","completion_requested"].includes(status)){
+   showError("Chat is available only after the application is accepted.");
+   return;
+  }
+
+  currentUser=user;
+
+  titleElement.textContent=
+   applicationData.workTitle||"Work Chat";
+
+  applicationInfo.textContent=
+   "Application ID: "+
+   (applicationData.applicationId||applicationDocId);
+
+  document.getElementById("chatInfo").textContent=
+   senderRole==="owner"
+    ?"Private conversation with Worker"
+    :"Private conversation with Owner";
+
+  listenMessages(applicationDocId);
+
+ }catch(error){
+
+  console.error(error);
+  showError("Unable to open chat: "+error.message);
+
+ }
+
+}
+
+
+function listenMessages(applicationId){
+
+ if(unsubscribeMessages){
+  unsubscribeMessages();
+ }
+
+ const messagesRef=collection(
+  db,"chats",applicationId,"messages"
+ );
+
+ const messagesQuery=query(
+  messagesRef,
+  orderBy("createdAt","asc")
+ );
+
+ unsubscribeMessages=onSnapshot(
+  messagesQuery,
+  snapshot=>{
+
+   messagesBox.innerHTML="";
+
+   if(snapshot.empty){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="No messages yet. Start the conversation!";
+    messagesBox.appendChild(empty);
+    return;
+   }
+
+   snapshot.forEach(item=>{
+
+    const data=item.data();
+
+    const bubble=document.createElement("div");
+
+    bubble.className="bubble "+
+     (data.senderUid===currentUser.uid?"mine":"theirs");
+
+    const sender=document.createElement("span");
+    sender.className="sender";
+
+    sender.textContent=
+     data.senderUid===currentUser.uid
+      ?"You"
+      :(senderRole==="owner"?"Worker":"Owner");
+
+    const text=document.createElement("div");
+    text.textContent=data.text||"";
+
+    const time=document.createElement("small");
+    time.className="time";
+    time.textContent=showTime(data.createdAt);
+
+    bubble.append(sender,text,time);
+    messagesBox.appendChild(bubble);
+
+   });
+
+   messagesBox.scrollTop=messagesBox.scrollHeight;
+
+  },
+  error=>{
+   console.error(error);
+   messageBox.textContent=
+    "Unable to load messages: "+error.message;
+  }
+ );
+
+}
+
+
+chatForm.addEventListener("submit",async event=>{
+
+ event.preventDefault();
+
+ const text=chatInput.value.trim();
+
+ if(!text||sending||!currentUser||!applicationData)return;
+
+ sending=true;
+ sendButton.disabled=true;
+
+ try{
+
+  await addDoc(
+   collection(db,"chats",applicationDocId,"messages"),
+   {
+    text:text,
+    senderUid:currentUser.uid,
+    senderRole:senderRole,
+    ownerUid:applicationData.ownerId,
+    workerUid:applicationData.userId,
+    createdAt:serverTimestamp()
+   }
+  );
+
+  chatInput.value="";
+
+ }catch(error){
+
+  console.error(error);
+  alert("Unable to send message: "+error.message);
+
+ }finally{
+
+  sending=false;
+  sendButton.disabled=false;
+  chatInput.focus();
+
+ }
+
+});
+
+
+onAuthStateChanged(auth,user=>{
+
+ if(!user){
+  showError("Please login first.");
+  return;
+ }
+
+ initializeChat(user);
+
+});
+
+
+window.addEventListener("beforeunload",()=>{
+ if(unsubscribeMessages){
+  unsubscribeMessages();
+ }
+});
+
+</script>
+
+</body>
+</html>
