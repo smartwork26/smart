@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -113,26 +114,53 @@ a{text-decoration:none;color:inherit}
 .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
 .panel-head h2{font-size:18px;margin:0}
 .view-all{color:#174fae;font-weight:700;font-size:13px}
+
+/* ACTIVE WORK CARD - MATCH WORKER DASHBOARD */
 .active-card{
- width:100%;max-width:none;display:block;border:1px solid var(--line);
- border-radius:19px;padding:20px;margin-top:12px;background:var(--card);
+ width:100%;
+ max-width:none;
+ display:block;
+ border:1px solid var(--line);
+ border-radius:19px;
+ padding:20px;
+ margin-top:12px;
+ background:var(--card);
 }
-.active-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.active-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:22px;
+}
 .active-heading{font-size:21px;font-weight:700}
-.active-label{background:#d9f7e9;color:#07834e;border-radius:30px;padding:7px 18px;font-size:13px;font-weight:700}
+.active-label{
+ background:#d9f7e9;color:#07834e;
+ border-radius:30px;padding:7px 18px;
+ font-size:13px;font-weight:700;
+}
 .active-title{font-size:23px;font-weight:700;margin-bottom:10px}
 .active-id{font-size:15px;color:var(--muted);margin-bottom:16px}
-.active-middle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.status{display:inline-block;padding:9px 17px;border-radius:25px;background:#d9f7e9;color:#087b4d;font-size:13px;font-weight:700}
-.owner-info{font-size:15px;color:#53637c}
+.active-middle{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;margin-bottom:18px;
+}
+.status{
+ display:inline-block;padding:9px 17px;border-radius:25px;
+ background:#d9f7e9;color:#087b4d;
+ font-size:13px;font-weight:700;
+}
+.worker-info{font-size:15px;color:#53637c}
 .active-buttons{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .active-btn{
- min-height:65px;border:0;border-radius:19px;background:#eaf1fc;color:#164b9d;
+ min-height:65px;border:0;border-radius:19px;
+ background:#eaf1fc;color:#164b9d;
  font-size:18px;font-weight:700;cursor:pointer;transition:.2s;
 }
 .active-btn:hover{background:#dce9fc}
 .chat-btn{background:#e4f7ef;color:#07834e}
 .chat-btn:hover{background:#d5f1e5}
+
 .empty{padding:25px 15px;text-align:center;color:var(--muted);font-size:14px}
 .error{color:#b42318}
 .lower-grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.5fr);gap:20px}
@@ -146,6 +174,7 @@ a{text-decoration:none;color:inherit}
 .update strong{font-size:14px}
 .update p{margin:5px 0 0;color:var(--muted);font-size:12px}
 .update time{font-size:11px;color:var(--muted);white-space:nowrap}
+
 body.dark{
  --bg:#111d30;--text:#e8f0fc;--muted:#a9bad2;--card:#172944;
  --line:#29415f;--shadow:0 5px 18px rgba(0,0,0,.2);
@@ -159,6 +188,7 @@ body.dark .status{background:#123f32;color:#56e4a2}
 body.dark .active-btn{background:#203e68;color:#c5dcff}
 body.dark .chat-btn{background:#123f32;color:#56e4a2}
 body.dark .info-row,body.dark .update{border-color:var(--line)}
+
 .mobile-overlay{display:none}
 @media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
@@ -187,7 +217,7 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
  .active-title{font-size:20px}
  .active-id{font-size:13px}
  .active-middle{align-items:flex-start}
- .owner-info{font-size:13px}
+ .worker-info{font-size:13px}
  .active-buttons{gap:9px}
  .active-btn{min-height:58px;padding:8px;font-size:14px}
  .lower-grid{grid-template-columns:1fr}
@@ -329,7 +359,6 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
  authDomain:"smartwork26.firebaseapp.com",
@@ -339,14 +368,13 @@ const firebaseConfig={
  appId:"1:616191630483:web:6a6e4d58719c21fc744166",
  measurementId:"G-C6E06WXKSY"
 };
+
 if(!firebase.apps.length){
  firebase.initializeApp(firebaseConfig);
 }
 
 const auth=firebase.auth();
 const db=firebase.firestore();
-
-const PAGE_ROLE="owner";
 
 let currentUser=null;
 let activeWorks=[];
@@ -411,8 +439,13 @@ function getDateValue(value){
  return Number.isNaN(parsed)?0:parsed;
 }
 
-/* OWNER ACTIVE WORK RENDER */
+
+/* =====================================
+   OWNER ACTIVE WORK RENDER
+===================================== */
+
 function renderActive(){
+
  const list=document.getElementById('activeWorkList');
  list.innerHTML='';
 
@@ -422,6 +455,7 @@ function renderActive(){
  }
 
  activeWorks.forEach(work=>{
+
   const card=document.createElement('div');
   card.className='active-card';
 
@@ -435,6 +469,7 @@ function renderActive(){
   const activeLabel=document.createElement('span');
   activeLabel.className='active-label';
   activeLabel.textContent='ACTIVE';
+
   top.append(heading,activeLabel);
 
   const title=document.createElement('div');
@@ -443,56 +478,109 @@ function renderActive(){
 
   const id=document.createElement('div');
   id.className='active-id';
-  id.textContent='Work ID: '+safeText(work.workId||work.jobNumber);
+  id.textContent='Work ID: '+safeText(work.workId);
 
   const middle=document.createElement('div');
   middle.className='active-middle';
 
   const status=document.createElement('span');
   status.className='status';
-  status.textContent=String(work.status||'').toLowerCase()==='accepted'?'Approved':'In Progress';
+  status.textContent=
+   String(work.status||'').toLowerCase()==='accepted'
+   ?'Approved'
+   :'In Progress';
 
-  const owner=document.createElement('span');
-  owner.className='owner-info';
-  owner.textContent='📍 '+safeText(work.area||work.city||work.category);
-  middle.append(status,owner);
+  const worker=document.createElement('span');
+  worker.className='worker-info';
+
+  const applicantName=
+   work.applicantProfile?.name||
+   work.applicantProfile?.fullName||
+   work.workerEmail||
+   'Worker';
+
+  worker.textContent='Worker: '+safeText(applicantName);
+
+  middle.append(status,worker);
 
   const buttons=document.createElement('div');
   buttons.className='active-buttons';
 
+  // VIEW DETAILS
   const details=document.createElement('button');
   details.className='active-btn';
   details.textContent='View Details';
+
   details.onclick=()=>{
+
    const lines=[
-    ['Work ID',work.workId||work.jobNumber],
-    ['Title',work.workTitle||work.title],
+    ['Work ID',work.workId],
+    ['Work Title',work.workTitle||work.title],
     ['Status',work.status],
-    ['Location',work.area||work.city],
     ['Category',work.category],
-    ['Description',work.description]
+    ['Location',work.location],
+    ['Description',work.description],
+    ['Worker',applicantName],
+    ['Expected Rate',work.expectedRate],
+    ['Duration',work.duration],
+    ['Required Resources',work.requiredTools]
    ];
-   alert(lines.filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n'));
+
+   alert(
+    lines
+     .filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=='')
+     .map(x=>x[0]+': '+x[1])
+     .join('\n')
+   );
   };
 
-  const applicants=document.createElement('button');
-  applicants.className='active-btn chat-btn';
-  applicants.textContent='View Applicants';
-  applicants.onclick=()=>{location.href='applicants.html'};
 
-  buttons.append(details,applicants);
+  // CHAT WITH WORKER
+  const chat=document.createElement('button');
+  chat.className='active-btn chat-btn';
+  chat.textContent='Chat with Worker';
+
+  chat.onclick=()=>{
+
+   if(!work.workerUid){
+    alert('Worker details are not available.');
+    return;
+   }
+
+   const params=new URLSearchParams({
+    workId:work.workId||'',
+    workerUid:work.workerUid||'',
+    applicationId:work.applicationId||'',
+    workDocId:work.workDocId||''
+   });
+
+   location.href='chat.html?'+params.toString();
+  };
+
+  buttons.append(details,chat);
+
   card.append(top,title,id,middle,buttons);
+
   list.appendChild(card);
+
  });
 }
 
-/* RECENT UPDATES */
+
+/* =====================================
+   RECENT UPDATES
+===================================== */
+
 function renderUpdates(){
+
  const box=document.getElementById('recentUpdates');
  box.innerHTML='';
 
  const recent=[...records]
-  .sort((a,b)=>getDateValue(b.createdAt)-getDateValue(a.createdAt))
+  .sort((a,b)=>
+   getDateValue(b.appliedAt||b.updatedAt||b.createdAt)-
+   getDateValue(a.appliedAt||a.updatedAt||a.createdAt)
+  )
   .slice(0,4);
 
  if(!recent.length){
@@ -501,6 +589,7 @@ function renderUpdates(){
  }
 
  recent.forEach(r=>{
+
   const row=document.createElement('div');
   row.className='update';
 
@@ -509,96 +598,201 @@ function renderUpdates(){
   icon.textContent='✓';
 
   const body=document.createElement('div');
+
   const strong=document.createElement('strong');
   strong.textContent=safeText(r.workTitle||r.title||'Work application');
 
   const p=document.createElement('p');
   p.textContent='Application Status: '+safeText(r.status);
+
   body.append(strong,p);
 
   const time=document.createElement('time');
-  const date=getDateValue(r.updatedAt||r.createdAt);
-  time.textContent=date?new Date(date).toLocaleDateString():'';
+  const date=getDateValue(r.appliedAt||r.updatedAt||r.createdAt);
+
+  time.textContent=date
+   ?new Date(date).toLocaleDateString()
+   :'';
 
   row.append(icon,body,time);
   box.appendChild(row);
+
  });
 }
 
-/* OWNER DASHBOARD DATA */
+
+/* =====================================
+   OWNER DASHBOARD DATA
+===================================== */
+
 async function loadDashboard(){
+
  if(!currentUser)return;
 
  try{
+
+  // LOAD OWNER POSTED WORKS
+  // Give Work page saves createdBy
   const worksSnap=await db.collection('works')
-   .where('ownerId','==',currentUser.uid)
+   .where('createdBy','==',currentUser.uid)
    .get();
 
   postedWorks=[];
+
   worksSnap.forEach(doc=>{
-   postedWorks.push({...doc.data(),id:doc.id});
+   postedWorks.push({
+    ...doc.data(),
+    id:doc.id
+   });
   });
 
+
+  // LOAD APPLICATIONS RECEIVED BY OWNER
   const applicationsSnap=await db.collection('applications')
    .where('ownerId','==',currentUser.uid)
    .get();
 
   records=[];
-  activeWorks=[];
 
   applicationsSnap.forEach(doc=>{
-   records.push({...doc.data(),id:doc.id});
+   records.push({
+    ...doc.data(),
+    id:doc.id
+   });
   });
 
-  activeWorks=postedWorks.filter(work=>
-   ['accepted','in_progress','active'].includes(
-    String(work.status||'').toLowerCase()
+
+  // ACCEPTED AND ONGOING APPLICATIONS
+  const activeApplications=records.filter(app=>
+   ['accepted','in_progress'].includes(
+    String(app.status||'').toLowerCase()
    )
   );
 
-  const completedWorks=postedWorks.filter(work=>
-   String(work.status||'').toLowerCase()==='completed' &&
-   work.verified===true
+
+  // LOAD ACTUAL WORK DOCUMENTS
+  const activeResults=await Promise.all(
+
+   activeApplications.map(async app=>{
+
+    if(!app.workDocId)return null;
+
+    const workSnap=await db.collection('works')
+     .doc(app.workDocId)
+     .get();
+
+    if(!workSnap.exists)return null;
+
+    const work=workSnap.data();
+
+    return {
+
+     ...work,
+
+     // APPLICATION INFORMATION
+     applicationId:app.applicationId,
+     applicationDocId:app.id,
+     workerUid:app.userId,
+     workerEmail:app.userEmail,
+     applicantProfile:app.applicantProfile,
+
+     // WORK INFORMATION
+     workDocId:app.workDocId,
+     workId:app.workId||work.workId,
+     workTitle:app.workTitle||work.title,
+
+     // APPLICATION STATUS
+     status:app.status,
+
+     // BID INFORMATION
+     expectedRate:app.expectedRate,
+     duration:app.duration,
+     requiredTools:app.requiredTools,
+     additionalDetails:app.additionalDetails
+
+    };
+
+   })
+
   );
 
-  const rejectedApplications=records.filter(r=>
-   String(r.status||'').toLowerCase()==='rejected'
+  activeWorks=activeResults.filter(Boolean);
+
+
+  // COMPLETED APPLICATIONS
+  const completedWorks=records.filter(app=>
+   String(app.status||'').toLowerCase()==='completed'
   );
 
+
+  // REJECTED APPLICATIONS
+  const rejectedApplications=records.filter(app=>
+   String(app.status||'').toLowerCase()==='rejected'
+  );
+
+
+  // VERIFIED RATINGS
   const verifiedRatings=completedWorks
-   .map(r=>Number(r.rating))
+   .filter(app=>app.verified===true)
+   .map(app=>Number(app.rating))
    .filter(r=>Number.isFinite(r)&&r>0);
 
   const average=verifiedRatings.length
-   ?(verifiedRatings.reduce((a,b)=>a+b,0)/verifiedRatings.length).toFixed(1)
+   ?(
+     verifiedRatings.reduce((a,b)=>a+b,0)/
+     verifiedRatings.length
+    ).toFixed(1)
    :'—';
 
-  document.getElementById('activeCount').textContent=activeWorks.length;
-  document.getElementById('quickActiveCount').textContent=activeWorks.length;
-  document.getElementById('mainRecordCount').textContent=postedWorks.length;
-  document.getElementById('secondaryRecordCount').textContent=records.length;
-  document.getElementById('completedCount').textContent=completedWorks.length;
-  document.getElementById('quickCompletedCount').textContent=completedWorks.length;
-  document.getElementById('rejectedCount').textContent=rejectedApplications.length;
-  document.getElementById('ratingValue').textContent=average;
 
+  // UPDATE STATISTICS
+  document.getElementById('activeCount').textContent=
+   activeWorks.length;
+
+  document.getElementById('quickActiveCount').textContent=
+   activeWorks.length;
+
+  document.getElementById('mainRecordCount').textContent=
+   postedWorks.length;
+
+  document.getElementById('secondaryRecordCount').textContent=
+   records.length;
+
+  document.getElementById('completedCount').textContent=
+   completedWorks.length;
+
+  document.getElementById('quickCompletedCount').textContent=
+   completedWorks.length;
+
+  document.getElementById('rejectedCount').textContent=
+   rejectedApplications.length;
+
+  document.getElementById('ratingValue').textContent=
+   average;
+
+
+  // RENDER
   renderActive();
   renderUpdates();
 
  }catch(error){
+
   console.error('Dashboard load error:',error);
 
   document.getElementById('activeWorkList').innerHTML=
-   '<div class="empty error">Unable to load dashboard records. Check Firestore rules and console.</div>';
+   '<div class="empty error">Unable to load active work: '+
+   safeText(error.message)+'</div>';
 
   document.getElementById('recentUpdates').innerHTML=
    '<div class="empty error">Unable to load updates.</div>';
+
  }
 }
 
-/* AUTHENTICATION AND OWNER ROLE CHECK */
-/* AUTHENTICATION */
-/* AUTHENTICATION */
+
+/* =====================================
+   AUTHENTICATION
+===================================== */
 
 auth.onAuthStateChanged(async user=>{
 
@@ -640,7 +834,9 @@ auth.onAuthStateChanged(async user=>{
   }
 
  }catch(error){
+
   console.warn('Profile details unavailable:',error);
+
  }
 
  await loadDashboard();
