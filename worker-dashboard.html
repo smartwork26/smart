@@ -1131,6 +1131,8 @@ async function loadDashboard(){
 
 /* AUTHENTICATION */
 
+/* AUTHENTICATION */
+
 auth.onAuthStateChanged(async user=>{
 
  if(!user){
@@ -1140,21 +1142,13 @@ auth.onAuthStateChanged(async user=>{
 
  currentUser=user;
 
- const savedRole=String(
-  localStorage.getItem('sw26_role')||''
- ).trim().toLowerCase();
-
- if(savedRole!==PAGE_ROLE){
-  location.replace('welcome.html');
-  return;
- }
-
  document.getElementById('userName').textContent=
   user.displayName||
   user.email?.split('@')[0]||
   'SMARTWORK26 User';
 
- document.getElementById('userId').textContent='Signed in';
+ document.getElementById('userId').textContent=
+  'Loading...';
 
  try{
 
@@ -1174,7 +1168,7 @@ auth.onAuthStateChanged(async user=>{
     p.userId||'—';
 
    document.getElementById('userId').textContent=
-    p.userId||'SMARTWORK26';
+    p.userId||'User ID not assigned';
 
   }
 
