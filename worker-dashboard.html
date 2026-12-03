@@ -1073,7 +1073,6 @@ async function loadDashboard(){
  }
 }
 
-
 auth.onAuthStateChanged(async user => {
 
   if (!user) {
@@ -1083,53 +1082,56 @@ auth.onAuthStateChanged(async user => {
 
   currentUser = user;
 
+  // Temporary role verification using localStorage only
+  const savedRole = String(
+    localStorage.getItem('sw26_role') || ''
+  ).trim().toLowerCase();
+
+  if (savedRole !== PAGE_ROLE) {
+    location.replace('welcome.html');
+    return;
+  }
+
   document.getElementById('userName').textContent =
-    user.displayName || user.email?.split('@')[0] || 'SMARTWORK26 User';
+    user.displayName ||
+    user.email?.split('@')[0] ||
+    'SMARTWORK26 User';
 
   document.getElementById('userId').textContent = 'Signed in';
 
+  document.getElementById('statUserId').textContent = '—';
+
   try {
 
+    // Read profile details only; do not read or save role
     const profile = await db.collection('users')
       .doc(user.uid)
       .get();
 
-    if (!profile.exists) {
-      location.replace('welcome.html');
-      return;
+    if (profile.exists) {
+      const p = profile.data();
+
+      document.getElementById('userName').textContent =
+        p.fullName || p.name ||
+        document.getElementById('userName').textContent;
+
+      document.getElementById('statUserId').textContent =
+        p.userId || '—';
+
+      document.getElementById('userId').textContent =
+        p.userId || 'SMARTWORK26';
     }
-
-    const p = profile.data();
-    const savedRole = String(p.role || '').trim().toLowerCase();
-
-    // Role must match this dashboard
-    if (savedRole !== PAGE_ROLE) {
-      location.replace('welcome.html');
-      return;
-    }
-
-    document.getElementById('userName').textContent =
-      p.fullName || p.name ||
-      document.getElementById('userName').textContent;
-
-    document.getElementById('statUserId').textContent =
-      p.userId || '—';
-
-    document.getElementById('userId').textContent =
-      p.userId || 'SMARTWORK26';
-
-    await loadDashboard();
 
   } catch (error) {
-
-    console.error('Profile verification error:', error);
-
-    document.getElementById('activeWorkList').innerHTML =
-      '<div class="empty error">Unable to verify your profile. Check Firestore permissions and connection.</div>';
-
+    console.warn('Profile details unavailable:', error);
   }
 
+  await loadDashboard();
+
 });
+
+
+
 
 </script>
 
