@@ -536,25 +536,35 @@ function renderActive(){
 
 
   // CHAT WITH WORKER
-  const chat=document.createElement('button');
-  chat.className='active-btn chat-btn';
-  chat.textContent='Chat with Worker';
 
-  chat.onclick=()=>{
+// CHAT WITH WORKER
+const chat=document.createElement('button');
+chat.className='active-btn chat-btn';
+chat.textContent='Chat with Worker';
 
-   if(!work.workerUid){
-    alert('Worker details are not available.');
-    return;
-   }
+chat.onclick=()=>{
 
-const params=new URLSearchParams({
- applicationDocId:work.applicationDocId||''
-});
+ if(!work.workerUid){
+  alert('Worker details are not available.');
+  return;
+ }
 
-location.href='chat.html?'+params.toString();
-   
-  buttons.append(details,chat);
+ const params=new URLSearchParams({
+  applicationDocId:work.applicationDocId||''
+ });
 
+ if(!work.applicationDocId){
+  alert('Application ID is missing.');
+  return;
+ }
+
+ location.href='chat.html?'+params.toString();
+
+};
+
+buttons.append(details,chat);
+
+  
   card.append(top,title,id,middle,buttons);
 
   list.appendChild(card);
