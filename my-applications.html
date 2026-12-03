@@ -63,6 +63,19 @@ header{
  border-radius:7px;background:transparent;
  color:white;font-weight:bold;margin:3px
 }
+ .chat-btn{
+ width:100%;
+ padding:13px;
+ margin-top:10px;
+ border:0;
+ border-radius:8px;
+ background:#4263eb;
+ color:white;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+}
+ 
 </style>
 </head>
 
@@ -354,7 +367,27 @@ function showApplications(snapshot){
   if(date.textContent){
    card.appendChild(date);
   }
+// Chat with Owner
+if(["accepted","in_progress","completion_requested"].includes(value)){
 
+ const chatButton=document.createElement("button");
+
+ chatButton.className="chat-btn";
+ chatButton.textContent="💬 Chat with Owner";
+
+ chatButton.addEventListener("click",()=>{
+
+  const params=new URLSearchParams({
+   applicationDocId:item.id
+  });
+
+  window.location.href="chat.html?"+params.toString();
+
+ });
+
+ card.appendChild(chatButton);
+
+}
 
   // Worker can request completion only after work starts.
   if(value==="in_progress"){
