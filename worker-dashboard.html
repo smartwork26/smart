@@ -186,18 +186,22 @@ a{text-decoration:none;color:inherit}
  font-size:70px;
 }
 
-/* QUICK ACTIONS - THREE CARDS */
+/* TWO QUICK ACTION CARDS */
 
 .quick-grid{
  display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:16px;margin:20px 0;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px;
+ margin:20px 0;
 }
 
 .quick{
- min-height:148px;border-radius:19px;
- color:#fff;padding:19px 21px;
- position:relative;box-shadow:var(--shadow);
+ min-height:148px;
+ border-radius:19px;
+ color:#fff;
+ padding:19px 21px;
+ position:relative;
+ box-shadow:var(--shadow);
  transition:transform .18s;
 }
 
@@ -221,7 +225,6 @@ a{text-decoration:none;color:inherit}
 
 .blue{background:linear-gradient(135deg,#2872ed,#2454c8)}
 .green{background:linear-gradient(135deg,#16ad79,#07865e)}
-.orange{background:linear-gradient(135deg,#ff9f1c,#e66c13)}
 
 /* STATISTICS */
 
@@ -255,15 +258,20 @@ a{text-decoration:none;color:inherit}
 /* PANELS */
 
 .panel{
+ width:100%;
+ min-width:0;
  background:var(--card);
  border:1px solid var(--line);
- border-radius:20px;box-shadow:var(--shadow);
- padding:20px;margin-bottom:20px;
+ border-radius:20px;
+ box-shadow:var(--shadow);
+ padding:20px;
+ margin-bottom:20px;
 }
 
 .panel-head{
  display:flex;align-items:center;
- justify-content:space-between;margin-bottom:15px;
+ justify-content:space-between;
+ margin-bottom:15px;
 }
 
 .panel-head h2{font-size:18px;margin:0}
@@ -272,25 +280,30 @@ a{text-decoration:none;color:inherit}
  color:#174fae;font-weight:700;font-size:13px;
 }
 
-/* ACTIVE WORK CARD */
+/* FULL WIDTH ACTIVE WORK CARD */
 
 .active-card{
+ width:100%;
+ max-width:none;
+ display:block;
  border:1px solid var(--line);
  border-radius:19px;
  padding:20px;
  margin-top:12px;
- background:#fff;
+ background:var(--card);
 }
 
 .active-top{
  display:flex;
  align-items:center;
  justify-content:space-between;
- gap:10px;margin-bottom:22px;
+ gap:10px;
+ margin-bottom:22px;
 }
 
 .active-heading{
- font-size:21px;font-weight:700;
+ font-size:21px;
+ font-weight:700;
 }
 
 .active-label{
@@ -298,11 +311,13 @@ a{text-decoration:none;color:inherit}
  color:#07834e;
  border-radius:30px;
  padding:7px 18px;
- font-size:13px;font-weight:700;
+ font-size:13px;
+ font-weight:700;
 }
 
 .active-title{
- font-size:23px;font-weight:700;
+ font-size:23px;
+ font-weight:700;
  margin-bottom:10px;
 }
 
@@ -316,7 +331,8 @@ a{text-decoration:none;color:inherit}
  display:flex;
  justify-content:space-between;
  align-items:center;
- gap:12px;margin-bottom:18px;
+ gap:12px;
+ margin-bottom:18px;
 }
 
 .status{
@@ -325,7 +341,8 @@ a{text-decoration:none;color:inherit}
  border-radius:25px;
  background:#d9f7e9;
  color:#087b4d;
- font-size:13px;font-weight:700;
+ font-size:13px;
+ font-weight:700;
 }
 
 .owner-info{
@@ -341,10 +358,12 @@ a{text-decoration:none;color:inherit}
 
 .active-btn{
  min-height:65px;
- border:0;border-radius:19px;
+ border:0;
+ border-radius:19px;
  background:#eaf1fc;
  color:#164b9d;
- font-size:18px;font-weight:700;
+ font-size:18px;
+ font-weight:700;
  cursor:pointer;
  transition:.2s;
 }
@@ -423,7 +442,6 @@ body.dark .hero{
 }
 body.dark .hero h1,body.dark .hero p{color:#f0f6ff}
 body.dark .stat-icon{background:#203e68;color:#a9ccff}
-body.dark .active-card{background:#172944}
 body.dark .active-label{background:#123f32;color:#56e4a2}
 body.dark .status{background:#123f32;color:#56e4a2}
 body.dark .active-btn{background:#203e68;color:#c5dcff}
@@ -441,28 +459,37 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 @media(max-width:760px){
 
  .sidebar{
-  position:fixed;z-index:10;
-  left:-270px;top:0;bottom:0;
+  position:fixed;
+  z-index:10;
+  left:-270px;
+  top:0;
+  bottom:0;
   transition:left .2s;
  }
 
  .sidebar.open{left:0}
 
  .mobile-overlay.show{
-  display:block;position:fixed;inset:0;
-  background:#071a3677;z-index:9;
+  display:block;
+  position:fixed;
+  inset:0;
+  background:#071a3677;
+  z-index:9;
  }
 
  .topbar{height:66px;padding:0 15px}
  .content{padding:15px}
 
  .hero{
-  padding:23px 20px;min-height:145px;
+  padding:23px 20px;
+  min-height:145px;
  }
 
  .hero h1{font-size:21px}
  .hero p{font-size:13px;max-width:75%}
  .hero-art{font-size:43px;right:3%}
+
+ /* TWO QUICK CARDS SIDE BY SIDE ON MOBILE */
 
  .quick-grid{
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -489,6 +516,7 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
  .active-middle{align-items:flex-start}
  .owner-info{font-size:13px}
  .active-buttons{gap:9px}
+
  .active-btn{
   min-height:58px;
   padding:8px;
@@ -506,6 +534,7 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 @media(max-width:360px){
  .active-buttons{grid-template-columns:1fr}
 }
+
 </style>
 </head>
 
@@ -592,7 +621,7 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 <header class="topbar">
 
  <div class="top-left">
-  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <button class="menu-btn" onclick="toggleSidebar()" aria-label="Open menu">☰</button>
  </div>
 
  <div class="top-actions">
@@ -625,7 +654,7 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
  <div class="hero-art">👷🏻‍♂️🤝👨🏻‍💼</div>
 </section>
 
-<!-- THREE QUICK ACTIONS -->
+<!-- TWO QUICK ACTIONS -->
 
 <section class="quick-grid">
 
@@ -640,13 +669,6 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
   <div class="qico">▤</div>
   <h3>My Applications</h3>
   <p>Track your applied work status</p>
-  <span class="arrow">➜</span>
- </a>
-
- <a class="quick orange" href="active-work.html">
-  <div class="qico">ϟ</div>
-  <h3>Active Work</h3>
-  <p>View your approved and ongoing work</p>
   <span class="arrow">➜</span>
  </a>
 
@@ -690,7 +712,7 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 
 </section>
 
-<!-- ACTIVE WORK -->
+<!-- FULL WIDTH ACTIVE WORK -->
 
 <section class="panel">
 
@@ -925,10 +947,7 @@ function renderActive(){
     ['Work ID',work.workId||work.jobNumber],
     ['Title',work.workTitle||work.title],
     ['Status',work.status],
-    ['Category',work.category],
-    ['Description',work.description],
-    ['Owner',ownerName],
-    ['Location',work.area||work.city]
+    ['Owner',ownerName]
    ];
 
    alert(
