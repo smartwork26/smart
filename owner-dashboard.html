@@ -597,68 +597,56 @@ async function loadDashboard(){
 }
 
 /* AUTHENTICATION AND OWNER ROLE CHECK */
-auth.onAuthStateChanged(async user=>{
+/* AUTHENTICATION */
 
- if(!user){
-  location.replace('login.html');
-  return;
- }
+auth.onAuthStateChanged(async user => {
 
- currentUser=user;
-
- document.getElementById('userName').textContent=
-  user.displayName||
-  user.email?.split('@')[0]||
-  'SMARTWORK26 User';
-
- document.getElementById('userId').textContent='Checking account...';
-
- try{
-  const profile=await db.collection('users')
-   .doc(user.uid)
-   .get();
-
-  if(!profile.exists){
-   console.error('User profile document not found:',user.uid);
-   document.getElementById('userId').textContent='Profile unavailable';
-   alert('Your user profile was not found in Firestore.');
-   return;
+  if (!user) {
+    location.replace("login.html");
+    return;
   }
 
-  const p=profile.data();
+  currentUser = user;
 
-  const firestoreRole=String(p.role||'').trim().toLowerCase();
-  const localRole=String(localStorage.getItem('sw26_role')||'').trim().toLowerCase();
+  document.getElementById("userName").textContent =
+    user.displayName ||
+    user.email?.split("@")[0] ||
+    "SMARTWORK26 User";
 
-  // Verify owner role from Firestore first; use local role only if Firestore role is absent.
-  const verifiedRole=firestoreRole||localRole;
+  document.getElementById("userId").textContent =
+    "Loading...";
 
-  if(verifiedRole!=='owner'){
-   console.log('Owner access denied. Firestore role:',firestoreRole,'Local role:',localRole);
-   location.replace('welcome.html');
-   return;
+  try {
+
+    const profile = await db.collection("users")
+      .doc(user.uid)
+      .get();
+
+    if (profile.exists) {
+
+      const p = profile.data();
+
+      document.getElementById("userName").textContent =
+        p.fullName ||
+        p.name ||
+        user.displayName ||
+        "SMARTWORK26 User";
+
+      document.getElementById("statUserId").textContent =
+        p.userId || "—";
+
+      document.getElementById("userId").textContent =
+        p.userId || "User ID not assigned";
+    }
+
+  } catch (error) {
+    console.error("Profile loading error:", error);
   }
-
-  localStorage.setItem('sw26_role','owner');
-
-  document.getElementById('userName').textContent=
-   p.fullName||p.name||
-   user.displayName||
-   user.email?.split('@')[0]||
-   'SMARTWORK26 User';
-
-  document.getElementById('statUserId').textContent=p.userId||'—';
-  document.getElementById('userId').textContent=p.userId||'User ID not assigned';
 
   await loadDashboard();
 
- }catch(error){
-  console.error('Authentication/Profile error:',error);
-  document.getElementById('userId').textContent='Profile verification failed';
-  alert('Unable to verify your account. Check your internet connection and Firestore rules.');
- }
-
 });
+
 </script>
 
 </body>
