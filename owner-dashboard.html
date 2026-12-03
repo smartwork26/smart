@@ -598,52 +598,52 @@ async function loadDashboard(){
 
 /* AUTHENTICATION AND OWNER ROLE CHECK */
 /* AUTHENTICATION */
+/* AUTHENTICATION */
 
-auth.onAuthStateChanged(async user => {
+auth.onAuthStateChanged(async user=>{
 
-  if (!user) {
-    location.replace("login.html");
-    return;
+ if(!user){
+  location.replace('login.html');
+  return;
+ }
+
+ currentUser=user;
+
+ document.getElementById('userName').textContent=
+  user.displayName||
+  user.email?.split('@')[0]||
+  'SMARTWORK26 User';
+
+ document.getElementById('userId').textContent=
+  'Loading...';
+
+ try{
+
+  const profile=await db.collection('users')
+   .doc(user.uid)
+   .get();
+
+  if(profile.exists){
+
+   const p=profile.data();
+
+   document.getElementById('userName').textContent=
+    p.fullName||p.name||
+    document.getElementById('userName').textContent;
+
+   document.getElementById('statUserId').textContent=
+    p.userId||'—';
+
+   document.getElementById('userId').textContent=
+    p.userId||'User ID not assigned';
+
   }
 
-  currentUser = user;
+ }catch(error){
+  console.warn('Profile details unavailable:',error);
+ }
 
-  document.getElementById("userName").textContent =
-    user.displayName ||
-    user.email?.split("@")[0] ||
-    "SMARTWORK26 User";
-
-  document.getElementById("userId").textContent =
-    "Loading...";
-
-  try {
-
-    const profile = await db.collection("users")
-      .doc(user.uid)
-      .get();
-
-    if (profile.exists) {
-
-      const p = profile.data();
-
-      document.getElementById("userName").textContent =
-        p.fullName ||
-        p.name ||
-        user.displayName ||
-        "SMARTWORK26 User";
-
-      document.getElementById("statUserId").textContent =
-        p.userId || "—";
-
-      document.getElementById("userId").textContent =
-        p.userId || "User ID not assigned";
-    }
-
-  } catch (error) {
-    console.error("Profile loading error:", error);
-  }
-
-  await loadDashboard();
+ await loadDashboard();
 
 });
 
