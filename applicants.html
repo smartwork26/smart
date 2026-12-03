@@ -522,8 +522,9 @@ function showApplication(applicationId,data){
   const batch=writeBatch(db);
 
   const applicationRef=doc(db,"applications",applicationId);
-  const workRef=doc(db,"works",data.workId);
-
+  
+  const workRef=doc(db,"works",data.workDocId);
+  
   batch.update(applicationRef,{status:"completed"});
   batch.update(workRef,{status:"completed"});
 
