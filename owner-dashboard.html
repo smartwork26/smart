@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,426 +18,140 @@
  --line:#e7edf6;
  --shadow:0 7px 24px rgba(24,55,99,.09);
 }
-
 *{box-sizing:border-box}
-
 body{
  margin:0;
  font-family:'Kalam','Inter',sans-serif;
  background:var(--bg);
  color:var(--text);
 }
-
 button,a{font:inherit}
 a{text-decoration:none;color:inherit}
-
 .layout{min-height:100vh;display:flex}
-
 .sidebar{
- width:258px;
- background:linear-gradient(180deg,#071a36,#0b2345);
- color:#fff;
- padding:22px 14px;
- display:flex;
- flex-direction:column;
- flex-shrink:0;
+ width:258px;background:linear-gradient(180deg,#071a36,#0b2345);
+ color:#fff;padding:22px 14px;display:flex;
+ flex-direction:column;flex-shrink:0;
 }
-
-.brand{
- display:flex;
- align-items:center;
- gap:11px;
- padding:5px 8px 32px;
-}
-
+.brand{display:flex;align-items:center;gap:11px;padding:5px 8px 32px}
 .brand-mark{
- width:48px;height:48px;
- border-radius:15px;
+ width:48px;height:48px;border-radius:15px;
  background:linear-gradient(135deg,#42a5ff,#3156d9);
- display:grid;place-items:center;
- font-size:26px;font-weight:900;
+ display:grid;place-items:center;font-size:26px;font-weight:900;
 }
-
 .brand-name{font-size:19px;font-weight:800}
 .brand-tag{font-size:12px;color:#c7d6ee}
-
 .nav{display:grid;gap:7px}
-
 .nav a,.nav button{
- display:flex;align-items:center;gap:13px;
- padding:13px 14px;
- border:0;border-radius:13px;
- background:transparent;color:#edf4ff;
- text-align:left;font-size:15px;
- cursor:pointer;width:100%;
+ display:flex;align-items:center;gap:13px;padding:13px 14px;
+ border:0;border-radius:13px;background:transparent;color:#edf4ff;
+ text-align:left;font-size:15px;cursor:pointer;width:100%;
 }
-
-.nav a.active{
- background:linear-gradient(100deg,#2868e8,#315bd1);
- font-weight:700;
-}
-
+.nav a.active{background:linear-gradient(100deg,#2868e8,#315bd1);font-weight:700}
 .nav a:hover,.nav button:hover{background:#ffffff17}
-
 .ico{width:22px;text-align:center;font-size:19px}
-
-.subnav{
- margin:0 0 7px 38px;
- padding-left:12px;
- border-left:2px solid #294466;
- display:grid;gap:3px;
-}
-
+.subnav{margin:0 0 7px 38px;padding-left:12px;border-left:2px solid #294466;display:grid;gap:3px}
 .subnav[hidden]{display:none}
 .subnav a{font-size:13px;padding:8px 9px}
-
-.side-divider{
- height:1px;background:#ffffff36;
- margin:22px 12px;
-}
-
-.side-setting{
- padding:8px 12px;
- color:#d7e4f7;font-size:13px;
-}
-
+.side-divider{height:1px;background:#ffffff36;margin:22px 12px}
+.side-setting{padding:8px 12px;color:#d7e4f7;font-size:13px}
 .side-setting select{
- display:block;width:100%;
- margin-top:9px;
- background:#263e60;color:#fff;
- border:0;border-radius:25px;
- padding:11px 14px;outline:none;
+ display:block;width:100%;margin-top:9px;background:#263e60;color:#fff;
+ border:0;border-radius:25px;padding:11px 14px;outline:none;
 }
-
-.sidebar-bottom{
- margin-top:auto;padding:18px 8px 4px;
- color:#a9c5e9;font-size:12px;line-height:1.5;
-}
-
+.sidebar-bottom{margin-top:auto;padding:18px 8px 4px;color:#a9c5e9;font-size:12px;line-height:1.5}
 .main{min-width:0;flex:1}
-
 .topbar{
- height:78px;background:#fff;
- border-bottom:1px solid var(--line);
- display:flex;align-items:center;
- justify-content:space-between;padding:0 28px;
+ height:78px;background:#fff;border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;padding:0 28px;
 }
-
 .top-left{display:flex;align-items:center;gap:18px}
-
-.menu-btn{
- border:0;background:none;font-size:25px;
- cursor:pointer;color:#172b49;
-}
-
+.menu-btn{border:0;background:none;font-size:25px;cursor:pointer;color:#172b49}
 .top-actions{display:flex;align-items:center;gap:25px}
-
-.user{
- display:flex;
- align-items:center;
- justify-content:flex-end;
- text-align:right;
- padding-left:22px;
-}
-
-.user strong{
- display:block;
- font-size:15px;
- font-weight:700;
-}
-
-.user small{
- display:block;
- color:var(--muted);
- font-size:12px;
- margin-top:4px;
-}
-
-/* WELCOME */
-
-.content{
- padding:24px;
- max-width:1600px;
- margin:auto;
-}
-
+.user{display:flex;align-items:center;justify-content:flex-end;text-align:right;padding-left:22px}
+.user strong{display:block;font-size:15px;font-weight:700}
+.user small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.content{padding:24px;max-width:1600px;margin:auto}
 .hero{
- min-height:166px;border-radius:22px;
- background:linear-gradient(105deg,#d9eaff,#b8d5fa);
- overflow:hidden;display:flex;
- align-items:center;padding:28px 32px;
- position:relative;
+ min-height:166px;border-radius:22px;background:linear-gradient(105deg,#d9eaff,#b8d5fa);
+ overflow:hidden;display:flex;align-items:center;padding:28px 32px;position:relative;
 }
-
-.hero h1{
- font-size:25px;margin:0 0 10px;
- font-weight:800;
-}
-
-.hero p{
- font-size:15px;line-height:1.5;
- margin:0;color:#203b60;
-}
-
-.hero-art{
- position:absolute;right:5%;bottom:0;
- font-size:70px;
-}
-
-/* TWO QUICK ACTION CARDS */
-
-.quick-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:16px;
- margin:20px 0;
-}
-
+.hero h1{font-size:25px;margin:0 0 10px;font-weight:800}
+.hero p{font-size:15px;line-height:1.5;margin:0;color:#203b60}
+.hero-art{position:absolute;right:5%;bottom:0;font-size:70px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
 .quick{
- min-height:148px;
- border-radius:19px;
- color:#fff;
- padding:19px 21px;
- position:relative;
- box-shadow:var(--shadow);
- transition:transform .18s;
+ min-height:148px;border-radius:19px;color:#fff;padding:19px 21px;
+ position:relative;box-shadow:var(--shadow);transition:transform .18s;
 }
-
 .quick:hover{transform:translateY(-3px)}
-
 .qico{font-size:29px;margin-bottom:8px}
 .quick h3{font-size:16px;margin:0 0 7px}
-
-.quick p{
- font-size:12px;line-height:1.45;
- margin:0;max-width:155px;color:#f4f7ff;
-}
-
+.quick p{font-size:12px;line-height:1.45;margin:0;max-width:155px;color:#f4f7ff}
 .arrow{
- position:absolute;right:16px;bottom:14px;
- width:32px;height:32px;border-radius:50%;
- display:grid;place-items:center;
- background:#ffffffbd;color:#1d4d9b;
- font-size:19px;
+ position:absolute;right:16px;bottom:14px;width:32px;height:32px;
+ border-radius:50%;display:grid;place-items:center;
+ background:#ffffffbd;color:#1d4d9b;font-size:19px;
 }
-
 .blue{background:linear-gradient(135deg,#2872ed,#2454c8)}
 .green{background:linear-gradient(135deg,#16ad79,#07865e)}
-
-/* STATISTICS */
-
-.stats{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:13px;margin-bottom:20px;
-}
-
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}
 .stat{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:17px;padding:15px;
- display:flex;align-items:center;gap:13px;
- box-shadow:var(--shadow);
+ background:var(--card);border:1px solid var(--line);border-radius:17px;
+ padding:15px;display:flex;align-items:center;gap:13px;box-shadow:var(--shadow);
 }
-
 .stat-icon{
- width:48px;height:48px;
- border-radius:14px;background:#e9f1ff;
- color:#2864df;display:grid;
- place-items:center;font-size:22px;
+ width:48px;height:48px;border-radius:14px;background:#e9f1ff;color:#2864df;
+ display:grid;place-items:center;font-size:22px;
 }
-
 .stat strong{display:block;font-size:20px}
-.stat small{
- display:block;color:var(--muted);
- margin-top:3px;font-size:12px;
-}
-
-/* PANELS */
-
+.stat small{display:block;color:var(--muted);margin-top:3px;font-size:12px}
 .panel{
- width:100%;
- min-width:0;
- background:var(--card);
- border:1px solid var(--line);
- border-radius:20px;
- box-shadow:var(--shadow);
- padding:20px;
- margin-bottom:20px;
+ width:100%;min-width:0;background:var(--card);border:1px solid var(--line);
+ border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-bottom:20px;
 }
-
-.panel-head{
- display:flex;align-items:center;
- justify-content:space-between;
- margin-bottom:15px;
-}
-
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
 .panel-head h2{font-size:18px;margin:0}
-
-.view-all{
- color:#174fae;font-weight:700;font-size:13px;
-}
-
-/* FULL WIDTH ACTIVE WORK CARD */
-
+.view-all{color:#174fae;font-weight:700;font-size:13px}
 .active-card{
- width:100%;
- max-width:none;
- display:block;
- border:1px solid var(--line);
- border-radius:19px;
- padding:20px;
- margin-top:12px;
- background:var(--card);
+ width:100%;max-width:none;display:block;border:1px solid var(--line);
+ border-radius:19px;padding:20px;margin-top:12px;background:var(--card);
 }
-
-.active-top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- margin-bottom:22px;
-}
-
-.active-heading{
- font-size:21px;
- font-weight:700;
-}
-
-.active-label{
- background:#d9f7e9;
- color:#07834e;
- border-radius:30px;
- padding:7px 18px;
- font-size:13px;
- font-weight:700;
-}
-
-.active-title{
- font-size:23px;
- font-weight:700;
- margin-bottom:10px;
-}
-
-.active-id{
- font-size:15px;
- color:var(--muted);
- margin-bottom:16px;
-}
-
-.active-middle{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- margin-bottom:18px;
-}
-
-.status{
- display:inline-block;
- padding:9px 17px;
- border-radius:25px;
- background:#d9f7e9;
- color:#087b4d;
- font-size:13px;
- font-weight:700;
-}
-
-.owner-info{
- font-size:15px;
- color:#53637c;
-}
-
-.active-buttons{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:14px;
-}
-
+.active-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+.active-heading{font-size:21px;font-weight:700}
+.active-label{background:#d9f7e9;color:#07834e;border-radius:30px;padding:7px 18px;font-size:13px;font-weight:700}
+.active-title{font-size:23px;font-weight:700;margin-bottom:10px}
+.active-id{font-size:15px;color:var(--muted);margin-bottom:16px}
+.active-middle{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.status{display:inline-block;padding:9px 17px;border-radius:25px;background:#d9f7e9;color:#087b4d;font-size:13px;font-weight:700}
+.owner-info{font-size:15px;color:#53637c}
+.active-buttons{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .active-btn{
- min-height:65px;
- border:0;
- border-radius:19px;
- background:#eaf1fc;
- color:#164b9d;
- font-size:18px;
- font-weight:700;
- cursor:pointer;
- transition:.2s;
+ min-height:65px;border:0;border-radius:19px;background:#eaf1fc;color:#164b9d;
+ font-size:18px;font-weight:700;cursor:pointer;transition:.2s;
 }
-
 .active-btn:hover{background:#dce9fc}
-
-.chat-btn{
- background:#e4f7ef;
- color:#07834e;
-}
-
+.chat-btn{background:#e4f7ef;color:#07834e}
 .chat-btn:hover{background:#d5f1e5}
-
-.empty{
- padding:25px 15px;
- text-align:center;
- color:var(--muted);
- font-size:14px;
-}
-
+.empty{padding:25px 15px;text-align:center;color:var(--muted);font-size:14px}
 .error{color:#b42318}
-
-/* LOWER SECTION */
-
-.lower-grid{
- display:grid;
- grid-template-columns:minmax(260px,.85fr) minmax(0,1.5fr);
- gap:20px;
-}
-
-.info-row{
- display:flex;justify-content:space-between;
- align-items:center;padding:12px 2px;
- border-bottom:1px solid #edf1f7;
- font-size:14px;
-}
-
+.lower-grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.5fr);gap:20px}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid #edf1f7;font-size:14px}
 .info-row:last-child{border:0}
 .info-label{display:flex;align-items:center;gap:10px}
 .info-row strong{font-size:14px}
-
-.update{
- display:grid;
- grid-template-columns:34px 1fr auto;
- gap:12px;padding:12px 0;
- border-bottom:1px solid #edf1f7;
- align-items:start;
-}
-
+.update{display:grid;grid-template-columns:34px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid #edf1f7;align-items:start}
 .update:last-child{border:0}
-
-.update-icon{
- width:32px;height:32px;border-radius:50%;
- display:grid;place-items:center;
- background:#e6f7ef;font-size:17px;
-}
-
+.update-icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e6f7ef;font-size:17px}
 .update strong{font-size:14px}
 .update p{margin:5px 0 0;color:var(--muted);font-size:12px}
 .update time{font-size:11px;color:var(--muted);white-space:nowrap}
-
-/* DARK THEME */
-
 body.dark{
- --bg:#111d30;
- --text:#e8f0fc;
- --muted:#a9bad2;
- --card:#172944;
- --line:#29415f;
- --shadow:0 5px 18px rgba(0,0,0,.2);
+ --bg:#111d30;--text:#e8f0fc;--muted:#a9bad2;--card:#172944;
+ --line:#29415f;--shadow:0 5px 18px rgba(0,0,0,.2);
 }
-
 body.dark .topbar{background:#172944}
-body.dark .hero{
- background:linear-gradient(105deg,#193c68,#244d80);
-}
+body.dark .hero{background:linear-gradient(105deg,#193c68,#244d80)}
 body.dark .hero h1,body.dark .hero p{color:#f0f6ff}
 body.dark .stat-icon{background:#203e68;color:#a9ccff}
 body.dark .active-label{background:#123f32;color:#56e4a2}
@@ -446,66 +159,29 @@ body.dark .status{background:#123f32;color:#56e4a2}
 body.dark .active-btn{background:#203e68;color:#c5dcff}
 body.dark .chat-btn{background:#123f32;color:#56e4a2}
 body.dark .info-row,body.dark .update{border-color:var(--line)}
-
-/* MOBILE */
-
 .mobile-overlay{display:none}
-
-@media(max-width:1100px){
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
-
- .sidebar{
-  position:fixed;
-  z-index:10;
-  left:-270px;
-  top:0;
-  bottom:0;
-  transition:left .2s;
- }
-
+ .sidebar{position:fixed;z-index:10;left:-270px;top:0;bottom:0;transition:left .2s}
  .sidebar.open{left:0}
-
- .mobile-overlay.show{
-  display:block;
-  position:fixed;
-  inset:0;
-  background:#071a3677;
-  z-index:9;
- }
-
+ .mobile-overlay.show{display:block;position:fixed;inset:0;background:#071a3677;z-index:9}
  .topbar{height:66px;padding:0 15px}
  .content{padding:15px}
-
- .hero{
-  padding:23px 20px;
-  min-height:145px;
- }
-
+ .hero{padding:23px 20px;min-height:145px}
  .hero h1{font-size:21px}
  .hero p{font-size:13px;max-width:75%}
  .hero-art{font-size:43px;right:3%}
-
- .quick-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
- }
-
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .quick{padding:15px;min-height:135px}
  .quick h3{font-size:14px}
  .quick p{font-size:11px}
-
  .stats{gap:9px}
  .stat{padding:11px;gap:9px}
  .stat-icon{width:39px;height:39px}
  .stat strong{font-size:17px}
  .stat small{font-size:10px}
-
  .panel{padding:15px}
  .panel-head h2{font-size:16px}
-
  .active-card{padding:15px}
  .active-heading{font-size:18px}
  .active-title{font-size:20px}
@@ -513,23 +189,13 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
  .active-middle{align-items:flex-start}
  .owner-info{font-size:13px}
  .active-buttons{gap:9px}
-
- .active-btn{
-  min-height:58px;
-  padding:8px;
-  font-size:14px;
- }
-
+ .active-btn{min-height:58px;padding:8px;font-size:14px}
  .lower-grid{grid-template-columns:1fr}
-
  .user{padding-left:12px}
  .user strong{font-size:12px}
  .user small{font-size:10px}
 }
-
-@media(max-width:360px){
- .active-buttons{grid-template-columns:1fr}
-}
+@media(max-width:360px){.active-buttons{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -538,7 +204,6 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 <div class="mobile-overlay" id="overlay" onclick="toggleSidebar()"></div>
 
 <div class="layout">
-
 <aside class="sidebar" id="sidebar">
 
  <div class="brand">
@@ -550,41 +215,17 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
  </div>
 
  <nav class="nav">
-
-  <a class="active" href="owner-dashboard.html">
-   <span class="ico">⌂</span>Home
-  </a>
-
-  <a href="active-work.html">
-   <span class="ico">ϟ</span>Active Work
-  </a>
-
-  <button type="button" onclick="toggleHistory()">
-   <span class="ico">◷</span>History
-   <span style="margin-left:auto">⌄</span>
-  </button>
-
+  <a class="active" href="owner-dashboard.html"><span class="ico">⌂</span>Home</a>
+  <a href="active-work.html"><span class="ico">ϟ</span>Active Work</a>
+  <button type="button" onclick="toggleHistory()"><span class="ico">◷</span>History<span style="margin-left:auto">⌄</span></button>
   <div class="subnav" id="historyNav" hidden>
    <a href="completed.html">🟢 Completed</a>
    <a href="rejected.html">🔴 Rejected</a>
   </div>
-
-  <a href="give-work.html">
-   <span class="ico">⊕</span>Give Work
-  </a>
-
-  <a href="applicants.html">
-   <span class="ico">♙</span>My Work Applicants
-  </a>
-
-  <a href="profile.html">
-   <span class="ico">♟</span>My Profile
-  </a>
-
-  <button type="button" onclick="logout()">
-   <span class="ico">↪</span>Logout
-  </button>
-
+  <a href="give-work.html"><span class="ico">⊕</span>Give Work</a>
+  <a href="applicants.html"><span class="ico">♙</span>My Work Applicants</a>
+  <a href="profile.html"><span class="ico">♟</span>My Profile</a>
+  <button type="button" onclick="logout()"><span class="ico">↪</span>Logout</button>
  </nav>
 
  <div class="side-divider"></div>
@@ -605,20 +246,14 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
   </select>
  </div>
 
- <div class="sidebar-bottom">
-  SMARTWORK26<br>Work for Everyone
- </div>
-
+ <div class="sidebar-bottom">SMARTWORK26<br>Work for Everyone</div>
 </aside>
 
 <main class="main">
-
 <header class="topbar">
-
  <div class="top-left">
   <button class="menu-btn" onclick="toggleSidebar()" aria-label="Open menu">☰</button>
  </div>
-
  <div class="top-actions">
   <div class="user">
    <div>
@@ -627,147 +262,62 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
    </div>
   </div>
  </div>
-
 </header>
 
 <div class="content">
 
-<!-- WELCOME -->
-
 <section class="hero">
  <div>
   <h1 id="welcomeTitle">Welcome Back! 👋</h1>
-  <p>
-   Find work, give work and<br>
-   grow together with<br>
-   SMARTWORK26.
-  </p>
+  <p>Find work, give work and<br>grow together with<br>SMARTWORK26.</p>
  </div>
  <div class="hero-art">👷🏻‍♂️🤝👨🏻‍💼</div>
 </section>
 
-<!-- OWNER QUICK ACTIONS -->
-
 <section class="quick-grid">
-
  <a class="quick blue" href="give-work.html">
   <div class="qico">⊕</div>
   <h3>Give Work</h3>
   <p>Post new work opportunities</p>
   <span class="arrow">➜</span>
  </a>
-
  <a class="quick green" href="applicants.html">
   <div class="qico">▤</div>
   <h3>My Work Applicants</h3>
   <p>Review and manage applicants</p>
   <span class="arrow">➜</span>
  </a>
-
 </section>
 
-<!-- FULL WIDTH ACTIVE WORK -->
-
 <section class="panel">
-
  <div class="panel-head">
   <h2>⚡ My Active Work</h2>
   <a class="view-all" href="active-work.html">View All →</a>
  </div>
-
- <div id="activeWorkList">
-  <div class="empty">Loading active work...</div>
- </div>
-
+ <div id="activeWorkList"><div class="empty">Loading active work...</div></div>
 </section>
-
-<!-- STATISTICS -->
 
 <section class="stats">
-
- <div class="stat">
-  <div class="stat-icon">♟</div>
-  <div>
-   <strong id="statUserId">—</strong>
-   <small>Your User ID</small>
-  </div>
- </div>
-
- <div class="stat">
-  <div class="stat-icon">▣</div>
-  <div>
-   <strong id="activeCount">0</strong>
-   <small>Active Work</small>
-  </div>
- </div>
-
- <div class="stat">
-  <div class="stat-icon">✓</div>
-  <div>
-   <strong id="completedCount">0</strong>
-   <small>Completed Work</small>
-  </div>
- </div>
-
- <div class="stat">
-  <div class="stat-icon">★</div>
-  <div>
-   <strong id="ratingValue">—</strong>
-   <small>Average Rating</small>
-  </div>
- </div>
-
+ <div class="stat"><div class="stat-icon">♟</div><div><strong id="statUserId">—</strong><small>Your User ID</small></div></div>
+ <div class="stat"><div class="stat-icon">▣</div><div><strong id="activeCount">0</strong><small>Active Work</small></div></div>
+ <div class="stat"><div class="stat-icon">✓</div><div><strong id="completedCount">0</strong><small>Completed Work</small></div></div>
+ <div class="stat"><div class="stat-icon">★</div><div><strong id="ratingValue">—</strong><small>Average Rating</small></div></div>
 </section>
 
-<!-- QUICK INFO + RECENT UPDATES -->
-
 <section class="lower-grid">
-
  <div class="panel">
-
-  <div class="panel-head">
-   <h2>▥ Quick Info</h2>
-  </div>
-
-  <div class="info-row">
-   <span class="info-label">▤ Posted Work</span>
-   <strong id="mainRecordCount">0</strong>
-  </div>
-
-  <div class="info-row">
-   <span class="info-label">♙ My Applicants</span>
-   <strong id="secondaryRecordCount">0</strong>
-  </div>
-
-  <div class="info-row">
-   <span class="info-label">⚡ Active Work</span>
-   <strong id="quickActiveCount">0</strong>
-  </div>
-
-  <div class="info-row">
-   <span class="info-label">✓ Completed Work</span>
-   <strong id="quickCompletedCount">0</strong>
-  </div>
-
-  <div class="info-row">
-   <span class="info-label">✕ Rejected</span>
-   <strong id="rejectedCount">0</strong>
-  </div>
-
+  <div class="panel-head"><h2>▥ Quick Info</h2></div>
+  <div class="info-row"><span class="info-label">▤ Posted Work</span><strong id="mainRecordCount">0</strong></div>
+  <div class="info-row"><span class="info-label">♙ My Applicants</span><strong id="secondaryRecordCount">0</strong></div>
+  <div class="info-row"><span class="info-label">⚡ Active Work</span><strong id="quickActiveCount">0</strong></div>
+  <div class="info-row"><span class="info-label">✓ Completed Work</span><strong id="quickCompletedCount">0</strong></div>
+  <div class="info-row"><span class="info-label">✕ Rejected</span><strong id="rejectedCount">0</strong></div>
  </div>
 
  <div class="panel">
-
-  <div class="panel-head">
-   <h2>♧ Recent Updates</h2>
-  </div>
-
-  <div id="recentUpdates">
-   <div class="empty">Your latest updates will appear here.</div>
-  </div>
-
+  <div class="panel-head"><h2>♧ Recent Updates</h2></div>
+  <div id="recentUpdates"><div class="empty">Your latest updates will appear here.</div></div>
  </div>
-
 </section>
 
 </div>
@@ -779,14 +329,13 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-
 const firebaseConfig={
- apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ apiKey:"AIzaSyDj7BrUGWWAe_CgYsXOr4U_HKLcKBo9zU",
  authDomain:"smartwork26.firebaseapp.com",
  projectId:"smartwork26",
  storageBucket:"smartwork26.firebasestorage.app",
  messagingSenderId:"616191630483",
- appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ appId:"1:6a6e4d58719c21fc744166",
  measurementId:"G-C6E06WXKSY"
 };
 
@@ -810,9 +359,7 @@ function toggleHistory(){
 }
 
 async function logout(){
-
  if(!confirm('Do you want to logout?'))return;
-
  try{
   await auth.signOut();
   localStorage.removeItem('sw26_role');
@@ -865,9 +412,7 @@ function getDateValue(value){
 }
 
 /* OWNER ACTIVE WORK RENDER */
-
 function renderActive(){
-
  const list=document.getElementById('activeWorkList');
  list.innerHTML='';
 
@@ -877,7 +422,6 @@ function renderActive(){
  }
 
  activeWorks.forEach(work=>{
-
   const card=document.createElement('div');
   card.className='active-card';
 
@@ -891,7 +435,6 @@ function renderActive(){
   const activeLabel=document.createElement('span');
   activeLabel.className='active-label';
   activeLabel.textContent='ACTIVE';
-
   top.append(heading,activeLabel);
 
   const title=document.createElement('div');
@@ -907,17 +450,11 @@ function renderActive(){
 
   const status=document.createElement('span');
   status.className='status';
-  status.textContent=
-   String(work.status||'').toLowerCase()==='accepted'
-   ?'Approved'
-   :'In Progress';
+  status.textContent=String(work.status||'').toLowerCase()==='accepted'?'Approved':'In Progress';
 
   const owner=document.createElement('span');
   owner.className='owner-info';
-  owner.textContent='📍 '+safeText(
-   work.area||work.city||work.category
-  );
-
+  owner.textContent='📍 '+safeText(work.area||work.city||work.category);
   middle.append(status,owner);
 
   const buttons=document.createElement('div');
@@ -926,9 +463,7 @@ function renderActive(){
   const details=document.createElement('button');
   details.className='active-btn';
   details.textContent='View Details';
-
   details.onclick=()=>{
-
    const lines=[
     ['Work ID',work.workId||work.jobNumber],
     ['Title',work.workTitle||work.title],
@@ -937,41 +472,27 @@ function renderActive(){
     ['Category',work.category],
     ['Description',work.description]
    ];
-
-   alert(
-    lines.filter(x=>x[1])
-    .map(x=>x[0]+': '+x[1])
-    .join('\n')
-   );
+   alert(lines.filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n'));
   };
 
   const applicants=document.createElement('button');
   applicants.className='active-btn chat-btn';
   applicants.textContent='View Applicants';
-
-  applicants.onclick=()=>{
-   location.href='applicants.html';
-  };
+  applicants.onclick=()=>{location.href='applicants.html'};
 
   buttons.append(details,applicants);
-
   card.append(top,title,id,middle,buttons);
   list.appendChild(card);
-
  });
 }
 
 /* RECENT UPDATES */
-
 function renderUpdates(){
-
  const box=document.getElementById('recentUpdates');
  box.innerHTML='';
 
  const recent=[...records]
-  .sort((a,b)=>
-   getDateValue(b.createdAt)-getDateValue(a.createdAt)
-  )
+  .sort((a,b)=>getDateValue(b.createdAt)-getDateValue(a.createdAt))
   .slice(0,4);
 
  if(!recent.length){
@@ -980,7 +501,6 @@ function renderUpdates(){
  }
 
  recent.forEach(r=>{
-
   const row=document.createElement('div');
   row.className='update';
 
@@ -989,54 +509,36 @@ function renderUpdates(){
   icon.textContent='✓';
 
   const body=document.createElement('div');
-
   const strong=document.createElement('strong');
-  strong.textContent=safeText(
-   r.workTitle||r.title||'Work application'
-  );
+  strong.textContent=safeText(r.workTitle||r.title||'Work application');
 
   const p=document.createElement('p');
   p.textContent='Application Status: '+safeText(r.status);
-
   body.append(strong,p);
 
   const time=document.createElement('time');
-
   const date=getDateValue(r.updatedAt||r.createdAt);
-
-  time.textContent=date
-   ?new Date(date).toLocaleDateString()
-   :'';
+  time.textContent=date?new Date(date).toLocaleDateString():'';
 
   row.append(icon,body,time);
   box.appendChild(row);
-
  });
 }
 
 /* OWNER DASHBOARD DATA */
-
 async function loadDashboard(){
-
  if(!currentUser)return;
 
  try{
-
-  // Owner's posted work records
   const worksSnap=await db.collection('works')
    .where('ownerId','==',currentUser.uid)
    .get();
 
   postedWorks=[];
-
   worksSnap.forEach(doc=>{
-   postedWorks.push({
-    ...doc.data(),
-    id:doc.id
-   });
+   postedWorks.push({...doc.data(),id:doc.id});
   });
 
-  // Owner's applications
   const applicationsSnap=await db.collection('applications')
    .where('ownerId','==',currentUser.uid)
    .get();
@@ -1045,19 +547,9 @@ async function loadDashboard(){
   activeWorks=[];
 
   applicationsSnap.forEach(doc=>{
-
-   const data=doc.data();
-
-   const rec={
-    ...data,
-    id:doc.id
-   };
-
-   records.push(rec);
-
+   records.push({...doc.data(),id:doc.id});
   });
 
-  // Active work is taken from owner's posted work
   activeWorks=postedWorks.filter(work=>
    ['accepted','in_progress','active'].includes(
     String(work.status||'').toLowerCase()
@@ -1065,8 +557,8 @@ async function loadDashboard(){
   );
 
   const completedWorks=postedWorks.filter(work=>
-   String(work.status||'').toLowerCase()==='completed'
-   && work.verified===true
+   String(work.status||'').toLowerCase()==='completed' &&
+   work.verified===true
   );
 
   const rejectedApplications=records.filter(r=>
@@ -1078,40 +570,22 @@ async function loadDashboard(){
    .filter(r=>Number.isFinite(r)&&r>0);
 
   const average=verifiedRatings.length
-   ?(
-     verifiedRatings.reduce((a,b)=>a+b,0)/
-     verifiedRatings.length
-    ).toFixed(1)
+   ?(verifiedRatings.reduce((a,b)=>a+b,0)/verifiedRatings.length).toFixed(1)
    :'—';
 
-  document.getElementById('activeCount').textContent=
-   activeWorks.length;
-
-  document.getElementById('quickActiveCount').textContent=
-   activeWorks.length;
-
-  document.getElementById('mainRecordCount').textContent=
-   postedWorks.length;
-
-  document.getElementById('secondaryRecordCount').textContent=
-   records.length;
-
-  document.getElementById('completedCount').textContent=
-   completedWorks.length;
-
-  document.getElementById('quickCompletedCount').textContent=
-   completedWorks.length;
-
-  document.getElementById('rejectedCount').textContent=
-   rejectedApplications.length;
-
+  document.getElementById('activeCount').textContent=activeWorks.length;
+  document.getElementById('quickActiveCount').textContent=activeWorks.length;
+  document.getElementById('mainRecordCount').textContent=postedWorks.length;
+  document.getElementById('secondaryRecordCount').textContent=records.length;
+  document.getElementById('completedCount').textContent=completedWorks.length;
+  document.getElementById('quickCompletedCount').textContent=completedWorks.length;
+  document.getElementById('rejectedCount').textContent=rejectedApplications.length;
   document.getElementById('ratingValue').textContent=average;
 
   renderActive();
   renderUpdates();
 
  }catch(error){
-
   console.error('Dashboard load error:',error);
 
   document.getElementById('activeWorkList').innerHTML=
@@ -1119,12 +593,10 @@ async function loadDashboard(){
 
   document.getElementById('recentUpdates').innerHTML=
    '<div class="empty error">Unable to load updates.</div>';
-
  }
 }
 
-/* AUTHENTICATION */
-
+/* AUTHENTICATION AND OWNER ROLE CHECK */
 auth.onAuthStateChanged(async user=>{
 
  if(!user){
@@ -1134,52 +606,59 @@ auth.onAuthStateChanged(async user=>{
 
  currentUser=user;
 
- const savedRole=String(
-  localStorage.getItem('sw26_role')||''
- ).trim().toLowerCase();
-
- if(savedRole!==PAGE_ROLE){
-  location.replace('welcome.html');
-  return;
- }
-
  document.getElementById('userName').textContent=
   user.displayName||
   user.email?.split('@')[0]||
   'SMARTWORK26 User';
 
- document.getElementById('userId').textContent='Signed in';
+ document.getElementById('userId').textContent='Checking account...';
 
  try{
-
   const profile=await db.collection('users')
    .doc(user.uid)
    .get();
 
-  if(profile.exists){
-
-   const p=profile.data();
-
-   document.getElementById('userName').textContent=
-    p.fullName||p.name||
-    document.getElementById('userName').textContent;
-
-   document.getElementById('statUserId').textContent=
-    p.userId||'—';
-
-   document.getElementById('userId').textContent=
-    p.userId||'User ID not assigned';
-
+  if(!profile.exists){
+   console.error('User profile document not found:',user.uid);
+   document.getElementById('userId').textContent='Profile unavailable';
+   alert('Your user profile was not found in Firestore.');
+   return;
   }
 
+  const p=profile.data();
+
+  const firestoreRole=String(p.role||'').trim().toLowerCase();
+  const localRole=String(localStorage.getItem('sw26_role')||'').trim().toLowerCase();
+
+  // Verify owner role from Firestore first; use local role only if Firestore role is absent.
+  const verifiedRole=firestoreRole||localRole;
+
+  if(verifiedRole!=='owner'){
+   console.log('Owner access denied. Firestore role:',firestoreRole,'Local role:',localRole);
+   location.replace('welcome.html');
+   return;
+  }
+
+  localStorage.setItem('sw26_role','owner');
+
+  document.getElementById('userName').textContent=
+   p.fullName||p.name||
+   user.displayName||
+   user.email?.split('@')[0]||
+   'SMARTWORK26 User';
+
+  document.getElementById('statUserId').textContent=p.userId||'—';
+  document.getElementById('userId').textContent=p.userId||'User ID not assigned';
+
+  await loadDashboard();
+
  }catch(error){
-  console.warn('Profile details unavailable:',error);
+  console.error('Authentication/Profile error:',error);
+  document.getElementById('userId').textContent='Profile verification failed';
+  alert('Unable to verify your account. Check your internet connection and Firestore rules.');
  }
 
- await loadDashboard();
-
 });
-
 </script>
 
 </body>
