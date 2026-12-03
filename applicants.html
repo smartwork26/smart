@@ -616,157 +616,161 @@ function showApplication(applicationId,data){
 
 
 // ---------------- CHAT FUNCTIONS ----------------
-
 function openChat(applicationId,data){
 
- if(!data.userId){
-  alert("Worker user ID is missing in this application.");
-  return;
- }
-
- activeChatApplication=applicationId;
- activeChatWorker=data.userId;
-
- document.getElementById("chatTitle").textContent=
- data.workTitle||words[lang].chatTitle;
-
- document.getElementById("chatSubtitle").textContent=
- words[lang].applicationId+": "+(data.applicationId||applicationId);
-
- document.getElementById("chatModal").classList.add("show");
- document.getElementById("chatMessages").innerHTML=
- '<div class="chat-empty">Loading messages...</div>';
-
- if(activeChatUnsubscribe){
-  activeChatUnsubscribe();
-  activeChatUnsubscribe=null;
- }
-
- const messagesRef=collection(
-  db,"chats",applicationId,"messages"
- );
-
- const messagesQuery=query(
-  messagesRef,
-  orderBy("createdAt","asc")
- );
-
- activeChatUnsubscribe=onSnapshot(messagesQuery,snapshot=>{
-
-  const box=document.getElementById("chatMessages");
-  box.innerHTML="";
-
-  if(snapshot.empty){
-   const empty=document.createElement("div");
-   empty.className="chat-empty";
-   empty.textContent=words[lang].chatEmpty;
-   box.appendChild(empty);
-   return;
-  }
-
-  snapshot.forEach(messageDoc=>{
-
-   const msg=messageDoc.data();
-
-   const bubble=document.createElement("div");
-   bubble.className="chat-bubble "+
-    (msg.senderUid===currentUser.uid?"mine":"theirs");
-
-   const text=document.createElement("div");
-   text.textContent=msg.text||"";
-
-   const time=document.createElement("small");
-   time.className="chat-time";
-
-   if(msg.createdAt?.toDate){
-    time.textContent=msg.createdAt.toDate().toLocaleString();
-   }
-
-   bubble.append(text,time);
-   box.appendChild(bubble);
-
-  });
-
-  box.scrollTop=box.scrollHeight;
-
- },error=>{
-
-  console.error("Chat listener error:",error);
-
-  document.getElementById("chatMessages").textContent=
-   words[lang].chatError+error.message;
-
+ const params=new URLSearchParams({
+  applicationDocId:applicationId
  });
 
+ window.location.href="chat.html?"+params.toString();
+
 }
+//function openChat(applicationId,data){
+
+// if(!data.userId){
+//  alert("Worker user ID is missing in this application.");
+ // return;
+// }
+
+// activeChatApplication=applicationId;
+// activeChatWorker=data.userId;
+
+// document.getElementById("chatTitle").textContent=
+// data.workTitle||words[lang].chatTitle;
+
+// document.getElementById("chatSubtitle").textContent=
+// words[lang].applicationId+": "+(data.applicationId||applicationId);
+
+// document.getElementById("chatModal").classList.add("show");
+// document.getElementById("chatMessages").innerHTML=
+/// '<div class="chat-empty">Loading messages...</div>';
+
+// if(activeChatUnsubscribe){
+//  activeChatUnsubscribe();
+//  activeChatUnsubscribe=null;
+// }
+
+// const messagesRef=collection(
+//  db,"chats",applicationId,"messages"
+// );
+
+// const messagesQuery=query(
+//  messagesRef,
+//  orderBy("createdAt","asc")
+// );
+
+// activeChatUnsubscribe=onSnapshot(messagesQuery,snapshot=>{
+
+ /// const box=document.getElementById("chatMessages");
+//  box.innerHTML="";
+
+ // if(snapshot.empty){
+ //  const empty=document.createElement("div");
+//   empty.className="chat-empty";
+ //  empty.textContent=words[lang].chatEmpt
+ //box.appendChild(empty)
+ //return;
+//  }
+
+//  snapshot.forEach(messageDoc=>{
+
+//   const msg=messageDoc.data();
+
+ ///  const bubble=document.createElement("div");
+// /  bubble.className="chat-bubble "+
+// /   (msg.senderUid===currentUser.uid?"mine":"theirs");
+
+//   const text=document.createElement("div");
+ //  text.textContent=msg.text||"";
+
+//   const time=document.createElement("small");
+ //  time.className="chat-time";
+//
+ //  if(msg.createdAt?.toDate){
+//    time.textContent=msg.createdAt.toDate().toLocaleString();
+ //  }
+
+//   bubble.append(text,time);
+ //  box.appendChild(bubble);
+
+///  });
+
+//  box.scrollTop=box.scrollHeight;
+
+// },error=>{
+
+//  console.error("Chat listener error:",error);
+
+ // document.getElementById("chatMessages").textContent=
+ //  words[lang].chatError+error.message;
+
+// });/
+//}
+//
+
+//window.closeChat=function(){
+
+/// document.getElementById("chatModal").classList.remove("show");
+
+// if(activeChatUnsubscribe){
+//  activeChatUnsubscribe();
+//  activeChatUnsubscribe=null;
+// }
+
+// activeChatApplication=null
+ //activeChatWorker=null;
+//};
 
 
-window.closeChat=function(){
+//document.getElementById("chatForm").addEventListener("submit",async event=>{
 
- document.getElementById("chatModal").classList.remove("show");
+// event.preventDefault();
 
- if(activeChatUnsubscribe){
-  activeChatUnsubscribe();
-  activeChatUnsubscribe=null;
- }
+// if(sendingMessage || !activeChatApplication || !currentUser)return;
 
- activeChatApplication=null;
- activeChatWorker=null;
-};
+// const input=document.getElementById("chatInput");
+// const sendButton=document.getElementById("sendButton");
+// const text=input.value.trim();
+//
+// if(!text)return;
 
+// sendingMessage=true;
+// sendButton.disabled=true;
 
-document.getElementById("chatForm").addEventListener("submit",async event=>{
+// try{
 
- event.preventDefault();
+//  await addDoc(
+//   collection(db,"chats",activeChatApplication,"messages"),
+//   {
+//    text:text,
+//    senderUid:currentUser.uid,
+///    senderRole:"owner",
+//    ownerUid:currentUser.uid,
+ ////   workerUid:activeChatWorker,
+//    createdAt:serverTimestamp()
+ //  }
+//  );
 
- if(sendingMessage || !activeChatApplication || !currentUser)return;
+//  input.value="";
+//
+// }catch(error){
+//
+//  console.error(error);
+//  alert(words[lang].sendError+error.message);
 
- const input=document.getElementById("chatInput");
- const sendButton=document.getElementById("sendButton");
- const text=input.value.trim();
+// }finally{
 
- if(!text)return;
+//  sendingMessage=false;
+//  sendButton.disabled=false;
+//  input.focus();
 
- sendingMessage=true;
- sendButton.disabled=true;
+// }
+//});
 
- try{
-
-  await addDoc(
-   collection(db,"chats",activeChatApplication,"messages"),
-   {
-    text:text,
-    senderUid:currentUser.uid,
-    senderRole:"owner",
-    ownerUid:currentUser.uid,
-    workerUid:activeChatWorker,
-    createdAt:serverTimestamp()
-   }
-  );
-
-  input.value="";
-
- }catch(error){
-
-  console.error(error);
-  alert(words[lang].sendError+error.message);
-
- }finally{
-
-  sendingMessage=false;
-  sendButton.disabled=false;
-  input.focus();
-
- }
-
-});
-
-
-document.getElementById("chatModal").addEventListener("click",event=>{
- if(event.target.id==="chatModal"){
-  closeChat();
- }
-});
+//document.getElementById("chatModal").addEventListener("click",event=>{
+// if(event.target.id==="chatModal"){
+//  closeChat();/ }
+//});
 
 
 updatePageLanguage();
