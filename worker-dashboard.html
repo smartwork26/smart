@@ -1073,74 +1073,64 @@ async function loadDashboard(){
  }
 }
 
-auth.onAuthStateChanged(async user=>{
 
- if(!user){
-  location.href='login.html';
-  return;
- }
+auth.onAuthStateChanged(async user => {
 
- currentUser=user;
-
- document.getElementById('userName').textContent=
-  user.displayName||user.email?.split('@')[0]||'SMARTWORK26 User';
-
- document.getElementById('userId').textContent='Signed in';
-
- document.getElementById('statUserId').textContent='—';
-
- try{
-
-  const profile=await db.collection('users').doc(user.uid).get();
-
-  if(!profile.exists){
-   alert('Your profile was not found. Please contact support.');
-   await auth.signOut();
-   location.href='login.html';
-   return;
+  if (!user) {
+    location.replace('login.html');
+    return;
   }
 
-  const p=profile.data();
+  currentUser = user;
 
-  const savedRole=String(p.role||'').toLowerCase();
+  document.getElementById('userName').textContent =
+    user.displayName || user.email?.split('@')[0] || 'SMARTWORK26 User';
 
-  if(savedRole!==PAGE_ROLE){
+  document.getElementById('userId').textContent = 'Signed in';
 
-   if(savedRole==='owner'){
-    location.href='owner-dashboard.html';
-   }else if(savedRole===''){
-    location.href='welcome.html';
-   }else{
-    alert('Invalid account role. Please contact support.');
-    await auth.signOut();
-    location.href='login.html';
-   }
+  try {
 
-   return;
+    const profile = await db.collection('users')
+      .doc(user.uid)
+      .get();
+
+    if (!profile.exists) {
+      location.replace('welcome.html');
+      return;
+    }
+
+    const p = profile.data();
+    const savedRole = String(p.role || '').trim().toLowerCase();
+
+    // Role must match this dashboard
+    if (savedRole !== PAGE_ROLE) {
+      location.replace('welcome.html');
+      return;
+    }
+
+    document.getElementById('userName').textContent =
+      p.fullName || p.name ||
+      document.getElementById('userName').textContent;
+
+    document.getElementById('statUserId').textContent =
+      p.userId || '—';
+
+    document.getElementById('userId').textContent =
+      p.userId || 'SMARTWORK26';
+
+    await loadDashboard();
+
+  } catch (error) {
+
+    console.error('Profile verification error:', error);
+
+    document.getElementById('activeWorkList').innerHTML =
+      '<div class="empty error">Unable to verify your profile. Check Firestore permissions and connection.</div>';
+
   }
-
-  document.getElementById('userName').textContent=
-   p.fullName||p.name||document.getElementById('userName').textContent;
-
-  document.getElementById('statUserId').textContent=p.userId||'—';
-
-  document.getElementById('userId').textContent=p.userId||'SMARTWORK26';
-
-  localStorage.setItem('sw26_role','worker');
-
- }catch(e){
-
-  console.error('Profile verification error:',e);
-
-  document.getElementById('activeWorkList').innerHTML=
-   '<div class="empty error">Unable to verify your profile. Please check your connection and Firestore rules.</div>';
-
-  return;
- }
-
- await loadDashboard();
 
 });
+
 </script>
 
 </body>
