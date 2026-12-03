@@ -1084,14 +1084,6 @@ auth.onAuthStateChanged(async user=>{
 
  currentUser=user;
 
- const savedRole=String(localStorage.getItem('sw26_role')||'').toLowerCase();
-
- if(savedRole && savedRole!==PAGE_ROLE){
-  location.href=savedRole==='owner'
-   ?'owner-dashboard.html'
-   :'worker-dashboard.html';
-  return;
- }
 
  document.getElementById('userName').textContent=
   user.displayName||user.email?.split('@')[0]||'SMARTWORK26 User';
