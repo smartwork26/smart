@@ -554,31 +554,25 @@ body{
 </footer>
 <script type="module">  
 
-
-
-import {initializeApp}
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,
- onAuthStateChanged
+  getAuth,
+  onAuthStateChanged
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,
- doc,
- getDoc,
- updateDoc,
- serverTimestamp
+  getFirestore,
+  doc,
+  getDoc,
+  updateDoc,
+  serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-
-// =====================================
-// FIREBASE CONFIG
-// =====================================
-
+// FIREBASE
 const firebaseConfig = {
   apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
   authDomain: "smartwork26.firebaseapp.com",
@@ -589,353 +583,281 @@ const firebaseConfig = {
   measurementId: "G-C6E06WXKSY"
 };
 
-// =====================================
-// INITIALIZE FIREBASE
-// =====================================
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-
-
-// =====================================
 // LANGUAGE
-// =====================================
+let currentLanguage =
+  localStorage.getItem("sw26_language") || "en";
 
-let currentLanguage=
- localStorage.getItem("sw26_language")||"en";
-
-if(!["en","ta"].includes(currentLanguage)){
- currentLanguage="en";
+if (!["en", "ta"].includes(currentLanguage)) {
+  currentLanguage = "en";
 }
 
-function msg(en,ta){
- return currentLanguage==="ta"?ta:en;
+function msg(en, ta) {
+  return currentLanguage === "ta" ? ta : en;
 }
 
+window.changeLanguage = function(lang) {
+  if (!["en", "ta"].includes(lang)) return;
 
-window.changeLanguage=function(lang){
+  currentLanguage = lang;
+  localStorage.setItem("sw26_language", lang);
+  document.documentElement.lang = lang;
 
- if(!["en","ta"].includes(lang)) return;
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.textContent = el.getAttribute("data-" + lang);
+  });
 
- currentLanguage=lang;
+  document.querySelectorAll("[data-en-placeholder]").forEach(el => {
+    el.placeholder =
+      el.getAttribute("data-" + lang + "-placeholder");
+  });
 
- localStorage.setItem("sw26_language",lang);
+  document.getElementById("enBtn")
+    .classList.toggle("active", lang === "en");
 
- document.documentElement.lang=lang;
-
- document.querySelectorAll("[data-en]").forEach(el=>{
-  el.textContent=el.getAttribute("data-"+lang);
- });
-
- document.querySelectorAll("[data-en-placeholder]").forEach(el=>{
-  el.placeholder=el.getAttribute("data-"+lang+"-placeholder");
- });
-
- document.getElementById("enBtn")
- .classList.toggle("active",lang==="en");
-
- document.getElementById("taBtn")
- .classList.toggle("active",lang==="ta");
-
+  document.getElementById("taBtn")
+    .classList.toggle("active", lang === "ta");
 };
 
+// AUTH STATE
+let currentUser = null;
+let authReady = false;
+let profileReady = false;
+let roleSelectionInProgress = false;
 
-// =====================================
-// AUTHENTICATION
-// =====================================
+let profileRole = null;
 
-let currentUser=null;
-let authReady=false;
-let profileReady=false;
-
-let roleSelectionInProgress=false;
-
-
-function showRoleMessage(text,color="#80521F"){
-
- const el=document.getElementById("roleMessage");
-
- el.textContent=text;
- el.style.color=color;
-
+function showRoleMessage(text, color = "#80521F") {
+  const el = document.getElementById("roleMessage");
+  el.textContent = text;
+  el.style.color = color;
 }
 
-
-// =====================================
-// AUTH STATE CHECK
-// =====================================
-
-onAuthStateChanged(auth,async(user)=>{
-
- currentUser=user;
-
- authReady=true;
- profileReady=false;
-
- if(!user){
-
-  window.location.replace("login.html");
-  return;
-
- }
-
- try{
-
-  const userRef=doc(db,"users",user.uid);
-
-  const userSnap=await getDoc(userRef);
-
-  if(!userSnap.exists()){
-
-   showRoleMessage(
-    msg(
-     "Profile not found. Please contact support.",
-     "Profile கிடைக்கவில்லை. Support-ஐ தொடர்பு கொள்ளவும்."
-    )
-   );
-
-   return;
+function redirectToRole(role) {
+  if (role === "owner") {
+    window.location.replace("owner-dashboard.html");
+    return;
   }
 
-  const role=userSnap.data().role;
-
-  console.log("USER UID:",user.uid);
-  console.log("CURRENT ROLE:",role);
-
-  if(role==="owner"){
-
-   window.location.replace("owner-dashboard.html");
-   return;
-
+  if (role === "worker") {
+    window.location.replace("worker-dashboard.html");
   }
+}
 
-  if(role==="worker"){
+// CHECK LOGIN AND PROFILE
+onAuthStateChanged(auth, async user => {
 
-   window.location.replace("worker-dashboard.html");
-   return;
+  currentUser = user;
+  authReady = true;
+  profileReady = false;
+  profileRole = null;
 
-  }
-
-  if(role && role!==""){
-
-   showRoleMessage(
-    "Invalid role: "+role
-   );
-
-   return;
-
+  if (!user) {
+    window.location.replace("login.html");
+    return;
   }
 
   showRoleMessage(
-   msg(
-    "Please select your role.",
-    "உங்கள் பணியைத் தேர்வு செய்யவும்."
-   ),
-   "#087c5b"
+    msg("Checking your profile...", "உங்கள் Profile சரிபார்க்கப்படுகிறது..."),
+    "#52645D"
   );
 
- }catch(error){
+  try {
 
-  console.error("PROFILE CHECK ERROR:",error);
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
 
-  showRoleMessage(
-   "PROFILE ERROR: "+(error.code||error.message)
-  );
+    if (!userSnap.exists()) {
+      showRoleMessage(
+        msg(
+          "Profile not found. Please contact support.",
+          "Profile கிடைக்கவில்லை. Support-ஐ தொடர்பு கொள்ளவும்."
+        )
+      );
+      return;
+    }
 
- }finally{
+    profileRole = userSnap.data().role || "";
 
-  profileReady=true;
+    console.log("LOGIN UID:", user.uid);
+    console.log("PROFILE DATA:", userSnap.data());
+    console.log("SAVED ROLE:", profileRole);
 
- }
+    if (profileRole === "owner" || profileRole === "worker") {
+      redirectToRole(profileRole);
+      return;
+    }
 
+    if (profileRole !== "") {
+      showRoleMessage("Invalid role: " + profileRole);
+      return;
+    }
+
+    showRoleMessage(
+      msg(
+        "Please select your role.",
+        "உங்கள் பணியைத் தேர்வு செய்யவும்."
+      ),
+      "#087c5b"
+    );
+
+  } catch (error) {
+
+    console.error("PROFILE ERROR:", error);
+
+    showRoleMessage(
+      "PROFILE ERROR: " +
+      (error.code || error.message)
+    );
+
+  } finally {
+    profileReady = true;
+  }
 });
 
+// SAVE ROLE
+window.selectRole = async function(role) {
 
-// =====================================
-// ROLE SELECTION
-// =====================================
+  if (roleSelectionInProgress) return;
 
-window.selectRole=async function(role){
-
- if(roleSelectionInProgress) return;
-
- if(!authReady || !currentUser || !profileReady){
-
-  showRoleMessage(
-   msg(
-    "Please wait. Checking your account...",
-    "காத்திருக்கவும். உங்கள் கணக்கு சரிபார்க்கப்படுகிறது..."
-   )
-  );
-
-  return;
-
- }
-
- if(!["owner","worker"].includes(role)){
-
-  showRoleMessage("Invalid role selected.");
-  return;
-
- }
-
- roleSelectionInProgress=true;
-
- const cards=document.querySelectorAll(".role-card");
-
- cards.forEach(card=>{
-  card.style.pointerEvents="none";
-  card.style.opacity="0.65";
- });
-
- try{
-
-  const userRef=doc(db,"users",currentUser.uid);
-
-  // STEP 1: CHECK PROFILE
-
-  showRoleMessage(
-   msg(
-    "Checking your profile...",
-    "உங்கள் Profile சரிபார்க்கப்படுகிறது..."
-   ),
-   "#52645D"
-  );
-
-  const userSnap=await getDoc(userRef);
-
-  if(!userSnap.exists()){
-
-   throw new Error("PROFILE_NOT_FOUND");
-
+  if (!authReady || !currentUser || !profileReady) {
+    showRoleMessage(
+      msg(
+        "Please wait. Checking your account...",
+        "காத்திருக்கவும். உங்கள் கணக்கு சரிபார்க்கப்படுகிறது..."
+      )
+    );
+    return;
   }
 
-  const existingRole=userSnap.data().role;
-
-  // EXISTING ROLE
-
-  if(existingRole==="owner" || existingRole==="worker"){
-
-   window.location.replace(
-    existingRole==="owner"
-     ? "owner-dashboard.html"
-     : "worker-dashboard.html"
-   );
-
-   return;
-
+  if (!["owner", "worker"].includes(role)) {
+    showRoleMessage("Invalid role selected.");
+    return;
   }
 
-  if(existingRole && existingRole!==""){
-
-   throw new Error("INVALID_EXISTING_ROLE");
-
+  if (profileRole === "owner" || profileRole === "worker") {
+    redirectToRole(profileRole);
+    return;
   }
 
+  roleSelectionInProgress = true;
 
-  // STEP 2: SAVE ROLE
+  const cards = document.querySelectorAll(".role-card");
 
-  showRoleMessage(
-   msg(
-    "Saving your role...",
-    "உங்கள் பணியைச் சேமிக்கிறது..."
-   ),
-   "#52645D"
-  );
-
-  await updateDoc(userRef,{
-
-   role:role,
-
-   updatedAt:serverTimestamp()
-
+  cards.forEach(card => {
+    card.style.pointerEvents = "none";
+    card.style.opacity = "0.6";
   });
 
+  try {
 
-  // STEP 3: REDIRECT
+    showRoleMessage(
+      msg("Saving your role...", "உங்கள் பணியைச் சேமிக்கிறது..."),
+      "#52645D"
+    );
 
-  localStorage.setItem("sw26_role",role);
+    const userRef = doc(db, "users", currentUser.uid);
 
-  showRoleMessage(
-   msg(
-    "Role saved successfully!",
-    "பணி வெற்றிகரமாகச் சேமிக்கப்பட்டது!"
-   ),
-   "green"
-  );
+    // Read latest profile before saving
+    const latestProfile = await getDoc(userRef);
 
-  if(role==="owner"){
+    if (!latestProfile.exists()) {
+      throw new Error("PROFILE_NOT_FOUND");
+    }
 
-   window.location.replace("owner-dashboard.html");
+    const savedRole = latestProfile.data().role || "";
 
-  }else{
+    if (savedRole === "owner" || savedRole === "worker") {
+      profileRole = savedRole;
+      redirectToRole(savedRole);
+      return;
+    }
 
-   window.location.replace("worker-dashboard.html");
+    if (savedRole !== "") {
+      throw new Error("INVALID_EXISTING_ROLE");
+    }
 
+    // Save only first-time role selection
+    await updateDoc(userRef, {
+      role: role,
+      updatedAt: serverTimestamp()
+    });
+
+    // Verify saved role
+    const verifyProfile = await getDoc(userRef);
+
+    if (!verifyProfile.exists() ||
+        verifyProfile.data().role !== role) {
+      throw new Error("ROLE_SAVE_VERIFICATION_FAILED");
+    }
+
+    profileRole = role;
+
+    localStorage.setItem("sw26_role", role);
+
+    showRoleMessage(
+      msg(
+        "Role saved successfully! Opening Dashboard...",
+        "பணி வெற்றிகரமாகச் சேமிக்கப்பட்டது! Dashboard திறக்கப்படுகிறது..."
+      ),
+      "green"
+    );
+
+    redirectToRole(role);
+
+  } catch (error) {
+
+    console.error("ROLE SAVE ERROR:", error);
+    console.error("ERROR CODE:", error.code);
+    console.error("USER UID:", currentUser.uid);
+
+    showRoleMessage(
+      "ROLE SAVE ERROR: " +
+      (error.code || error.message)
+    );
+
+    roleSelectionInProgress = false;
+
+    cards.forEach(card => {
+      card.style.pointerEvents = "auto";
+      card.style.opacity = "1";
+    });
   }
-
- }catch(error){
-
-  console.error("ROLE SELECTION ERROR:",error);
-
-  showRoleMessage(
-   "ERROR: "+(error.code||error.message)
-  );
-
-  roleSelectionInProgress=false;
-
-  cards.forEach(card=>{
-   card.style.pointerEvents="auto";
-   card.style.opacity="1";
-  });
-
- }
-
 };
 
-
-// =====================================
 // CATEGORY SEARCH
-// =====================================
+window.filterCategories = function() {
 
-window.filterCategories=function(){
+  const search = document.getElementById("categorySearch")
+    .value.trim().toLowerCase();
 
- const search=document.getElementById("categorySearch")
- .value.trim().toLowerCase();
+  const categories = document.querySelectorAll(".category");
+  let visible = 0;
 
- const categories=document.querySelectorAll(".category");
+  categories.forEach(item => {
 
- let visible=0;
+    const name = item.querySelector(".category-name")
+      .textContent.toLowerCase();
 
- categories.forEach(item=>{
+    const keywords = item.dataset.search.toLowerCase();
 
-  const name=item.querySelector(".category-name")
-  .textContent.toLowerCase();
+    const match =
+      name.includes(search) || keywords.includes(search);
 
-  const keywords=item.dataset.search.toLowerCase();
+    item.style.display = match ? "flex" : "none";
 
-  const match=
-   name.includes(search)||keywords.includes(search);
+    if (match) visible++;
+  });
 
-  item.style.display=match?"flex":"none";
-
-  if(match) visible++;
-
- });
-
- document.getElementById("noResults").style.display=
-  visible===0?"block":"none";
-
+  document.getElementById("noResults").style.display =
+    visible === 0 ? "block" : "none";
 };
 
-
-// =====================================
 // INITIAL LANGUAGE
-// =====================================
-
 changeLanguage(currentLanguage);
-
 
 </script>  </body>  
 </html>  
