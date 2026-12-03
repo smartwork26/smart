@@ -813,38 +813,31 @@ onAuthStateChanged(auth, async user => {
 // =====================================
 // 8. SAVE / CHANGE ROLE
 // =====================================
+// =====================================
+// 8. SAVE / CHANGE ROLE
+// =====================================
 
 window.selectRole = async function(role) {
 
   if (roleSelectionInProgress) return;
 
   if (!authReady || !currentUser || !profileReady) {
-
     showRoleMessage(
       msg(
         "Please wait. Checking your account...",
         "காத்திருக்கவும். உங்கள் கணக்கு சரிபார்க்கப்படுகிறது..."
       )
     );
-
     return;
   }
-
-
-  // Validate selected role
 
   if (!["owner", "worker"].includes(role)) {
-
     showRoleMessage("Invalid role selected.");
-
     return;
   }
 
-
   roleSelectionInProgress = true;
-
   setRoleCardsDisabled(true);
-
 
   try {
 
@@ -856,92 +849,47 @@ window.selectRole = async function(role) {
       "#52645D"
     );
 
-
     const userRef = doc(db, "users", currentUser.uid);
 
-
     // Read latest profile
-
     const latestProfile = await getDoc(userRef);
 
     if (!latestProfile.exists()) {
-
       throw new Error("PROFILE_NOT_FOUND");
-
     }
 
-
     const latestData = latestProfile.data();
-
-
-    // Verify account identity
-
-   
-const latestData = latestProfile.data();
-
-const oldRole = latestData.role || "";
-
-console.log("OLD ROLE:", oldRole);
-console.log("NEW ROLE:", role);
-
-await updateDoc(userRef, {
-  role: role,
-  updatedAt: serverTimestamp()
-});
-
-    // Read existing role
 
     const oldRole = latestData.role || "";
 
     console.log("OLD ROLE:", oldRole);
-
     console.log("NEW ROLE:", role);
+    console.log("AUTH UID:", currentUser.uid);
 
-
-    // =================================
-    // SAVE ROLE
-    // Owner <-> Worker
-    // =================================
-
+    // Save or change role
     await updateDoc(userRef, {
-
       role: role,
-
       updatedAt: serverTimestamp()
-
     });
 
-
-    // =================================
-    // VERIFY ROLE
-    // =================================
-
+    // Verify saved role
     const verifyProfile = await getDoc(userRef);
 
     if (!verifyProfile.exists()) {
-
       throw new Error("PROFILE_VERIFICATION_FAILED");
-
     }
 
     const verifiedRole = verifyProfile.data().role;
 
     if (verifiedRole !== role) {
-
       throw new Error("ROLE_SAVE_VERIFICATION_FAILED");
-
     }
-
-
-    // Update local state
 
     profileRole = verifiedRole;
 
     localStorage.setItem("sw26_role", verifiedRole);
 
-
     console.log("ROLE SAVED:", verifiedRole);
-
 
     showRoleMessage(
       msg(
@@ -951,37 +899,27 @@ await updateDoc(userRef, {
       "green"
     );
 
-
-    // Open selected dashboard
-
+    // Redirect to selected dashboard
     redirectToRole(verifiedRole);
-
 
   } catch (error) {
 
     console.error("ROLE SAVE ERROR:", error);
-
     console.error("ERROR CODE:", error.code);
-
     console.error("USER UID:", currentUser.uid);
-
     console.error("SELECTED ROLE:", role);
-
 
     showRoleMessage(
       "ROLE SAVE ERROR: " +
       (error.code || error.message)
     );
 
-
     roleSelectionInProgress = false;
-
     setRoleCardsDisabled(false);
 
   }
 
 };
-
 
 // =====================================
 // 9. CATEGORY SEARCH
