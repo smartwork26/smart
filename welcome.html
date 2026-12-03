@@ -118,14 +118,20 @@ body{
  transition:all .2s ease;
 }
 
-.owner-card{
- background:#FFFFFF;
- border-color:#D8CDBD;
+.owner-card,
+.worker-card {
+  background: #FFFFFF;
+  border: 2px solid #D8CDBD;
 }
 
-.worker-card{
- background:#DCEEFF;
- border-color:#B9D9F5;
+.owner-card.selected {
+  background: #EAF5EF;
+  border-color: #183B36;
+}
+
+.worker-card.selected {
+  background: #DCEEFF;
+  border-color: #5B9BD5;
 }
 
 .role-card:hover{
@@ -459,40 +465,32 @@ function applyLanguage(){
 // 3. ROLE SELECTION
 // =====================================
 
-function selectRole(role){
+function selectRole(role) {
 
- const message = document.getElementById("roleMessage");
+  const ownerCard = document.querySelector(".owner-card");
+  const workerCard = document.querySelector(".worker-card");
 
- if(role === "owner"){
+  if (role === "owner") {
+    ownerCard.classList.add("selected");
+    workerCard.classList.remove("selected");
 
-  message.textContent =
-   currentLanguage === "ta"
-   ? "Owner Dashboard திறக்கப்படுகிறது..."
-   : "Opening Owner Dashboard...";
+  } else if (role === "worker") {
+    workerCard.classList.add("selected");
+    ownerCard.classList.remove("selected");
 
-  message.style.color = "#183B36";
+  } else {
+    return;
+  }
 
-  window.location.href = "owner-dashboard.html";
-
-  return;
- }
-
-
- if(role === "worker"){
-
-  message.textContent =
-   currentLanguage === "ta"
-   ? "Worker Dashboard திறக்கப்படுகிறது..."
-   : "Opening Worker Dashboard...";
-
-  message.style.color = "#4388C5";
-
-  window.location.href = "worker-dashboard.html";
-
-  return;
- }
-
+  setTimeout(() => {
+    if (role === "owner") {
+      window.location.href = "owner-dashboard.html";
+    } else {
+      window.location.href = "worker-dashboard.html";
+    }
+  }, 300);
 }
+
 
 
 // =====================================
