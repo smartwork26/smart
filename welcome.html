@@ -465,33 +465,30 @@ function applyLanguage(){
 // 3. ROLE SELECTION
 // =====================================
 
+
 function selectRole(role) {
 
   const ownerCard = document.querySelector(".owner-card");
   const workerCard = document.querySelector(".worker-card");
 
   if (role === "owner") {
+
     ownerCard.classList.add("selected");
     workerCard.classList.remove("selected");
 
-  } else if (role === "worker") {
+    window.location.href = "owner-dashboard.html";
+
+  } 
+  else if (role === "worker") {
+
     workerCard.classList.add("selected");
     ownerCard.classList.remove("selected");
 
-  } else {
-    return;
+    window.location.href = "worker-dashboard.html";
+
   }
 
-  setTimeout(() => {
-    if (role === "owner") {
-      window.location.href = "owner-dashboard.html";
-    } else {
-      window.location.href = "worker-dashboard.html";
-    }
-  }, 300);
 }
-
-
 
 // =====================================
 // 4. INITIAL LANGUAGE
