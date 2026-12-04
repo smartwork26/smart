@@ -19,13 +19,16 @@
  --green:#07865e;
  --shadow:0 7px 24px rgba(24,55,99,.09);
 }
+
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:'Inter','Noto Sans Tamil',sans-serif;
  background:var(--bg);
  color:var(--text);
 }
+
 body.dark{
  --bg:#111d30;
  --card:#172944;
@@ -34,6 +37,7 @@ body.dark{
  --line:#29415f;
  --shadow:0 5px 18px rgba(0,0,0,.2);
 }
+
 button,a{font:inherit}
 a{text-decoration:none;color:inherit}
 
@@ -42,6 +46,7 @@ a{text-decoration:none;color:inherit}
  color:white;
  padding:24px 18px;
 }
+
 .header-inner{
  max-width:1050px;
  margin:auto;
@@ -50,9 +55,15 @@ a{text-decoration:none;color:inherit}
  align-items:center;
  gap:15px;
 }
+
 .brand{font-size:20px;font-weight:800}
 .tagline{font-size:12px;opacity:.8;margin-top:5px}
-.header-actions{display:flex;gap:8px}
+
+.header-actions{
+ display:flex;
+ gap:8px;
+}
+
 .header-actions button{
  padding:9px 12px;
  border:1px solid #ffffff55;
@@ -67,6 +78,7 @@ a{text-decoration:none;color:inherit}
  margin:auto;
  padding:25px 18px;
 }
+
 .back{
  display:inline-block;
  color:var(--blue);
@@ -74,7 +86,13 @@ a{text-decoration:none;color:inherit}
  margin-bottom:22px;
  font-size:14px;
 }
-.page-title{margin:0;font-size:25px;font-weight:800}
+
+.page-title{
+ margin:0;
+ font-size:25px;
+ font-weight:800;
+}
+
 .subtitle{
  color:var(--muted);
  font-size:14px;
@@ -88,6 +106,7 @@ a{text-decoration:none;color:inherit}
  gap:13px;
  margin-bottom:22px;
 }
+
 .summary-card{
  background:var(--card);
  border:1px solid var(--line);
@@ -95,12 +114,17 @@ a{text-decoration:none;color:inherit}
  padding:17px;
  box-shadow:var(--shadow);
 }
+
 .summary-card strong{
  display:block;
  font-size:23px;
  margin-top:8px;
 }
-.summary-card small{color:var(--muted);font-size:12px}
+
+.summary-card small{
+ color:var(--muted);
+ font-size:12px;
+}
 
 .work-card{
  background:var(--card);
@@ -110,6 +134,7 @@ a{text-decoration:none;color:inherit}
  margin-bottom:16px;
  box-shadow:var(--shadow);
 }
+
 .card-top{
  display:flex;
  justify-content:space-between;
@@ -117,12 +142,14 @@ a{text-decoration:none;color:inherit}
  gap:12px;
  margin-bottom:17px;
 }
+
 .work-title{
  font-size:20px;
  font-weight:800;
  margin:0;
  overflow-wrap:anywhere;
 }
+
 .status{
  padding:8px 13px;
  border-radius:30px;
@@ -132,10 +159,12 @@ a{text-decoration:none;color:inherit}
  font-weight:800;
  white-space:nowrap;
 }
+
 .status.progress{
  background:#e1edff;
  color:#245a91;
 }
+
 .ids{
  color:var(--muted);
  font-size:12px;
@@ -144,12 +173,14 @@ a{text-decoration:none;color:inherit}
  overflow-wrap:anywhere;
  white-space:pre-line;
 }
+
 .details-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:10px;
  margin:15px 0;
 }
+
 .detail{
  background:var(--bg);
  border:1px solid var(--line);
@@ -157,16 +188,19 @@ a{text-decoration:none;color:inherit}
  border-radius:11px;
  overflow-wrap:anywhere;
 }
+
 .detail small{
  display:block;
  color:var(--muted);
  font-size:11px;
  margin-bottom:6px;
 }
+
 .detail strong{
  font-size:14px;
  line-height:1.5;
 }
+
 .worker{
  padding:13px;
  background:var(--bg);
@@ -185,25 +219,28 @@ a{text-decoration:none;color:inherit}
  padding:16px;
  margin:17px 0;
 }
+
 .completion-heading{
  font-size:17px;
  font-weight:800;
  margin:0 0 14px;
 }
+
 .completion-description{
  white-space:pre-wrap;
  overflow-wrap:anywhere;
  line-height:1.7;
 }
+
 .completion-photos{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
  gap:10px;
  margin-top:12px;
 }
-.completion-photos a{
- display:block;
-}
+
+.completion-photos a{display:block}
+
 .completion-photos img{
  width:100%;
  height:145px;
@@ -211,6 +248,7 @@ a{text-decoration:none;color:inherit}
  border-radius:10px;
  border:1px solid var(--line);
 }
+
 .no-photos{
  color:var(--muted);
  font-size:13px;
@@ -222,6 +260,7 @@ a{text-decoration:none;color:inherit}
  gap:11px;
  margin-top:17px;
 }
+
 .action-btn{
  border:0;
  border-radius:12px;
@@ -233,15 +272,19 @@ a{text-decoration:none;color:inherit}
  background:#eaf1fc;
  color:#164b9d;
 }
+
 .chat-btn{
  background:#e4f7ef;
  color:#07834e;
 }
+
 .confirm-btn{
  background:#07865e;
  color:white;
 }
+
 .action-btn:hover{filter:brightness(.97)}
+
 .action-btn:disabled{
  opacity:.6;
  cursor:not-allowed;
@@ -256,13 +299,19 @@ a{text-decoration:none;color:inherit}
  color:var(--muted);
  line-height:1.7;
 }
-.empty-icon{font-size:38px;margin-bottom:12px}
+
+.empty-icon{
+ font-size:38px;
+ margin-bottom:12px;
+}
+
 .message{
  text-align:center;
  padding:15px;
  color:var(--muted);
  overflow-wrap:anywhere;
 }
+
 .error{color:#b42318}
 
 body.dark .detail,
@@ -271,45 +320,81 @@ body.dark .completion-panel{
  background:#20334f;
  border-color:var(--line);
 }
+
 body.dark .status{
  background:#123f32;
  color:#56e4a2;
 }
+
 body.dark .status.progress{
  background:#203e68;
  color:#c5dcff;
 }
+
 body.dark .action-btn{
  background:#203e68;
  color:#c5dcff;
 }
+
 body.dark .chat-btn{
  background:#123f32;
  color:#56e4a2;
 }
+
 body.dark .confirm-btn{
  background:#07865e;
  color:white;
 }
 
 @media(max-width:600px){
+
  .header-inner{align-items:flex-start}
  .brand{font-size:17px}
- .header-actions{flex-wrap:wrap;justify-content:flex-end}
- .header-actions button{font-size:11px;padding:8px}
+
+ .header-actions{
+  flex-wrap:wrap;
+  justify-content:flex-end;
+ }
+
+ .header-actions button{
+  font-size:11px;
+  padding:8px;
+ }
+
  .container{padding:19px 13px}
  .page-title{font-size:21px}
- .summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+
+ .summary{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+ }
+
  .summary-card{padding:12px}
  .summary-card strong{font-size:19px}
  .summary-card small{font-size:10px}
+
  .work-card{padding:15px}
  .work-title{font-size:17px}
+
  .details-grid{grid-template-columns:1fr}
+
  .buttons{gap:8px}
- .action-btn{font-size:12px;min-height:50px;padding:9px}
- .status{font-size:10px;padding:7px 9px}
- .completion-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+ .action-btn{
+  font-size:12px;
+  min-height:50px;
+  padding:9px;
+ }
+
+ .status{
+  font-size:10px;
+  padding:7px 9px;
+ }
+
+ .completion-photos{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+
  .completion-photos img{height:120px}
 }
 </style>
@@ -323,6 +408,7 @@ body.dark .confirm-btn{
    <div class="brand">SMARTWORK26</div>
    <div class="tagline">Work for Everyone</div>
   </div>
+
   <div class="header-actions">
    <button onclick="changeLanguage('en')">English</button>
    <button onclick="changeLanguage('ta')">தமிழ்</button>
@@ -367,7 +453,10 @@ body.dark .confirm-btn{
 
  </section>
 
- <div id="message" class="message">Loading active work...</div>
+ <div id="message" class="message">
+  Loading active work...
+ </div>
+
  <section id="workList"></section>
 
 </main>
@@ -378,17 +467,26 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,onAuthStateChanged
+ getAuth,
+ onAuthStateChanged
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,collection,getDocs,query,where,
- doc,getDoc,updateDoc,serverTimestamp
+ getFirestore,
+ collection,
+ getDocs,
+ query,
+ where,
+ doc,
+ getDoc,
+ updateDoc,
+ serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
- /* FIREBASE */
+
+/* FIREBASE */
 
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
@@ -499,7 +597,7 @@ const words={
 
   acceptedStatus:"ஏற்றுக்கொள்ளப்பட்டது",
   progressStatus:"நடைபெறுகிறது",
-  requestStatus:"வேலை முடிப்பு கோரிக்கை",
+  requestStatus:"முடிப்பு கோரிக்கை வந்துள்ளது",
 
   category:"வகை",
   location:"இடம்",
@@ -626,13 +724,13 @@ function addDetail(container,label,value){
 
 /* COMPLETION REQUEST DETAILS */
 
-function renderCompletionDetails(card,work){
+function renderCompletionDetails(work){
 
  const t=words[lang];
  const completion=work.completionRequest;
 
  if(!completion || typeof completion!=="object"){
-  return;
+  return null;
  }
 
  const panel=document.createElement("section");
@@ -688,7 +786,7 @@ function renderCompletionDetails(card,work){
  panel.appendChild(photosHeading);
 
  const photos=Array.isArray(completion.photoUrls)
-  ?completion.photoUrls:[ ];
+  ?completion.photoUrls:[];
 
  if(photos.length){
 
@@ -717,15 +815,13 @@ function renderCompletionDetails(card,work){
 
   });
 
-  panel.appendChild(photoGrid);
-
-  if(!photoGrid.children.length){
-
+  if(photoGrid.children.length){
+   panel.appendChild(photoGrid);
+  }else{
    const noPhotos=document.createElement("p");
    noPhotos.className="no-photos";
    noPhotos.textContent=t.noPhotos;
    panel.appendChild(noPhotos);
-
   }
 
  }else{
@@ -737,13 +833,11 @@ function renderCompletionDetails(card,work){
 
  }
 
- card.appendChild(panel);
-
+ return panel;
 }
 
 
 /* CONFIRM COMPLETION */
-
 
 async function confirmCompletion(work,button){
 
@@ -762,7 +856,6 @@ async function confirmCompletion(work,button){
    work.applicationDocId
   );
 
-  // Read latest application
   const appSnap=await getDoc(appRef);
 
   if(!appSnap.exists()){
@@ -771,7 +864,6 @@ async function confirmCompletion(work,button){
 
   const latestData=appSnap.data();
 
-  // Verify owner and status
   if(
    latestData.ownerId!==currentUser.uid ||
    latestData.status!=="completion_requested"
@@ -779,76 +871,14 @@ async function confirmCompletion(work,button){
    throw new Error("Invalid completion request.");
   }
 
-  console.log("Current UID:",currentUser.uid);
- console.log("Application Owner UID:",latestData.ownerId);
- console.log("Application Status:",latestData.status);
- console.log("Application Document ID:",work.applicationDocId);
-  // Update only application document
+  // Update only the application document.
+  // Firestore Rules must allow owner to change
+  // completion_requested -> completed.
+
   await updateDoc(appRef,{
    status:"completed",
    updatedAt:serverTimestamp()
   });
-
-  alert(t.completed);
-
-  await loadActiveWork(currentUser);
-
- }catch(error){
-
-  console.error("Completion error:",error);
-
-  alert(t.confirmError+error.message);
-
-  button.disabled=false;
-  button.textContent="✓ "+t.confirm;
-
- }
-
-}
-
-
-  const batch=writeBatch(db);
-
-  // APPLICATION UPDATE
-  // Matches the published Firestore Rules:
-  // Only status and updatedAt are changed.
-
-  batch.update(appRef,{
-   status:"completed",
-   updatedAt:serverTimestamp()
-  });
-
-  // RELATED WORK DOCUMENT UPDATE
-  // Owner can update their own work document.
-
-  if(work.workDocId){
-
-   const workRef=doc(
-    db,
-    "works",
-    work.workDocId
-   );
-
-   const workSnap=await getDoc(workRef);
-
-   if(workSnap.exists()){
-
-    const workData=workSnap.data();
-
-    if(workData.createdBy===currentUser.uid){
-
-     batch.update(workRef,{
-      status:"completed",
-      updatedAt:serverTimestamp()
-     });
-
-    }
-
-   }
-
-  }
-
-  await batch.commit();
 
   alert(t.completed);
 
@@ -952,14 +982,17 @@ async function loadActiveWork(user){
 
      workId:appData.workId||workData.workId,
 
-     applicationId:appData.applicationId||item.id,
+     applicationId:
+      appData.applicationId||item.id,
 
      status:String(appData.status||"").toLowerCase(),
 
-     workerUid:appData.userId||
+     workerUid:
+      appData.userId||
       appData.workerUid||null,
 
-     workerEmail:appData.userEmail||
+     workerEmail:
+      appData.userEmail||
       appData.workerEmail||null
 
     };
@@ -969,7 +1002,7 @@ async function loadActiveWork(user){
   );
 
 
-  // SUMMARY COUNTS
+  /* SUMMARY COUNTS */
 
   const accepted=results.filter(
    w=>w.status==="accepted"
@@ -989,7 +1022,7 @@ async function loadActiveWork(user){
   document.getElementById("waitingCount").textContent=waiting;
 
 
-  // EMPTY STATE
+  /* EMPTY STATE */
 
   if(results.length===0){
 
@@ -1042,7 +1075,7 @@ function renderWorkCard(work){
  card.className="work-card";
 
 
- // TOP
+ /* TOP */
 
  const top=document.createElement("div");
  top.className="card-top";
@@ -1073,7 +1106,7 @@ function renderWorkCard(work){
  top.append(title,status);
 
 
- // IDS
+ /* IDS */
 
  const ids=document.createElement("div");
  ids.className="ids";
@@ -1083,7 +1116,7 @@ function renderWorkCard(work){
   "\n"+t.appId+": "+safeText(work.applicationId);
 
 
- // WORKER DETAILS
+ /* WORKER DETAILS */
 
  const worker=document.createElement("div");
  worker.className="worker";
@@ -1100,7 +1133,7 @@ function renderWorkCard(work){
  worker.textContent=t.worker+": "+workerName;
 
 
- // WORK DETAILS
+ /* WORK DETAILS */
 
  const grid=document.createElement("div");
  grid.className="details-grid";
@@ -1143,13 +1176,21 @@ function renderWorkCard(work){
  }
 
 
- // BUTTONS
+ /* COMPLETION DETAILS */
+
+ const completionPanel=
+  work.status==="completion_requested"
+   ?renderCompletionDetails(work)
+   :null;
+
+
+ /* BUTTONS */
 
  const buttons=document.createElement("div");
  buttons.className="buttons";
 
 
- // VIEW DETAILS
+ /* VIEW DETAILS */
 
  const detailsButton=document.createElement("button");
  detailsButton.className="action-btn";
@@ -1164,9 +1205,9 @@ function renderWorkCard(work){
    t.status+": "+status.textContent,
    t.category+": "+safeText(work.category),
    t.location+": "+safeText(work.location||work.area||work.city),
-   t.rate+": "+safeText(work.expectedRate||work.proposedRate),
+   t.rate+": "+safeText(work.expectedRate||work.expectedRateAmount||work.proposedRate),
    t.duration+": "+safeText(work.estimatedDuration||work.estimatedTime||work.workDuration),
-   t.resources+": "+safeText(work.requiredResources||work.requiredTools||work.resources),
+   t.resources+": "+safeText(work.requiredResources||work.requiredTools||work.resources||work.materials),
    t.description+": "+safeText(work.description)
   ];
 
@@ -1177,7 +1218,7 @@ function renderWorkCard(work){
  buttons.appendChild(detailsButton);
 
 
- // CHAT WITH WORKER
+ /* CHAT WITH WORKER */
 
  const chatButton=document.createElement("button");
  chatButton.className="action-btn chat-btn";
@@ -1206,11 +1247,9 @@ function renderWorkCard(work){
  buttons.appendChild(chatButton);
 
 
- // COMPLETION REQUEST DETAILS AND CONFIRM BUTTON
+ /* CONFIRM COMPLETION BUTTON */
 
  if(work.status==="completion_requested"){
-
-  renderCompletionDetails(card,work);
 
   const confirmButton=document.createElement("button");
 
@@ -1226,13 +1265,20 @@ function renderWorkCard(work){
  }
 
 
+ /* APPEND CARD IN CORRECT ORDER */
+
  card.append(
   top,
   ids,
   worker,
-  grid,
-  buttons
+  grid
  );
+
+ if(completionPanel){
+  card.appendChild(completionPanel);
+ }
+
+ card.appendChild(buttons);
 
  workList.appendChild(card);
 
