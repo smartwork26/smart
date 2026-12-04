@@ -227,6 +227,7 @@ body.dark .chat-btn{background:#123f32;color:#56e4a2}
  .buttons{gap:8px}
  .action-btn{font-size:12px;min-height:50px;padding:9px}
  .status{font-size:10px;padding:7px 9px}
+ 
 .summary{
  grid-template-columns:repeat(4,minmax(0,1fr));
 }
@@ -297,9 +298,116 @@ body.dark .waiting-box{
  background:#49391c;
  color:#ffdc8a;
 }
-@media(max-width:600px){
- .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.summary{
+ grid-template-columns:repeat(4,minmax(0,1fr));
 }
+
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:999;
+ background:#0009;
+ padding:18px;
+ align-items:center;
+ justify-content:center;
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+ width:100%;
+ max-width:480px;
+ max-height:90vh;
+ overflow-y:auto;
+ background:var(--card);
+ color:var(--text);
+ border-radius:17px;
+ padding:22px;
+}
+
+.modal-box h2{
+ margin:0 0 17px;
+ font-size:20px;
+}
+
+.form-group{margin-bottom:14px}
+
+.form-group label{
+ display:block;
+ font-size:13px;
+ font-weight:700;
+ margin-bottom:7px;
+}
+
+.form-group input,
+.form-group textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid var(--line);
+ border-radius:9px;
+ background:var(--bg);
+ color:var(--text);
+ font:inherit;
+}
+
+.form-group textarea{
+ min-height:100px;
+ resize:vertical;
+}
+
+.form-actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.form-actions button{
+ border:0;
+ border-radius:10px;
+ padding:13px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.submit-btn{background:var(--green);color:white}
+.cancel-btn{background:var(--line);color:var(--text)}
+
+.waiting-box{
+ background:#fff3d6;
+ color:#865500;
+ padding:13px;
+ border-radius:10px;
+ margin:14px 0;
+ font-size:13px;
+ line-height:1.6;
+}
+
+body.dark .waiting-box{
+ background:#49391c;
+ color:#ffdc8a;
+}
+
+@media(max-width:600px){
+ .header-inner{align-items:flex-start}
+ .brand{font-size:17px}
+ .header-actions{flex-wrap:wrap;justify-content:flex-end}
+ .header-actions button{font-size:11px;padding:8px}
+ .container{padding:19px 13px}
+ .page-title{font-size:21px}
+ .summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .summary-card{padding:12px}
+ .summary-card strong{font-size:19px}
+ .summary-card small{font-size:10px}
+ .work-card{padding:15px}
+ .work-title{font-size:17px}
+ .details-grid{grid-template-columns:1fr}
+ .buttons{gap:8px}
+ .action-btn{font-size:12px;min-height:50px;padding:9px}
+ .status{font-size:10px;padding:7px 9px}
+}
+
 }
 </style>
 </head>
@@ -451,6 +559,7 @@ const activeStatuses = [
 
 /* LANGUAGE */
 
+
 const words={
 
  en:{
@@ -461,6 +570,7 @@ const words={
   total:"Total Active Work",
   accepted:"Accepted",
   progress:"In Progress",
+  waiting:"Waiting Approval",
 
   loading:"Loading active work...",
   empty:"No active work found.",
@@ -475,6 +585,7 @@ const words={
 
   acceptedStatus:"APPROVED",
   progressStatus:"IN PROGRESS",
+  waitingStatus:"WAITING FOR OWNER APPROVAL",
 
   category:"Category",
   location:"Location",
@@ -490,20 +601,19 @@ const words={
   chatMissing:"Application ID is missing.",
 
   error:"Unable to load active work: ",
-  noValue:"Not provided"
-  waiting:"Waiting Approval",
-waitingStatus:"WAITING FOR OWNER APPROVAL",
-startWork:"▶ Start Work",
-requestCompletion:"✓ Request Completion",
-completionHeading:"Request Completion",
-descriptionRequired:"Please enter completed work description.",
-dateRequired:"Please select completion date.",
-submitRequest:"Submit Request",
-submitting:"Submitting...",
-requestSubmitted:"Completion request submitted successfully.",
-startError:"Unable to start work: ",
-submitError:"Unable to submit request: ",
-waitingMessage:"Your completion request has been sent. Waiting for Owner approval.",
+  noValue:"Not provided",
+
+  startWork:"▶ Start Work",
+  requestCompletion:"✓ Request Completion",
+  completionHeading:"Request Completion",
+  descriptionRequired:"Please enter completed work description.",
+  dateRequired:"Please select completion date.",
+  submitRequest:"Submit Request",
+  submitting:"Submitting...",
+  requestSubmitted:"Completion request submitted successfully.",
+  startError:"Unable to start work: ",
+  submitError:"Unable to submit request: ",
+  waitingMessage:"Your completion request has been sent. Waiting for Owner approval."
  },
 
  ta:{
@@ -514,6 +624,7 @@ waitingMessage:"Your completion request has been sent. Waiting for Owner approva
   total:"மொத்த Active Work",
   accepted:"ஏற்றுக்கொள்ளப்பட்டது",
   progress:"நடைபெறுகிறது",
+  waiting:"Owner ஒப்புதலுக்காக காத்திருக்கிறது",
 
   loading:"Active Work ஏற்றப்படுகிறது...",
   empty:"Active Work எதுவும் இல்லை.",
@@ -528,6 +639,7 @@ waitingMessage:"Your completion request has been sent. Waiting for Owner approva
 
   acceptedStatus:"ஏற்றுக்கொள்ளப்பட்டது",
   progressStatus:"நடைபெறுகிறது",
+  waitingStatus:"OWNER ஒப்புதலுக்காக காத்திருக்கிறது",
 
   category:"வகை",
   location:"இடம்",
@@ -543,23 +655,24 @@ waitingMessage:"Your completion request has been sent. Waiting for Owner approva
   chatMissing:"Application ID இல்லை.",
 
   error:"Active Work ஏற்ற முடியவில்லை: ",
-  noValue:"வழங்கப்படவில்லை"
-  waiting:"Owner ஒப்புதலுக்காக காத்திருக்கிறது",
-waitingStatus:"OWNER ஒப்புதலுக்காக காத்திருக்கிறது",
-startWork:"▶ வேலையைத் தொடங்கு",
-requestCompletion:"✓ Completion Request",
-completionHeading:"வேலை முடித்த விவரம்",
-descriptionRequired:"முடித்த வேலை விவரத்தை உள்ளிடவும்.",
-dateRequired:"வேலை முடித்த தேதியைத் தேர்வு செய்யவும்.",
-submitRequest:"விண்ணப்பத்தைச் சமர்ப்பி",
-submitting:"சமர்ப்பிக்கப்படுகிறது...",
-requestSubmitted:"Completion Request வெற்றிகரமாக அனுப்பப்பட்டது.",
-startError:"வேலையைத் தொடங்க முடியவில்லை: ",
-submitError:"Request அனுப்ப முடியவில்லை: ",
-waitingMessage:"உங்களுடைய Completion Request அனுப்பப்பட்டது. Owner ஒப்புதலுக்காகக் காத்திருக்கிறது.",
-}
+  noValue:"வழங்கப்படவில்லை",
+
+  startWork:"▶ வேலையைத் தொடங்கு",
+  requestCompletion:"✓ Completion Request",
+  completionHeading:"வேலை முடித்த விவரம்",
+  descriptionRequired:"முடித்த வேலை விவரத்தை உள்ளிடவும்.",
+  dateRequired:"வேலை முடித்த தேதியைத் தேர்வு செய்யவும்.",
+  submitRequest:"விண்ணப்பத்தைச் சமர்ப்பி",
+  submitting:"சமர்ப்பிக்கப்படுகிறது...",
+  requestSubmitted:"Completion Request வெற்றிகரமாக அனுப்பப்பட்டது.",
+  startError:"வேலையைத் தொடங்க முடியவில்லை: ",
+  submitError:"Request அனுப்ப முடியவில்லை: ",
+  waitingMessage:"உங்களுடைய Completion Request அனுப்பப்பட்டது. Owner ஒப்புதலுக்காகக் காத்திருக்கிறது."
+ }
 
 };
+
+  
 
 /* LANGUAGE UPDATE */
 
@@ -576,7 +689,7 @@ function applyLanguage(){
  document.getElementById("totalLabel").textContent=t.total;
  document.getElementById("acceptedLabel").textContent=t.accepted;
  document.getElementById("progressLabel").textContent=t.progress;
-
+document.getElementById("waitingLabel").textContent=t.waiting;
 }
 
 window.changeLanguage=function(value){
