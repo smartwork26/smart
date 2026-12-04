@@ -8,60 +8,134 @@
 
 <style>
 *{box-sizing:border-box}
+
 :root{
- --bg:#f4f6fb;--card:#fff;--text:#17233d;--muted:#778399;
- --primary:#4263eb;--border:#e5e9f1;
+ --bg:#f4f6fb;
+ --card:#fff;
+ --text:#17233d;
+ --muted:#778399;
+ --primary:#4263eb;
+ --border:#e5e9f1;
 }
-body{margin:0;padding:18px;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{max-width:760px;margin:auto;background:#17233d;color:white;text-align:center;padding:22px;border-radius:15px}
+
+body{
+ margin:0;padding:18px;
+ font-family:Arial,sans-serif;
+ background:var(--bg);color:var(--text)
+}
+
+header{
+ max-width:760px;margin:auto;
+ background:#17233d;color:white;
+ text-align:center;padding:22px;
+ border-radius:15px
+}
+
 .container{max-width:760px;margin:22px auto}
-.app-card{background:var(--card);padding:19px;margin-bottom:15px;border-radius:13px;border:1px solid var(--border);box-shadow:0 4px 12px #17233d0b}
+
+.app-card{
+ background:var(--card);
+ padding:19px;margin-bottom:15px;
+ border-radius:13px;
+ border:1px solid var(--border);
+ box-shadow:0 4px 12px #17233d0b
+}
+
 .app-card h3{margin-top:0}
-.app-card p{overflow-wrap:anywhere;line-height:1.5;font-size:14px}
-.status{padding:10px;border-radius:7px;font-weight:bold;text-align:center;background:#eee;margin-top:12px;font-size:13px}
+
+.app-card p{
+ overflow-wrap:anywhere;
+ line-height:1.5;font-size:14px
+}
+
+.status{
+ padding:10px;border-radius:7px;
+ font-weight:bold;text-align:center;
+ background:#fff0d9;color:#80521f;
+ margin-top:12px;font-size:13px
+}
+
 .pending{background:#fff0d9;color:#80521f}
-.accepted{background:#ddf2e4;color:#176b3a}
-.rejected{background:#f8dede;color:#a52a2a}
-.progress{background:#dcebfa;color:#245a91}
-.requested{background:#fce9ce;color:#80521f}
-.completed{background:#eaeaea;color:#444}
-.actions{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
-.actions button{flex:1;min-width:110px;padding:12px;border:0;border-radius:8px;color:white;font-weight:bold;cursor:pointer}
-.accept,.start{background:#23764b}
+
+.actions{
+ display:flex;gap:9px;
+ margin-top:12px;flex-wrap:wrap
+}
+
+.actions button{
+ flex:1;min-width:110px;
+ padding:12px;border:0;
+ border-radius:8px;color:white;
+ font-weight:bold;cursor:pointer
+}
+
+.accept{background:#23764b}
 .reject{background:#a33d32}
-.confirm{background:#183b36}
-.chat-btn{background:#4263eb}
-.actions button:disabled{opacity:.5}
-.profile-btn{width:100%;padding:12px;margin-top:12px;background:#183b36;color:white;border:0;border-radius:8px;font-weight:bold}
-.profile-details{display:none;background:#f4f6fb;padding:14px;border-radius:10px;margin-top:12px}
+
+.actions button:disabled{
+ opacity:.5;cursor:not-allowed
+}
+
+.profile-btn{
+ width:100%;padding:12px;margin-top:12px;
+ background:#183b36;color:white;
+ border:0;border-radius:8px;font-weight:bold;
+ cursor:pointer
+}
+
+.profile-details{
+ display:none;background:#f4f6fb;
+ padding:14px;border-radius:10px;margin-top:12px
+}
+
 .profile-details p{margin:8px 0}
-.lang{padding:8px 13px;border:1px solid white;border-radius:7px;background:transparent;color:white;font-weight:bold;margin:3px}
-.back{display:block;text-align:center;margin:25px;color:#4263eb;font-weight:bold;text-decoration:none}
-#message{text-align:center;font-weight:bold;margin:20px;overflow-wrap:anywhere;color:var(--muted)}
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.detail-box{background:#f4f6fb;padding:11px;border-radius:8px;font-size:13px;overflow-wrap:anywhere}
-.detail-box small{display:block;color:#778399;margin-bottom:5px}
+
+.lang{
+ padding:8px 13px;border:1px solid white;
+ border-radius:7px;background:transparent;
+ color:white;font-weight:bold;margin:3px;
+ cursor:pointer
+}
+
+.back{
+ display:block;text-align:center;
+ margin:25px;color:#4263eb;
+ font-weight:bold;text-decoration:none
+}
+
+#message{
+ text-align:center;font-weight:bold;
+ margin:20px;overflow-wrap:anywhere;
+ color:var(--muted)
+}
+
+.detail-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:8px;margin-top:12px
+}
+
+.detail-box{
+ background:#f4f6fb;padding:11px;
+ border-radius:8px;font-size:13px;
+ overflow-wrap:anywhere
+}
+
+.detail-box small{
+ display:block;color:#778399;margin-bottom:5px
+}
+
 .detail-box strong{font-size:14px}
+
 .id-text{font-size:12px;color:var(--muted)}
-/* Chat */
-.chat-modal{display:none;position:fixed;inset:0;background:#0009;z-index:2000;align-items:center;justify-content:center;padding:12px}
-.chat-modal.show{display:flex}
-.chat-window{width:100%;max-width:480px;height:min(650px,90vh);background:white;border-radius:15px;display:flex;flex-direction:column;overflow:hidden}
-.chat-header{background:#17233d;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center}
-.chat-header h3{margin:0;font-size:16px}
-.chat-header small{color:#cbd5e1}
-.close-chat{border:0;background:transparent;color:white;font-size:25px;cursor:pointer}
-.chat-messages{flex:1;overflow-y:auto;padding:15px;background:#f4f6fb;display:flex;flex-direction:column;gap:10px}
-.chat-empty{text-align:center;color:#778399;font-size:13px;margin:auto}
-.chat-bubble{max-width:82%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
-.chat-bubble.mine{align-self:flex-end;background:#4263eb;color:white;border-bottom-right-radius:3px}
-.chat-bubble.theirs{align-self:flex-start;background:white;color:#17233d;border:1px solid #e5e9f1;border-bottom-left-radius:3px}
-.chat-time{display:block;font-size:10px;opacity:.7;margin-top:5px}
-.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #e5e9f1;background:white}
-.chat-form input{flex:1;min-width:0;padding:12px;border:1px solid #dce1ea;border-radius:9px;font-size:14px}
-.chat-form button{border:0;background:#4263eb;color:white;padding:0 17px;border-radius:9px;font-weight:bold}
-.chat-form button:disabled{opacity:.5}
-.chat-note{font-size:11px;color:#778399;text-align:center;padding:7px;background:#fff}
+
+.empty{
+ text-align:center;padding:30px 15px;
+ background:white;border-radius:12px;
+ color:#778399;font-size:14px
+}
+
+.error{color:#b42318}
+
 @media(max-width:500px){
  body{padding:10px}
  header{padding:17px}
@@ -74,62 +148,55 @@ header{max-width:760px;margin:auto;background:#17233d;color:white;text-align:cen
 <body>
 
 <header>
-<h1>SMARTWORK26</h1>
-<p id="heading">Manage Your Applicants</p>
-<button class="lang" onclick="changeLanguage('en')">English</button>
-<button class="lang" onclick="changeLanguage('ta')">தமிழ்</button>
+ <h1>SMARTWORK26</h1>
+ <p id="heading">Manage Your Applicants</p>
+
+ <button class="lang" onclick="changeLanguage('en')">English</button>
+ <button class="lang" onclick="changeLanguage('ta')">தமிழ்</button>
 </header>
 
 <div class="container">
-<h2 id="subheading">Applications Received</h2>
-<div id="message">Loading applications...</div>
-<div id="applicationList"></div>
+
+ <h2 id="subheading">Pending Applications</h2>
+
+ <div id="message">Loading applications...</div>
+
+ <div id="applicationList"></div>
+
 </div>
 
-<a class="back" href="owner-dashboard.html" id="back">← back to home  </a>
+<a class="back" href="owner-dashboard.html" id="back">
+ ← Back to Owner Dashboard
+</a>
 
-<!-- CHAT MODAL -->
-<div class="chat-modal" id="chatModal">
- <div class="chat-window">
-  <div class="chat-header">
-   <div>
-    <h3 id="chatTitle">Work Chat</h3>
-    <small id="chatSubtitle">Application conversation</small>
-   </div>
-   <button class="close-chat" onclick="closeChat()">×</button>
-  </div>
-
-  <div class="chat-messages" id="chatMessages">
-   <div class="chat-empty">Loading messages...</div>
-  </div>
-
-  <div class="chat-note" id="chatNote">
-   Messages are visible only to the owner and this applicant.
-  </div>
-
-  <form class="chat-form" id="chatForm">
-   <input id="chatInput" type="text" maxlength="2000"
-    placeholder="Type your message..." autocomplete="off" required>
-   <button id="sendButton" type="submit">Send</button>
-  </form>
- </div>
-</div>
 
 <script type="module">
 
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-import {getAuth,onAuthStateChanged}
+import {
+ getAuth,
+ onAuthStateChanged
+}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,collection,getDocs,query,where,doc,
- updateDoc,writeBatch,addDoc,onSnapshot,orderBy,
+ getFirestore,
+ collection,
+ getDocs,
+ query,
+ where,
+ doc,
+ updateDoc,
  serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+
+/* =================================
+   FIREBASE CONFIGURATION
+================================= */
 
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
@@ -142,30 +209,45 @@ const firebaseConfig={
 };
 
 const app=initializeApp(firebaseConfig);
+
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-const message=document.getElementById("message");
-const applicationList=document.getElementById("applicationList");
 
-let lang=localStorage.getItem("sw26_language")||"en";
+/* =================================
+   PAGE ELEMENTS
+================================= */
+
+const message=document.getElementById("message");
+
+const applicationList=
+ document.getElementById("applicationList");
+
+let lang=
+ localStorage.getItem("sw26_language")||"en";
+
 let currentUser=null;
-let activeChatUnsubscribe=null;
-let activeChatApplication=null;
-let activeChatWorker=null;
-let sendingMessage=false;
+
+
+/* =================================
+   LANGUAGE
+================================= */
 
 const words={
 
  en:{
   heading:"Manage Your Applicants",
-  subheading:"Applications Received",
-  loading:"Loading applications...",
+  subheading:"Pending Applications",
+
+  loading:"Loading pending applications...",
   login:"Please login first.",
-  empty:"No applications received yet.",
+  empty:"No pending applications found.",
+
   applicant:"Applicant Email",
+
   profile:"View Full Profile",
   hide:"Hide Profile",
+
   name:"Name",
   mobile:"Mobile",
   email:"Email",
@@ -177,52 +259,51 @@ const words={
   skills:"Skills",
   experience:"Experience",
   about:"About",
+
   notProvided:"Not provided",
   noProfile:"Profile snapshot is not available.",
+
   pending:"PENDING",
-  accepted:"ACCEPTED",
-  rejected:"REJECTED",
-  in_progress:"WORK IN PROGRESS",
-  completion_requested:"COMPLETION REQUESTED",
-  completed:"COMPLETED",
+
   accept:"Accept",
   reject:"Reject",
-  start:"Start Work",
-  confirm:"Confirm Completed",
-  waiting:"Waiting for worker to finish the work.",
-  completedPrivate:"This completed work record is private.",
+
   updating:"Updating...",
   updateFailed:"Update failed: ",
+
   error:"Unable to load applications: ",
-  missingWork:"Work ID is missing. Cannot complete this work.",
-  count:" application(s) received.",
+
+  count:" pending application(s) received.",
+
   applicationId:"Application ID",
   workId:"Work ID",
+
   expectedRate:"Expected Rate",
   duration:"Estimated Duration",
   resources:"Required Resources",
-  chat:"Open Chat",
-  chatTitle:"Work Chat",
-  chatNote:"Messages are visible only to the owner and this applicant.",
-  chatPlaceholder:"Type your message...",
-  send:"Send",
-  chatError:"Unable to load chat: ",
-  sendError:"Unable to send message: ",
-  chatEmpty:"No messages yet. Start the conversation!",
-  chatUnavailable:"Chat is available after you accept this application.",
-  you:"You",
-  worker:"Worker"
+
+  back:"← Back to Owner Dashboard",
+
+  acceptConfirm:"Accept this application?",
+  rejectConfirm:"Reject this application?",
+
+  acceptedSuccess:"Application accepted successfully.",
+  rejectedSuccess:"Application rejected successfully."
  },
 
  ta:{
   heading:"விண்ணப்பதாரர்களை நிர்வகிக்கவும்",
-  subheading:"பெறப்பட்ட விண்ணப்பங்கள்",
+  subheading:"நிலுவையில் உள்ள விண்ணப்பங்கள்",
+
   loading:"விண்ணப்பங்கள் ஏற்றப்படுகிறது...",
   login:"முதலில் Login செய்யவும்.",
-  empty:"இன்னும் விண்ணப்பங்கள் வரவில்லை.",
+  empty:"நிலுவையில் உள்ள விண்ணப்பங்கள் இல்லை.",
+
   applicant:"விண்ணப்பதாரர் Email",
+
   profile:"முழு Profile பார்க்க",
   hide:"Profile மறைக்க",
+
   name:"பெயர்",
   mobile:"மொபைல்",
   email:"Email",
@@ -234,84 +315,167 @@ const words={
   skills:"திறமைகள்",
   experience:"அனுபவம்",
   about:"உங்களைப் பற்றி",
+
   notProvided:"வழங்கப்படவில்லை",
   noProfile:"Profile விவரங்கள் இல்லை.",
+
   pending:"நிலுவையில் உள்ளது",
-  accepted:"ஏற்றுக்கொள்ளப்பட்டது",
-  rejected:"நிராகரிக்கப்பட்டது",
-  in_progress:"வேலை நடைபெறுகிறது",
-  completion_requested:"வேலை முடித்ததாகக் கோரிக்கை",
-  completed:"வேலை முடிந்தது",
+
   accept:"ஏற்றுக்கொள்",
   reject:"நிராகரி",
-  start:"வேலையைத் தொடங்கு",
-  confirm:"வேலை முடிந்ததை உறுதி செய்",
-  waiting:"Worker வேலை முடிக்கக் காத்திருக்கிறது.",
-  completedPrivate:"முடிக்கப்பட்ட வேலை விவரங்கள் தனிப்பட்டவை.",
+
   updating:"மாற்றப்படுகிறது...",
   updateFailed:"மாற்ற முடியவில்லை: ",
+
   error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை: ",
-  missingWork:"Work ID இல்லை. வேலையை முடிக்க முடியவில்லை.",
-  count:" விண்ணப்பங்கள் வந்துள்ளன.",
+
+  count:" நிலுவை விண்ணப்பங்கள் வந்துள்ளன.",
+
   applicationId:"விண்ணப்ப எண்",
   workId:"வேலை எண்",
+
   expectedRate:"எதிர்பார்க்கும் தொகை",
   duration:"தேவையான காலம்",
   resources:"தேவையான பொருட்கள்",
-  chat:"Chat திறக்க",
-  chatTitle:"வேலை தொடர்பான Chat",
-  chatNote:"இந்த Owner மற்றும் விண்ணப்பதாரர் மட்டுமே செய்திகளைப் பார்க்க முடியும்.",
-  chatPlaceholder:"செய்தியை உள்ளிடவும்...",
-  send:"அனுப்பு",
-  chatError:"Chat ஏற்ற முடியவில்லை: ",
-  sendError:"செய்தி அனுப்ப முடியவில்லை: ",
-  chatEmpty:"செய்திகள் இல்லை. உரையாடலைத் தொடங்குங்கள்!",
-  chatUnavailable:"விண்ணப்பத்தை ஏற்றுக்கொண்ட பிறகு Chat திறக்கும்.",
-  you:"நீங்கள்",
-  worker:"Worker"
+
+  back:"← Owner Dashboard செல்லவும்",
+
+  acceptConfirm:"இந்த விண்ணப்பத்தை ஏற்க வேண்டுமா?",
+  rejectConfirm:"இந்த விண்ணப்பத்தை நிராகரிக்க வேண்டுமா?",
+
+  acceptedSuccess:"விண்ணப்பம் வெற்றிகரமாக ஏற்கப்பட்டது.",
+  rejectedSuccess:"விண்ணப்பம் நிராகரிக்கப்பட்டது."
  }
 
 };
 
 
-window.changeLanguage=function(value){
- lang=value;
- localStorage.setItem("sw26_language",lang);
- updatePageLanguage();
- loadApplicationsIfLoggedIn();
-};
-
+/* =================================
+   LANGUAGE UPDATE
+================================= */
 
 function updatePageLanguage(){
- const t=words[lang];
- document.getElementById("heading").textContent=t.heading;
- document.getElementById("subheading").textContent=t.subheading;
- document.getElementById("back").textContent=
- lang==="ta"?"← Owner Dashboard செல்லவும்":"← Back to Owner Dashboard";
 
- document.getElementById("chatNote").textContent=t.chatNote;
- document.getElementById("chatInput").placeholder=t.chatPlaceholder;
- document.getElementById("sendButton").textContent=t.send;
+ const t=words[lang];
+
+ document.documentElement.lang=
+  lang==="ta"?"ta":"en";
+
+ document.getElementById("heading").textContent=
+  t.heading;
+
+ document.getElementById("subheading").textContent=
+  t.subheading;
+
+ document.getElementById("back").textContent=
+  t.back;
 }
 
 
+window.changeLanguage=function(value){
+
+ lang=value;
+
+ localStorage.setItem("sw26_language",lang);
+
+ updatePageLanguage();
+
+ if(currentUser){
+  loadApplications(currentUser);
+ }
+
+};
+
+
+/* =================================
+   VALUE FORMAT
+================================= */
+
+function safeValue(value){
+
+ if(value===undefined||value===null||value===""){
+  return words[lang].notProvided;
+ }
+
+ if(Array.isArray(value)){
+  return value.join(", ");
+ }
+
+ if(typeof value==="object"){
+  return Object.entries(value)
+   .map(([key,val])=>key+": "+val)
+   .join(", ");
+ }
+
+ return String(value);
+}
+
+
+function addDetail(container,label,value){
+
+ const p=document.createElement("p");
+
+ p.textContent=
+  label+": "+safeValue(value);
+
+ container.appendChild(p);
+
+}
+
+
+function addInfoBox(container,label,value){
+
+ const box=document.createElement("div");
+
+ box.className="detail-box";
+
+ const small=document.createElement("small");
+
+ small.textContent=label;
+
+ const strong=document.createElement("strong");
+
+ strong.textContent=safeValue(value);
+
+ box.append(small,strong);
+
+ container.appendChild(box);
+
+}
+
+
+/* =================================
+   AUTHENTICATION
+================================= */
+
 onAuthStateChanged(auth,async user=>{
+
  currentUser=user;
 
  if(!user){
+
   message.textContent=words[lang].login;
+
+  applicationList.innerHTML="";
+
   return;
  }
 
  await loadApplications(user);
+
 });
 
+
+/* =================================
+   LOAD PENDING APPLICATIONS ONLY
+================================= */
 
 async function loadApplications(user){
 
  const t=words[lang];
 
  message.textContent=t.loading;
+
  applicationList.innerHTML="";
 
  try{
@@ -323,38 +487,50 @@ async function loadApplications(user){
 
   const snapshot=await getDocs(q);
 
-  // PENDING APPLICATIONS ONLY
   const pendingApplications=[];
 
   snapshot.forEach(item=>{
 
    const data=item.data();
-   const status=String(data.status||"pending").toLowerCase();
+
+   const status=
+    String(data.status||"pending").toLowerCase();
 
    if(status==="pending"){
+
     pendingApplications.push({
      id:item.id,
      data:data
     });
+
    }
 
   });
 
+
   if(pendingApplications.length===0){
+
    message.textContent=t.empty;
+
    return;
   }
+
 
   message.textContent=
    pendingApplications.length+t.count;
 
+
   pendingApplications.forEach(item=>{
+
    showApplication(item.id,item.data);
+
   });
+
 
  }catch(error){
 
-  console.error(error);
+  console.error("Applicants load error:",error);
+
   message.textContent=t.error+error.message;
 
  }
@@ -362,187 +538,272 @@ async function loadApplications(user){
 }
 
 
+/* =================================
+   SHOW APPLICATION
+================================= */
 
- // Tender / application details
+function showApplication(applicationId,data){
+
+ const t=words[lang];
+
+ const card=document.createElement("div");
+
+ card.className="app-card";
+
+
+ // Only pending applications are allowed.
+
+ const value=
+  String(data.status||"pending").toLowerCase();
+
+ if(value!=="pending")return;
+
+
+ /* WORK TITLE */
+
+ const title=document.createElement("h3");
+
+ title.textContent=
+  data.workTitle||data.title||"Work Application";
+
+
+ /* APPLICATION IDS */
+
+ const ids=document.createElement("p");
+
+ ids.className="id-text";
+
+ ids.textContent=
+  t.applicationId+": "+
+  (data.applicationId||applicationId)+
+  " | "+
+  t.workId+": "+
+  (data.workId||t.notProvided);
+
+
+ /* APPLICANT EMAIL */
+
+ const email=document.createElement("p");
+
+ email.textContent=
+  t.applicant+": "+
+  safeValue(data.userEmail);
+
+
+ /* TENDER DETAILS */
+
  const tender=document.createElement("div");
+
  tender.className="detail-grid";
 
- addInfoBox(tender,t.expectedRate,
-  data.expectedRate ?? data.expectedRateAmount ?? data.proposedRate);
+ addInfoBox(
+  tender,
+  t.expectedRate,
+  data.expectedRate ??
+  data.expectedRateAmount ??
+  data.proposedRate
+ );
 
- addInfoBox(tender,t.duration,
-  data.estimatedDuration ?? data.estimatedTime ?? data.workDuration);
+ addInfoBox(
+  tender,
+  t.duration,
+  data.estimatedDuration ??
+  data.estimatedTime ??
+  data.workDuration
+ );
 
- addInfoBox(tender,t.resources,
-  data.requiredResources ?? data.resources ?? data.materials);
+ addInfoBox(
+  tender,
+  t.resources,
+  data.requiredResources ??
+  data.resources ??
+  data.materials
+ );
 
 
- // Applicant profile
+ /* PROFILE */
+
  const profileButton=document.createElement("button");
+
  profileButton.className="profile-btn";
+
  profileButton.textContent=t.profile;
 
+
  const details=document.createElement("div");
+
  details.className="profile-details";
 
+
  const profile=data.applicantProfile||null;
+
 
  profileButton.addEventListener("click",()=>{
 
   if(details.style.display==="block"){
+
    details.style.display="none";
+
    profileButton.textContent=t.profile;
+
    return;
   }
 
   details.style.display="block";
+
   profileButton.textContent=t.hide;
+
 
   if(details.dataset.loaded==="yes")return;
 
+
   if(!profile){
+
    const p=document.createElement("p");
+
    p.textContent=t.noProfile;
+
    details.appendChild(p);
+
    details.dataset.loaded="yes";
+
    return;
   }
 
-  addDetail(details,t.name,profile.name);
-  addDetail(details,t.mobile,profile.mobile);
-  addDetail(details,t.email,data.userEmail);
-  addDetail(details,t.city,profile.city);
-  addDetail(details,t.profession,profile.profession);
-  addDetail(details,t.category,profile.workCategory);
-  addDetail(details,t.education,profile.education);
-  addDetail(details,t.course,profile.course);
-  addDetail(details,t.skills,profile.skills);
-  addDetail(details,t.experience,profile.experience);
-  addDetail(details,t.about,profile.about);
+
+  addDetail(details,t.name,
+   profile.name||profile.fullName);
+
+  addDetail(details,t.mobile,
+   profile.mobile);
+
+  addDetail(details,t.email,
+   data.userEmail);
+
+  addDetail(details,t.city,
+   profile.city||profile.district);
+
+  addDetail(details,t.profession,
+   profile.profession);
+
+  addDetail(details,t.category,
+   profile.workCategory);
+
+  addDetail(details,t.education,
+   profile.education);
+
+  addDetail(details,t.course,
+   profile.course);
+
+  addDetail(details,t.skills,
+   profile.skills);
+
+  addDetail(details,t.experience,
+   profile.experience);
+
+  addDetail(details,t.about,
+   profile.about);
 
   details.dataset.loaded="yes";
+
  });
 
 
+ /* STATUS */
+
  const status=document.createElement("div");
- status.className="status";
+
+ status.className="status pending";
+
+ status.textContent=t.pending;
+
+
+ /* ACTION BUTTONS */
 
  const actions=document.createElement("div");
+
  actions.className="actions";
-
-
- function displayStatus(newValue){
-
-  status.className="status";
-
-  if(newValue==="pending")status.classList.add("pending");
-  else if(newValue==="accepted")status.classList.add("accepted");
-  else if(newValue==="rejected")status.classList.add("rejected");
-  else if(newValue==="in_progress")status.classList.add("progress");
-  else if(newValue==="completion_requested")status.classList.add("requested");
-
-  status.textContent=t[newValue]||newValue.toUpperCase();
- }
-
-
- async function updateApplication(newStatus){
-
-  
-if(newStatus!=="completed"){
-
- await updateDoc(
-  doc(db,"applications",applicationId),
-  {
-   status:newStatus,
-   updatedAt:serverTimestamp()
-  }
- );
-
- return;
-}
-
-
-  if(!data.workId){
-   throw new Error(t.missingWork);
-  }
-
-  const batch=writeBatch(db);
-
-  const applicationRef=doc(db,"applications",applicationId);
-  
-  const workRef=doc(db,"works",data.workDocId);
-  
-  batch.update(applicationRef,{status:"completed"});
-  batch.update(workRef,{status:"completed"});
-
-  await batch.commit();
- }
 
 
  function createButton(label,className,newStatus){
 
   const button=document.createElement("button");
+
   button.textContent=label;
+
   button.className=className;
+
 
   button.addEventListener("click",async()=>{
 
-   button.disabled=true;
+   if(newStatus==="accepted"){
+
+    if(!confirm(t.acceptConfirm))return;
+
+   }else if(newStatus==="rejected"){
+
+    if(!confirm(t.rejectConfirm))return;
+
+   }
+
+
+   // Prevent double click.
+
+   const allButtons=actions.querySelectorAll("button");
+
+   allButtons.forEach(btn=>btn.disabled=true);
+
    status.textContent=t.updating;
 
+
    try{
-    await updateApplication(newStatus);
-    await loadApplicationsIfLoggedIn();
+
+    await updateDoc(
+     doc(db,"applications",applicationId),
+     {
+      status:newStatus,
+      updatedAt:serverTimestamp()
+     }
+    );
+
+
+    alert(
+     newStatus==="accepted"
+      ?t.acceptedSuccess
+      :t.rejectedSuccess
+    );
+
+
+    // Reload: accepted/rejected application
+    // will no longer appear in this page.
+
+    await loadApplications(currentUser);
+
+
    }catch(error){
-    console.error(error);
+
+    console.error("Application update error:",error);
+
     status.textContent=t.updateFailed+error.message;
-    button.disabled=false;
+
+    allButtons.forEach(btn=>btn.disabled=false);
+
    }
 
   });
 
+
   actions.appendChild(button);
- }
-
-
- displayStatus(value);
-
- if(value==="pending"){
-
-  createButton(t.accept,"accept","accepted");
-  createButton(t.reject,"reject","rejected");
-
- }else if(value==="accepted"){
-
-  createButton(t.start,"start","in_progress");
-
- }else if(value==="in_progress"){
-
-  const waiting=document.createElement("p");
-  waiting.textContent=t.waiting;
-  card.appendChild(waiting);
-
- }else if(value==="completion_requested"){
-
-  createButton(t.confirm,"confirm","completed");
 
  }
 
 
- // Chat is enabled only after Owner accepts.
- if(["accepted","in_progress","completion_requested"].includes(value)){
+ createButton(t.accept,"accept","accepted");
 
-  const chatButton=document.createElement("button");
-  chatButton.className="chat-btn";
-  chatButton.textContent="💬 "+t.chat;
+ createButton(t.reject,"reject","rejected");
 
-  chatButton.addEventListener("click",()=>{
-   openChat(applicationId,data);
-  });
 
-  actions.appendChild(chatButton);
- }
-
+ /* FINAL CARD */
 
  card.append(
   title,
@@ -551,178 +812,22 @@ if(newStatus!=="completed"){
   tender,
   profileButton,
   details,
-  status
+  status,
+  actions
  );
-
- if(actions.children.length>0){
-  card.appendChild(actions);
- }
 
  applicationList.appendChild(card);
 
 }
 
 
-// ---------------- CHAT FUNCTIONS ----------------
-function openChat(applicationId,data){
-
- const params=new URLSearchParams({
-  applicationDocId:applicationId
- });
-
- window.location.href="chat.html?"+params.toString();
-
-}
-//function openChat(applicationId,data){
-
-// if(!data.userId){
-//  alert("Worker user ID is missing in this application.");
- // return;
-// }
-
-// activeChatApplication=applicationId;
-// activeChatWorker=data.userId;
-
-// document.getElementById("chatTitle").textContent=
-// data.workTitle||words[lang].chatTitle;
-
-// document.getElementById("chatSubtitle").textContent=
-// words[lang].applicationId+": "+(data.applicationId||applicationId);
-
-// document.getElementById("chatModal").classList.add("show");
-// document.getElementById("chatMessages").innerHTML=
-/// '<div class="chat-empty">Loading messages...</div>';
-
-// if(activeChatUnsubscribe){
-//  activeChatUnsubscribe();
-//  activeChatUnsubscribe=null;
-// }
-
-// const messagesRef=collection(
-//  db,"chats",applicationId,"messages"
-// );
-
-// const messagesQuery=query(
-//  messagesRef,
-//  orderBy("createdAt","asc")
-// );
-
-// activeChatUnsubscribe=onSnapshot(messagesQuery,snapshot=>{
-
- /// const box=document.getElementById("chatMessages");
-//  box.innerHTML="";
-
- // if(snapshot.empty){
- //  const empty=document.createElement("div");
-//   empty.className="chat-empty";
- //  empty.textContent=words[lang].chatEmpt
- //box.appendChild(empty)
- //return;
-//  }
-
-//  snapshot.forEach(messageDoc=>{
-
-//   const msg=messageDoc.data();
-
- ///  const bubble=document.createElement("div");
-// /  bubble.className="chat-bubble "+
-// /   (msg.senderUid===currentUser.uid?"mine":"theirs");
-
-//   const text=document.createElement("div");
- //  text.textContent=msg.text||"";
-
-//   const time=document.createElement("small");
- //  time.className="chat-time";
-//
- //  if(msg.createdAt?.toDate){
-//    time.textContent=msg.createdAt.toDate().toLocaleString();
- //  }
-
-//   bubble.append(text,time);
- //  box.appendChild(bubble);
-
-///  });
-
-//  box.scrollTop=box.scrollHeight;
-
-// },error=>{
-
-//  console.error("Chat listener error:",error);
-
- // document.getElementById("chatMessages").textContent=
- //  words[lang].chatError+error.message;
-
-// });/
-//}
-//
-
-//window.closeChat=function(){
-
-/// document.getElementById("chatModal").classList.remove("show");
-
-// if(activeChatUnsubscribe){
-//  activeChatUnsubscribe();
-//  activeChatUnsubscribe=null;
-// }
-
-// activeChatApplication=null
- //activeChatWorker=null;
-//};
-
-
-//document.getElementById("chatForm").addEventListener("submit",async event=>{
-
-// event.preventDefault();
-
-// if(sendingMessage || !activeChatApplication || !currentUser)return;
-
-// const input=document.getElementById("chatInput");
-// const sendButton=document.getElementById("sendButton");
-// const text=input.value.trim();
-//
-// if(!text)return;
-
-// sendingMessage=true;
-// sendButton.disabled=true;
-
-// try{
-
-//  await addDoc(
-//   collection(db,"chats",activeChatApplication,"messages"),
-//   {
-//    text:text,
-//    senderUid:currentUser.uid,
-///    senderRole:"owner",
-//    ownerUid:currentUser.uid,
- ////   workerUid:activeChatWorker,
-//    createdAt:serverTimestamp()
- //  }
-//  );
-
-//  input.value="";
-//
-// }catch(error){
-//
-//  console.error(error);
-//  alert(words[lang].sendError+error.message);
-
-// }finally{
-
-//  sendingMessage=false;
-//  sendButton.disabled=false;
-//  input.focus();
-
-// }
-//});
-
-//document.getElementById("chatModal").addEventListener("click",event=>{
-// if(event.target.id==="chatModal"){
-//  closeChat();/ }
-//});
-
+/* =================================
+   INITIAL PAGE LANGUAGE
+================================= */
 
 updatePageLanguage();
 
 </script>
+
 </body>
 </html>
