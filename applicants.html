@@ -323,15 +323,33 @@ async function loadApplications(user){
 
   const snapshot=await getDocs(q);
 
-  if(snapshot.empty){
+  // PENDING APPLICATIONS ONLY
+  const pendingApplications=[];
+
+  snapshot.forEach(item=>{
+
+   const data=item.data();
+   const status=String(data.status||"pending").toLowerCase();
+
+   if(status==="pending"){
+    pendingApplications.push({
+     id:item.id,
+     data:data
+    });
+   }
+
+  });
+
+  if(pendingApplications.length===0){
    message.textContent=t.empty;
    return;
   }
 
-  message.textContent=snapshot.size+t.count;
+  message.textContent=
+   pendingApplications.length+t.count;
 
-  snapshot.forEach(item=>{
-   showApplication(item.id,item.data());
+  pendingApplications.forEach(item=>{
+   showApplication(item.id,item.data);
   });
 
  }catch(error){
@@ -344,82 +362,6 @@ async function loadApplications(user){
 }
 
 
-function loadApplicationsIfLoggedIn(){
- if(currentUser){
-  loadApplications(currentUser);
- }
-}
-
-
-function addDetail(container,label,value){
-
- const p=document.createElement("p");
-
- p.textContent=label+": "+
- (
-  value!==undefined &&
-  value!==null &&
-  String(value).trim()!==""
-   ?String(value)
-   :words[lang].notProvided
- );
-
- container.appendChild(p);
-}
-
-
-function addInfoBox(container,label,value){
-
- const box=document.createElement("div");
- box.className="detail-box";
-
- const small=document.createElement("small");
- small.textContent=label;
-
- const strong=document.createElement("strong");
- strong.textContent=
- value!==undefined && value!==null && String(value).trim()!==""
- ?String(value):words[lang].notProvided;
-
- box.append(small,strong);
- container.appendChild(box);
-}
-
-
-function showApplication(applicationId,data){
-
- const t=words[lang];
- const card=document.createElement("div");
- card.className="app-card";
-
- const value=String(data.status||"pending").toLowerCase();
-
- // Completed records remain private.
- if(value==="completed"){
-
-  const completedStatus=document.createElement("div");
-  completedStatus.className="status completed";
-  completedStatus.textContent=t.completed;
-
-  const privateText=document.createElement("p");
-  privateText.textContent=t.completedPrivate;
-
-  card.append(completedStatus,privateText);
-  applicationList.appendChild(card);
-  return;
- }
-
- const title=document.createElement("h3");
- title.textContent=data.workTitle||"Work Application";
-
- const ids=document.createElement("p");
- ids.className="id-text";
- ids.textContent=
- t.applicationId+": "+(data.applicationId||applicationId)+
- " | "+t.workId+": "+(data.workId||t.notProvided);
-
- const email=document.createElement("p");
- email.textContent=t.applicant+": "+(data.userEmail||t.notProvided);
 
  // Tender / application details
  const tender=document.createElement("div");
@@ -505,15 +447,20 @@ function showApplication(applicationId,data){
 
  async function updateApplication(newStatus){
 
-  if(newStatus!=="completed"){
+  
+if(newStatus!=="completed"){
 
-   await updateDoc(
-    doc(db,"applications",applicationId),
-    {status:newStatus}
-   );
-
-   return;
+ await updateDoc(
+  doc(db,"applications",applicationId),
+  {
+   status:newStatus,
+   updatedAt:serverTimestamp()
   }
+ );
+
+ return;
+}
+
 
   if(!data.workId){
    throw new Error(t.missingWork);
