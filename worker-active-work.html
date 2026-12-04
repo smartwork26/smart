@@ -227,6 +227,79 @@ body.dark .chat-btn{background:#123f32;color:#56e4a2}
  .buttons{gap:8px}
  .action-btn{font-size:12px;min-height:50px;padding:9px}
  .status{font-size:10px;padding:7px 9px}
+.summary{
+ grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:999;
+ background:#0009;
+ padding:18px;
+ align-items:center;
+ justify-content:center;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:100%;
+ max-width:480px;
+ max-height:90vh;
+ overflow-y:auto;
+ background:var(--card);
+ color:var(--text);
+ border-radius:17px;
+ padding:22px;
+}
+.modal-box h2{margin:0 0 17px;font-size:20px}
+.form-group{margin-bottom:14px}
+.form-group label{
+ display:block;
+ font-size:13px;
+ font-weight:700;
+ margin-bottom:7px;
+}
+.form-group input,
+.form-group textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid var(--line);
+ border-radius:9px;
+ background:var(--bg);
+ color:var(--text);
+ font:inherit;
+}
+.form-group textarea{min-height:100px;resize:vertical}
+.form-actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.form-actions button{
+ border:0;
+ border-radius:10px;
+ padding:13px;
+ font-weight:700;
+ cursor:pointer;
+}
+.submit-btn{background:var(--green);color:white}
+.cancel-btn{background:var(--line);color:var(--text)}
+.waiting-box{
+ background:#fff3d6;
+ color:#865500;
+ padding:13px;
+ border-radius:10px;
+ margin:14px 0;
+ font-size:13px;
+ line-height:1.6;
+}
+body.dark .waiting-box{
+ background:#49391c;
+ color:#ffdc8a;
+}
+@media(max-width:600px){
+ .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 }
 </style>
 </head>
@@ -259,24 +332,71 @@ body.dark .chat-btn{background:#123f32;color:#56e4a2}
   Manage your accepted and ongoing work applications.
  </p>
 
- <section class="summary">
-  <div class="summary-card">
-   <small id="totalLabel">Total Active Work</small>
-   <strong id="totalCount">0</strong>
-  </div>
-  <div class="summary-card">
-   <small id="acceptedLabel">Accepted</small>
-   <strong id="acceptedCount">0</strong>
-  </div>
-  <div class="summary-card">
-   <small id="progressLabel">In Progress</small>
-   <strong id="progressCount">0</strong>
-  </div>
- </section>
-
+ 
+<section class="summary">
+ <div class="summary-card">
+  <small id="totalLabel">Total Active Work</small>
+  <strong id="totalCount">0</strong>
+ </div>
+ <div class="summary-card">
+  <small id="acceptedLabel">Accepted</small>
+  <strong id="acceptedCount">0</strong>
+ </div>
+ <div class="summary-card">
+  <small id="progressLabel">In Progress</small>
+  <strong id="progressCount">0</strong>
+ </div>
+ <div class="summary-card">
+  <small id="waitingLabel">Waiting Approval</small>
+  <strong id="waitingCount">0</strong>
+ </div>
+</section>
+ 
  <div id="message" class="message">Loading active work...</div>
  <section id="workList"></section>
+<div class="modal" id="completionModal">
+ <div class="modal-box">
+  <h2 id="completionHeading">Request Completion</h2>
 
+  <form id="completionForm">
+
+   <div class="form-group">
+    <label for="completionDescription">
+     Work Completed Description *
+    </label>
+    <textarea id="completionDescription"
+     required maxlength="3000"
+     placeholder="Describe the completed work..."></textarea>
+   </div>
+
+   <div class="form-group">
+    <label for="completionDate">Completion Date *</label>
+    <input type="date" id="completionDate" required>
+   </div>
+
+   <div class="form-group">
+    <label for="completionPhotos">Work Photos (Optional)</label>
+    <input type="file" id="completionPhotos"
+     accept="image/*" multiple>
+   </div>
+
+   <div class="form-group">
+    <label for="completionNotes">Additional Notes (Optional)</label>
+    <textarea id="completionNotes"
+     maxlength="2000"
+     placeholder="Additional information..."></textarea>
+   </div>
+
+   <div class="form-actions">
+    <button type="button" class="cancel-btn"
+     id="cancelCompletion">Cancel</button>
+    <button type="submit" class="submit-btn"
+     id="submitCompletion">Submit Request</button>
+   </div>
+
+  </form>
+ </div>
+</div>
 </main>
 
 <script type="module">
@@ -291,10 +411,14 @@ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
  getFirestore,collection,getDocs,query,where,
- doc,getDoc
+ doc,getDoc,updateDoc,serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+import {
+ getStorage,ref,uploadBytes,getDownloadURL
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 /* FIREBASE */
 
 const firebaseConfig={
@@ -310,7 +434,7 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-
+const storage=getStorage(app);
 /* VARIABLES */
 
 const message=document.getElementById("message");
@@ -319,7 +443,11 @@ const workList=document.getElementById("workList");
 let currentUser=null;
 let lang=localStorage.getItem("sw26_language")||"en";
  
-const activeStatuses = ["accepted", "in_progress"];
+const activeStatuses = [
+ "accepted",
+ "in_progress",
+ "completion_requested"
+];
 
 /* LANGUAGE */
 
@@ -363,6 +491,19 @@ const words={
 
   error:"Unable to load active work: ",
   noValue:"Not provided"
+  waiting:"Waiting Approval",
+waitingStatus:"WAITING FOR OWNER APPROVAL",
+startWork:"▶ Start Work",
+requestCompletion:"✓ Request Completion",
+completionHeading:"Request Completion",
+descriptionRequired:"Please enter completed work description.",
+dateRequired:"Please select completion date.",
+submitRequest:"Submit Request",
+submitting:"Submitting...",
+requestSubmitted:"Completion request submitted successfully.",
+startError:"Unable to start work: ",
+submitError:"Unable to submit request: ",
+waitingMessage:"Your completion request has been sent. Waiting for Owner approval.",
  },
 
  ta:{
@@ -403,7 +544,20 @@ const words={
 
   error:"Active Work ஏற்ற முடியவில்லை: ",
   noValue:"வழங்கப்படவில்லை"
- }
+  waiting:"Owner ஒப்புதலுக்காக காத்திருக்கிறது",
+waitingStatus:"OWNER ஒப்புதலுக்காக காத்திருக்கிறது",
+startWork:"▶ வேலையைத் தொடங்கு",
+requestCompletion:"✓ Completion Request",
+completionHeading:"வேலை முடித்த விவரம்",
+descriptionRequired:"முடித்த வேலை விவரத்தை உள்ளிடவும்.",
+dateRequired:"வேலை முடித்த தேதியைத் தேர்வு செய்யவும்.",
+submitRequest:"விண்ணப்பத்தைச் சமர்ப்பி",
+submitting:"சமர்ப்பிக்கப்படுகிறது...",
+requestSubmitted:"Completion Request வெற்றிகரமாக அனுப்பப்பட்டது.",
+startError:"வேலையைத் தொடங்க முடியவில்லை: ",
+submitError:"Request அனுப்ப முடியவில்லை: ",
+waitingMessage:"உங்களுடைய Completion Request அனுப்பப்பட்டது. Owner ஒப்புதலுக்காகக் காத்திருக்கிறது.",
+}
 
 };
 
@@ -624,18 +778,23 @@ async function loadActiveWork(user){
   );
 
   // SUMMARY COUNTS
+const accepted=results.filter(
+ w=>w.status==="accepted"
+).length;
 
-  const accepted=results.filter(
-   w=>w.status==="accepted"
-  ).length;
+const progress=results.filter(
+ w=>w.status==="in_progress"
+).length;
 
-  const progress=results.filter(
-   w=>w.status==="in_progress"
-  ).length;
+const waiting=results.filter(
+ w=>w.status==="completion_requested"
+).length;
 
-  document.getElementById("totalCount").textContent=results.length;
-  document.getElementById("acceptedCount").textContent=accepted;
-  document.getElementById("progressCount").textContent=progress;
+document.getElementById("totalCount").textContent=results.length;
+document.getElementById("acceptedCount").textContent=accepted;
+document.getElementById("progressCount").textContent=progress;
+document.getElementById("waitingCount").textContent=waiting;
+document.getElementById("waitingLabel").textContent=t.waiting;
 
   // EMPTY STATE
 
@@ -680,6 +839,225 @@ async function loadActiveWork(user){
 
 }
 
+ /* START WORK */
+
+async function startWork(work,button){
+
+ const t=words[lang];
+
+ if(!currentUser || currentUser.uid!==work.userId){
+  alert("Unauthorized action.");
+  return;
+ }
+
+ if(work.status!=="accepted") return;
+
+ button.disabled=true;
+
+ try{
+
+  const appRef=doc(
+   db,"applications",work.applicationDocId
+  );
+
+  const latest=await getDoc(appRef);
+
+  if(!latest.exists()) throw new Error("Application not found.");
+
+  const data=latest.data();
+
+  if(data.userId!==currentUser.uid ||
+     data.status!=="accepted"){
+   throw new Error("Application status has changed. Refresh the page.");
+  }
+
+  await updateDoc(appRef,{
+   status:"in_progress",
+   startedAt:serverTimestamp(),
+   updatedAt:serverTimestamp()
+  });
+
+  await loadActiveWork(currentUser);
+
+ }catch(error){
+
+  console.error(error);
+  alert(t.startError+error.message);
+  button.disabled=false;
+
+ }
+
+}
+
+/* COMPLETION FORM */
+
+let selectedCompletionWork=null;
+
+const completionModal=document.getElementById("completionModal");
+const completionForm=document.getElementById("completionForm");
+
+function openCompletionForm(work){
+
+ selectedCompletionWork=work;
+
+ completionForm.reset();
+
+ const today=new Date();
+ const localDate=new Date(
+  today.getTime()-today.getTimezoneOffset()*60000
+ ).toISOString().split("T")[0];
+
+ document.getElementById("completionDate").value=localDate;
+ document.getElementById("completionHeading").textContent=
+  words[lang].completionHeading;
+
+ document.getElementById("submitCompletion").textContent=
+  words[lang].submitRequest;
+
+ completionModal.classList.add("show");
+
+}
+
+document.getElementById("cancelCompletion")
+.addEventListener("click",()=>{
+ completionModal.classList.remove("show");
+ selectedCompletionWork=null;
+});
+
+completionModal.addEventListener("click",event=>{
+ if(event.target===completionModal){
+  completionModal.classList.remove("show");
+  selectedCompletionWork=null;
+ }
+});
+
+/* SUBMIT COMPLETION REQUEST */
+
+completionForm.addEventListener("submit",async event=>{
+
+ event.preventDefault();
+
+ const t=words[lang];
+ const work=selectedCompletionWork;
+
+ if(!work || !currentUser) return;
+
+ const description=document.getElementById(
+  "completionDescription"
+ ).value.trim();
+
+ const completionDate=document.getElementById(
+  "completionDate"
+ ).value;
+
+ const notes=document.getElementById(
+  "completionNotes"
+ ).value.trim();
+
+ const files=Array.from(
+  document.getElementById("completionPhotos").files
+ );
+
+ if(!description){
+  alert(t.descriptionRequired);
+  return;
+ }
+
+ if(!completionDate){
+  alert(t.dateRequired);
+  return;
+ }
+
+ if(work.status!=="in_progress"){
+  alert("This application is not in progress.");
+  return;
+ }
+
+ const submitButton=document.getElementById("submitCompletion");
+ submitButton.disabled=true;
+ submitButton.textContent=t.submitting;
+
+ try{
+
+  const appRef=doc(
+   db,"applications",work.applicationDocId
+  );
+
+  const latest=await getDoc(appRef);
+
+  if(!latest.exists()) throw new Error("Application not found.");
+
+  const appData=latest.data();
+
+  if(appData.userId!==currentUser.uid ||
+     appData.status!=="in_progress"){
+   throw new Error("Application status has changed. Refresh the page.");
+  }
+
+  const photoUrls=[];
+
+  // OPTIONAL PHOTO UPLOAD
+  for(const file of files){
+
+   if(!file.type.startsWith("image/")){
+    throw new Error("Only image files are allowed.");
+   }
+
+   if(file.size>5*1024*1024){
+    throw new Error("Each photo must be below 5 MB.");
+   }
+
+   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+
+   const photoRef=ref(
+    storage,
+    `applications/${work.applicationDocId}/completion/${Date.now()}_${safeName}`
+   );
+
+   await uploadBytes(photoRef,file);
+   const url=await getDownloadURL(photoRef);
+
+   photoUrls.push(url);
+
+  }
+
+  await updateDoc(appRef,{
+
+   status:"completion_requested",
+
+   completionRequest:{
+    description:description,
+    completionDate:completionDate,
+    additionalNotes:notes,
+    photoUrls:photoUrls,
+    submittedAt:serverTimestamp()
+   },
+
+   updatedAt:serverTimestamp()
+
+  });
+
+  completionModal.classList.remove("show");
+  selectedCompletionWork=null;
+
+  alert(t.requestSubmitted);
+
+  await loadActiveWork(currentUser);
+
+ }catch(error){
+
+  console.error("Completion request error:",error);
+  alert(t.submitError+error.message);
+
+ }finally{
+
+  submitButton.disabled=false;
+  submitButton.textContent=t.submitRequest;
+
+ }
+
+});
+
 /* RENDER WORK CARD */
 
 function renderWorkCard(work){
@@ -702,11 +1080,16 @@ function renderWorkCard(work){
  status.className="status";
 
  if(work.status==="in_progress"){
-  status.classList.add("progress");
-  status.textContent=t.progressStatus;
- }else{
-  status.textContent=t.acceptedStatus;
- }
+ status.classList.add("progress");
+ status.textContent=t.progressStatus;
+
+}else if(work.status==="completion_requested"){
+ status.classList.add("progress");
+ status.textContent=t.waitingStatus;
+
+}else{
+ status.textContent=t.acceptedStatus;
+}
 
  top.append(title,status);
 
@@ -815,8 +1198,49 @@ function renderWorkCard(work){
 
  });
 
- buttons.append(detailsButton,chatButton);
+ 
+/* WORKFLOW BUTTONS */
 
+if(work.status==="accepted"){
+
+ const startButton=document.createElement("button");
+ startButton.className="action-btn";
+ startButton.textContent=t.startWork;
+
+ startButton.addEventListener("click",()=>{
+  startWork(work,startButton);
+ });
+
+ buttons.appendChild(startButton);
+
+}
+
+if(work.status==="in_progress"){
+
+ const requestButton=document.createElement("button");
+ requestButton.className="action-btn";
+ requestButton.textContent=t.requestCompletion;
+
+ requestButton.addEventListener("click",()=>{
+  openCompletionForm(work);
+ });
+
+ buttons.appendChild(requestButton);
+
+}
+
+if(work.status==="completion_requested"){
+
+ const waiting=document.createElement("div");
+ waiting.className="waiting-box";
+ waiting.textContent=t.waitingMessage;
+
+ card.appendChild(waiting);
+
+}
+
+buttons.append(detailsButton,chatButton);
+ 
  card.append(
   top,
   ids,
