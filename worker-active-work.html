@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMARTWORK26 | Worker Active Work</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Inter,'Noto Sans Tamil',sans-serif;
+ background:#f3f6f5;
+ color:#183b36;
+}
+header{
+ background:#183b36;
+ color:white;
+ padding:20px 18px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+header h2{margin:0;font-size:19px}
+button{
+ border:0;
+ border-radius:9px;
+ padding:10px 14px;
+ cursor:pointer;
+ font-weight:600;
+}
+.back{background:white;color:#183b36}
+.lang{background:#dcece6;color:#183b36}
+.container{
+ max-width:850px;
+ margin:25px auto;
+ padding:0 15px;
+}
+.summary{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin-bottom:22px;
+}
+.summary-card{
+ background:white;
+ border-radius:13px;
+ padding:17px;
+ box-shadow:0 3px 12px #0000000a;
+}
+.summary-card strong{
+ display:block;
+ font-size:24px;
+ margin-top:8px;
+}
+.work-card{
+ background:white;
+ border-radius:15px;
+ padding:19px;
+ margin-bottom:16px;
+ box-shadow:0 3px 15px #0000000b;
+}
+.work-card h3{margin:0 0 12px;font-size:18px}
+.status{
+ display:inline-block;
+ padding:6px 11px;
+ border-radius:20px;
+ background:#e1f4e9;
+ color:#16804a;
+ font-size:12px;
+ font-weight:700;
+}
+.details{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:17px;
+}
+.detail{
+ background:#f5f8f7;
+ padding:11px;
+ border-radius:9px;
+ overflow-wrap:anywhere;
+}
+.detail small{
+ display:block;
+ color:#71817d;
+ margin-bottom:5px;
+}
+.detail strong{font-size:13px}
+.description{
+ margin-top:14px;
+ line-height:1.6;
+ color:#52635e;
+ overflow-wrap:anywhere;
+}
+.chat{
+ display:block;
+ width:100%;
+ margin-top:16px;
+ background:#183b36;
+ color:white;
+ font-size:14px;
+}
+.empty{
+ background:white;
+ padding:35px 20px;
+ border-radius:14px;
+ text-align:center;
+ color:#71817d;
+}
+#message{
+ text-align:center;
+ padding:20px;
+ color:#71817d;
+}
+@media(max-width:520px){
+ .summary{gap:7px}
+ .summary-card{padding:12px}
+ .summary-card strong{font-size:20px}
+ .details{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <button class="back" onclick="location.href='worker-dashboard.html'">← Back</button>
+ <h2>Active Work</h2>
+ <button class="lang" id="langBtn">தமிழ்</button>
+</header>
+
+<div class="container">
+
+ <div class="summary">
+  <div class="summary-card">
+   Total Work
+   <strong id="totalCount">0</strong>
+  </div>
+  <div class="summary-card">
+   Accepted
+   <strong id="acceptedCount">0</strong>
+  </div>
+  <div class="summary-card">
+   In Progress
+   <strong id="progressCount">0</strong>
+  </div>
+ </div>
+
+ <div id="message">Loading active work...</div>
+ <div id="workList"></div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,collection,query,where,getDocs,
+ doc,getDoc
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+let tamil=false;
+
+const translations={
+ en:{
+  loading:"Loading active work...",
+  empty:"No active work available yet.",
+  accepted:"Accepted",
+  progress:"In Progress",
+  owner:"Work Owner",
+  ownerEmail:"Owner Email",
+  category:"Category",
+  location:"Location",
+  rate:"Expected Rate",
+  duration:"Duration",
+  resources:"Required Resources",
+  workId:"Work ID",
+  appId:"Application ID",
+  description:"Description",
+  chat:"Chat with Owner",
+  total:"Total Work",
+  acceptCount:"Accepted",
+  progressCount:"In Progress",
+  error:"Unable to load active work. Please check Firestore permissions."
+ },
+ ta:{
+  loading:"வேலைகள் ஏற்றப்படுகின்றன...",
+  empty:"தற்போது Active Work எதுவும் இல்லை.",
+  accepted:"ஏற்றுக்கொள்ளப்பட்டது",
+  progress:"வேலை நடைபெறுகிறது",
+  owner:"வேலை வழங்கியவர்",
+  ownerEmail:"Owner மின்னஞ்சல்",
+  category:"வேலை வகை",
+  location:"இடம்",
+  rate:"எதிர்பார்க்கும் தொகை",
+  duration:"வேலை காலம்",
+  resources:"தேவையான பொருட்கள்",
+  workId:"வேலை எண்",
+  appId:"விண்ணப்ப எண்",
+  description:"விளக்கம்",
+  chat:"Owner உடன் Chat",
+  total:"மொத்த வேலைகள்",
+  acceptCount:"ஏற்றுக்கொள்ளப்பட்டது",
+  progressCount:"நடைபெறுகிறது",
+  error:"வேலைகளைப் பெற முடியவில்லை. Firestore permissions சரிபார்க்கவும்."
+ }
+};
+
+const esc=(value)=>{
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+};
+
+function renderText(){
+ const t=translations[tamil?"ta":"en"];
+ document.getElementById("langBtn").textContent=tamil?"English":"தமிழ்";
+ document.getElementById("message").textContent=t.loading;
+ document.querySelector(".summary-card:nth-child(1)").childNodes[0].textContent=t.total;
+ document.querySelector(".summary-card:nth-child(2)").childNodes[0].textContent=t.acceptCount;
+ document.querySelector(".summary-card:nth-child(3)").childNodes[0].textContent=t.progressCount;
+}
+
+document.getElementById("langBtn").addEventListener("click",()=>{
+ tamil=!tamil;
+ renderText();
+ loadActiveWork(auth.currentUser);
+});
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.href="login.html";
+  return;
+ }
+ await loadActiveWork(user);
+});
+
+async function loadActiveWork(user){
+ if(!user)return;
+
+ const message=document.getElementById("message");
+ const list=document.getElementById("workList");
+ const t=translations[tamil?"ta":"en"];
+
+ message.textContent=t.loading;
+ list.innerHTML="";
+
+ try{
+  // Worker applications மட்டும் பெறுகிறது
+  const q=query(
+   collection(db,"applications"),
+   where("userId","==",user.uid)
+  );
+
+  const snapshot=await getDocs(q);
+
+  const activeApps=snapshot.docs
+   .map(d=>({docId:d.id,...d.data()}))
+   .filter(a=>{
+    const status=String(a.status||"").toLowerCase();
+    return ["accepted","in_progress"].includes(status);
+   });
+
+  const accepted=activeApps.filter(a=>a.status==="accepted").length;
+  const progress=activeApps.filter(a=>a.status==="in_progress").length;
+
+  document.getElementById("totalCount").textContent=activeApps.length;
+  document.getElementById("acceptedCount").textContent=accepted;
+  document.getElementById("progressCount").textContent=progress;
+
+  if(activeApps.length===0){
+   message.textContent=t.empty;
+   return;
+  }
+
+  message.textContent="";
+
+  for(const application of activeApps){
+   let work={};
+
+   if(application.workDocId){
+    const workSnap=await getDoc(
+     doc(db,"works",application.workDocId)
+    );
+    if(workSnap.exists())work=workSnap.data();
+   }
+
+   const ownerUid=application.ownerId||work.createdBy||"";
+   let owner={};
+
+   if(ownerUid){
+    const ownerSnap=await getDoc(doc(db,"users",ownerUid));
+    if(ownerSnap.exists())owner=ownerSnap.data();
+   }
+
+   const title=application.workTitle||work.workTitle||work.title||"Work";
+   const ownerName=owner.fullName||owner.name||
+     application.ownerName||"Not available";
+   const ownerEmail=owner.email||application.ownerEmail||"Not available";
+
+   const status=String(application.status).toLowerCase();
+   const statusLabel=status==="accepted"?t.accepted:t.progress;
+
+   const category=application.category||work.category||"-";
+   const locationText=application.area||work.area||work.city||"-";
+   const rate=application.expectedRate||"-";
+   const duration=application.estimatedDuration||
+     application.estimatedTime||application.workDuration||"-";
+   const resources=application.requiredResources||
+     application.resources||application.materials||"-";
+   const description=work.description||application.description||"-";
+
+   const card=document.createElement("div");
+   card.className="work-card";
+
+   card.innerHTML=`
+    <h3>${esc(title)}</h3>
+    <span class="status">${esc(statusLabel)}</span>
+
+    <div class="details">
+     <div class="detail">
+      <small>${t.workId}</small>
+      <strong>${esc(application.workId||work.workId||"-")}</strong>
+     </div>
+
+     <div class="detail">
+      <small>${t.appId}</small>
+      <strong>${esc(application.applicationId||"-")}</strong>
+     </div>
+
+     <div class="detail">
+      <small>${t.owner}</small>
+      <strong>${esc(ownerName)}</strong>
+     </div>
+
+     <div class="detail">
+      <small>${t.ownerEmail}</small>
+      <strong>${esc(ownerEmail)}</strong>
+     </div>
+
+     <div class="detail">
+      <small>${t.category}</small>
+      <strong>${esc(category)}</strong>
+     </div>
+
+     <div class="detail">
+      <small>${t.location}</small>
+      <strong>${esc(locationText)}</strong>
+     </div>
+
+     <div class="detail">
+      <small>${t.rate}</small>
+      <strong>${esc(rate)}</strong>
+     </div>
+
+     <div class="detail">
+      <small>${t.duration}</small>
+      <strong>${esc(duration)}</strong>
+     </div>
+
+     <div class="detail">
+      <small>${t.resources}</small>
+      <strong>${esc(resources)}</strong>
+     </div>
+    </div>
+
+    <p class="description">
+     <b>${t.description}:</b> ${esc(description)}
+    </p>
+
+    <button class="chat" type="button">${t.chat}</button>
+   `;
+
+   card.querySelector(".chat").addEventListener("click",()=>{
+    location.href="chat.html?applicationDocId="+
+      encodeURIComponent(application.docId);
+   });
+
+   list.appendChild(card);
+  }
+
+ }catch(error){
+  console.error("Worker Active Work Error:",error);
+  message.textContent=t.error;
+ }
+}
+
+renderText();
+</script>
+
+</body>
+</html>
