@@ -318,8 +318,8 @@ const workList=document.getElementById("workList");
 
 let currentUser=null;
 let lang=localStorage.getItem("sw26_language")||"en";
-
-const activeStatuses=["accepted","in_progress"];
+ 
+const activeStatuses = ["accepted", "in_progress"];
 
 /* LANGUAGE */
 
@@ -508,10 +508,10 @@ async function loadActiveWork(user){
  try{
 
   // WORKER APPLICATIONS ONLY
-  const q=query(
-   collection(db,"applications"),
-   where("userId","==",user.uid)
-  );
+  const q = query(
+  collection(db, "applications"),
+  where("userId", "==", user.uid)
+);
 
   const snapshot=await getDocs(q);
 
