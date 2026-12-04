@@ -760,9 +760,14 @@ async function loadDashboard(){
 
   document.getElementById('mainRecordCount').textContent=
    postedWorks.length;
+// PENDING APPLICATIONS ONLY
+const pendingApplications = records.filter(app =>
+ String(app.status || '').toLowerCase() === 'pending'
+);
 
-  document.getElementById('secondaryRecordCount').textContent=
-   records.length;
+document.getElementById('secondaryRecordCount').textContent =
+ pendingApplications.length;
+  
 
   document.getElementById('completedCount').textContent=
    completedWorks.length;
