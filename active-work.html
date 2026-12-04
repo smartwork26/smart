@@ -376,31 +376,23 @@ body.dark .chat-btn{background:#123f32;color:#56e4a2}
 
 
 <script type="module">
+  
 
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,
- onAuthStateChanged
+ getAuth,onAuthStateChanged
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,
- collection,
- getDocs,
- query,
- where,
- doc,
- getDoc
+ getFirestore,collection,getDocs,query,where,
+ doc,getDoc,writeBatch,serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-
-/* =================================
-   FIREBASE
-================================= */
+/* FIREBASE */
 
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
@@ -413,124 +405,106 @@ const firebaseConfig={
 };
 
 const app=initializeApp(firebaseConfig);
-
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-
-/* =================================
-   VARIABLES
-================================= */
+/* VARIABLES */
 
 const message=document.getElementById("message");
 const workList=document.getElementById("workList");
 
 let currentUser=null;
-
 let lang=localStorage.getItem("sw26_language")||"en";
 
-const activeStatuses=["accepted","in_progress"];
+const activeStatuses=[
+ "accepted",
+ "in_progress",
+ "completion_requested"
+];
 
-
-/* =================================
-   LANGUAGE
-================================= */
+/* LANGUAGE */
 
 const words={
 
  en:{
-
   back:"← Back to Owner Dashboard",
   title:"⚡ My Active Work",
   subtitle:"Manage your accepted and ongoing work applications.",
-
   total:"Total Active Work",
   accepted:"Accepted",
   progress:"In Progress",
-
   loading:"Loading active work...",
-  empty:"No active work found.",
   emptyTitle:"No Active Work Yet",
   emptyText:"Accepted applications will appear here.",
-
   workId:"Work ID",
   appId:"Application ID",
   worker:"Worker",
   status:"Status",
-
   acceptedStatus:"APPROVED",
   progressStatus:"IN PROGRESS",
-
+  requestStatus:"COMPLETION REQUESTED",
   category:"Category",
   location:"Location",
   description:"Description",
   rate:"Expected Rate",
   duration:"Estimated Duration",
   resources:"Required Resources",
-
   details:"View Details",
   chat:"Chat with Worker",
-
+  confirm:"Confirm Complete",
+  confirmAsk:"Confirm that this work is completed?",
+  completed:"Work marked as completed successfully.",
+  confirmError:"Unable to confirm completion: ",
   workerMissing:"Worker details are not available.",
   chatMissing:"Application ID is missing.",
-
   error:"Unable to load active work: ",
   noValue:"Not provided"
  },
 
  ta:{
-
   back:"← Owner Dashboard செல்லவும்",
   title:"⚡ எனது செயலில் உள்ள வேலைகள்",
   subtitle:"ஏற்றுக்கொள்ளப்பட்ட மற்றும் நடைபெறும் வேலைகளை நிர்வகிக்கவும்.",
-
   total:"மொத்த Active Work",
   accepted:"ஏற்றுக்கொள்ளப்பட்டது",
   progress:"நடைபெறுகிறது",
-
   loading:"Active Work ஏற்றப்படுகிறது...",
-  empty:"Active Work எதுவும் இல்லை.",
   emptyTitle:"இன்னும் Active Work இல்லை",
   emptyText:"ஏற்றுக்கொள்ளப்பட்ட விண்ணப்பங்கள் இங்கே தோன்றும்.",
-
   workId:"வேலை எண்",
   appId:"விண்ணப்ப எண்",
   worker:"Worker",
   status:"நிலை",
-
   acceptedStatus:"ஏற்றுக்கொள்ளப்பட்டது",
   progressStatus:"நடைபெறுகிறது",
-
+  requestStatus:"முடிப்பு கோரிக்கை வந்துள்ளது",
   category:"வகை",
   location:"இடம்",
   description:"விவரம்",
   rate:"எதிர்பார்க்கும் தொகை",
   duration:"தேவையான காலம்",
   resources:"தேவையான பொருட்கள்",
-
   details:"விவரங்களைப் பார்க்க",
   chat:"Worker உடன் Chat",
-
+  confirm:"வேலை முடிவை உறுதிசெய்",
+  confirmAsk:"இந்த வேலை முடிந்துவிட்டது என்பதை உறுதிசெய்கிறீர்களா?",
+  completed:"வேலை வெற்றிகரமாக Completed ஆனது.",
+  confirmError:"முடிவை உறுதிசெய்ய முடியவில்லை: ",
   workerMissing:"Worker விவரங்கள் கிடைக்கவில்லை.",
   chatMissing:"Application ID இல்லை.",
-
   error:"Active Work ஏற்ற முடியவில்லை: ",
   noValue:"வழங்கப்படவில்லை"
  }
 
 };
 
-
-/* =================================
-   LANGUAGE UPDATE
-================================= */
+/* LANGUAGE UPDATE */
 
 function applyLanguage(){
 
  const t=words[lang];
 
- document.documentElement.lang=
-  lang==="ta"?"ta":"en";
+ document.documentElement.lang=lang==="ta"?"ta":"en";
 
  document.getElementById("back").textContent=t.back;
  document.getElementById("pageTitle").textContent=t.title;
@@ -539,34 +513,23 @@ function applyLanguage(){
  document.getElementById("totalLabel").textContent=t.total;
  document.getElementById("acceptedLabel").textContent=t.accepted;
  document.getElementById("progressLabel").textContent=t.progress;
-
 }
 
 window.changeLanguage=function(value){
 
  lang=value;
-
  localStorage.setItem("sw26_language",value);
-
  applyLanguage();
 
- if(currentUser){
-  loadActiveWork(currentUser);
- }
-
+ if(currentUser) loadActiveWork(currentUser);
 };
 
-
-/* =================================
-   THEME
-================================= */
+/* THEME */
 
 function applyTheme(){
 
  const theme=localStorage.getItem("sw26_theme")||"light";
-
  document.body.classList.toggle("dark",theme==="dark");
-
 }
 
 window.toggleTheme=function(){
@@ -577,16 +540,12 @@ window.toggleTheme=function(){
   "sw26_theme",
   dark?"dark":"light"
  );
-
 };
 
 applyTheme();
 applyLanguage();
 
-
-/* =================================
-   HELPERS
-================================= */
+/* HELPERS */
 
 function safeText(value){
 
@@ -594,58 +553,118 @@ function safeText(value){
   return words[lang].noValue;
  }
 
- if(Array.isArray(value)){
-  return value.join(", ");
- }
+ if(Array.isArray(value)) return value.join(", ");
 
- if(typeof value==="object"){
-  return Object.values(value).join(", ");
- }
+ if(typeof value==="object") return Object.values(value).join(", ");
 
  return String(value);
 }
 
-
-/* =================================
-   CREATE DETAIL
-================================= */
-
 function addDetail(container,label,value){
 
  const box=document.createElement("div");
-
  box.className="detail";
 
  const small=document.createElement("small");
-
  small.textContent=label;
 
  const strong=document.createElement("strong");
-
  strong.textContent=safeText(value);
 
  box.append(small,strong);
-
  container.appendChild(box);
+}
+
+/* CONFIRM COMPLETION */
+
+async function confirmCompletion(work,button){
+
+ const t=words[lang];
+
+ if(!confirm(t.confirmAsk)) return;
+
+ button.disabled=true;
+ button.textContent="Processing...";
+
+ try{
+
+  const appRef=doc(
+   db,
+   "applications",
+   work.applicationDocId
+  );
+
+  const appSnap=await getDoc(appRef);
+
+  if(!appSnap.exists()){
+   throw new Error("Application not found.");
+  }
+
+  const latestData=appSnap.data();
+
+  if(
+   latestData.ownerId!==currentUser.uid ||
+   latestData.status!=="completion_requested"
+  ){
+   throw new Error("Invalid completion request.");
+  }
+
+  const batch=writeBatch(db);
+
+  // Update application
+  batch.update(appRef,{
+   status:"completed",
+   completedAt:serverTimestamp(),
+   updatedAt:serverTimestamp()
+  });
+
+  // Update related work document if available
+  if(work.workDocId){
+
+   const workRef=doc(db,"works",work.workDocId);
+
+   const workSnap=await getDoc(workRef);
+
+   if(workSnap.exists()){
+    batch.update(workRef,{
+     status:"completed",
+     completedAt:serverTimestamp(),
+     updatedAt:serverTimestamp()
+    });
+   }
+
+  }
+
+  await batch.commit();
+
+  alert(t.completed);
+
+  await loadActiveWork(currentUser);
+
+ }catch(error){
+
+  console.error("Completion error:",error);
+
+  alert(t.confirmError+error.message);
+
+  button.disabled=false;
+  button.textContent=t.confirm;
+
+ }
 
 }
 
-
-/* =================================
-   LOAD ACTIVE APPLICATIONS
-================================= */
+/* LOAD OWNER ACTIVE APPLICATIONS */
 
 async function loadActiveWork(user){
 
  const t=words[lang];
 
+ message.className="message";
  message.textContent=t.loading;
-
  workList.innerHTML="";
 
  try{
-
-  // LOAD APPLICATIONS BELONGING TO OWNER
 
   const q=query(
    collection(db,"applications"),
@@ -653,9 +672,6 @@ async function loadActiveWork(user){
   );
 
   const snapshot=await getDocs(q);
-
-
-  // ACCEPTED + IN PROGRESS ONLY
 
   const activeApplications=[];
 
@@ -676,15 +692,11 @@ async function loadActiveWork(user){
 
   });
 
-
-  // LOAD WORK DOCUMENT DETAILS
-
   const results=await Promise.all(
 
    activeApplications.map(async item=>{
 
     const appData=item.data;
-
     let workData={};
 
     if(appData.workDocId){
@@ -700,9 +712,7 @@ async function loadActiveWork(user){
       }
 
      }catch(error){
-
       console.warn("Work details unavailable:",error);
-
      }
 
     }
@@ -713,7 +723,6 @@ async function loadActiveWork(user){
      ...appData,
 
      applicationDocId:item.id,
-
      workDocId:appData.workDocId||null,
 
      workTitle:
@@ -722,19 +731,15 @@ async function loadActiveWork(user){
       workData.workTitle||
       workData.title,
 
-     workId:
-      appData.workId||
-      workData.workId,
+     workId:appData.workId||workData.workId,
 
      status:String(appData.status||"").toLowerCase(),
 
      workerUid:appData.userId||
-      appData.workerUid||
-      null,
+      appData.workerUid||null,
 
      workerEmail:appData.userEmail||
-      appData.workerEmail||
-      null
+      appData.workerEmail||null
 
     };
 
@@ -742,39 +747,23 @@ async function loadActiveWork(user){
 
   );
 
-
-  const activeWorks=results;
-
-
-  // SUMMARY COUNTS
-
-  const accepted=activeWorks.filter(
+  const accepted=results.filter(
    w=>w.status==="accepted"
   ).length;
 
-  const progress=activeWorks.filter(
+  const progress=results.filter(
    w=>w.status==="in_progress"
   ).length;
 
+  document.getElementById("totalCount").textContent=results.length;
+  document.getElementById("acceptedCount").textContent=accepted;
+  document.getElementById("progressCount").textContent=progress;
 
-  document.getElementById("totalCount").textContent=
-   activeWorks.length;
-
-  document.getElementById("acceptedCount").textContent=
-   accepted;
-
-  document.getElementById("progressCount").textContent=
-   progress;
-
-
-  // EMPTY STATE
-
-  if(activeWorks.length===0){
+  if(results.length===0){
 
    message.textContent="";
 
    const empty=document.createElement("div");
-
    empty.className="empty";
 
    const icon=document.createElement("div");
@@ -788,97 +777,65 @@ async function loadActiveWork(user){
    text.textContent=t.emptyText;
 
    empty.append(icon,heading,text);
-
    workList.appendChild(empty);
 
    return;
-
   }
-
 
   message.textContent="";
 
-  activeWorks.forEach(work=>{
-
-   renderWorkCard(work);
-
-  });
-
+  results.forEach(work=>renderWorkCard(work));
 
  }catch(error){
 
   console.error("Active Work error:",error);
 
   message.textContent=t.error+error.message;
-
   message.className="message error";
 
  }
 
 }
 
-
-/* =================================
-   RENDER WORK CARD
-================================= */
+/* RENDER WORK CARD */
 
 function renderWorkCard(work){
 
  const t=words[lang];
 
  const card=document.createElement("article");
-
  card.className="work-card";
 
-
- // TOP
-
  const top=document.createElement("div");
-
  top.className="card-top";
 
-
  const title=document.createElement("h2");
-
  title.className="work-title";
-
  title.textContent=safeText(work.workTitle);
 
-
  const status=document.createElement("span");
-
  status.className="status";
 
  if(work.status==="in_progress"){
-
   status.classList.add("progress");
-
   status.textContent=t.progressStatus;
-
+ }else if(work.status==="completion_requested"){
+  status.classList.add("progress");
+  status.textContent=t.requestStatus;
  }else{
-
   status.textContent=t.acceptedStatus;
-
  }
 
  top.append(title,status);
 
-
- // IDS
-
  const ids=document.createElement("div");
-
  ids.className="ids";
 
  ids.textContent=
   t.workId+": "+safeText(work.workId)+
   "\n"+t.appId+": "+safeText(work.applicationId||work.applicationDocId);
 
-
- // WORKER
-
  const worker=document.createElement("div");
-
  worker.className="worker";
 
  const profile=work.applicantProfile||{};
@@ -890,14 +847,9 @@ function renderWorkCard(work){
   work.workerEmail||
   "Worker";
 
- worker.textContent=
-  t.worker+": "+workerName;
-
-
- // DETAILS
+ worker.textContent=t.worker+": "+workerName;
 
  const grid=document.createElement("div");
-
  grid.className="details-grid";
 
  addDetail(grid,t.category,work.category);
@@ -906,44 +858,25 @@ function renderWorkCard(work){
   work.location||work.area||work.city);
 
  addDetail(grid,t.rate,
-  work.expectedRate||
-  work.expectedRateAmount||
-  work.proposedRate);
+  work.expectedRate||work.expectedRateAmount||work.proposedRate);
 
  addDetail(grid,t.duration,
-  work.estimatedDuration||
-  work.estimatedTime||
-  work.workDuration);
+  work.estimatedDuration||work.estimatedTime||work.workDuration);
 
  addDetail(grid,t.resources,
-  work.requiredResources||
-  work.requiredTools||
-  work.resources||
-  work.materials);
-
-
- // DESCRIPTION
+  work.requiredResources||work.requiredTools||work.resources||work.materials);
 
  if(work.description){
-
   addDetail(grid,t.description,work.description);
-
  }
 
-
- // BUTTONS
-
  const buttons=document.createElement("div");
-
  buttons.className="buttons";
-
 
  // VIEW DETAILS
 
  const detailsButton=document.createElement("button");
-
  detailsButton.className="action-btn";
-
  detailsButton.textContent=t.details;
 
  detailsButton.addEventListener("click",()=>{
@@ -965,31 +898,24 @@ function renderWorkCard(work){
 
  });
 
+ buttons.appendChild(detailsButton);
 
- // CHAT
+ // CHAT WITH WORKER
 
  const chatButton=document.createElement("button");
-
  chatButton.className="action-btn chat-btn";
-
  chatButton.textContent="💬 "+t.chat;
 
  chatButton.addEventListener("click",()=>{
 
   if(!work.workerUid){
-
    alert(t.workerMissing);
-
    return;
-
   }
 
   if(!work.applicationDocId){
-
    alert(t.chatMissing);
-
    return;
-
   }
 
   const params=new URLSearchParams({
@@ -1000,41 +926,41 @@ function renderWorkCard(work){
 
  });
 
+ buttons.appendChild(chatButton);
 
- buttons.append(detailsButton,chatButton);
+ // CONFIRM COMPLETION BUTTON
 
+ if(work.status==="completion_requested"){
 
- card.append(
-  top,
-  ids,
-  worker,
-  grid,
-  buttons
- );
+  const confirmButton=document.createElement("button");
 
+  confirmButton.className="action-btn chat-btn";
+  confirmButton.textContent="✓ "+t.confirm;
+
+  confirmButton.addEventListener("click",()=>{
+   confirmCompletion(work,confirmButton);
+  });
+
+  buttons.appendChild(confirmButton);
+
+ }
+
+ card.append(top,ids,worker,grid,buttons);
  workList.appendChild(card);
 
 }
 
-
-/* =================================
-   AUTHENTICATION
-================================= */
+/* AUTHENTICATION */
 
 onAuthStateChanged(auth,async user=>{
 
  if(!user){
-
   currentUser=null;
-
   window.location.replace("login.html");
-
   return;
-
  }
 
  currentUser=user;
-
  await loadActiveWork(user);
 
 });
