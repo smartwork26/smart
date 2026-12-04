@@ -384,12 +384,11 @@ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
  getFirestore,collection,getDocs,query,where,
-doc,getDoc,updateDoc,serverTimestamp
+ doc,getDoc,updateDoc,serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-
-/* FIREBASE */
+ /* FIREBASE */
 
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
@@ -780,6 +779,10 @@ async function confirmCompletion(work,button){
    throw new Error("Invalid completion request.");
   }
 
+  console.log("Current UID:",currentUser.uid);
+ console.log("Application Owner UID:",latestData.ownerId);
+ console.log("Application Status:",latestData.status);
+ console.log("Application Document ID:",work.applicationDocId);
   // Update only application document
   await updateDoc(appRef,{
    status:"completed",
