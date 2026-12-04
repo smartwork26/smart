@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,17 +19,13 @@
  --green:#07865e;
  --shadow:0 7px 24px rgba(24,55,99,.09);
 }
-
 *{box-sizing:border-box}
-
 body{
  margin:0;
- padding:0;
  font-family:'Inter','Noto Sans Tamil',sans-serif;
  background:var(--bg);
  color:var(--text);
 }
-
 body.dark{
  --bg:#111d30;
  --card:#172944;
@@ -39,7 +34,6 @@ body.dark{
  --line:#29415f;
  --shadow:0 5px 18px rgba(0,0,0,.2);
 }
-
 button,a{font:inherit}
 a{text-decoration:none;color:inherit}
 
@@ -48,7 +42,6 @@ a{text-decoration:none;color:inherit}
  color:white;
  padding:24px 18px;
 }
-
 .header-inner{
  max-width:1050px;
  margin:auto;
@@ -57,23 +50,9 @@ a{text-decoration:none;color:inherit}
  align-items:center;
  gap:15px;
 }
-
-.brand{
- font-size:20px;
- font-weight:800;
-}
-
-.tagline{
- font-size:12px;
- opacity:.8;
- margin-top:5px;
-}
-
-.header-actions{
- display:flex;
- gap:8px;
-}
-
+.brand{font-size:20px;font-weight:800}
+.tagline{font-size:12px;opacity:.8;margin-top:5px}
+.header-actions{display:flex;gap:8px}
 .header-actions button{
  padding:9px 12px;
  border:1px solid #ffffff55;
@@ -88,7 +67,6 @@ a{text-decoration:none;color:inherit}
  margin:auto;
  padding:25px 18px;
 }
-
 .back{
  display:inline-block;
  color:var(--blue);
@@ -96,13 +74,7 @@ a{text-decoration:none;color:inherit}
  margin-bottom:22px;
  font-size:14px;
 }
-
-.page-title{
- margin:0;
- font-size:25px;
- font-weight:800;
-}
-
+.page-title{margin:0;font-size:25px;font-weight:800}
 .subtitle{
  color:var(--muted);
  font-size:14px;
@@ -112,11 +84,10 @@ a{text-decoration:none;color:inherit}
 
 .summary{
  display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
+ grid-template-columns:repeat(4,minmax(0,1fr));
  gap:13px;
  margin-bottom:22px;
 }
-
 .summary-card{
  background:var(--card);
  border:1px solid var(--line);
@@ -124,17 +95,12 @@ a{text-decoration:none;color:inherit}
  padding:17px;
  box-shadow:var(--shadow);
 }
-
 .summary-card strong{
  display:block;
  font-size:23px;
  margin-top:8px;
 }
-
-.summary-card small{
- color:var(--muted);
- font-size:12px;
-}
+.summary-card small{color:var(--muted);font-size:12px}
 
 .work-card{
  background:var(--card);
@@ -144,7 +110,6 @@ a{text-decoration:none;color:inherit}
  margin-bottom:16px;
  box-shadow:var(--shadow);
 }
-
 .card-top{
  display:flex;
  justify-content:space-between;
@@ -152,14 +117,12 @@ a{text-decoration:none;color:inherit}
  gap:12px;
  margin-bottom:17px;
 }
-
 .work-title{
  font-size:20px;
  font-weight:800;
  margin:0;
  overflow-wrap:anywhere;
 }
-
 .status{
  padding:8px 13px;
  border-radius:30px;
@@ -169,27 +132,24 @@ a{text-decoration:none;color:inherit}
  font-weight:800;
  white-space:nowrap;
 }
-
 .status.progress{
  background:#e1edff;
  color:#245a91;
 }
-
 .ids{
  color:var(--muted);
  font-size:12px;
  line-height:1.8;
  margin:10px 0 16px;
  overflow-wrap:anywhere;
+ white-space:pre-line;
 }
-
 .details-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:10px;
  margin:15px 0;
 }
-
 .detail{
  background:var(--bg);
  border:1px solid var(--line);
@@ -197,19 +157,16 @@ a{text-decoration:none;color:inherit}
  border-radius:11px;
  overflow-wrap:anywhere;
 }
-
 .detail small{
  display:block;
  color:var(--muted);
  font-size:11px;
  margin-bottom:6px;
 }
-
 .detail strong{
  font-size:14px;
  line-height:1.5;
 }
-
 .worker{
  padding:13px;
  background:var(--bg);
@@ -217,6 +174,46 @@ a{text-decoration:none;color:inherit}
  margin:14px 0;
  font-size:14px;
  line-height:1.7;
+ white-space:pre-line;
+ overflow-wrap:anywhere;
+}
+
+.completion-panel{
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:16px;
+ margin:17px 0;
+}
+.completion-heading{
+ font-size:17px;
+ font-weight:800;
+ margin:0 0 14px;
+}
+.completion-description{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ line-height:1.7;
+}
+.completion-photos{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:10px;
+ margin-top:12px;
+}
+.completion-photos a{
+ display:block;
+}
+.completion-photos img{
+ width:100%;
+ height:145px;
+ object-fit:cover;
+ border-radius:10px;
+ border:1px solid var(--line);
+}
+.no-photos{
+ color:var(--muted);
+ font-size:13px;
 }
 
 .buttons{
@@ -225,7 +222,6 @@ a{text-decoration:none;color:inherit}
  gap:11px;
  margin-top:17px;
 }
-
 .action-btn{
  border:0;
  border-radius:12px;
@@ -237,13 +233,19 @@ a{text-decoration:none;color:inherit}
  background:#eaf1fc;
  color:#164b9d;
 }
-
 .chat-btn{
  background:#e4f7ef;
  color:#07834e;
 }
-
+.confirm-btn{
+ background:#07865e;
+ color:white;
+}
 .action-btn:hover{filter:brightness(.97)}
+.action-btn:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+}
 
 .empty{
  background:var(--card);
@@ -254,82 +256,80 @@ a{text-decoration:none;color:inherit}
  color:var(--muted);
  line-height:1.7;
 }
-
-.empty-icon{
- font-size:38px;
- margin-bottom:12px;
-}
-
+.empty-icon{font-size:38px;margin-bottom:12px}
 .message{
  text-align:center;
  padding:15px;
  color:var(--muted);
  overflow-wrap:anywhere;
 }
-
 .error{color:#b42318}
 
 body.dark .detail,
-body.dark .worker{background:#20334f;border-color:var(--line)}
-
-body.dark .status{background:#123f32;color:#56e4a2}
-body.dark .status.progress{background:#203e68;color:#c5dcff}
-body.dark .action-btn{background:#203e68;color:#c5dcff}
-body.dark .chat-btn{background:#123f32;color:#56e4a2}
+body.dark .worker,
+body.dark .completion-panel{
+ background:#20334f;
+ border-color:var(--line);
+}
+body.dark .status{
+ background:#123f32;
+ color:#56e4a2;
+}
+body.dark .status.progress{
+ background:#203e68;
+ color:#c5dcff;
+}
+body.dark .action-btn{
+ background:#203e68;
+ color:#c5dcff;
+}
+body.dark .chat-btn{
+ background:#123f32;
+ color:#56e4a2;
+}
+body.dark .confirm-btn{
+ background:#07865e;
+ color:white;
+}
 
 @media(max-width:600px){
-
  .header-inner{align-items:flex-start}
  .brand{font-size:17px}
  .header-actions{flex-wrap:wrap;justify-content:flex-end}
  .header-actions button{font-size:11px;padding:8px}
-
  .container{padding:19px 13px}
-
  .page-title{font-size:21px}
-
- .summary{gap:8px}
-
+ .summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .summary-card{padding:12px}
  .summary-card strong{font-size:19px}
  .summary-card small{font-size:10px}
-
  .work-card{padding:15px}
-
  .work-title{font-size:17px}
-
  .details-grid{grid-template-columns:1fr}
-
  .buttons{gap:8px}
  .action-btn{font-size:12px;min-height:50px;padding:9px}
-
  .status{font-size:10px;padding:7px 9px}
+ .completion-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .completion-photos img{height:120px}
 }
-
 </style>
 </head>
 
 <body>
 
 <header class="header">
-
  <div class="header-inner">
-
   <div>
    <div class="brand">SMARTWORK26</div>
    <div class="tagline">Work for Everyone</div>
   </div>
-
   <div class="header-actions">
    <button onclick="changeLanguage('en')">English</button>
    <button onclick="changeLanguage('ta')">தமிழ்</button>
    <button onclick="toggleTheme()">◐ Theme</button>
   </div>
-
  </div>
-
 </header>
-
 
 <main class="container">
 
@@ -342,9 +342,6 @@ body.dark .chat-btn{background:#123f32;color:#56e4a2}
  <p class="subtitle" id="subtitle">
   Manage your accepted and ongoing work applications.
  </p>
-
-
- <!-- SUMMARY -->
 
  <section class="summary">
 
@@ -363,20 +360,19 @@ body.dark .chat-btn{background:#123f32;color:#56e4a2}
    <strong id="progressCount">0</strong>
   </div>
 
+  <div class="summary-card">
+   <small id="waitingLabel">Waiting Approval</small>
+   <strong id="waitingCount">0</strong>
+  </div>
+
  </section>
 
-
- <div id="message" class="message">
-  Loading active work...
- </div>
-
+ <div id="message" class="message">Loading active work...</div>
  <section id="workList"></section>
 
 </main>
 
-
 <script type="module">
-  
 
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -391,6 +387,7 @@ import {
  doc,getDoc,writeBatch,serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 
 /* FIREBASE */
 
@@ -408,6 +405,7 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
+
 /* VARIABLES */
 
 const message=document.getElementById("message");
@@ -422,6 +420,7 @@ const activeStatuses=[
  "completion_requested"
 ];
 
+
 /* LANGUAGE */
 
 const words={
@@ -430,33 +429,52 @@ const words={
   back:"← Back to Owner Dashboard",
   title:"⚡ My Active Work",
   subtitle:"Manage your accepted and ongoing work applications.",
+
   total:"Total Active Work",
   accepted:"Accepted",
   progress:"In Progress",
+  waiting:"Waiting Approval",
+
   loading:"Loading active work...",
   emptyTitle:"No Active Work Yet",
   emptyText:"Accepted applications will appear here.",
+
   workId:"Work ID",
   appId:"Application ID",
   worker:"Worker",
   status:"Status",
+
   acceptedStatus:"APPROVED",
   progressStatus:"IN PROGRESS",
   requestStatus:"COMPLETION REQUESTED",
+
   category:"Category",
   location:"Location",
   description:"Description",
   rate:"Expected Rate",
   duration:"Estimated Duration",
   resources:"Required Resources",
+
   details:"View Details",
   chat:"Chat with Worker",
+
+  completionHeading:"Worker Completion Request",
+  completionDescription:"Completed Work Description",
+  completionDate:"Completion Date",
+  additionalNotes:"Additional Notes",
+  photos:"Work Photos",
+  noNotes:"No additional notes.",
+  noPhotos:"No photos uploaded.",
+
   confirm:"Confirm Complete",
   confirmAsk:"Confirm that this work is completed?",
   completed:"Work marked as completed successfully.",
   confirmError:"Unable to confirm completion: ",
+  processing:"Processing...",
+
   workerMissing:"Worker details are not available.",
   chatMissing:"Application ID is missing.",
+
   error:"Unable to load active work: ",
   noValue:"Not provided"
  },
@@ -465,38 +483,58 @@ const words={
   back:"← Owner Dashboard செல்லவும்",
   title:"⚡ எனது செயலில் உள்ள வேலைகள்",
   subtitle:"ஏற்றுக்கொள்ளப்பட்ட மற்றும் நடைபெறும் வேலைகளை நிர்வகிக்கவும்.",
+
   total:"மொத்த Active Work",
   accepted:"ஏற்றுக்கொள்ளப்பட்டது",
   progress:"நடைபெறுகிறது",
+  waiting:"ஒப்புதலுக்காக காத்திருக்கிறது",
+
   loading:"Active Work ஏற்றப்படுகிறது...",
   emptyTitle:"இன்னும் Active Work இல்லை",
   emptyText:"ஏற்றுக்கொள்ளப்பட்ட விண்ணப்பங்கள் இங்கே தோன்றும்.",
+
   workId:"வேலை எண்",
   appId:"விண்ணப்ப எண்",
   worker:"Worker",
   status:"நிலை",
+
   acceptedStatus:"ஏற்றுக்கொள்ளப்பட்டது",
   progressStatus:"நடைபெறுகிறது",
-  requestStatus:"முடிப்பு கோரிக்கை வந்துள்ளது",
+  requestStatus:"வேலை முடிப்பு கோரிக்கை",
+
   category:"வகை",
   location:"இடம்",
   description:"விவரம்",
   rate:"எதிர்பார்க்கும் தொகை",
   duration:"தேவையான காலம்",
   resources:"தேவையான பொருட்கள்",
+
   details:"விவரங்களைப் பார்க்க",
   chat:"Worker உடன் Chat",
+
+  completionHeading:"Worker அனுப்பிய Completion Request",
+  completionDescription:"முடிக்கப்பட்ட வேலை விவரம்",
+  completionDate:"வேலை முடித்த தேதி",
+  additionalNotes:"கூடுதல் குறிப்புகள்",
+  photos:"வேலை புகைப்படங்கள்",
+  noNotes:"கூடுதல் குறிப்புகள் இல்லை.",
+  noPhotos:"புகைப்படங்கள் பதிவேற்றப்படவில்லை.",
+
   confirm:"வேலை முடிவை உறுதிசெய்",
   confirmAsk:"இந்த வேலை முடிந்துவிட்டது என்பதை உறுதிசெய்கிறீர்களா?",
   completed:"வேலை வெற்றிகரமாக Completed ஆனது.",
   confirmError:"முடிவை உறுதிசெய்ய முடியவில்லை: ",
+  processing:"செயல்படுத்தப்படுகிறது...",
+
   workerMissing:"Worker விவரங்கள் கிடைக்கவில்லை.",
   chatMissing:"Application ID இல்லை.",
+
   error:"Active Work ஏற்ற முடியவில்லை: ",
   noValue:"வழங்கப்படவில்லை"
  }
 
 };
+
 
 /* LANGUAGE UPDATE */
 
@@ -513,22 +551,28 @@ function applyLanguage(){
  document.getElementById("totalLabel").textContent=t.total;
  document.getElementById("acceptedLabel").textContent=t.accepted;
  document.getElementById("progressLabel").textContent=t.progress;
+ document.getElementById("waitingLabel").textContent=t.waiting;
 }
 
 window.changeLanguage=function(value){
 
  lang=value;
  localStorage.setItem("sw26_language",value);
+
  applyLanguage();
 
- if(currentUser) loadActiveWork(currentUser);
+ if(currentUser){
+  loadActiveWork(currentUser);
+ }
 };
+
 
 /* THEME */
 
 function applyTheme(){
 
  const theme=localStorage.getItem("sw26_theme")||"light";
+
  document.body.classList.toggle("dark",theme==="dark");
 }
 
@@ -545,6 +589,7 @@ window.toggleTheme=function(){
 applyTheme();
 applyLanguage();
 
+
 /* HELPERS */
 
 function safeText(value){
@@ -553,9 +598,13 @@ function safeText(value){
   return words[lang].noValue;
  }
 
- if(Array.isArray(value)) return value.join(", ");
+ if(Array.isArray(value)){
+  return value.join(", ");
+ }
 
- if(typeof value==="object") return Object.values(value).join(", ");
+ if(typeof value==="object"){
+  return Object.values(value).join(", ");
+ }
 
  return String(value);
 }
@@ -575,6 +624,125 @@ function addDetail(container,label,value){
  container.appendChild(box);
 }
 
+
+/* COMPLETION REQUEST DETAILS */
+
+function renderCompletionDetails(card,work){
+
+ const t=words[lang];
+ const completion=work.completionRequest;
+
+ if(!completion || typeof completion!=="object"){
+  return;
+ }
+
+ const panel=document.createElement("section");
+ panel.className="completion-panel";
+
+ const heading=document.createElement("h3");
+ heading.className="completion-heading";
+ heading.textContent="✓ "+t.completionHeading;
+
+ panel.appendChild(heading);
+
+ const descriptionBox=document.createElement("div");
+ descriptionBox.className="detail";
+
+ const descriptionLabel=document.createElement("small");
+ descriptionLabel.textContent=t.completionDescription;
+
+ const descriptionText=document.createElement("div");
+ descriptionText.className="completion-description";
+ descriptionText.textContent=safeText(completion.description);
+
+ descriptionBox.append(descriptionLabel,descriptionText);
+ panel.appendChild(descriptionBox);
+
+ const dateBox=document.createElement("div");
+ dateBox.className="detail";
+
+ const dateLabel=document.createElement("small");
+ dateLabel.textContent=t.completionDate;
+
+ const dateValue=document.createElement("strong");
+ dateValue.textContent=safeText(completion.completionDate);
+
+ dateBox.append(dateLabel,dateValue);
+ panel.appendChild(dateBox);
+
+ const notesBox=document.createElement("div");
+ notesBox.className="detail";
+
+ const notesLabel=document.createElement("small");
+ notesLabel.textContent=t.additionalNotes;
+
+ const notesValue=document.createElement("strong");
+ notesValue.textContent=
+  completion.additionalNotes||t.noNotes;
+
+ notesBox.append(notesLabel,notesValue);
+ panel.appendChild(notesBox);
+
+ const photosHeading=document.createElement("h4");
+ photosHeading.textContent=t.photos;
+ photosHeading.style.margin="16px 0 8px";
+ panel.appendChild(photosHeading);
+
+ const photos=Array.isArray(completion.photoUrls)
+  ?completion.photoUrls:[ ];
+
+ if(photos.length){
+
+  const photoGrid=document.createElement("div");
+  photoGrid.className="completion-photos";
+
+  photos.forEach(url=>{
+
+   if(typeof url!=="string" ||
+      !/^https?:\/\//i.test(url)){
+    return;
+   }
+
+   const link=document.createElement("a");
+   link.href=url;
+   link.target="_blank";
+   link.rel="noopener noreferrer";
+
+   const img=document.createElement("img");
+   img.src=url;
+   img.alt="Work completion photo";
+   img.loading="lazy";
+
+   link.appendChild(img);
+   photoGrid.appendChild(link);
+
+  });
+
+  panel.appendChild(photoGrid);
+
+  if(!photoGrid.children.length){
+
+   const noPhotos=document.createElement("p");
+   noPhotos.className="no-photos";
+   noPhotos.textContent=t.noPhotos;
+   panel.appendChild(noPhotos);
+
+  }
+
+ }else{
+
+  const noPhotos=document.createElement("p");
+  noPhotos.className="no-photos";
+  noPhotos.textContent=t.noPhotos;
+  panel.appendChild(noPhotos);
+
+ }
+
+ card.appendChild(panel);
+
+}
+
+
 /* CONFIRM COMPLETION */
 
 async function confirmCompletion(work,button){
@@ -584,7 +752,7 @@ async function confirmCompletion(work,button){
  if(!confirm(t.confirmAsk)) return;
 
  button.disabled=true;
- button.textContent="Processing...";
+ button.textContent=t.processing;
 
  try{
 
@@ -611,26 +779,41 @@ async function confirmCompletion(work,button){
 
   const batch=writeBatch(db);
 
-  // Update application
+  // APPLICATION UPDATE
+  // Matches the published Firestore Rules:
+  // Only status and updatedAt are changed.
+
   batch.update(appRef,{
    status:"completed",
-   completedAt:serverTimestamp(),
    updatedAt:serverTimestamp()
   });
 
-  // Update related work document if available
+  // RELATED WORK DOCUMENT UPDATE
+  // Owner can update their own work document.
+
   if(work.workDocId){
 
-   const workRef=doc(db,"works",work.workDocId);
+   const workRef=doc(
+    db,
+    "works",
+    work.workDocId
+   );
 
    const workSnap=await getDoc(workRef);
 
    if(workSnap.exists()){
-    batch.update(workRef,{
-     status:"completed",
-     completedAt:serverTimestamp(),
-     updatedAt:serverTimestamp()
-    });
+
+    const workData=workSnap.data();
+
+    if(workData.createdBy===currentUser.uid){
+
+     batch.update(workRef,{
+      status:"completed",
+      updatedAt:serverTimestamp()
+     });
+
+    }
+
    }
 
   }
@@ -648,11 +831,12 @@ async function confirmCompletion(work,button){
   alert(t.confirmError+error.message);
 
   button.disabled=false;
-  button.textContent=t.confirm;
+  button.textContent="✓ "+t.confirm;
 
  }
 
 }
+
 
 /* LOAD OWNER ACTIVE APPLICATIONS */
 
@@ -712,7 +896,12 @@ async function loadActiveWork(user){
       }
 
      }catch(error){
-      console.warn("Work details unavailable:",error);
+
+      console.warn(
+       "Work details unavailable:",
+       error
+      );
+
      }
 
     }
@@ -733,6 +922,8 @@ async function loadActiveWork(user){
 
      workId:appData.workId||workData.workId,
 
+     applicationId:appData.applicationId||item.id,
+
      status:String(appData.status||"").toLowerCase(),
 
      workerUid:appData.userId||
@@ -747,6 +938,9 @@ async function loadActiveWork(user){
 
   );
 
+
+  // SUMMARY COUNTS
+
   const accepted=results.filter(
    w=>w.status==="accepted"
   ).length;
@@ -755,9 +949,17 @@ async function loadActiveWork(user){
    w=>w.status==="in_progress"
   ).length;
 
+  const waiting=results.filter(
+   w=>w.status==="completion_requested"
+  ).length;
+
   document.getElementById("totalCount").textContent=results.length;
   document.getElementById("acceptedCount").textContent=accepted;
   document.getElementById("progressCount").textContent=progress;
+  document.getElementById("waitingCount").textContent=waiting;
+
+
+  // EMPTY STATE
 
   if(results.length===0){
 
@@ -784,7 +986,9 @@ async function loadActiveWork(user){
 
   message.textContent="";
 
-  results.forEach(work=>renderWorkCard(work));
+  results.forEach(work=>{
+   renderWorkCard(work);
+  });
 
  }catch(error){
 
@@ -797,6 +1001,7 @@ async function loadActiveWork(user){
 
 }
 
+
 /* RENDER WORK CARD */
 
 function renderWorkCard(work){
@@ -805,6 +1010,9 @@ function renderWorkCard(work){
 
  const card=document.createElement("article");
  card.className="work-card";
+
+
+ // TOP
 
  const top=document.createElement("div");
  top.className="card-top";
@@ -817,23 +1025,35 @@ function renderWorkCard(work){
  status.className="status";
 
  if(work.status==="in_progress"){
+
   status.classList.add("progress");
   status.textContent=t.progressStatus;
+
  }else if(work.status==="completion_requested"){
+
   status.classList.add("progress");
   status.textContent=t.requestStatus;
+
  }else{
+
   status.textContent=t.acceptedStatus;
+
  }
 
  top.append(title,status);
+
+
+ // IDS
 
  const ids=document.createElement("div");
  ids.className="ids";
 
  ids.textContent=
   t.workId+": "+safeText(work.workId)+
-  "\n"+t.appId+": "+safeText(work.applicationId||work.applicationDocId);
+  "\n"+t.appId+": "+safeText(work.applicationId);
+
+
+ // WORKER DETAILS
 
  const worker=document.createElement("div");
  worker.className="worker";
@@ -849,29 +1069,55 @@ function renderWorkCard(work){
 
  worker.textContent=t.worker+": "+workerName;
 
+
+ // WORK DETAILS
+
  const grid=document.createElement("div");
  grid.className="details-grid";
 
  addDetail(grid,t.category,work.category);
 
- addDetail(grid,t.location,
-  work.location||work.area||work.city);
+ addDetail(
+  grid,
+  t.location,
+  work.location||work.area||work.city
+ );
 
- addDetail(grid,t.rate,
-  work.expectedRate||work.expectedRateAmount||work.proposedRate);
+ addDetail(
+  grid,
+  t.rate,
+  work.expectedRate||
+  work.expectedRateAmount||
+  work.proposedRate
+ );
 
- addDetail(grid,t.duration,
-  work.estimatedDuration||work.estimatedTime||work.workDuration);
+ addDetail(
+  grid,
+  t.duration,
+  work.estimatedDuration||
+  work.estimatedTime||
+  work.workDuration
+ );
 
- addDetail(grid,t.resources,
-  work.requiredResources||work.requiredTools||work.resources||work.materials);
+ addDetail(
+  grid,
+  t.resources,
+  work.requiredResources||
+  work.requiredTools||
+  work.resources||
+  work.materials
+ );
 
  if(work.description){
   addDetail(grid,t.description,work.description);
  }
 
+
+ // BUTTONS
+
  const buttons=document.createElement("div");
  buttons.className="buttons";
+
 
  // VIEW DETAILS
 
@@ -883,13 +1129,13 @@ function renderWorkCard(work){
 
   const details=[
    t.workId+": "+safeText(work.workId),
-   t.appId+": "+safeText(work.applicationId||work.applicationDocId),
+   t.appId+": "+safeText(work.applicationId),
    t.worker+": "+workerName,
    t.status+": "+status.textContent,
    t.category+": "+safeText(work.category),
    t.location+": "+safeText(work.location||work.area||work.city),
    t.rate+": "+safeText(work.expectedRate||work.proposedRate),
-   t.duration+": "+safeText(work.estimatedDuration||work.duration||work.workDuration),
+   t.duration+": "+safeText(work.estimatedDuration||work.estimatedTime||work.workDuration),
    t.resources+": "+safeText(work.requiredResources||work.requiredTools||work.resources),
    t.description+": "+safeText(work.description)
   ];
@@ -899,6 +1145,7 @@ function renderWorkCard(work){
  });
 
  buttons.appendChild(detailsButton);
+
 
  // CHAT WITH WORKER
 
@@ -928,13 +1175,16 @@ function renderWorkCard(work){
 
  buttons.appendChild(chatButton);
 
- // CONFIRM COMPLETION BUTTON
+
+ // COMPLETION REQUEST DETAILS AND CONFIRM BUTTON
 
  if(work.status==="completion_requested"){
 
+  renderCompletionDetails(card,work);
+
   const confirmButton=document.createElement("button");
 
-  confirmButton.className="action-btn chat-btn";
+  confirmButton.className="action-btn confirm-btn";
   confirmButton.textContent="✓ "+t.confirm;
 
   confirmButton.addEventListener("click",()=>{
@@ -945,22 +1195,34 @@ function renderWorkCard(work){
 
  }
 
- card.append(top,ids,worker,grid,buttons);
+
+ card.append(
+  top,
+  ids,
+  worker,
+  grid,
+  buttons
+ );
+
  workList.appendChild(card);
 
 }
+
 
 /* AUTHENTICATION */
 
 onAuthStateChanged(auth,async user=>{
 
  if(!user){
+
   currentUser=null;
   window.location.replace("login.html");
   return;
+
  }
 
  currentUser=user;
+
  await loadActiveWork(user);
 
 });
