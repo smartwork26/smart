@@ -1,1 +1,1045 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active Work | SMARTWORK26</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#f1f6fd;
+ --card:#fff;
+ --text:#10213d;
+ --muted:#718099;
+ --line:#e7edf6;
+ --blue:#2864df;
+ --green:#07865e;
+ --shadow:0 7px 24px rgba(24,55,99,.09);
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:0;
+ font-family:'Inter','Noto Sans Tamil',sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+
+body.dark{
+ --bg:#111d30;
+ --card:#172944;
+ --text:#e8f0fc;
+ --muted:#a9bad2;
+ --line:#29415f;
+ --shadow:0 5px 18px rgba(0,0,0,.2);
+}
+
+button,a{font:inherit}
+a{text-decoration:none;color:inherit}
+
+.header{
+ background:linear-gradient(110deg,#102b52,#2864df);
+ color:white;
+ padding:24px 18px;
+}
+
+.header-inner{
+ max-width:1050px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+}
+
+.brand{
+ font-size:20px;
+ font-weight:800;
+}
+
+.tagline{
+ font-size:12px;
+ opacity:.8;
+ margin-top:5px;
+}
+
+.header-actions{
+ display:flex;
+ gap:8px;
+}
+
+.header-actions button{
+ padding:9px 12px;
+ border:1px solid #ffffff55;
+ border-radius:9px;
+ background:#ffffff18;
+ color:white;
+ cursor:pointer;
+}
+
+.container{
+ max-width:1050px;
+ margin:auto;
+ padding:25px 18px;
+}
+
+.back{
+ display:inline-block;
+ color:var(--blue);
+ font-weight:700;
+ margin-bottom:22px;
+ font-size:14px;
+}
+
+.page-title{
+ margin:0;
+ font-size:25px;
+ font-weight:800;
+}
+
+.subtitle{
+ color:var(--muted);
+ font-size:14px;
+ margin:9px 0 22px;
+ line-height:1.6;
+}
+
+.summary{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:13px;
+ margin-bottom:22px;
+}
+
+.summary-card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:17px;
+ box-shadow:var(--shadow);
+}
+
+.summary-card strong{
+ display:block;
+ font-size:23px;
+ margin-top:8px;
+}
+
+.summary-card small{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.work-card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:18px;
+ padding:20px;
+ margin-bottom:16px;
+ box-shadow:var(--shadow);
+}
+
+.card-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-bottom:17px;
+}
+
+.work-title{
+ font-size:20px;
+ font-weight:800;
+ margin:0;
+ overflow-wrap:anywhere;
+}
+
+.status{
+ padding:8px 13px;
+ border-radius:30px;
+ background:#d9f7e9;
+ color:#087b4d;
+ font-size:11px;
+ font-weight:800;
+ white-space:nowrap;
+}
+
+.status.progress{
+ background:#e1edff;
+ color:#245a91;
+}
+
+.ids{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+ margin:10px 0 16px;
+ overflow-wrap:anywhere;
+}
+
+.details-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+ margin:15px 0;
+}
+
+.detail{
+ background:var(--bg);
+ border:1px solid var(--line);
+ padding:12px;
+ border-radius:11px;
+ overflow-wrap:anywhere;
+}
+
+.detail small{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:6px;
+}
+
+.detail strong{
+ font-size:14px;
+ line-height:1.5;
+}
+
+.worker{
+ padding:13px;
+ background:var(--bg);
+ border-radius:11px;
+ margin:14px 0;
+ font-size:14px;
+ line-height:1.7;
+}
+
+.buttons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:11px;
+ margin-top:17px;
+}
+
+.action-btn{
+ border:0;
+ border-radius:12px;
+ min-height:53px;
+ padding:12px;
+ font-size:14px;
+ font-weight:700;
+ cursor:pointer;
+ background:#eaf1fc;
+ color:#164b9d;
+}
+
+.chat-btn{
+ background:#e4f7ef;
+ color:#07834e;
+}
+
+.action-btn:hover{filter:brightness(.97)}
+
+.empty{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:40px 20px;
+ text-align:center;
+ color:var(--muted);
+ line-height:1.7;
+}
+
+.empty-icon{
+ font-size:38px;
+ margin-bottom:12px;
+}
+
+.message{
+ text-align:center;
+ padding:15px;
+ color:var(--muted);
+ overflow-wrap:anywhere;
+}
+
+.error{color:#b42318}
+
+body.dark .detail,
+body.dark .worker{background:#20334f;border-color:var(--line)}
+
+body.dark .status{background:#123f32;color:#56e4a2}
+body.dark .status.progress{background:#203e68;color:#c5dcff}
+body.dark .action-btn{background:#203e68;color:#c5dcff}
+body.dark .chat-btn{background:#123f32;color:#56e4a2}
+
+@media(max-width:600px){
+
+ .header-inner{align-items:flex-start}
+ .brand{font-size:17px}
+ .header-actions{flex-wrap:wrap;justify-content:flex-end}
+ .header-actions button{font-size:11px;padding:8px}
+
+ .container{padding:19px 13px}
+
+ .page-title{font-size:21px}
+
+ .summary{gap:8px}
+
+ .summary-card{padding:12px}
+ .summary-card strong{font-size:19px}
+ .summary-card small{font-size:10px}
+
+ .work-card{padding:15px}
+
+ .work-title{font-size:17px}
+
+ .details-grid{grid-template-columns:1fr}
+
+ .buttons{gap:8px}
+ .action-btn{font-size:12px;min-height:50px;padding:9px}
+
+ .status{font-size:10px;padding:7px 9px}
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+ <div class="header-inner">
+
+  <div>
+   <div class="brand">SMARTWORK26</div>
+   <div class="tagline">Work for Everyone</div>
+  </div>
+
+  <div class="header-actions">
+   <button onclick="changeLanguage('en')">English</button>
+   <button onclick="changeLanguage('ta')">தமிழ்</button>
+   <button onclick="toggleTheme()">◐ Theme</button>
+  </div>
+
+ </div>
+
+</header>
+
+
+<main class="container">
+
+ <a class="back" href="owner-dashboard.html" id="back">
+  ← Back to Owner Dashboard
+ </a>
+
+ <h1 class="page-title" id="pageTitle">⚡ My Active Work</h1>
+
+ <p class="subtitle" id="subtitle">
+  Manage your accepted and ongoing work applications.
+ </p>
+
+
+ <!-- SUMMARY -->
+
+ <section class="summary">
+
+  <div class="summary-card">
+   <small id="totalLabel">Total Active Work</small>
+   <strong id="totalCount">0</strong>
+  </div>
+
+  <div class="summary-card">
+   <small id="acceptedLabel">Accepted</small>
+   <strong id="acceptedCount">0</strong>
+  </div>
+
+  <div class="summary-card">
+   <small id="progressLabel">In Progress</small>
+   <strong id="progressCount">0</strong>
+  </div>
+
+ </section>
+
+
+ <div id="message" class="message">
+  Loading active work...
+ </div>
+
+ <section id="workList"></section>
+
+</main>
+
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ getDocs,
+ query,
+ where,
+ doc,
+ getDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* =================================
+   FIREBASE
+================================= */
+
+const firebaseConfig={
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
+};
+
+const app=initializeApp(firebaseConfig);
+
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+
+/* =================================
+   VARIABLES
+================================= */
+
+const message=document.getElementById("message");
+const workList=document.getElementById("workList");
+
+let currentUser=null;
+
+let lang=localStorage.getItem("sw26_language")||"en";
+
+const activeStatuses=["accepted","in_progress"];
+
+
+/* =================================
+   LANGUAGE
+================================= */
+
+const words={
+
+ en:{
+
+  back:"← Back to Owner Dashboard",
+  title:"⚡ My Active Work",
+  subtitle:"Manage your accepted and ongoing work applications.",
+
+  total:"Total Active Work",
+  accepted:"Accepted",
+  progress:"In Progress",
+
+  loading:"Loading active work...",
+  empty:"No active work found.",
+  emptyTitle:"No Active Work Yet",
+  emptyText:"Accepted applications will appear here.",
+
+  workId:"Work ID",
+  appId:"Application ID",
+  worker:"Worker",
+  status:"Status",
+
+  acceptedStatus:"APPROVED",
+  progressStatus:"IN PROGRESS",
+
+  category:"Category",
+  location:"Location",
+  description:"Description",
+  rate:"Expected Rate",
+  duration:"Estimated Duration",
+  resources:"Required Resources",
+
+  details:"View Details",
+  chat:"Chat with Worker",
+
+  workerMissing:"Worker details are not available.",
+  chatMissing:"Application ID is missing.",
+
+  error:"Unable to load active work: ",
+  noValue:"Not provided"
+ },
+
+ ta:{
+
+  back:"← Owner Dashboard செல்லவும்",
+  title:"⚡ எனது செயலில் உள்ள வேலைகள்",
+  subtitle:"ஏற்றுக்கொள்ளப்பட்ட மற்றும் நடைபெறும் வேலைகளை நிர்வகிக்கவும்.",
+
+  total:"மொத்த Active Work",
+  accepted:"ஏற்றுக்கொள்ளப்பட்டது",
+  progress:"நடைபெறுகிறது",
+
+  loading:"Active Work ஏற்றப்படுகிறது...",
+  empty:"Active Work எதுவும் இல்லை.",
+  emptyTitle:"இன்னும் Active Work இல்லை",
+  emptyText:"ஏற்றுக்கொள்ளப்பட்ட விண்ணப்பங்கள் இங்கே தோன்றும்.",
+
+  workId:"வேலை எண்",
+  appId:"விண்ணப்ப எண்",
+  worker:"Worker",
+  status:"நிலை",
+
+  acceptedStatus:"ஏற்றுக்கொள்ளப்பட்டது",
+  progressStatus:"நடைபெறுகிறது",
+
+  category:"வகை",
+  location:"இடம்",
+  description:"விவரம்",
+  rate:"எதிர்பார்க்கும் தொகை",
+  duration:"தேவையான காலம்",
+  resources:"தேவையான பொருட்கள்",
+
+  details:"விவரங்களைப் பார்க்க",
+  chat:"Worker உடன் Chat",
+
+  workerMissing:"Worker விவரங்கள் கிடைக்கவில்லை.",
+  chatMissing:"Application ID இல்லை.",
+
+  error:"Active Work ஏற்ற முடியவில்லை: ",
+  noValue:"வழங்கப்படவில்லை"
+ }
+
+};
+
+
+/* =================================
+   LANGUAGE UPDATE
+================================= */
+
+function applyLanguage(){
+
+ const t=words[lang];
+
+ document.documentElement.lang=
+  lang==="ta"?"ta":"en";
+
+ document.getElementById("back").textContent=t.back;
+ document.getElementById("pageTitle").textContent=t.title;
+ document.getElementById("subtitle").textContent=t.subtitle;
+
+ document.getElementById("totalLabel").textContent=t.total;
+ document.getElementById("acceptedLabel").textContent=t.accepted;
+ document.getElementById("progressLabel").textContent=t.progress;
+
+}
+
+window.changeLanguage=function(value){
+
+ lang=value;
+
+ localStorage.setItem("sw26_language",value);
+
+ applyLanguage();
+
+ if(currentUser){
+  loadActiveWork(currentUser);
+ }
+
+};
+
+
+/* =================================
+   THEME
+================================= */
+
+function applyTheme(){
+
+ const theme=localStorage.getItem("sw26_theme")||"light";
+
+ document.body.classList.toggle("dark",theme==="dark");
+
+}
+
+window.toggleTheme=function(){
+
+ const dark=document.body.classList.toggle("dark");
+
+ localStorage.setItem(
+  "sw26_theme",
+  dark?"dark":"light"
+ );
+
+};
+
+applyTheme();
+applyLanguage();
+
+
+/* =================================
+   HELPERS
+================================= */
+
+function safeText(value){
+
+ if(value===undefined||value===null||value===""){
+  return words[lang].noValue;
+ }
+
+ if(Array.isArray(value)){
+  return value.join(", ");
+ }
+
+ if(typeof value==="object"){
+  return Object.values(value).join(", ");
+ }
+
+ return String(value);
+}
+
+
+/* =================================
+   CREATE DETAIL
+================================= */
+
+function addDetail(container,label,value){
+
+ const box=document.createElement("div");
+
+ box.className="detail";
+
+ const small=document.createElement("small");
+
+ small.textContent=label;
+
+ const strong=document.createElement("strong");
+
+ strong.textContent=safeText(value);
+
+ box.append(small,strong);
+
+ container.appendChild(box);
+
+}
+
+
+/* =================================
+   LOAD ACTIVE APPLICATIONS
+================================= */
+
+async function loadActiveWork(user){
+
+ const t=words[lang];
+
+ message.textContent=t.loading;
+
+ workList.innerHTML="";
+
+ try{
+
+  // LOAD APPLICATIONS BELONGING TO OWNER
+
+  const q=query(
+   collection(db,"applications"),
+   where("ownerId","==",user.uid)
+  );
+
+  const snapshot=await getDocs(q);
+
+
+  // ACCEPTED + IN PROGRESS ONLY
+
+  const activeApplications=[];
+
+  snapshot.forEach(item=>{
+
+   const data=item.data();
+
+   const status=String(data.status||"").toLowerCase();
+
+   if(activeStatuses.includes(status)){
+
+    activeApplications.push({
+     id:item.id,
+     data:data
+    });
+
+   }
+
+  });
+
+
+  // LOAD WORK DOCUMENT DETAILS
+
+  const results=await Promise.all(
+
+   activeApplications.map(async item=>{
+
+    const appData=item.data;
+
+    let workData={};
+
+    if(appData.workDocId){
+
+     try{
+
+      const workSnap=await getDoc(
+       doc(db,"works",appData.workDocId)
+      );
+
+      if(workSnap.exists()){
+       workData=workSnap.data();
+      }
+
+     }catch(error){
+
+      console.warn("Work details unavailable:",error);
+
+     }
+
+    }
+
+    return {
+
+     ...workData,
+     ...appData,
+
+     applicationDocId:item.id,
+
+     workDocId:appData.workDocId||null,
+
+     workTitle:
+      appData.workTitle||
+      appData.title||
+      workData.workTitle||
+      workData.title,
+
+     workId:
+      appData.workId||
+      workData.workId,
+
+     status:String(appData.status||"").toLowerCase(),
+
+     workerUid:appData.userId||
+      appData.workerUid||
+      null,
+
+     workerEmail:appData.userEmail||
+      appData.workerEmail||
+      null
+
+    };
+
+   })
+
+  );
+
+
+  const activeWorks=results;
+
+
+  // SUMMARY COUNTS
+
+  const accepted=activeWorks.filter(
+   w=>w.status==="accepted"
+  ).length;
+
+  const progress=activeWorks.filter(
+   w=>w.status==="in_progress"
+  ).length;
+
+
+  document.getElementById("totalCount").textContent=
+   activeWorks.length;
+
+  document.getElementById("acceptedCount").textContent=
+   accepted;
+
+  document.getElementById("progressCount").textContent=
+   progress;
+
+
+  // EMPTY STATE
+
+  if(activeWorks.length===0){
+
+   message.textContent="";
+
+   const empty=document.createElement("div");
+
+   empty.className="empty";
+
+   const icon=document.createElement("div");
+   icon.className="empty-icon";
+   icon.textContent="⚡";
+
+   const heading=document.createElement("strong");
+   heading.textContent=t.emptyTitle;
+
+   const text=document.createElement("p");
+   text.textContent=t.emptyText;
+
+   empty.append(icon,heading,text);
+
+   workList.appendChild(empty);
+
+   return;
+
+  }
+
+
+  message.textContent="";
+
+  activeWorks.forEach(work=>{
+
+   renderWorkCard(work);
+
+  });
+
+
+ }catch(error){
+
+  console.error("Active Work error:",error);
+
+  message.textContent=t.error+error.message;
+
+  message.className="message error";
+
+ }
+
+}
+
+
+/* =================================
+   RENDER WORK CARD
+================================= */
+
+function renderWorkCard(work){
+
+ const t=words[lang];
+
+ const card=document.createElement("article");
+
+ card.className="work-card";
+
+
+ // TOP
+
+ const top=document.createElement("div");
+
+ top.className="card-top";
+
+
+ const title=document.createElement("h2");
+
+ title.className="work-title";
+
+ title.textContent=safeText(work.workTitle);
+
+
+ const status=document.createElement("span");
+
+ status.className="status";
+
+ if(work.status==="in_progress"){
+
+  status.classList.add("progress");
+
+  status.textContent=t.progressStatus;
+
+ }else{
+
+  status.textContent=t.acceptedStatus;
+
+ }
+
+ top.append(title,status);
+
+
+ // IDS
+
+ const ids=document.createElement("div");
+
+ ids.className="ids";
+
+ ids.textContent=
+  t.workId+": "+safeText(work.workId)+
+  "\n"+t.appId+": "+safeText(work.applicationId||work.applicationDocId);
+
+
+ // WORKER
+
+ const worker=document.createElement("div");
+
+ worker.className="worker";
+
+ const profile=work.applicantProfile||{};
+
+ const workerName=
+  profile.name||
+  profile.fullName||
+  work.workerName||
+  work.workerEmail||
+  "Worker";
+
+ worker.textContent=
+  t.worker+": "+workerName;
+
+
+ // DETAILS
+
+ const grid=document.createElement("div");
+
+ grid.className="details-grid";
+
+ addDetail(grid,t.category,work.category);
+
+ addDetail(grid,t.location,
+  work.location||work.area||work.city);
+
+ addDetail(grid,t.rate,
+  work.expectedRate||
+  work.expectedRateAmount||
+  work.proposedRate);
+
+ addDetail(grid,t.duration,
+  work.estimatedDuration||
+  work.estimatedTime||
+  work.workDuration);
+
+ addDetail(grid,t.resources,
+  work.requiredResources||
+  work.requiredTools||
+  work.resources||
+  work.materials);
+
+
+ // DESCRIPTION
+
+ if(work.description){
+
+  addDetail(grid,t.description,work.description);
+
+ }
+
+
+ // BUTTONS
+
+ const buttons=document.createElement("div");
+
+ buttons.className="buttons";
+
+
+ // VIEW DETAILS
+
+ const detailsButton=document.createElement("button");
+
+ detailsButton.className="action-btn";
+
+ detailsButton.textContent=t.details;
+
+ detailsButton.addEventListener("click",()=>{
+
+  const details=[
+   t.workId+": "+safeText(work.workId),
+   t.appId+": "+safeText(work.applicationId||work.applicationDocId),
+   t.worker+": "+workerName,
+   t.status+": "+status.textContent,
+   t.category+": "+safeText(work.category),
+   t.location+": "+safeText(work.location||work.area||work.city),
+   t.rate+": "+safeText(work.expectedRate||work.proposedRate),
+   t.duration+": "+safeText(work.estimatedDuration||work.duration||work.workDuration),
+   t.resources+": "+safeText(work.requiredResources||work.requiredTools||work.resources),
+   t.description+": "+safeText(work.description)
+  ];
+
+  alert(details.join("\n\n"));
+
+ });
+
+
+ // CHAT
+
+ const chatButton=document.createElement("button");
+
+ chatButton.className="action-btn chat-btn";
+
+ chatButton.textContent="💬 "+t.chat;
+
+ chatButton.addEventListener("click",()=>{
+
+  if(!work.workerUid){
+
+   alert(t.workerMissing);
+
+   return;
+
+  }
+
+  if(!work.applicationDocId){
+
+   alert(t.chatMissing);
+
+   return;
+
+  }
+
+  const params=new URLSearchParams({
+   applicationDocId:work.applicationDocId
+  });
+
+  window.location.href="chat.html?"+params.toString();
+
+ });
+
+
+ buttons.append(detailsButton,chatButton);
+
+
+ card.append(
+  top,
+  ids,
+  worker,
+  grid,
+  buttons
+ );
+
+ workList.appendChild(card);
+
+}
+
+
+/* =================================
+   AUTHENTICATION
+================================= */
+
+onAuthStateChanged(auth,async user=>{
+
+ if(!user){
+
+  currentUser=null;
+
+  window.location.replace("login.html");
+
+  return;
+
+ }
+
+ currentUser=user;
+
+ await loadActiveWork(user);
+
+});
+
+</script>
+
+</body>
+</html>
