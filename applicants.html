@@ -182,13 +182,13 @@ import {
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,
+  getFirestore,
  collection,
  getDocs,
  query,
  where,
  doc,
- updateDoc,
+ runTransaction,
  serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -755,33 +755,106 @@ function showApplication(applicationId,data){
 
    status.textContent=t.updating;
 
+try {
 
-   try{
+  const applicationRef = doc(db, "applications", applicationId);
 
-    await updateDoc(
-     doc(db,"applications",applicationId),
-     {
-      status:newStatus,
-      updatedAt:serverTimestamp()
-     }
-    );
+  await runTransaction(db, async (transaction) => {
+
+    // Read latest application
+    const applicationSnap = await transaction.get(applicationRef);
+
+    if (!applicationSnap.exists()) {
+      throw new Error("APPLICATION_NOT_FOUND");
+    }
+
+    const latestApplication = applicationSnap.data();
+
+    // Verify owner and pending status
+    if (latestApplication.ownerId !== currentUser.uid) {
+      throw new Error("UNAUTHORIZED");
+    }
+
+    if (latestApplication.status !== "pending") {
+      throw new Error("APPLICATION_ALREADY_UPDATED");
+    }
+
+    // ACCEPT
+    if (newStatus === "accepted") {
+
+      const workDocId = latestApplication.workDocId;
+
+      if (!workDocId) {
+        throw new Error("WORK_ID_MISSING");
+      }
+
+      const workRef = doc(db, "works", workDocId);
+
+      const workSnap = await transaction.get(workRef);
+
+      if (!workSnap.exists()) {
+        throw new Error("WORK_NOT_FOUND");
+      }
+
+      const work = workSnap.data();
+
+      if (work.createdBy !== currentUser.uid) {
+        throw new Error("UNAUTHORIZED");
+      }
+
+      if (work.status !== "open") {
+        throw new Error("WORK_NOT_OPEN");
+      }
+
+      // Update work
+      transaction.update(workRef, {
+        status: "accepted",
+        selectedWorkerId: latestApplication.userId,
+        selectedApplicationId: applicationId,
+        acceptedAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+    }
+
+    // Update application
+    transaction.update(applicationRef, {
+      status: newStatus,
+      updatedAt: serverTimestamp()
+    });
+
+  });
+
+  alert(
+    newStatus === "accepted"
+      ? t.acceptedSuccess
+      : t.rejectedSuccess
+  );
+
+  await loadApplications(currentUser);
+
+} catch (error) {
+
+  console.error("Application update error:", error);
+
+  const errors = {
+    APPLICATION_NOT_FOUND: "Application not found.",
+    APPLICATION_ALREADY_UPDATED: "This application was already updated.",
+    WORK_ID_MISSING: "Work document ID is missing.",
+    WORK_NOT_FOUND: "Work not found.",
+    WORK_NOT_OPEN: "This work is no longer available.",
+    UNAUTHORIZED: "You are not authorized to perform this action."
+  };
+
+  status.textContent =
+    errors[error.message] ||
+    t.updateFailed + error.message;
+
+  allButtons.forEach(btn => btn.disabled = false);
+
+}
 
 
-    alert(
-     newStatus==="accepted"
-      ?t.acceptedSuccess
-      :t.rejectedSuccess
-    );
-
-
-    // Reload: accepted/rejected application
-    // will no longer appear in this page.
-
-    await loadApplications(currentUser);
-
-
-   }catch(error){
-
+   
     console.error("Application update error:",error);
 
     status.textContent=t.updateFailed+error.message;
