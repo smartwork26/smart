@@ -519,7 +519,7 @@ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
  getFirestore,collection,getDocs,query,where,
- doc,getDoc,updateDoc,serverTimestamp
+doc,getDoc,runTransaction,serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -954,6 +954,7 @@ document.getElementById("waitingLabel").textContent=t.waiting;
 
  /* START WORK */
 
+
 async function startWork(work,button){
 
  const t=words[lang];
@@ -973,34 +974,62 @@ async function startWork(work,button){
    db,"applications",work.applicationDocId
   );
 
-  const latest=await getDoc(appRef);
+  const workRef=doc(
+   db,"works",work.workDocId
+  );
 
-  if(!latest.exists()) throw new Error("Application not found.");
+  await runTransaction(db,async transaction=>{
 
-  const data=latest.data();
+   const appSnap=await transaction.get(appRef);
+   const workSnap=await transaction.get(workRef);
 
-  if(data.userId!==currentUser.uid ||
-     data.status!=="accepted"){
-   throw new Error("Application status has changed. Refresh the page.");
-  }
+   if(!appSnap.exists()) throw new Error("Application not found.");
+   if(!workSnap.exists()) throw new Error("Work not found.");
 
-  await updateDoc(appRef,{
-   status:"in_progress",
-   startedAt:serverTimestamp(),
-   updatedAt:serverTimestamp()
+   const appData=appSnap.data();
+   const workData=workSnap.data();
+
+   if(
+    appData.userId!==currentUser.uid ||
+    appData.status!=="accepted"
+   ){
+    throw new Error("Application status has changed.");
+   }
+
+   if(
+    workData.status!=="accepted" ||
+    workData.selectedWorkerUid!==currentUser.uid ||
+    workData.selectedApplicationId!==work.applicationDocId
+   ){
+    throw new Error("Work is not assigned to you.");
+   }
+
+   transaction.update(appRef,{
+    status:"in_progress",
+    startedAt:serverTimestamp(),
+    updatedAt:serverTimestamp()
+   });
+
+   transaction.update(workRef,{
+    status:"in_progress",
+    startedAt:serverTimestamp(),
+    updatedAt:serverTimestamp()
+   });
+
   });
 
   await loadActiveWork(currentUser);
 
  }catch(error){
 
-  console.error(error);
+  console.error("Start Work error:",error);
   alert(t.startError+error.message);
   button.disabled=false;
 
  }
 
 }
+
 
 /* COMPLETION FORM */
 
@@ -1134,21 +1163,67 @@ completionForm.addEventListener("submit",async event=>{
 
   }
 
-  await updateDoc(appRef,{
 
-   status:"completion_requested",
+const workRef=doc(
+ db,"works",work.workDocId
+);
 
-   completionRequest:{
-    description:description,
-    completionDate:completionDate,
-    additionalNotes:notes,
-    photoUrls:photoUrls,
-    submittedAt:serverTimestamp()
-   },
+await runTransaction(db,async transaction=>{
 
-   updatedAt:serverTimestamp()
+ const appSnap=await transaction.get(appRef);
+ const workSnap=await transaction.get(workRef);
 
-  });
+ if(!appSnap.exists()){
+  throw new Error("Application not found.");
+ }
+
+ if(!workSnap.exists()){
+  throw new Error("Work not found.");
+ }
+
+ const appData=appSnap.data();
+ const workData=workSnap.data();
+
+ if(
+  appData.userId!==currentUser.uid ||
+  appData.status!=="in_progress"
+ ){
+  throw new Error("Application status has changed.");
+ }
+
+ if(
+  workData.status!=="in_progress" ||
+  workData.selectedWorkerUid!==currentUser.uid ||
+  workData.selectedApplicationId!==work.applicationDocId
+ ){
+  throw new Error("Work is not assigned to you.");
+ }
+
+ transaction.update(appRef,{
+
+  status:"completion_requested",
+
+  completionRequest:{
+   description:description,
+   completionDate:completionDate,
+   additionalNotes:notes,
+   photoUrls:photoUrls,
+   submittedAt:serverTimestamp()
+  },
+
+  updatedAt:serverTimestamp()
+
+ });
+
+ transaction.update(workRef,{
+
+  status:"completion_requested",
+  updatedAt:serverTimestamp()
+
+ });
+
+});
+
 
   completionModal.classList.remove("show");
   selectedCompletionWork=null;
