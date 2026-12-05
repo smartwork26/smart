@@ -9,73 +9,128 @@
 <style>
 *{box-sizing:border-box}
 
+:root{
+ --bg:#f4f6fb;
+ --card:#fff;
+ --text:#17233d;
+ --muted:#778399;
+ --primary:#4263eb;
+ --border:#e5e9f1;
+}
+
 body{
- margin:0;padding:18px;font-family:Arial,sans-serif;
- background:#E8E1D5;color:#183B36
+ margin:0;padding:18px;
+ font-family:Arial,sans-serif;
+ background:var(--bg);color:var(--text)
 }
 
 header{
- max-width:650px;margin:auto;background:#183B36;
- color:white;text-align:center;padding:22px;border-radius:15px
+ max-width:760px;margin:auto;
+ background:#17233d;color:white;
+ text-align:center;padding:22px;
+ border-radius:15px
 }
 
-.container{max-width:650px;margin:25px auto}
+.container{max-width:760px;margin:22px auto}
 
-.card{
- background:white;padding:20px;margin:15px 0;
- border-radius:13px;border:1px solid #D8CDBD;
- box-shadow:0 4px 12px #183b3610
+.app-card{
+ background:var(--card);
+ padding:19px;margin-bottom:15px;
+ border-radius:13px;
+ border:1px solid var(--border);
+ box-shadow:0 4px 12px #17233d0b
 }
 
-.card h3{margin-top:0}
+.app-card h3{margin-top:0}
+
+.app-card p{
+ overflow-wrap:anywhere;
+ line-height:1.5;font-size:14px
+}
 
 .status{
- display:inline-block;padding:8px 13px;
- border-radius:20px;font-size:13px;font-weight:bold
+ padding:11px;border-radius:7px;
+ font-weight:bold;text-align:center;
+ margin-top:14px;font-size:13px
 }
 
-.pending{background:#F3E5CE;color:#80521F}
-.accepted{background:#DDF2E4;color:#176B3A}
-.rejected{background:#F8DEDE;color:#A52A2A}
-.progress{background:#DCEBFA;color:#245A91}
-.requested{background:#FCE9CE;color:#80521F}
-.completed{background:#EAEAEA;color:#444}
+.pending{background:#fff0d9;color:#80521f}
+.accepted{background:#e0f4e8;color:#23764b}
+.rejected{background:#fde8e7;color:#a33d32}
+.in_progress{background:#e5edff;color:#3156bd}
+.completion_requested{background:#f0e8ff;color:#7041a6}
+.completed{background:#d9f5ed;color:#08775d}
 
-.complete-btn{
- width:100%;padding:13px;margin-top:15px;
- border:0;border-radius:8px;
- background:#23764B;color:white;
- font-weight:bold;font-size:15px;
- cursor:pointer
+.detail-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;margin-top:12px
 }
 
-.complete-btn:disabled{opacity:.5}
-
-.back{
- display:block;text-align:center;margin:25px;
- color:#183B36;font-weight:bold;text-decoration:none
+.detail-box{
+ background:#f4f6fb;padding:11px;
+ border-radius:8px;font-size:13px;
+ overflow-wrap:anywhere
 }
 
-#message{text-align:center;font-weight:bold;margin:20px}
+.detail-box small{
+ display:block;color:#778399;margin-bottom:5px
+}
+
+.detail-box strong{font-size:14px}
+
+.id-text{
+ font-size:12px;color:var(--muted)
+}
+
+.section-title{
+ margin-top:20px;margin-bottom:12px
+}
 
 .lang{
  padding:8px 13px;border:1px solid white;
  border-radius:7px;background:transparent;
- color:white;font-weight:bold;margin:3px
+ color:white;font-weight:bold;margin:3px;
+ cursor:pointer
 }
- .chat-btn{
- width:100%;
- padding:13px;
- margin-top:10px;
- border:0;
- border-radius:8px;
- background:#4263eb;
- color:white;
- font-weight:bold;
- font-size:15px;
- cursor:pointer;
+
+.back{
+ display:block;text-align:center;
+ margin:25px;color:#4263eb;
+ font-weight:bold;text-decoration:none
 }
- 
+
+#message{
+ text-align:center;font-weight:bold;
+ margin:20px;overflow-wrap:anywhere;
+ color:var(--muted)
+}
+
+.empty{
+ text-align:center;padding:30px 15px;
+ background:white;border-radius:12px;
+ color:#778399;font-size:14px
+}
+
+.date-text{
+ color:var(--muted);
+ font-size:12px
+}
+
+.owner-info{
+ background:#f4f6fb;
+ padding:12px;border-radius:9px;
+ margin-top:12px
+}
+
+.owner-info p{margin:5px 0}
+
+@media(max-width:500px){
+ body{padding:10px}
+ header{padding:17px}
+ .detail-grid{grid-template-columns:1fr}
+ .app-card{padding:15px}
+}
 </style>
 </head>
 
@@ -84,23 +139,27 @@ header{
 <header>
  <h1>SMARTWORK26</h1>
  <p id="heading">My Applications</p>
+
  <button class="lang" onclick="changeLanguage('en')">English</button>
  <button class="lang" onclick="changeLanguage('ta')">தமிழ்</button>
 </header>
 
 <div class="container">
 
- <h2 id="subheading">Your Work Applications</h2>
+ <h2 class="section-title" id="subheading">
+  All My Applications
+ </h2>
 
  <div id="message">Loading applications...</div>
 
  <div id="applicationList"></div>
 
- <a class="back" href="dashboard.html" id="back">
-  ← Back to Dashboard
- </a>
-
 </div>
+
+<a class="back" href="worker-dashboard.html" id="back">
+ ← Back to Worker Dashboard
+</a>
+
 
 <script type="module">
 
@@ -108,7 +167,8 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,onAuthStateChanged
+ getAuth,
+ onAuthStateChanged
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -117,12 +177,14 @@ import {
  collection,
  query,
  where,
- onSnapshot,
- doc,
- updateDoc
+ onSnapshot
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+
+/* =================================
+   FIREBASE CONFIGURATION
+================================= */
 
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
@@ -135,81 +197,139 @@ const firebaseConfig={
 };
 
 const app=initializeApp(firebaseConfig);
+
 const auth=getAuth(app);
 const db=getFirestore(app);
 
+
+/* =================================
+   PAGE ELEMENTS
+================================= */
+
 const message=document.getElementById("message");
-const list=document.getElementById("applicationList");
+
+const applicationList=
+ document.getElementById("applicationList");
 
 let lang=localStorage.getItem("sw26_language")||"en";
-let unsubscribe=null;
-let latestSnapshot=null;
 
+let currentUser=null;
+let unsubscribeApplications=null;
+let applicationRecords=[];
+
+
+/* =================================
+   LANGUAGE
+================================= */
 
 const words={
 
  en:{
   heading:"My Applications",
-  subheading:"Your Work Applications",
-  loading:"Loading applications...",
+  subheading:"All My Applications",
+
+  loading:"Loading your applications...",
   login:"Please login first.",
-  empty:"No Applications Yet",
-  emptyText:"When you apply for work, your applications will appear here.",
+  empty:"You haven't applied for any work yet.",
 
-  pending:"Pending",
-  accepted:"Accepted",
-  rejected:"Rejected",
-  in_progress:"Work In Progress",
-  completion_requested:"Completion Requested",
-  completed:"Completed",
+  applicationId:"Application ID",
+  workId:"Work ID",
 
-  work:"Work",
-  applied:"Applied Date",
-  back:"← Back to Dashboard",
-  count:" applications",
+  workTitle:"Work Title",
+  owner:"Work Owner",
+  ownerEmail:"Owner Email",
+  appliedOn:"Applied On",
 
-  markCompleted:"Mark as Completed",
-  sending:"Sending completion request...",
-  requestSent:"Completion request sent. Waiting for owner confirmation.",
-  completedPrivate:"Work completed. Details are private.",
+  expectedRate:"Expected Rate",
+  duration:"Estimated Duration",
+  resources:"Required Resources",
 
-  unknown:"Unknown Status",
-  error:"Unable to load applications. Please try again.",
-  updateError:"Unable to send completion request: "
+  payment:"Payment Rate",
+  budget:"Budget Amount",
+  workers:"Number of Workers",
+  workDuration:"Work Duration",
+
+  pending:"PENDING",
+  accepted:"ACCEPTED",
+  rejected:"REJECTED",
+  in_progress:"IN PROGRESS",
+  completion_requested:"COMPLETION REQUESTED",
+  completed:"COMPLETED",
+
+  notProvided:"Not provided",
+
+  count:" application(s) found.",
+
+  back:"← Back to Worker Dashboard",
+
+  error:"Unable to load applications: "
  },
 
  ta:{
   heading:"எனது விண்ணப்பங்கள்",
-  subheading:"உங்கள் வேலை விண்ணப்பங்கள்",
-  loading:"விண்ணப்பங்கள் ஏற்றப்படுகிறது...",
-  login:"முதலில் Login செய்யவும்.",
-  empty:"இன்னும் விண்ணப்பங்கள் இல்லை",
-  emptyText:"நீங்கள் வேலைக்கு விண்ணப்பித்தால் இங்கே தெரியும்.",
+  subheading:"என்னுடைய அனைத்து விண்ணப்பங்கள்",
 
-  pending:"பரிசீலனையில் உள்ளது",
+  loading:"உங்கள் விண்ணப்பங்கள் ஏற்றப்படுகிறது...",
+  login:"முதலில் Login செய்யவும்.",
+  empty:"நீங்கள் இன்னும் எந்த வேலைக்கும் விண்ணப்பிக்கவில்லை.",
+
+  applicationId:"விண்ணப்ப எண்",
+  workId:"வேலை எண்",
+
+  workTitle:"வேலை தலைப்பு",
+  owner:"வேலை வழங்குபவர்",
+  ownerEmail:"Owner Email",
+  appliedOn:"விண்ணப்பித்த தேதி",
+
+  expectedRate:"எதிர்பார்க்கும் தொகை",
+  duration:"தேவையான காலம்",
+  resources:"தேவையான பொருட்கள்",
+
+  payment:"கட்டண முறை",
+  budget:"பட்ஜெட் தொகை",
+  workers:"தேவையான நபர்கள்",
+  workDuration:"வேலை காலம்",
+
+  pending:"நிலுவையில் உள்ளது",
   accepted:"ஏற்றுக்கொள்ளப்பட்டது",
   rejected:"நிராகரிக்கப்பட்டது",
   in_progress:"வேலை நடைபெறுகிறது",
-  completion_requested:"வேலை முடித்ததாக கோரிக்கை அனுப்பப்பட்டது",
-  completed:"வேலை முடிந்தது",
+  completion_requested:"முடித்ததாக கோரிக்கை",
+  completed:"முடிக்கப்பட்டது",
 
-  work:"வேலை",
-  applied:"விண்ணப்பித்த நாள்",
-  back:"← Dashboard செல்லவும்",
-  count:" விண்ணப்பங்கள்",
+  notProvided:"வழங்கப்படவில்லை",
 
-  markCompleted:"வேலை முடிந்தது என்று தெரிவி",
-  sending:"கோரிக்கை அனுப்பப்படுகிறது...",
-  requestSent:"வேலை முடித்த கோரிக்கை அனுப்பப்பட்டது. Owner உறுதிப்படுத்த காத்திருக்கவும்.",
-  completedPrivate:"வேலை முடிந்தது. தனிப்பட்ட விவரங்கள் மறைக்கப்பட்டுள்ளன.",
+  count:" விண்ணப்பங்கள் கிடைத்துள்ளன.",
 
-  unknown:"தெரியாத நிலை",
-  error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
-  updateError:"கோரிக்கை அனுப்ப முடியவில்லை: "
+  back:"← Worker Dashboard செல்லவும்",
+
+  error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை: "
  }
 
 };
 
+
+/* =================================
+   LANGUAGE UPDATE
+================================= */
+
+function updatePageLanguage(){
+
+ const t=words[lang];
+
+ document.documentElement.lang=
+  lang==="ta"?"ta":"en";
+
+ document.getElementById("heading").textContent=
+  t.heading;
+
+ document.getElementById("subheading").textContent=
+  t.subheading;
+
+ document.getElementById("back").textContent=
+  t.back;
+
+}
 
 window.changeLanguage=function(value){
 
@@ -217,288 +337,401 @@ window.changeLanguage=function(value){
 
  localStorage.setItem("sw26_language",lang);
 
- applyLanguage();
+ updatePageLanguage();
 
- if(latestSnapshot){
-  showApplications(latestSnapshot);
+ if(currentUser){
+  renderApplications();
  }
 
 };
 
 
-function applyLanguage(){
+/* =================================
+   SAFE VALUE FORMAT
+================================= */
 
- const t=words[lang];
+function safeValue(value){
 
- document.getElementById("heading").textContent=t.heading;
- document.getElementById("subheading").textContent=t.subheading;
- document.getElementById("back").textContent=t.back;
+ if(value===undefined||value===null||value===""){
+  return words[lang].notProvided;
+ }
 
- if(!auth.currentUser){
-  message.textContent=t.login;
+ if(Array.isArray(value)){
+  return value.join(", ");
+ }
+
+ if(typeof value==="object" && value.toDate){
+  return value.toDate().toLocaleDateString(
+   lang==="ta"?"ta-IN":"en-IN"
+  );
+ }
+
+ if(typeof value==="object"){
+  return Object.entries(value)
+   .map(([key,val])=>key+": "+val)
+   .join(", ");
+ }
+
+ return String(value);
+}
+
+
+/* =================================
+   CREATE DETAIL BOX
+================================= */
+
+function addInfoBox(container,label,value){
+
+ const box=document.createElement("div");
+
+ box.className="detail-box";
+
+ const small=document.createElement("small");
+ small.textContent=label;
+
+ const strong=document.createElement("strong");
+ strong.textContent=safeValue(value);
+
+ box.append(small,strong);
+
+ container.appendChild(box);
+
+}
+
+
+/* =================================
+   DATE FORMAT
+================================= */
+
+function formatDate(value){
+
+ if(!value)return words[lang].notProvided;
+
+ try{
+
+  let date;
+
+  if(value.toDate){
+   date=value.toDate();
+  }else if(value.seconds){
+   date=new Date(value.seconds*1000);
+  }else{
+   date=new Date(value);
+  }
+
+  if(isNaN(date.getTime())){
+   return words[lang].notProvided;
+  }
+
+  return date.toLocaleDateString(
+   lang==="ta"?"ta-IN":"en-IN"
+  );
+
+ }catch(error){
+
+  return words[lang].notProvided;
+
  }
 
 }
 
 
-function statusClass(value){
+/* =================================
+   STATUS FORMAT
+================================= */
 
- if(value==="pending")return "pending";
- if(value==="accepted")return "accepted";
- if(value==="rejected")return "rejected";
- if(value==="in_progress"||value==="in-progress")return "progress";
- if(value==="completion_requested")return "requested";
- if(value==="completed")return "completed";
+function getStatus(status){
 
- return "";
-}
+ const value=String(status||"pending").toLowerCase();
 
+ const allowed=[
+  "pending",
+  "accepted",
+  "rejected",
+  "in_progress",
+  "completion_requested",
+  "completed"
+ ];
 
-function statusText(value){
-
- const t=words[lang];
-
- if(t[value])return t[value];
-
- return t.unknown;
-}
-
-
-function showApplications(snapshot){
-
- latestSnapshot=snapshot;
-
- const t=words[lang];
-
- list.innerHTML="";
-
- if(snapshot.empty){
-
-  message.textContent=t.empty;
-
-  const card=document.createElement("div");
-  card.className="card";
-
-  const h=document.createElement("h3");
-  h.textContent=t.empty;
-
-  const p=document.createElement("p");
-  p.textContent=t.emptyText;
-
-  card.append(h,p);
-  list.appendChild(card);
-
-  return;
- }
-
-
- message.textContent=snapshot.size+t.count;
-
- const applications=[];
-
- snapshot.forEach(item=>{
-
-  applications.push({
-   id:item.id,
-   ...item.data()
-  });
-
- });
-
-
- applications.sort((a,b)=>{
-
-  const da=a.appliedAt?.toMillis?.()||0;
-  const db=b.appliedAt?.toMillis?.()||0;
-
-  return db-da;
-
- });
-
-
- applications.forEach(item=>{
-
-  const card=document.createElement("div");
-  card.className="card";
-
-  const value=String(item.status||"pending").toLowerCase();
-
-
-  // Completed work: hide all individual work details.
-  if(value==="completed"){
-
-   const status=document.createElement("span");
-   status.className="status completed";
-   status.textContent=t.completed;
-
-   const privacy=document.createElement("p");
-   privacy.textContent=t.completedPrivate;
-
-   card.append(status,privacy);
-   list.appendChild(card);
-
-   return;
-  }
-
-
-  const title=document.createElement("h3");
-  title.textContent=item.workTitle||t.work;
-
-
-  const status=document.createElement("span");
-  status.className="status "+statusClass(value);
-  status.textContent=statusText(value);
-
-
-  const date=document.createElement("p");
-
-  if(item.appliedAt?.toDate){
-
-   date.textContent=t.applied+": "+
-    item.appliedAt.toDate().toLocaleDateString(
-     lang==="ta"?"ta-IN":"en-IN"
-    );
-
-  }
-
-
-  card.append(title,status);
-
-  if(date.textContent){
-   card.appendChild(date);
-  }
-// Chat with Owner
-if(["accepted","in_progress","completion_requested"].includes(value)){
-
- const chatButton=document.createElement("button");
-
- chatButton.className="chat-btn";
- chatButton.textContent="💬 Chat with Owner";
-
- chatButton.addEventListener("click",()=>{
-
-  const params=new URLSearchParams({
-   applicationDocId:item.id
-  });
-
-  window.location.href="chat.html?"+params.toString();
-
- });
-
- card.appendChild(chatButton);
+ return allowed.includes(value)?value:"pending";
 
 }
 
-  // Worker can request completion only after work starts.
-  if(value==="in_progress"){
 
-   const button=document.createElement("button");
-
-   button.className="complete-btn";
-   button.textContent=t.markCompleted;
-
-   button.addEventListener("click",async()=>{
-
-    const confirmed=confirm(
-     lang==="ta"
-      ?"இந்த வேலையை முடித்துவிட்டீர்களா? Owner உறுதிப்படுத்திய பிறகே Completed ஆகும்."
-      :"Have you completed this work? It will be completed only after owner confirmation."
-    );
-
-    if(!confirmed)return;
-
-    button.disabled=true;
-    button.textContent=t.sending;
-
-    try{
-
-     await updateDoc(
-      doc(db,"applications",item.id),
-      {status:"completion_requested"}
-     );
-
-    }catch(error){
-
-     console.error(error);
-
-     alert(t.updateError+error.message);
-
-     button.disabled=false;
-     button.textContent=t.markCompleted;
-
-    }
-
-   });
-
-   card.appendChild(button);
-
-  }
-
-
-  if(value==="completion_requested"){
-
-   const info=document.createElement("p");
-
-   info.textContent=t.requestSent;
-
-   card.appendChild(info);
-
-  }
-
-
-  list.appendChild(card);
-
- });
-
-}
-
+/* =================================
+   AUTHENTICATION
+================================= */
 
 onAuthStateChanged(auth,user=>{
 
- if(unsubscribe){
-  unsubscribe();
-  unsubscribe=null;
+ if(unsubscribeApplications){
+  unsubscribeApplications();
+  unsubscribeApplications=null;
  }
 
- latestSnapshot=null;
- list.innerHTML="";
+ currentUser=user;
+ applicationRecords=[];
+
+ applicationList.innerHTML="";
 
  if(!user){
 
   message.textContent=words[lang].login;
-  return;
 
+  return;
  }
 
- message.textContent=words[lang].loading;
-
-
- const q=query(
-  collection(db,"applications"),
-  where("userId","==",user.uid)
- );
-
-
- unsubscribe=onSnapshot(q,
-
-  snapshot=>{
-   showApplications(snapshot);
-  },
-
-  error=>{
-
-   console.error("Applications error:",error);
-
-   message.textContent=words[lang].error;
-
-  }
-
- );
+ loadApplications(user);
 
 });
 
 
-applyLanguage();
+/* =================================
+   LOAD MY APPLICATIONS
+================================= */
+
+function loadApplications(user){
+
+ const t=words[lang];
+
+ message.textContent=t.loading;
+
+ applicationList.innerHTML="";
+
+
+ try{
+
+  const q=query(
+   collection(db,"applications"),
+   where("userId","==",user.uid)
+  );
+
+
+  unsubscribeApplications=onSnapshot(
+   q,
+
+   snapshot=>{
+
+    applicationRecords=[];
+
+    snapshot.forEach(item=>{
+
+     const data=item.data();
+
+     applicationRecords.push({
+      id:item.id,
+      data:data
+     });
+
+    });
+
+    // Latest applications first.
+
+    applicationRecords.sort((a,b)=>{
+
+     const aDate=a.data.createdAt?.seconds||0;
+     const bDate=b.data.createdAt?.seconds||0;
+
+     return bDate-aDate;
+
+    });
+
+    renderApplications();
+
+   },
+
+   error=>{
+
+    console.error("My Applications error:",error);
+
+    message.textContent=
+     words[lang].error+error.message;
+
+   }
+
+  );
+
+ }catch(error){
+
+  console.error(error);
+
+  message.textContent=
+   words[lang].error+error.message;
+
+ }
+
+}
+
+
+/* =================================
+   RENDER APPLICATIONS
+================================= */
+
+function renderApplications(){
+
+ const t=words[lang];
+
+ applicationList.innerHTML="";
+
+ if(applicationRecords.length===0){
+
+  message.textContent=t.empty;
+
+  return;
+ }
+
+ message.textContent=
+  applicationRecords.length+t.count;
+
+
+ applicationRecords.forEach(item=>{
+
+  showApplication(item.id,item.data);
+
+ });
+
+}
+
+
+/* =================================
+   SHOW APPLICATION CARD
+================================= */
+
+function showApplication(applicationId,data){
+
+ const t=words[lang];
+
+ const card=document.createElement("div");
+
+ card.className="app-card";
+
+
+ /* WORK TITLE */
+
+ const title=document.createElement("h3");
+
+ title.textContent=
+  data.workTitle||
+  data.title||
+  "Work Application";
+
+
+ /* APPLICATION ID */
+
+ const ids=document.createElement("p");
+
+ ids.className="id-text";
+
+ ids.textContent=
+  t.applicationId+": "+
+  (data.applicationId||applicationId)+
+  " | "+
+  t.workId+": "+
+  (data.workId||t.notProvided);
+
+
+ /* APPLIED DATE */
+
+ const date=document.createElement("p");
+
+ date.className="date-text";
+
+ date.textContent=
+  t.appliedOn+": "+
+  formatDate(data.createdAt);
+
+
+ /* WORK OWNER */
+
+ const ownerBox=document.createElement("div");
+
+ ownerBox.className="owner-info";
+
+ const owner=document.createElement("p");
+
+ owner.textContent=
+  t.owner+": "+
+  safeValue(data.ownerName);
+
+ const ownerEmail=document.createElement("p");
+
+ ownerEmail.textContent=
+  t.ownerEmail+": "+
+  safeValue(data.ownerEmail);
+
+ ownerBox.append(owner,ownerEmail);
+
+
+ /* APPLICATION DETAILS */
+
+ const detailTitle=document.createElement("h4");
+
+ detailTitle.textContent=
+  lang==="ta"?"விண்ணப்ப விவரங்கள்":"Application Details";
+
+
+ const tender=document.createElement("div");
+
+ tender.className="detail-grid";
+
+ addInfoBox(
+  tender,
+  t.expectedRate,
+  data.expectedRate ??
+  data.expectedRateAmount ??
+  data.proposedRate
+ );
+
+ addInfoBox(
+  tender,
+  t.duration,
+  data.estimatedDuration ??
+  data.estimatedTime ??
+  data.workDuration
+ );
+
+ addInfoBox(
+  tender,
+  t.resources,
+  data.requiredResources ??
+  data.resources ??
+  data.materials
+ );
+
+
+ /* STATUS */
+
+ const statusValue=getStatus(data.status);
+
+ const status=document.createElement("div");
+
+ status.className="status "+statusValue;
+
+ status.textContent=t[statusValue];
+
+
+ /* FINAL CARD */
+
+ card.append(
+  title,
+  ids,
+  date,
+  ownerBox,
+  detailTitle,
+  tender,
+  status
+ );
+
+ applicationList.appendChild(card);
+
+}
+
+
+/* =================================
+   INITIAL LANGUAGE
+================================= */
+
+updatePageLanguage();
 
 </script>
 
