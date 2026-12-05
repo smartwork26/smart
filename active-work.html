@@ -839,6 +839,8 @@ function renderCompletionDetails(work){
 /* CONFIRM COMPLETION */
 
 
+
+
 async function confirmCompletion(work,button){
 
  const t=words[lang];
@@ -878,34 +880,39 @@ async function confirmCompletion(work,button){
    const appData=appSnap.data();
    const workData=workSnap.data();
 
-   // Verify Owner
-   if(appData.ownerId!==currentUser.uid ||
-      workData.createdBy!==currentUser.uid){
+   // VERIFY OWNER
+   if(
+    appData.ownerId!==currentUser.uid ||
+    workData.createdBy!==currentUser.uid
+   ){
     throw new Error("UNAUTHORIZED");
    }
 
-   // Verify status
+   // VERIFY APPLICATION STATUS
    if(appData.status!=="completion_requested"){
     throw new Error("INVALID_APPLICATION_STATUS");
    }
 
-   if(workData.status!=="accepted"){
+   // VERIFY WORK STATUS
+   if(workData.status!=="completion_requested"){
     throw new Error("INVALID_WORK_STATUS");
    }
 
-   // Verify selected worker
-   if(workData.selectedWorkerUid &&
-      workData.selectedWorkerUid!==appData.userId){
+   // VERIFY SELECTED WORKER
+   if(
+    workData.selectedWorkerUid!==appData.userId ||
+    workData.selectedApplicationId!==work.applicationDocId
+   ){
     throw new Error("WORKER_MISMATCH");
    }
 
-   // Update Application
+   // UPDATE APPLICATION
    transaction.update(appRef,{
     status:"completed",
     updatedAt:serverTimestamp()
    });
 
-   // Update Work
+   // UPDATE WORK
    transaction.update(workRef,{
     status:"completed",
     completedWorkerUid:appData.userId,
@@ -931,6 +938,8 @@ async function confirmCompletion(work,button){
  }
 
 }
+
+
 
 
 /* LOAD OWNER ACTIVE APPLICATIONS */
