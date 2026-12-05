@@ -755,13 +755,19 @@ function showApplication(applicationId,data){
 
    status.textContent=t.updating;
 
+
+
 try {
 
-  const applicationRef = doc(db, "applications", applicationId);
+  const applicationRef = doc(
+    db,
+    "applications",
+    applicationId
+  );
 
   await runTransaction(db, async (transaction) => {
 
-    // Read latest application
+    // READ APPLICATION
     const applicationSnap = await transaction.get(applicationRef);
 
     if (!applicationSnap.exists()) {
@@ -770,16 +776,17 @@ try {
 
     const latestApplication = applicationSnap.data();
 
-    // Verify owner and pending status
+    // VERIFY OWNER
     if (latestApplication.ownerId !== currentUser.uid) {
       throw new Error("UNAUTHORIZED");
     }
 
+    // VERIFY PENDING STATUS
     if (latestApplication.status !== "pending") {
       throw new Error("APPLICATION_ALREADY_UPDATED");
     }
 
-    // ACCEPT
+    // ACCEPT APPLICATION
     if (newStatus === "accepted") {
 
       const workDocId = latestApplication.workDocId;
@@ -788,8 +795,13 @@ try {
         throw new Error("WORK_ID_MISSING");
       }
 
-      const workRef = doc(db, "works", workDocId);
+      const workRef = doc(
+        db,
+        "works",
+        workDocId
+      );
 
+      // READ WORK
       const workSnap = await transaction.get(workRef);
 
       if (!workSnap.exists()) {
@@ -806,24 +818,41 @@ try {
         throw new Error("WORK_NOT_OPEN");
       }
 
-      // Update work
+      if (!latestApplication.userId) {
+        throw new Error("WORKER_ID_MISSING");
+      }
+
+      // UPDATE WORK
       transaction.update(workRef, {
+
         status: "accepted",
+
+        selectedWorkerUid: latestApplication.userId,
+
         selectedWorkerId: latestApplication.userId,
+
         selectedApplicationId: applicationId,
+
         acceptedAt: serverTimestamp(),
+
         updatedAt: serverTimestamp()
+
       });
+
     }
 
-    // Update application
+    // UPDATE APPLICATION
     transaction.update(applicationRef, {
+
       status: newStatus,
+
       updatedAt: serverTimestamp()
+
     });
 
   });
 
+  // SUCCESS
   alert(
     newStatus === "accepted"
       ? t.acceptedSuccess
@@ -840,6 +869,7 @@ try {
     APPLICATION_NOT_FOUND: "Application not found.",
     APPLICATION_ALREADY_UPDATED: "This application was already updated.",
     WORK_ID_MISSING: "Work document ID is missing.",
+    WORKER_ID_MISSING: "Worker ID is missing.",
     WORK_NOT_FOUND: "Work not found.",
     WORK_NOT_OPEN: "This work is no longer available.",
     UNAUTHORIZED: "You are not authorized to perform this action."
@@ -849,21 +879,11 @@ try {
     errors[error.message] ||
     t.updateFailed + error.message;
 
-  allButtons.forEach(btn => btn.disabled = false);
+  allButtons.forEach(btn => {
+    btn.disabled = false;
+  });
 
 }
-
-
-   
-    console.error("Application update error:",error);
-
-    status.textContent=t.updateFailed+error.message;
-
-    allButtons.forEach(btn=>btn.disabled=false);
-
-   }
-
-  });
 
 
   actions.appendChild(button);
