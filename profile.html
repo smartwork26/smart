@@ -229,11 +229,12 @@ button{
   <button id="tamilBtn" onclick="changeLanguage('ta')">தமிழ்</button>
  </div>
 </header>
-
-<button class="back-btn" onclick="location.href='dashboard.html'">
- ← <span data-en="Dashboard" data-ta="முகப்பு">Dashboard</span>
+<button class="back-btn" id="backDashboard">
+  ← <span data-en="Back to Dashboard"
+           data-ta="டாஷ்போர்டுக்குத் திரும்பு">
+    Back to Dashboard
+  </span>
 </button>
-
 <div class="card profile-top">
  <div class="avatar" id="avatar">U</div>
  <h1 id="displayName">Loading...</h1>
@@ -604,8 +605,17 @@ $("profileForm").addEventListener("submit", async event => {
   saveBtn.textContent = t("save");
  }
 });
+const params = new URLSearchParams(location.search);
+const from = params.get("from");
 
+document.getElementById("backDashboard").onclick = () => {
+  location.href = from === "owner"
+    ? "owner-dashboard.html"
+    : "worker-dashboard.html";
+};
+ 
 changeLanguage(language);
+ 
 </script>
 
 </body>
