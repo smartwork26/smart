@@ -879,16 +879,19 @@ try {
     errors[error.message] ||
     t.updateFailed + error.message;
 
+  
   allButtons.forEach(btn => {
     btn.disabled = false;
   });
 
-}
+  } // catch முடிவு
 
+  }); // button.addEventListener முடிவு
 
   actions.appendChild(button);
 
- }
+} // createButton முடிவு
+
 
 
  createButton(t.accept,"accept","accepted");
