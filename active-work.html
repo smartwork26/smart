@@ -480,11 +480,10 @@ import {
  where,
  doc,
  getDoc,
- updateDoc,
+ runTransaction,
  serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
 
 /* FIREBASE */
 
@@ -839,6 +838,7 @@ function renderCompletionDetails(work){
 
 /* CONFIRM COMPLETION */
 
+
 async function confirmCompletion(work,button){
 
  const t=words[lang];
@@ -856,28 +856,63 @@ async function confirmCompletion(work,button){
    work.applicationDocId
   );
 
-  const appSnap=await getDoc(appRef);
+  const workRef=doc(
+   db,
+   "works",
+   work.workDocId
+  );
 
-  if(!appSnap.exists()){
-   throw new Error("Application not found.");
-  }
+  await runTransaction(db,async transaction=>{
 
-  const latestData=appSnap.data();
+   const appSnap=await transaction.get(appRef);
+   const workSnap=await transaction.get(workRef);
 
-  if(
-   latestData.ownerId!==currentUser.uid ||
-   latestData.status!=="completion_requested"
-  ){
-   throw new Error("Invalid completion request.");
-  }
+   if(!appSnap.exists()){
+    throw new Error("APPLICATION_NOT_FOUND");
+   }
 
-  // Update only the application document.
-  // Firestore Rules must allow owner to change
-  // completion_requested -> completed.
+   if(!workSnap.exists()){
+    throw new Error("WORK_NOT_FOUND");
+   }
 
-  await updateDoc(appRef,{
-   status:"completed",
-   updatedAt:serverTimestamp()
+   const appData=appSnap.data();
+   const workData=workSnap.data();
+
+   // Verify Owner
+   if(appData.ownerId!==currentUser.uid ||
+      workData.createdBy!==currentUser.uid){
+    throw new Error("UNAUTHORIZED");
+   }
+
+   // Verify status
+   if(appData.status!=="completion_requested"){
+    throw new Error("INVALID_APPLICATION_STATUS");
+   }
+
+   if(workData.status!=="accepted"){
+    throw new Error("INVALID_WORK_STATUS");
+   }
+
+   // Verify selected worker
+   if(workData.selectedWorkerUid &&
+      workData.selectedWorkerUid!==appData.userId){
+    throw new Error("WORKER_MISMATCH");
+   }
+
+   // Update Application
+   transaction.update(appRef,{
+    status:"completed",
+    updatedAt:serverTimestamp()
+   });
+
+   // Update Work
+   transaction.update(workRef,{
+    status:"completed",
+    completedWorkerUid:appData.userId,
+    completedAt:serverTimestamp(),
+    updatedAt:serverTimestamp()
+   });
+
   });
 
   alert(t.completed);
