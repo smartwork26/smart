@@ -182,14 +182,15 @@ import {
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
-  getFirestore,
- collection,
- getDocs,
- query,
- where,
- doc,
- runTransaction,
- serverTimestamp
+ getFirestore,
+collection,
+getDocs,
+query,
+where,
+doc,
+runTransaction,
+serverTimestamp,
+writeBatch
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -852,6 +853,40 @@ try {
 
   });
 
+
+// AUTOMATICALLY REJECT OTHER PENDING APPLICATIONS
+if(newStatus === "accepted"){
+
+  const workDocId = data.workDocId;
+
+  const pendingQuery = query(
+    collection(db, "applications"),
+    where("ownerId", "==", currentUser.uid),
+    where("workDocId", "==", workDocId),
+    where("status", "==", "pending")
+  );
+
+  const pendingSnapshot = await getDocs(pendingQuery);
+
+  const batch = writeBatch(db);
+
+  pendingSnapshot.forEach(item => {
+
+    if(item.id !== applicationId){
+
+      batch.update(item.ref, {
+        status: "rejected",
+        updatedAt: serverTimestamp()
+      });
+
+    }
+
+  });
+
+  await batch.commit();
+}
+
+ 
   // SUCCESS
   alert(
     newStatus === "accepted"
