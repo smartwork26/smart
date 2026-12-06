@@ -126,6 +126,7 @@ nav a:hover {
     line-height: 1.6;
 }
 
+/* Center Login Button */
 .join-btn {
     display: inline-block;
     padding: 18px 48px;
@@ -141,6 +142,19 @@ nav a:hover {
 
 .join-btn:hover {
     transform: translateY(-4px);
+}
+
+/* Top Join Now Link */
+.signup-link {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.signup-link:hover {
+    color: #20d68a;
 }
 
 footer {
@@ -170,7 +184,8 @@ footer {
         gap: 12px;
     }
 
-    nav a {
+    nav a,
+    .signup-link {
         font-size: 13px;
     }
 
@@ -218,7 +233,13 @@ footer {
 
         <nav>
             <a href="index.html" data-en="Home" data-ta="முகப்பு">Home</a>
-            <a href="login.html" data-en="Login" data-ta="உள்நுழைவு">Login</a>
+
+            <a href="signup.html"
+               class="signup-link"
+               data-en="Join Now"
+               data-ta="இப்போதே சேருங்கள்">
+                Join Now
+            </a>
         </nav>
 
     </div>
@@ -240,10 +261,11 @@ footer {
             India's Digital Work Platform
         </p>
 
-        <a href="signup.html" class="join-btn"
-           data-en="JOIN NOW →"
-           data-ta="இப்போதே சேருங்கள் →">
-            JOIN NOW →
+        <a href="login.html"
+           class="join-btn"
+           data-en="LOGIN →"
+           data-ta="உள்நுழையுங்கள் →">
+            LOGIN →
         </a>
 
     </div>
