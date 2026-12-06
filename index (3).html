@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMARTWORK26</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family: Arial, 'Noto Sans Tamil', sans-serif;
+    background:#03251f; color:white; min-height:100vh;
+    display:flex; flex-direction:column;
+}
+header {
+    min-height:85px; padding:15px 5%; display:flex;
+    align-items:center; justify-content:space-between;
+    background:#03251f; border-bottom:2px solid #087c5b;
+}
+.logo { font-size:clamp(21px,3vw,32px); font-weight:900; letter-spacing:1px; }
+.logo span { color:#20d68a; }
+.header-right { display:flex; align-items:center; gap:25px; }
+nav { display:flex; align-items:center; gap:25px; }
+nav a { color:white; text-decoration:none; font-size:16px; font-weight:bold; }
+nav a:hover, .signup-link:hover { color:#20d68a; }
+.language { display:flex; gap:5px; background:#16483b; padding:5px; border-radius:25px; }
+.language button {
+    border:none; padding:9px 13px; border-radius:20px;
+    background:transparent; color:white; font-weight:bold; cursor:pointer;
+}
+.language button.active { background:#20d68a; color:#03251f; }
+.signup-link { color:white; text-decoration:none; font-size:16px; font-weight:bold; transition:.3s; }
+.hero {
+    flex:1; min-height:calc(100vh - 145px); display:flex;
+    align-items:center; justify-content:space-between; gap:25px;
+    padding:45px 5%; overflow:hidden;
+    background:radial-gradient(circle at 70% 45%, #087c5b 0%, transparent 55%),
+               linear-gradient(120deg,#03251f,#07533d);
+}
+.hero-content { flex:1 1 48%; max-width:680px; position:relative; z-index:1; }
+.hero-content h1 { font-size:clamp(42px,6vw,78px); line-height:1.15; font-weight:900; margin-bottom:25px; }
+.hero-content h1 span { color:#20e995; }
+.hero-content p { font-size:clamp(19px,2.4vw,29px); color:#f3f5f2; margin-bottom:40px; line-height:1.6; }
+.login-btn {
+    display:inline-block; padding:18px 48px;
+    background:linear-gradient(120deg,#9affad,#20e995);
+    color:#03251f; text-decoration:none; font-size:22px;
+    font-weight:900; border-radius:50px;
+    box-shadow:0 0 22px rgba(32,233,149,.35); transition:.3s;
+}
+.login-btn:hover { transform:translateY(-4px); }
+.hero-image { flex:1 1 52%; display:flex; align-items:center; justify-content:center; min-width:0; }
+.hero-image img {
+    display:block; width:100%; max-width:760px; height:auto;
+    max-height:680px; object-fit:contain;
+    filter:drop-shadow(0 15px 30px rgba(0,0,0,.22));
+}
+footer { padding:18px; text-align:center; background:#03251f; color:#c6d8ce; font-size:13px; }
+@media (max-width:700px) {
+    header { padding:15px 4%; flex-wrap:wrap; gap:12px; }
+    .logo { font-size:20px; }
+    .header-right { gap:10px; }
+    nav { gap:12px; }
+    nav a, .signup-link { font-size:13px; }
+    .language button { padding:8px 10px; font-size:12px; }
+    .hero { min-height:calc(100vh - 130px); flex-direction:column; justify-content:center; gap:10px; padding:38px 7% 20px; text-align:center; }
+    .hero-content { flex:none; width:100%; }
+    .hero-content h1 { font-size:clamp(38px,10vw,52px); margin-bottom:18px; }
+    .hero-content p { font-size:18px; margin-bottom:25px; }
+    .login-btn { padding:15px 32px; font-size:19px; }
+    .hero-image { flex:none; width:100%; max-width:500px; }
+    .hero-image img { max-height:340px; width:100%; }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">SMARTWORK<span>26</span></div>
+    <div class="header-right">
+        <div class="language">
+            <button id="englishBtn" onclick="changeLanguage('en')">EN</button>
+            <button id="tamilBtn" onclick="changeLanguage('ta')">தமிழ்</button>
+        </div>
+        <nav>
+            <a href="index.html" data-en="Home" data-ta="முகப்பு">Home</a>
+            <a href="signup.html" class="signup-link" data-en="Join Now" data-ta="இப்போதே சேருங்கள்">Join Now</a>
+        </nav>
+    </div>
+</header>
+<main class="hero">
+    <div class="hero-content">
+        <h1><span data-en="Work for Everyone" data-ta="அனைவருக்கும் வேலை">Work for Everyone</span></h1>
+        <p data-en="India's Digital Work Platform" data-ta="இந்தியாவின் டிஜிட்டல் வேலைவாய்ப்பு தளம்">India's Digital Work Platform</p>
+        <a href="login.html" class="login-btn" data-en="LOGIN →" data-ta="உள்நுழையுங்கள் →">LOGIN →</a>
+    </div>
+    <div class="hero-image">
+        <img src="hero.png" alt="People working in different professions">
+    </div>
+</main>
+<footer>
+    <span data-en="© 2026 SMARTWORK26. All Rights Reserved." data-ta="© 2026 SMARTWORK26. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.">© 2026 SMARTWORK26. All Rights Reserved.</span>
+</footer>
+<script>
+function changeLanguage(lang) {
+    localStorage.setItem('sw26_language', lang);
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(element => {
+        element.textContent = element.getAttribute('data-' + lang);
+    });
+    document.getElementById('englishBtn').classList.toggle('active', lang === 'en');
+    document.getElementById('tamilBtn').classList.toggle('active', lang === 'ta');
+}
+const savedLanguage = localStorage.getItem('sw26_language') || 'en';
+changeLanguage(savedLanguage);
+</script>
+</body>
+</html>
