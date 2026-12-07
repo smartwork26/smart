@@ -1107,25 +1107,31 @@ async function loadDashboard(){
 
   });
 
-  const completed=records.filter(r=>
-   String(r.status||'').toLowerCase()==='completed'
-   && r.verified===true
-  );
 
-  const rejected=records.filter(r=>
-   String(r.status||'').toLowerCase()==='rejected'
-  );
+const completed = records.filter(r =>
+ String(r.status || '').toLowerCase() === 'completed'
+);
 
-  const verifiedRatings=completed
-   .map(r=>Number(r.rating))
-   .filter(r=>Number.isFinite(r)&&r>0);
+const rejected = records.filter(r =>
+ String(r.status || '').toLowerCase() === 'rejected'
+);
 
-  const average=verifiedRatings.length
-   ?(
-     verifiedRatings.reduce((a,b)=>a+b,0)/
-     verifiedRatings.length
-    ).toFixed(1)
-   :'—';
+// Average Rating: verified completed works only
+const verifiedCompleted = completed.filter(r =>
+ r.verified === true
+);
+
+const verifiedRatings = verifiedCompleted
+ .map(r => Number(r.rating))
+ .filter(r => Number.isFinite(r) && r > 0);
+
+const average = verifiedRatings.length
+ ? (
+    verifiedRatings.reduce((a,b) => a+b, 0) /
+    verifiedRatings.length
+   ).toFixed(1)
+ : '—';
+
 
   document.getElementById('activeCount').textContent=
    activeWorks.length;
