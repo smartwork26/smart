@@ -139,18 +139,26 @@ a{text-decoration:none;color:inherit}
  width:8px;height:8px;background:#ef4444;
  border-radius:50%;right:-2px;top:0;
 }
- 
+
 .user{
  display:flex;
  align-items:center;
  justify-content:flex-end;
+ gap:12px;
  text-align:right;
  padding-left:22px;
 }
 
+.user-details{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-end;
+ gap:4px;
+}
+
 .user strong{
  display:block;
- font-size:15px;
+ font-size:14px;
  font-weight:700;
 }
 
@@ -158,9 +166,17 @@ a{text-decoration:none;color:inherit}
  display:block;
  color:var(--muted);
  font-size:12px;
- margin-top:4px;
 }
 
+.profile-avatar{
+ width:52px;
+ height:52px;
+ border-radius:50%;
+ object-fit:cover;
+ border:2px solid #dce8fa;
+ background:#edf3fc;
+ flex-shrink:0;
+}
 body.dark .user strong{
  color:var(--text);
 }
@@ -529,10 +545,23 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 
  .lower-grid{grid-template-columns:1fr}
 
- .user{padding-left:12px}
- .user strong{font-size:12px}
- .user small{font-size:10px}
- .avatar{width:37px;height:37px}
+.user{
+ padding-left:8px;
+ gap:8px;
+}
+
+.user strong{
+ font-size:12px;
+}
+
+.user small{
+ font-size:10px;
+}
+
+.profile-avatar{
+ width:42px;
+ height:42px;
+}
 }
 
 @media(max-width:360px){
@@ -630,12 +659,20 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 
 
 <div class="top-actions">
+<div class="user">
+ <div class="user-details">
+  <strong id="userId">Loading...</strong>
+  <small id="userName">Loading...</small>
+ </div>
 
-  <div class="user">
-   <div>
-    <strong id="userName">...</strong>
-    <small id="userId">User ID</small>
-   </div>
+ <img
+  id="profileAvatar"
+  class="profile-avatar"
+  src="profile.png"
+  alt="Profile"
+ >
+</div>
+  
   </div>
 
 </div>
@@ -1131,9 +1168,39 @@ async function loadDashboard(){
  }
 }
 
+
+const DEFAULT_PROFILE_IMAGE = "profile.png";
+
+function updateProfileDisplay(profile,user){
+
+ const name =
+  profile.fullName ||
+  profile.name ||
+  user.displayName ||
+  user.email?.split('@')[0] ||
+  'SMARTWORK26 User';
+
+ const uid = profile.userId || 'User ID';
+
+ document.getElementById('userName').textContent=name;
+ document.getElementById('userId').textContent=uid;
+
+ document.getElementById('statUserId').textContent=uid;
+
+ const avatar=document.getElementById('profileAvatar');
+
+ avatar.onerror=function(){
+  this.onerror=null;
+  this.src=DEFAULT_PROFILE_IMAGE;
+ };
+
+ avatar.src=profile.photoURL || DEFAULT_PROFILE_IMAGE;
+} 
 /* AUTHENTICATION */
 
 /* AUTHENTICATION */
+
+let profileUnsubscribe = null;
 
 auth.onAuthStateChanged(async user=>{
 
@@ -1144,39 +1211,27 @@ auth.onAuthStateChanged(async user=>{
 
  currentUser=user;
 
- document.getElementById('userName').textContent=
-  user.displayName||
-  user.email?.split('@')[0]||
-  'SMARTWORK26 User';
-
- document.getElementById('userId').textContent=
-  'Loading...';
-
- try{
-
-  const profile=await db.collection('users')
-   .doc(user.uid)
-   .get();
-
-  if(profile.exists){
-
-   const p=profile.data();
-
-   document.getElementById('userName').textContent=
-    p.fullName||p.name||
-    document.getElementById('userName').textContent;
-
-   document.getElementById('statUserId').textContent=
-    p.userId||'—';
-
-   document.getElementById('userId').textContent=
-    p.userId||'User ID not assigned';
-
-  }
-
- }catch(error){
-  console.warn('Profile details unavailable:',error);
+ if(profileUnsubscribe){
+  profileUnsubscribe();
+  profileUnsubscribe=null;
  }
+
+ document.getElementById('userName').textContent='Loading...';
+ document.getElementById('userId').textContent='Loading...';
+
+ profileUnsubscribe=db.collection('users')
+  .doc(user.uid)
+  .onSnapshot(snapshot=>{
+
+   const profile=snapshot.exists
+    ?snapshot.data()
+    :{};
+
+   updateProfileDisplay(profile,user);
+
+  },error=>{
+   console.error('Profile listener error:',error);
+  });
 
  await loadDashboard();
 
