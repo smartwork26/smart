@@ -561,7 +561,10 @@ const words={
   photos:"Work Photos",
   noNotes:"No additional notes.",
   noPhotos:"No photos uploaded.",
-
+  pdfs:"Work PDF Documents",
+  noPDFs:"No PDF documents uploaded.",
+  viewPDF:"Open PDF",
+  
   confirm:"Confirm Complete",
   confirmAsk:"Confirm that this work is completed?",
   completed:"Work marked as completed successfully.",
@@ -615,6 +618,9 @@ const words={
   photos:"வேலை புகைப்படங்கள்",
   noNotes:"கூடுதல் குறிப்புகள் இல்லை.",
   noPhotos:"புகைப்படங்கள் பதிவேற்றப்படவில்லை.",
+  pdfs:"வேலை தொடர்பான PDF ஆவணங்கள்",
+  noPDFs:"PDF ஆவணங்கள் பதிவேற்றப்படவில்லை.",
+  viewPDF:"PDF திறக்கவும்",
 
   confirm:"வேலை முடிவை உறுதிசெய்",
   confirmAsk:"இந்த வேலை முடிந்துவிட்டது என்பதை உறுதிசெய்கிறீர்களா?",
@@ -723,6 +729,10 @@ function addDetail(container,label,value){
 
 /* COMPLETION REQUEST DETAILS */
 
+
+
+/* COMPLETION REQUEST DETAILS */
+
 function renderCompletionDetails(work){
 
  const t=words[lang];
@@ -738,9 +748,9 @@ function renderCompletionDetails(work){
  const heading=document.createElement("h3");
  heading.className="completion-heading";
  heading.textContent="✓ "+t.completionHeading;
-
  panel.appendChild(heading);
 
+ // DESCRIPTION
  const descriptionBox=document.createElement("div");
  descriptionBox.className="detail";
 
@@ -754,6 +764,7 @@ function renderCompletionDetails(work){
  descriptionBox.append(descriptionLabel,descriptionText);
  panel.appendChild(descriptionBox);
 
+ // COMPLETION DATE
  const dateBox=document.createElement("div");
  dateBox.className="detail";
 
@@ -766,6 +777,7 @@ function renderCompletionDetails(work){
  dateBox.append(dateLabel,dateValue);
  panel.appendChild(dateBox);
 
+ // ADDITIONAL NOTES
  const notesBox=document.createElement("div");
  notesBox.className="detail";
 
@@ -779,20 +791,73 @@ function renderCompletionDetails(work){
  notesBox.append(notesLabel,notesValue);
  panel.appendChild(notesBox);
 
+ // PHOTOS
+ const photos=Array.isArray(completion.photoUrls)
+  ?completion.photoUrls:[];
+
  const photosHeading=document.createElement("h4");
  photosHeading.textContent=t.photos;
  photosHeading.style.margin="16px 0 8px";
  panel.appendChild(photosHeading);
 
- const photos=Array.isArray(completion.photoUrls)
-  ?completion.photoUrls:[];
+ const photoGrid=document.createElement("div");
+ photoGrid.className="completion-photos";
 
- if(photos.length){
+ photos.forEach(url=>{
 
-  const photoGrid=document.createElement("div");
-  photoGrid.className="completion-photos";
+  if(typeof url!=="string" ||
+     !/^https?:\/\//i.test(url)){
+   return;
+  }
 
-  photos.forEach(url=>{
+  const link=document.createElement("a");
+  link.href=url;
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+
+  const img=document.createElement("img");
+  img.src=url;
+  img.alt="Work completion photo";
+  img.loading="lazy";
+
+  link.appendChild(img);
+  photoGrid.appendChild(link);
+
+ });
+
+ if(photoGrid.children.length){
+  panel.appendChild(photoGrid);
+ }else{
+  const noPhotos=document.createElement("p");
+  noPhotos.className="no-photos";
+  noPhotos.textContent=t.noPhotos;
+  panel.appendChild(noPhotos);
+ }
+
+ // PDF DOCUMENTS
+ const pdfs=Array.isArray(completion.pdfUrls)
+  ?completion.pdfUrls:[];
+
+ const pdfHeading=document.createElement("h4");
+ pdfHeading.textContent=t.pdfs;
+ pdfHeading.style.margin="18px 0 8px";
+ panel.appendChild(pdfHeading);
+
+ if(pdfs.length){
+
+  const pdfList=document.createElement("div");
+  pdfList.style.display="grid";
+  pdfList.style.gap="9px";
+
+  pdfs.forEach((pdf,index)=>{
+
+   const url=typeof pdf==="string"
+    ?pdf
+    :pdf?.url;
+
+   const name=typeof pdf==="object" && pdf?.name
+    ?pdf.name
+    :"PDF Document "+(index+1);
 
    if(typeof url!=="string" ||
       !/^https?:\/\//i.test(url)){
@@ -803,37 +868,43 @@ function renderCompletionDetails(work){
    link.href=url;
    link.target="_blank";
    link.rel="noopener noreferrer";
+   link.textContent="📄 "+name+" — "+t.viewPDF;
 
-   const img=document.createElement("img");
-   img.src=url;
-   img.alt="Work completion photo";
-   img.loading="lazy";
+   link.style.display="block";
+   link.style.padding="12px";
+   link.style.borderRadius="10px";
+   link.style.background="var(--card)";
+   link.style.border="1px solid var(--line)";
+   link.style.color="var(--blue)";
+   link.style.fontWeight="700";
+   link.style.fontSize="13px";
+   link.style.overflowWrap="anywhere";
 
-   link.appendChild(img);
-   photoGrid.appendChild(link);
+   pdfList.appendChild(link);
 
   });
 
-  if(photoGrid.children.length){
-   panel.appendChild(photoGrid);
+  if(pdfList.children.length){
+   panel.appendChild(pdfList);
   }else{
-   const noPhotos=document.createElement("p");
-   noPhotos.className="no-photos";
-   noPhotos.textContent=t.noPhotos;
-   panel.appendChild(noPhotos);
+   const noPDFs=document.createElement("p");
+   noPDFs.className="no-photos";
+   noPDFs.textContent=t.noPDFs;
+   panel.appendChild(noPDFs);
   }
 
  }else{
 
-  const noPhotos=document.createElement("p");
-  noPhotos.className="no-photos";
-  noPhotos.textContent=t.noPhotos;
-  panel.appendChild(noPhotos);
+  const noPDFs=document.createElement("p");
+  noPDFs.className="no-photos";
+  noPDFs.textContent=t.noPDFs;
+  panel.appendChild(noPDFs);
 
  }
 
  return panel;
 }
+
 
 
 /* CONFIRM COMPLETION */
