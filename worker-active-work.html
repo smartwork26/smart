@@ -1105,7 +1105,10 @@ completionForm.addEventListener("submit",async event=>{
  const files=Array.from(
   document.getElementById("completionPhotos").files
  );
-
+ const pdfFiles=Array.from(
+ document.getElementById("completionPDF").files
+);
+ 
  if(!description){
   alert(t.descriptionRequired);
   return;
@@ -1168,7 +1171,44 @@ completionForm.addEventListener("submit",async event=>{
    photoUrls.push(url);
 
   }
+    // OPTIONAL PDF UPLOAD
 
+const pdfUrls=[];
+
+for(const file of pdfFiles){
+
+ if(
+  file.type!=="application/pdf" &&
+  !file.name.toLowerCase().endsWith(".pdf")
+ ){
+  throw new Error("Only PDF files are allowed.");
+ }
+
+ if(file.size>10*1024*1024){
+  throw new Error("Each PDF must be below 10 MB.");
+ }
+
+ const safeName=file.name.replace(
+  /[^a-zA-Z0-9._-]/g,"_"
+ );
+
+ const pdfRef=ref(
+  storage,
+  `applications/${work.applicationDocId}/completion/pdf/${Date.now()}_${safeName}`
+ );
+
+ await uploadBytes(pdfRef,file,{
+  contentType:"application/pdf"
+ });
+
+ const url=await getDownloadURL(pdfRef);
+
+ pdfUrls.push({
+  name:file.name,
+  url:url
+ });
+
+}
 
 const workRef=doc(
  db,"works",work.workDocId
@@ -1210,12 +1250,13 @@ await runTransaction(db,async transaction=>{
   status:"completion_requested",
 
   completionRequest:{
-   description:description,
-   completionDate:completionDate,
-   additionalNotes:notes,
-   photoUrls:photoUrls,
-   submittedAt:serverTimestamp()
-  },
+ description:description,
+ completionDate:completionDate,
+ additionalNotes:notes,
+ photoUrls:photoUrls,
+ pdfUrls:pdfUrls,
+ submittedAt:serverTimestamp()
+},
 
   updatedAt:serverTimestamp()
 
