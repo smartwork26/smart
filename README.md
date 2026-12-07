@@ -1,9 +1,9 @@
 # Smart
 
-All-in-One Freelancing Platform
+All-in-One Earning Platform
 
 ## About
-A platform connecting freelancers and clients across India.
+A platform connecting job seekers and clients across India.
 
 ## Platforms
 - Android App
