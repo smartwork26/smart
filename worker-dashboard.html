@@ -183,27 +183,25 @@ body.dark .user strong{
 
 /* WELCOME */
 
-.hero{
- min-height:166px;border-radius:22px;
- background:linear-gradient(105deg,#d9eaff,#b8d5fa);
- overflow:hidden;display:flex;
- align-items:center;padding:28px 32px;
- position:relative;
+
+
+/* WELCOME COLLAGE */
+
+.hero {
+  width: 100%;
+  padding: 0;
+  margin-bottom: 20px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #d9eaff;
+  min-height: 0;
 }
 
-.hero h1{
- font-size:25px;margin:0 0 10px;
- font-weight:800;
-}
-
-.hero p{
- font-size:15px;line-height:1.5;
- margin:0;color:#203b60;
-}
-
-.hero-art{
- position:absolute;right:5%;bottom:0;
- font-size:70px;
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 /* TWO QUICK ACTION CARDS */
@@ -682,16 +680,15 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 
 <!-- WELCOME -->
 
+
+
+<!-- WELCOME COLLAGE -->
+
 <section class="hero">
- <div>
-  <h1 id="welcomeTitle">Welcome Back! 👋</h1>
-  <p>
-   Find work, give work and<br>
-   grow together with<br>
-   SMARTWORK26.
-  </p>
- </div>
- <div class="hero-art">👷🏻‍♂️🤝👨🏻‍💼</div>
+  <img
+    src="welcome-collage.png"
+    alt="SMARTWORK26 - Work for Everyone"
+  >
 </section>
 
 <!-- TWO QUICK ACTIONS -->
