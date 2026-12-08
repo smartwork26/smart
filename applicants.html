@@ -8,134 +8,70 @@
 
 <style>
 *{box-sizing:border-box}
-
 :root{
- --bg:#f4f6fb;
- --card:#fff;
- --text:#17233d;
- --muted:#778399;
- --primary:#4263eb;
- --border:#e5e9f1;
+ --bg:#f4f6fb;--card:#fff;--text:#17233d;
+ --muted:#778399;--primary:#4263eb;--border:#e5e9f1;
 }
-
-body{
- margin:0;padding:18px;
- font-family:Arial,sans-serif;
- background:var(--bg);color:var(--text)
-}
-
+body{margin:0;padding:18px;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 header{
- max-width:760px;margin:auto;
- background:#17233d;color:white;
- text-align:center;padding:22px;
- border-radius:15px
+ max-width:760px;margin:auto;background:#17233d;color:white;
+ text-align:center;padding:22px;border-radius:15px
 }
-
 .container{max-width:760px;margin:22px auto}
-
 .app-card{
- background:var(--card);
- padding:19px;margin-bottom:15px;
- border-radius:13px;
- border:1px solid var(--border);
+ background:var(--card);padding:19px;margin-bottom:15px;
+ border-radius:13px;border:1px solid var(--border);
  box-shadow:0 4px 12px #17233d0b
 }
-
 .app-card h3{margin-top:0}
-
-.app-card p{
- overflow-wrap:anywhere;
- line-height:1.5;font-size:14px
-}
-
+.app-card p{overflow-wrap:anywhere;line-height:1.5;font-size:14px}
 .status{
- padding:10px;border-radius:7px;
- font-weight:bold;text-align:center;
- background:#fff0d9;color:#80521f;
- margin-top:12px;font-size:13px
+ padding:10px;border-radius:7px;font-weight:bold;text-align:center;
+ background:#fff0d9;color:#80521f;margin-top:12px;font-size:13px
 }
-
 .pending{background:#fff0d9;color:#80521f}
-
-.actions{
- display:flex;gap:9px;
- margin-top:12px;flex-wrap:wrap
-}
-
+.actions{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
 .actions button{
- flex:1;min-width:110px;
- padding:12px;border:0;
- border-radius:8px;color:white;
- font-weight:bold;cursor:pointer
+ flex:1;min-width:110px;padding:12px;border:0;
+ border-radius:8px;color:white;font-weight:bold;cursor:pointer
 }
-
 .accept{background:#23764b}
 .reject{background:#a33d32}
-
-.actions button:disabled{
- opacity:.5;cursor:not-allowed
-}
-
+.actions button:disabled{opacity:.5;cursor:not-allowed}
 .profile-btn{
- width:100%;padding:12px;margin-top:12px;
- background:#183b36;color:white;
- border:0;border-radius:8px;font-weight:bold;
- cursor:pointer
+ width:100%;padding:12px;margin-top:12px;background:#183b36;color:white;
+ border:0;border-radius:8px;font-weight:bold;cursor:pointer
 }
-
 .profile-details{
- display:none;background:#f4f6fb;
- padding:14px;border-radius:10px;margin-top:12px
+ display:none;background:#f4f6fb;padding:14px;
+ border-radius:10px;margin-top:12px
 }
-
 .profile-details p{margin:8px 0}
-
 .lang{
- padding:8px 13px;border:1px solid white;
- border-radius:7px;background:transparent;
- color:white;font-weight:bold;margin:3px;
- cursor:pointer
+ padding:8px 13px;border:1px solid white;border-radius:7px;
+ background:transparent;color:white;font-weight:bold;margin:3px;cursor:pointer
 }
-
 .back{
- display:block;text-align:center;
- margin:25px;color:#4263eb;
+ display:block;text-align:center;margin:25px;color:#4263eb;
  font-weight:bold;text-decoration:none
 }
-
 #message{
- text-align:center;font-weight:bold;
- margin:20px;overflow-wrap:anywhere;
- color:var(--muted)
+ text-align:center;font-weight:bold;margin:20px;
+ overflow-wrap:anywhere;color:var(--muted)
 }
-
-.detail-grid{
- display:grid;grid-template-columns:1fr 1fr;
- gap:8px;margin-top:12px
-}
-
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .detail-box{
- background:#f4f6fb;padding:11px;
- border-radius:8px;font-size:13px;
- overflow-wrap:anywhere
+ background:#f4f6fb;padding:11px;border-radius:8px;
+ font-size:13px;overflow-wrap:anywhere
 }
-
-.detail-box small{
- display:block;color:#778399;margin-bottom:5px
-}
-
+.detail-box small{display:block;color:#778399;margin-bottom:5px}
 .detail-box strong{font-size:14px}
-
 .id-text{font-size:12px;color:var(--muted)}
-
 .empty{
- text-align:center;padding:30px 15px;
- background:white;border-radius:12px;
- color:#778399;font-size:14px
+ text-align:center;padding:30px 15px;background:white;
+ border-radius:12px;color:#778399;font-size:14px
 }
-
 .error{color:#b42318}
-
 @media(max-width:500px){
  body{padding:10px}
  header{padding:17px}
@@ -150,25 +86,19 @@ header{
 <header>
  <h1>SMARTWORK26</h1>
  <p id="heading">Manage Your Applicants</p>
-
  <button class="lang" onclick="changeLanguage('en')">English</button>
  <button class="lang" onclick="changeLanguage('ta')">தமிழ்</button>
 </header>
 
 <div class="container">
-
  <h2 id="subheading">Pending Applications</h2>
-
  <div id="message">Loading applications...</div>
-
  <div id="applicationList"></div>
-
 </div>
 
 <a class="back" href="owner-dashboard.html" id="back">
  ← Back to Owner Dashboard
 </a>
-
 
 <script type="module">
 
@@ -176,21 +106,14 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,
- onAuthStateChanged
+ getAuth,onAuthStateChanged
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,
-collection,
-getDocs,
-query,
-where,
-doc,
-runTransaction,
-serverTimestamp,
-writeBatch
+ getFirestore,collection,getDocs,getDoc,
+ query,where,doc,runTransaction,serverTimestamp,
+ writeBatch
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -210,7 +133,6 @@ const firebaseConfig={
 };
 
 const app=initializeApp(firebaseConfig);
-
 const auth=getAuth(app);
 const db=getFirestore(app);
 
@@ -220,14 +142,11 @@ const db=getFirestore(app);
 ================================= */
 
 const message=document.getElementById("message");
+const applicationList=document.getElementById("applicationList");
 
-const applicationList=
- document.getElementById("applicationList");
-
-let lang=
- localStorage.getItem("sw26_language")||"en";
-
+let lang=localStorage.getItem("sw26_language")||"en";
 let currentUser=null;
+let isLoading=false;
 
 
 /* =================================
@@ -239,16 +158,12 @@ const words={
  en:{
   heading:"Manage Your Applicants",
   subheading:"Pending Applications",
-
   loading:"Loading pending applications...",
   login:"Please login first.",
   empty:"No pending applications found.",
-
   applicant:"Applicant Email",
-
   profile:"View Full Profile",
   hide:"Hide Profile",
-
   name:"Name",
   mobile:"Mobile",
   email:"Email",
@@ -260,51 +175,44 @@ const words={
   skills:"Skills",
   experience:"Experience",
   about:"About",
-
   notProvided:"Not provided",
   noProfile:"Profile snapshot is not available.",
-
   pending:"PENDING",
-
   accept:"Accept",
   reject:"Reject",
-
   updating:"Updating...",
   updateFailed:"Update failed: ",
-
   error:"Unable to load applications: ",
-
   count:" pending application(s) received.",
-
   applicationId:"Application ID",
   workId:"Work ID",
-
   expectedRate:"Expected Rate",
   duration:"Estimated Duration",
   resources:"Required Resources",
-
   back:"← Back to Owner Dashboard",
-
   acceptConfirm:"Accept this application?",
   rejectConfirm:"Reject this application?",
-
   acceptedSuccess:"Application accepted successfully.",
-  rejectedSuccess:"Application rejected successfully."
+  rejectedSuccess:"Application rejected successfully.",
+  autoRejected:"Other pending applications were automatically rejected.",
+  applicationMissing:"Application not found.",
+  alreadyUpdated:"This application has already been updated.",
+  workMissing:"Work document not found.",
+  workNotOpen:"This work is no longer open.",
+  permissionError:"Permission denied. Check Firestore Rules.",
+  lockError:"Unable to update application lock: ",
+  workerMissing:"Worker information is missing."
  },
 
  ta:{
   heading:"விண்ணப்பதாரர்களை நிர்வகிக்கவும்",
   subheading:"நிலுவையில் உள்ள விண்ணப்பங்கள்",
-
   loading:"விண்ணப்பங்கள் ஏற்றப்படுகிறது...",
   login:"முதலில் Login செய்யவும்.",
   empty:"நிலுவையில் உள்ள விண்ணப்பங்கள் இல்லை.",
-
   applicant:"விண்ணப்பதாரர் Email",
-
   profile:"முழு Profile பார்க்க",
   hide:"Profile மறைக்க",
-
   name:"பெயர்",
   mobile:"மொபைல்",
   email:"Email",
@@ -316,75 +224,58 @@ const words={
   skills:"திறமைகள்",
   experience:"அனுபவம்",
   about:"உங்களைப் பற்றி",
-
   notProvided:"வழங்கப்படவில்லை",
   noProfile:"Profile விவரங்கள் இல்லை.",
-
   pending:"நிலுவையில் உள்ளது",
-
   accept:"ஏற்றுக்கொள்",
   reject:"நிராகரி",
-
   updating:"மாற்றப்படுகிறது...",
   updateFailed:"மாற்ற முடியவில்லை: ",
-
   error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை: ",
-
   count:" நிலுவை விண்ணப்பங்கள் வந்துள்ளன.",
-
   applicationId:"விண்ணப்ப எண்",
   workId:"வேலை எண்",
-
   expectedRate:"எதிர்பார்க்கும் தொகை",
   duration:"தேவையான காலம்",
   resources:"தேவையான பொருட்கள்",
-
   back:"← Owner Dashboard செல்லவும்",
-
   acceptConfirm:"இந்த விண்ணப்பத்தை ஏற்க வேண்டுமா?",
   rejectConfirm:"இந்த விண்ணப்பத்தை நிராகரிக்க வேண்டுமா?",
-
   acceptedSuccess:"விண்ணப்பம் வெற்றிகரமாக ஏற்கப்பட்டது.",
-  rejectedSuccess:"விண்ணப்பம் நிராகரிக்கப்பட்டது."
+  rejectedSuccess:"விண்ணப்பம் நிராகரிக்கப்பட்டது.",
+  autoRejected:"மற்ற நிலுவை விண்ணப்பங்களும் தானாக நிராகரிக்கப்பட்டன.",
+  applicationMissing:"விண்ணப்பம் கிடைக்கவில்லை.",
+  alreadyUpdated:"இந்த விண்ணப்பம் ஏற்கனவே மாற்றப்பட்டுள்ளது.",
+  workMissing:"வேலை விவரம் கிடைக்கவில்லை.",
+  workNotOpen:"இந்த வேலை இனி திறந்த நிலையில் இல்லை.",
+  permissionError:"Permission denied. Firestore Rules சரிபார்க்கவும்.",
+  lockError:"Application Lock மாற்ற முடியவில்லை: ",
+  workerMissing:"பணியாளர் விவரம் இல்லை."
  }
 
 };
 
-
-/* =================================
-   LANGUAGE UPDATE
-================================= */
-
-function updatePageLanguage(){
-
- const t=words[lang];
-
- document.documentElement.lang=
-  lang==="ta"?"ta":"en";
-
- document.getElementById("heading").textContent=
-  t.heading;
-
- document.getElementById("subheading").textContent=
-  t.subheading;
-
- document.getElementById("back").textContent=
-  t.back;
+function t(){
+ return words[lang]||words.en;
 }
 
+function updatePageLanguage(){
+ const x=t();
+
+ document.documentElement.lang=lang==="ta"?"ta":"en";
+ document.getElementById("heading").textContent=x.heading;
+ document.getElementById("subheading").textContent=x.subheading;
+ document.getElementById("back").textContent=x.back;
+}
 
 window.changeLanguage=function(value){
-
  lang=value;
-
  localStorage.setItem("sw26_language",lang);
-
  updatePageLanguage();
 
  if(currentUser){
   loadApplications(currentUser);
  }
-
 };
 
 
@@ -393,9 +284,8 @@ window.changeLanguage=function(value){
 ================================= */
 
 function safeValue(value){
-
  if(value===undefined||value===null||value===""){
-  return words[lang].notProvided;
+  return t().notProvided;
  }
 
  if(Array.isArray(value)){
@@ -411,37 +301,24 @@ function safeValue(value){
  return String(value);
 }
 
-
 function addDetail(container,label,value){
-
  const p=document.createElement("p");
-
- p.textContent=
-  label+": "+safeValue(value);
-
+ p.textContent=label+": "+safeValue(value);
  container.appendChild(p);
-
 }
 
-
 function addInfoBox(container,label,value){
-
  const box=document.createElement("div");
-
  box.className="detail-box";
 
  const small=document.createElement("small");
-
  small.textContent=label;
 
  const strong=document.createElement("strong");
-
  strong.textContent=safeValue(value);
 
  box.append(small,strong);
-
  container.appendChild(box);
-
 }
 
 
@@ -450,33 +327,29 @@ function addInfoBox(container,label,value){
 ================================= */
 
 onAuthStateChanged(auth,async user=>{
-
  currentUser=user;
 
  if(!user){
-
-  message.textContent=words[lang].login;
-
+  message.textContent=t().login;
   applicationList.innerHTML="";
-
   return;
  }
 
  await loadApplications(user);
-
 });
 
 
 /* =================================
-   LOAD PENDING APPLICATIONS ONLY
+   LOAD PENDING APPLICATIONS
 ================================= */
 
 async function loadApplications(user){
 
- const t=words[lang];
+ if(isLoading)return;
+ isLoading=true;
 
- message.textContent=t.loading;
-
+ const x=t();
+ message.textContent=x.loading;
  applicationList.innerHTML="";
 
  try{
@@ -487,454 +360,471 @@ async function loadApplications(user){
   );
 
   const snapshot=await getDocs(q);
-
   const pendingApplications=[];
 
   snapshot.forEach(item=>{
-
    const data=item.data();
-
-   const status=
-    String(data.status||"pending").toLowerCase();
+   const status=String(data.status||"pending").toLowerCase();
 
    if(status==="pending"){
-
     pendingApplications.push({
      id:item.id,
      data:data
     });
-
    }
-
   });
 
-
   if(pendingApplications.length===0){
-
-   message.textContent=t.empty;
-
+   message.textContent=x.empty;
    return;
   }
 
-
-  message.textContent=
-   pendingApplications.length+t.count;
-
+  message.textContent=pendingApplications.length+x.count;
 
   pendingApplications.forEach(item=>{
-
    showApplication(item.id,item.data);
-
   });
-
 
  }catch(error){
 
   console.error("Applicants load error:",error);
+  message.textContent=x.error+error.message;
 
-  message.textContent=t.error+error.message;
-
+ }finally{
+  isLoading=false;
  }
-
 }
 
 
 /* =================================
-   SHOW APPLICATION
+   REJECT APPLICATION + RELEASE LOCK
+================================= */
+
+async function rejectApplication(applicationId){
+
+ const applicationRef=doc(db,"applications",applicationId);
+
+ await runTransaction(db,async transaction=>{
+
+  // READ APPLICATION
+  const applicationSnap=await transaction.get(applicationRef);
+
+  if(!applicationSnap.exists()){
+   throw new Error("APPLICATION_NOT_FOUND");
+  }
+
+  const application=applicationSnap.data();
+
+  if(application.ownerId!==currentUser.uid){
+   throw new Error("UNAUTHORIZED");
+  }
+
+  if(application.status!=="pending"){
+   throw new Error("APPLICATION_ALREADY_UPDATED");
+  }
+
+  const workDocId=application.workDocId;
+  const workerUid=application.userId;
+
+  if(!workDocId||!workerUid){
+   throw new Error("WORKER_OR_WORK_ID_MISSING");
+  }
+
+  const lockId=workDocId+"_"+workerUid;
+  const lockRef=doc(db,"applicationLocks",lockId);
+
+  // READ LOCK BEFORE ANY WRITE
+  const lockSnap=await transaction.get(lockRef);
+
+  // UPDATE APPLICATION
+  transaction.update(applicationRef,{
+   status:"rejected",
+   updatedAt:serverTimestamp()
+  });
+
+  // RELEASE LOCK IF IT EXISTS AND IS PENDING
+  if(lockSnap.exists()){
+
+   const lockData=lockSnap.data();
+
+   if(
+    lockData.status==="pending" &&
+    lockData.userId===workerUid &&
+    lockData.ownerId===currentUser.uid &&
+    lockData.workDocId===workDocId &&
+    lockData.applicationDocId===applicationId
+   ){
+    transaction.update(lockRef,{
+     status:"rejected",
+     updatedAt:serverTimestamp()
+    });
+   }
+  }
+
+ });
+}
+
+
+/* =================================
+   ACCEPT APPLICATION
+================================= */
+
+async function acceptApplication(applicationId){
+
+ const applicationRef=doc(db,"applications",applicationId);
+
+ await runTransaction(db,async transaction=>{
+
+  // READ APPLICATION
+  const applicationSnap=await transaction.get(applicationRef);
+
+  if(!applicationSnap.exists()){
+   throw new Error("APPLICATION_NOT_FOUND");
+  }
+
+  const application=applicationSnap.data();
+
+  if(application.ownerId!==currentUser.uid){
+   throw new Error("UNAUTHORIZED");
+  }
+
+  if(application.status!=="pending"){
+   throw new Error("APPLICATION_ALREADY_UPDATED");
+  }
+
+  const workDocId=application.workDocId;
+
+  if(!workDocId||!application.userId){
+   throw new Error("WORKER_OR_WORK_ID_MISSING");
+  }
+
+  const workRef=doc(db,"works",workDocId);
+
+  // READ WORK BEFORE WRITES
+  const workSnap=await transaction.get(workRef);
+
+  if(!workSnap.exists()){
+   throw new Error("WORK_NOT_FOUND");
+  }
+
+  const work=workSnap.data();
+
+  if(work.createdBy!==currentUser.uid){
+   throw new Error("UNAUTHORIZED");
+  }
+
+  if(work.status!=="open"){
+   throw new Error("WORK_NOT_OPEN");
+  }
+
+  // UPDATE WORK
+  transaction.update(workRef,{
+   status:"accepted",
+   selectedWorkerUid:application.userId,
+   selectedWorkerId:application.userId,
+   selectedApplicationId:applicationId,
+   acceptedAt:serverTimestamp(),
+   updatedAt:serverTimestamp()
+  });
+
+  // UPDATE SELECTED APPLICATION
+  transaction.update(applicationRef,{
+   status:"accepted",
+   updatedAt:serverTimestamp()
+  });
+
+ });
+}
+
+
+/* =================================
+   AUTOMATICALLY REJECT OTHER PENDING
+   APPLICATIONS AND RELEASE THEIR LOCKS
+================================= */
+
+async function rejectOtherPendingApplications(applicationId,workDocId){
+
+ const x=t();
+
+ const pendingQuery=query(
+  collection(db,"applications"),
+  where("ownerId","==",currentUser.uid),
+  where("workDocId","==",workDocId),
+  where("status","==","pending")
+ );
+
+ const pendingSnapshot=await getDocs(pendingQuery);
+
+ const others=pendingSnapshot.docs.filter(item=>
+  item.id!==applicationId
+ );
+
+ if(others.length===0)return 0;
+
+ /*
+   Read all lock documents before creating the batch.
+   Owner can read a lock using the ownerId rule.
+ */
+
+ const lockResults=await Promise.all(
+  others.map(async item=>{
+
+   const data=item.data();
+
+   if(!data.userId)return null;
+
+   const lockId=workDocId+"_"+data.userId;
+   const lockRef=doc(db,"applicationLocks",lockId);
+
+   const lockSnap=await getDoc(lockRef);
+
+   return {
+    application:item,
+    lockRef,
+    lockSnap,
+    applicationData:data
+   };
+
+  })
+ );
+
+ const batch=writeBatch(db);
+ let rejectedCount=0;
+
+ lockResults.forEach(result=>{
+
+  if(!result)return;
+
+  // REJECT APPLICATION
+  batch.update(result.application.ref,{
+   status:"rejected",
+   updatedAt:serverTimestamp()
+  });
+
+  // RELEASE MATCHING PENDING LOCK
+  if(result.lockSnap.exists()){
+
+   const lock=result.lockSnap.data();
+   const data=result.applicationData;
+
+   if(
+    lock.status==="pending" &&
+    lock.userId===data.userId &&
+    lock.ownerId===currentUser.uid &&
+    lock.workDocId===workDocId &&
+    lock.applicationDocId===result.application.id
+   ){
+    batch.update(result.lockRef,{
+     status:"rejected",
+     updatedAt:serverTimestamp()
+    });
+   }
+  }
+
+  rejectedCount++;
+
+ });
+
+ await batch.commit();
+
+ return rejectedCount;
+}
+
+
+/* =================================
+   ERROR MESSAGE
+================================= */
+
+function readableError(error){
+
+ const x=t();
+
+ const errors={
+  APPLICATION_NOT_FOUND:x.applicationMissing,
+  APPLICATION_ALREADY_UPDATED:x.alreadyUpdated,
+  WORK_NOT_FOUND:x.workMissing,
+  WORK_NOT_OPEN:x.workNotOpen,
+  WORKER_OR_WORK_ID_MISSING:x.workerMissing,
+  UNAUTHORIZED:"You are not authorized to perform this action."
+ };
+
+ if(errors[error.message])return errors[error.message];
+
+ if(error.code==="permission-denied"){
+  return x.permissionError;
+ }
+
+ return x.updateFailed+(error.message||"Unknown error");
+}
+
+
+/* =================================
+   SHOW APPLICATION CARD
 ================================= */
 
 function showApplication(applicationId,data){
 
- const t=words[lang];
+ const x=t();
+
+ if(String(data.status||"").toLowerCase()!=="pending")return;
 
  const card=document.createElement("div");
-
  card.className="app-card";
 
-
- // Only pending applications are allowed.
-
- const value=
-  String(data.status||"pending").toLowerCase();
-
- if(value!=="pending")return;
-
-
- /* WORK TITLE */
-
  const title=document.createElement("h3");
-
- title.textContent=
-  data.workTitle||data.title||"Work Application";
-
-
- /* APPLICATION IDS */
+ title.textContent=data.workTitle||data.title||"Work Application";
 
  const ids=document.createElement("p");
-
  ids.className="id-text";
-
  ids.textContent=
-  t.applicationId+": "+
-  (data.applicationId||applicationId)+
-  " | "+
-  t.workId+": "+
-  (data.workId||t.notProvided);
-
-
- /* APPLICANT EMAIL */
+  x.applicationId+": "+(data.applicationId||applicationId)+
+  " | "+x.workId+": "+(data.workId||x.notProvided);
 
  const email=document.createElement("p");
+ email.textContent=x.applicant+": "+safeValue(data.userEmail);
 
- email.textContent=
-  t.applicant+": "+
-  safeValue(data.userEmail);
-
-
- /* TENDER DETAILS */
-
+ // TENDER DETAILS
  const tender=document.createElement("div");
-
  tender.className="detail-grid";
 
  addInfoBox(
-  tender,
-  t.expectedRate,
-  data.expectedRate ??
-  data.expectedRateAmount ??
-  data.proposedRate
+  tender,x.expectedRate,
+  data.expectedRate??data.expectedRateAmount??data.proposedRate
  );
 
  addInfoBox(
-  tender,
-  t.duration,
-  data.estimatedDuration ??
-  data.estimatedTime ??
-  data.workDuration
+  tender,x.duration,
+  data.duration??data.estimatedDuration??data.estimatedTime??data.workDuration
  );
 
  addInfoBox(
-  tender,
-  t.resources,
-  data.requiredResources ??
-  data.resources ??
-  data.materials
+  tender,x.resources,
+  data.requiredTools??data.requiredResources??data.resources??data.materials
  );
 
-
- /* PROFILE */
-
+ // PROFILE
  const profileButton=document.createElement("button");
-
  profileButton.className="profile-btn";
-
- profileButton.textContent=t.profile;
-
+ profileButton.textContent=x.profile;
 
  const details=document.createElement("div");
-
  details.className="profile-details";
 
-
  const profile=data.applicantProfile||null;
-
 
  profileButton.addEventListener("click",()=>{
 
   if(details.style.display==="block"){
-
    details.style.display="none";
-
-   profileButton.textContent=t.profile;
-
+   profileButton.textContent=t().profile;
    return;
   }
 
   details.style.display="block";
-
-  profileButton.textContent=t.hide;
-
+  profileButton.textContent=t().hide;
 
   if(details.dataset.loaded==="yes")return;
 
+  const currentWords=t();
 
   if(!profile){
-
    const p=document.createElement("p");
-
-   p.textContent=t.noProfile;
-
+   p.textContent=currentWords.noProfile;
    details.appendChild(p);
-
    details.dataset.loaded="yes";
-
    return;
   }
 
-
-  addDetail(details,t.name,
-   profile.name||profile.fullName);
-
-  addDetail(details,t.mobile,
-   profile.mobile);
-
-  addDetail(details,t.email,
-   data.userEmail);
-
-  addDetail(details,t.city,
-   profile.city||profile.district);
-
-  addDetail(details,t.profession,
-   profile.profession);
-
-  addDetail(details,t.category,
-   profile.workCategory);
-
-  addDetail(details,t.education,
-   profile.education);
-
-  addDetail(details,t.course,
-   profile.course);
-
-  addDetail(details,t.skills,
-   profile.skills);
-
-  addDetail(details,t.experience,
-   profile.experience);
-
-  addDetail(details,t.about,
-   profile.about);
+  addDetail(details,currentWords.name,profile.name||profile.fullName);
+  addDetail(details,currentWords.mobile,profile.mobile);
+  addDetail(details,currentWords.email,data.userEmail);
+  addDetail(details,currentWords.city,profile.city||profile.district);
+  addDetail(details,currentWords.profession,profile.profession);
+  addDetail(details,currentWords.category,profile.workCategory);
+  addDetail(details,currentWords.education,profile.education);
+  addDetail(details,currentWords.course,profile.course);
+  addDetail(details,currentWords.skills,profile.skills);
+  addDetail(details,currentWords.experience,profile.experience);
+  addDetail(details,currentWords.about,profile.about);
 
   details.dataset.loaded="yes";
-
  });
 
-
- /* STATUS */
-
+ // STATUS
  const status=document.createElement("div");
-
  status.className="status pending";
+ status.textContent=x.pending;
 
- status.textContent=t.pending;
-
-
- /* ACTION BUTTONS */
-
+ // ACTIONS
  const actions=document.createElement("div");
-
  actions.className="actions";
 
+ async function handleAction(newStatus){
+
+  const currentWords=t();
+
+  if(newStatus==="accepted"&&!confirm(currentWords.acceptConfirm))return;
+  if(newStatus==="rejected"&&!confirm(currentWords.rejectConfirm))return;
+
+  const buttons=actions.querySelectorAll("button");
+  buttons.forEach(button=>button.disabled=true);
+
+  status.textContent=currentWords.updating;
+
+  try{
+
+   if(newStatus==="accepted"){
+
+    // ACCEPT SELECTED APPLICATION
+    await acceptApplication(applicationId);
+
+    /*
+      After acceptance, reject every other pending
+      application and release its lock.
+    */
+    await rejectOtherPendingApplications(
+     applicationId,
+     data.workDocId
+    );
+
+    alert(t().acceptedSuccess+"\n"+t().autoRejected);
+
+   }else{
+
+    // REJECT APPLICATION AND RELEASE ITS LOCK
+    await rejectApplication(applicationId);
+
+    alert(t().rejectedSuccess);
+   }
+
+   await loadApplications(currentUser);
+
+  }catch(error){
+
+   console.error("Application update error:",error);
+
+   status.textContent=readableError(error);
+
+   buttons.forEach(button=>button.disabled=false);
+
+  }
+ }
 
  function createButton(label,className,newStatus){
 
   const button=document.createElement("button");
-
   button.textContent=label;
-
   button.className=className;
 
-
-  button.addEventListener("click",async()=>{
-
-   if(newStatus==="accepted"){
-
-    if(!confirm(t.acceptConfirm))return;
-
-   }else if(newStatus==="rejected"){
-
-    if(!confirm(t.rejectConfirm))return;
-
-   }
-
-
-   // Prevent double click.
-
-   const allButtons=actions.querySelectorAll("button");
-
-   allButtons.forEach(btn=>btn.disabled=true);
-
-   status.textContent=t.updating;
-
-
-
-try {
-
-  const applicationRef = doc(
-    db,
-    "applications",
-    applicationId
-  );
-
-  await runTransaction(db, async (transaction) => {
-
-    // READ APPLICATION
-    const applicationSnap = await transaction.get(applicationRef);
-
-    if (!applicationSnap.exists()) {
-      throw new Error("APPLICATION_NOT_FOUND");
-    }
-
-    const latestApplication = applicationSnap.data();
-
-    // VERIFY OWNER
-    if (latestApplication.ownerId !== currentUser.uid) {
-      throw new Error("UNAUTHORIZED");
-    }
-
-    // VERIFY PENDING STATUS
-    if (latestApplication.status !== "pending") {
-      throw new Error("APPLICATION_ALREADY_UPDATED");
-    }
-
-    // ACCEPT APPLICATION
-    if (newStatus === "accepted") {
-
-      const workDocId = latestApplication.workDocId;
-
-      if (!workDocId) {
-        throw new Error("WORK_ID_MISSING");
-      }
-
-      const workRef = doc(
-        db,
-        "works",
-        workDocId
-      );
-
-      // READ WORK
-      const workSnap = await transaction.get(workRef);
-
-      if (!workSnap.exists()) {
-        throw new Error("WORK_NOT_FOUND");
-      }
-
-      const work = workSnap.data();
-
-      if (work.createdBy !== currentUser.uid) {
-        throw new Error("UNAUTHORIZED");
-      }
-
-      if (work.status !== "open") {
-        throw new Error("WORK_NOT_OPEN");
-      }
-
-      if (!latestApplication.userId) {
-        throw new Error("WORKER_ID_MISSING");
-      }
-
-      // UPDATE WORK
-      transaction.update(workRef, {
-
-        status: "accepted",
-
-        selectedWorkerUid: latestApplication.userId,
-
-        selectedWorkerId: latestApplication.userId,
-
-        selectedApplicationId: applicationId,
-
-        acceptedAt: serverTimestamp(),
-
-        updatedAt: serverTimestamp()
-
-      });
-
-    }
-
-    // UPDATE APPLICATION
-    transaction.update(applicationRef, {
-
-      status: newStatus,
-
-      updatedAt: serverTimestamp()
-
-    });
-
+  button.addEventListener("click",()=>{
+   handleAction(newStatus);
   });
-
-
-// AUTOMATICALLY REJECT OTHER PENDING APPLICATIONS
-if(newStatus === "accepted"){
-
-  const workDocId = data.workDocId;
-
-  const pendingQuery = query(
-    collection(db, "applications"),
-    where("ownerId", "==", currentUser.uid),
-    where("workDocId", "==", workDocId),
-    where("status", "==", "pending")
-  );
-
-  const pendingSnapshot = await getDocs(pendingQuery);
-
-  const batch = writeBatch(db);
-
-  pendingSnapshot.forEach(item => {
-
-    if(item.id !== applicationId){
-
-      batch.update(item.ref, {
-        status: "rejected",
-        updatedAt: serverTimestamp()
-      });
-
-    }
-
-  });
-
-  await batch.commit();
-}
-
- 
-  // SUCCESS
-  alert(
-    newStatus === "accepted"
-      ? t.acceptedSuccess
-      : t.rejectedSuccess
-  );
-
-  await loadApplications(currentUser);
-
-} catch (error) {
-
-  console.error("Application update error:", error);
-
-  const errors = {
-    APPLICATION_NOT_FOUND: "Application not found.",
-    APPLICATION_ALREADY_UPDATED: "This application was already updated.",
-    WORK_ID_MISSING: "Work document ID is missing.",
-    WORKER_ID_MISSING: "Worker ID is missing.",
-    WORK_NOT_FOUND: "Work not found.",
-    WORK_NOT_OPEN: "This work is no longer available.",
-    UNAUTHORIZED: "You are not authorized to perform this action."
-  };
-
-  status.textContent =
-    errors[error.message] ||
-    t.updateFailed + error.message;
-
-  
-  allButtons.forEach(btn => {
-    btn.disabled = false;
-  });
-
-  } // catch முடிவு
-
-  }); // button.addEventListener முடிவு
 
   actions.appendChild(button);
+ }
 
-} // createButton முடிவு
-
-
-
- createButton(t.accept,"accept","accepted");
-
- createButton(t.reject,"reject","rejected");
-
-
- /* FINAL CARD */
+ createButton(x.accept,"accept","accepted");
+ createButton(x.reject,"reject","rejected");
 
  card.append(
   title,
@@ -948,7 +838,6 @@ if(newStatus === "accepted"){
  );
 
  applicationList.appendChild(card);
-
 }
 
 
@@ -959,6 +848,5 @@ if(newStatus === "accepted"){
 updatePageLanguage();
 
 </script>
-
 </body>
 </html>
