@@ -120,12 +120,14 @@ a{text-decoration:none;color:inherit}
  margin-top:7px;
 }
 
+/* COMPACT WORK CARD */
+
 .work-card{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:16px;
- padding:17px;
- margin-bottom:14px;
+ border-radius:14px;
+ padding:12px 15px;
+ margin-bottom:10px;
  box-shadow:var(--shadow);
 }
 
@@ -134,33 +136,56 @@ a{text-decoration:none;color:inherit}
  justify-content:space-between;
  align-items:center;
  gap:10px;
- margin-bottom:12px;
+ margin:0;
 }
 
 .work-title{
- font-size:18px;
+ font-size:15px;
  font-weight:800;
  margin:0;
  overflow-wrap:anywhere;
 }
 
 .status{
- padding:7px 11px;
+ padding:5px 9px;
  border-radius:30px;
  background:#d9f7e9;
  color:#087b4d;
- font-size:11px;
+ font-size:10px;
  font-weight:800;
+ white-space:nowrap;
+ flex-shrink:0;
+}
+
+.compact-bottom{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:9px;
+}
+
+.compact-id{
+ color:var(--muted);
+ font-size:11px;
+ overflow-wrap:anywhere;
+}
+
+.view-details{
+ border:0;
+ border-radius:8px;
+ padding:8px 12px;
+ background:#eaf1fc;
+ color:#164b9d;
+ font-size:12px;
+ font-weight:700;
+ cursor:pointer;
  white-space:nowrap;
 }
 
-.ids{
- color:var(--muted);
- font-size:12px;
- line-height:1.8;
- margin-bottom:12px;
- overflow-wrap:anywhere;
-}
+.view-details:hover{background:#dce9fc}
+
+/* DETAILS */
 
 .details-grid{
  display:grid;
@@ -175,6 +200,7 @@ a{text-decoration:none;color:inherit}
  padding:11px;
  border-radius:10px;
  overflow-wrap:anywhere;
+ min-width:0;
 }
 
 .detail small{
@@ -188,6 +214,7 @@ a{text-decoration:none;color:inherit}
  font-size:13px;
  line-height:1.5;
  white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
 
 .completion-box{
@@ -269,6 +296,98 @@ a{text-decoration:none;color:inherit}
  font-size:13px;
 }
 
+/* SLIDE-IN DETAILS PANEL */
+
+.drawer-overlay{
+ position:fixed;
+ inset:0;
+ background:rgba(5,18,38,.55);
+ z-index:100;
+ opacity:0;
+ visibility:hidden;
+ transition:.25s;
+}
+
+.drawer-overlay.open{
+ opacity:1;
+ visibility:visible;
+}
+
+.details-drawer{
+ position:fixed;
+ top:0;
+ right:0;
+ width:min(540px,100%);
+ height:100vh;
+ height:100dvh;
+ background:var(--bg);
+ z-index:101;
+ transform:translateX(100%);
+ transition:transform .3s ease;
+ display:flex;
+ flex-direction:column;
+ box-shadow:-8px 0 30px rgba(0,0,0,.15);
+}
+
+.details-drawer.open{
+ transform:translateX(0);
+}
+
+.drawer-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:18px 20px;
+ background:var(--card);
+ border-bottom:1px solid var(--line);
+ flex-shrink:0;
+}
+
+.drawer-header h2{
+ margin:0;
+ font-size:18px;
+}
+
+.drawer-close{
+ width:36px;
+ height:36px;
+ border:0;
+ border-radius:50%;
+ background:var(--bg);
+ color:var(--text);
+ font-size:22px;
+ cursor:pointer;
+}
+
+.drawer-content{
+ padding:17px;
+ overflow-y:auto;
+ flex:1;
+ min-height:0;
+}
+
+.drawer-content .work-title{
+ font-size:19px;
+ margin-bottom:12px;
+}
+
+.drawer-content .ids{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+ white-space:pre-line;
+ margin:12px 0;
+}
+
+.drawer-content .completion-box{
+ margin-top:16px;
+}
+
+body.drawer-open{overflow:hidden}
+
+/* EMPTY */
+
 .empty{
  background:var(--card);
  border:1px solid var(--line);
@@ -293,6 +412,8 @@ a{text-decoration:none;color:inherit}
 
 .error{color:#b42318}
 
+/* DARK THEME */
+
 body.dark .detail,
 body.dark .completion-box{
  background:#20334f;
@@ -304,24 +425,65 @@ body.dark .status{
  color:#56e4a2;
 }
 
-body.dark .files-button{
+body.dark .files-button,
+body.dark .view-details{
  background:#203e68;
  color:#c5dcff;
 }
 
-@media(max-width:600px){
- .header-inner{align-items:flex-start}
- .brand{font-size:17px}
- .header-actions{flex-wrap:wrap;justify-content:flex-end}
- .header-actions button{font-size:11px;padding:8px}
- .container{padding:19px 13px}
- .page-title{font-size:21px}
- .work-card{padding:14px}
- .work-title{font-size:16px}
- .details-grid{grid-template-columns:1fr}
- .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .photo-grid img{height:115px}
+body.dark .pdf-link{
+ background:var(--card);
 }
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+ .header-inner{align-items:flex-start}
+
+ .brand{font-size:17px}
+
+ .header-actions{
+  flex-wrap:wrap;
+  justify-content:flex-end;
+ }
+
+ .header-actions button{
+  font-size:11px;
+  padding:8px;
+ }
+
+ .container{padding:19px 13px}
+
+ .page-title{font-size:21px}
+
+ .work-card{padding:12px}
+
+ .work-title{font-size:14px}
+
+ .compact-id{font-size:10px}
+
+ .view-details{
+  font-size:11px;
+  padding:8px 10px;
+ }
+
+ .photo-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+
+ .photo-grid img{height:115px}
+
+ .drawer-header{padding:14px 16px}
+
+ .drawer-content{padding:13px}
+
+ .drawer-content .details-grid{
+  grid-template-columns:1fr;
+ }
+
+}
+
 </style>
 </head>
 
@@ -329,6 +491,7 @@ body.dark .files-button{
 
 <header class="header">
  <div class="header-inner">
+
   <div>
    <div class="brand">SMARTWORK26</div>
    <div class="tagline">Work for Everyone</div>
@@ -339,6 +502,7 @@ body.dark .files-button{
    <button onclick="changeLanguage('ta')">தமிழ்</button>
    <button onclick="toggleTheme()">◐ Theme</button>
   </div>
+
  </div>
 </header>
 
@@ -366,6 +530,26 @@ body.dark .files-button{
  <section id="workList"></section>
 
 </main>
+
+<!-- SLIDE PANEL -->
+
+<div class="drawer-overlay" id="drawerOverlay"
+     onclick="closeDetails()"></div>
+
+<aside class="details-drawer" id="detailsDrawer">
+
+ <div class="drawer-header">
+  <h2 id="drawerTitle">Work Details</h2>
+
+  <button class="drawer-close"
+          onclick="closeDetails()"
+          aria-label="Close details">×</button>
+ </div>
+
+ <div class="drawer-content" id="drawerContent"></div>
+
+</aside>
+
 
 <script type="module">
 
@@ -449,7 +633,9 @@ const words={
   files:"📁 View Files",
   hideFiles:"Hide Files",
   error:"Unable to load completed work: ",
-  noValue:"Not provided"
+  noValue:"Not provided",
+  viewDetails:"View Details →",
+  drawerTitle:"Work Details"
  },
 
  ta:{
@@ -479,7 +665,9 @@ const words={
   files:"📁 கோப்புகளைப் பார்க்க",
   hideFiles:"கோப்புகளை மறைக்க",
   error:"முடிக்கப்பட்ட வேலைகளை ஏற்ற முடியவில்லை: ",
-  noValue:"வழங்கப்படவில்லை"
+  noValue:"வழங்கப்படவில்லை",
+  viewDetails:"விவரங்கள் பார்க்க →",
+  drawerTitle:"வேலை விவரங்கள்"
  }
 
 };
@@ -497,6 +685,8 @@ function applyLanguage(){
  document.getElementById("pageTitle").textContent=t.title;
  document.getElementById("subtitle").textContent=t.subtitle;
  document.getElementById("totalLabel").textContent=t.total;
+
+ document.getElementById("drawerTitle").textContent=t.drawerTitle;
 }
 
 window.changeLanguage=function(value){
@@ -572,9 +762,82 @@ function addDetail(container,label,value){
 }
 
 function validUrl(url){
+
  return typeof url==="string" &&
   /^https?:\/\//i.test(url);
 }
+
+
+/* OPEN AND CLOSE DRAWER */
+
+window.openDetails=function(data){
+
+ const t=words[lang];
+
+ const content=document.getElementById("drawerContent");
+ content.innerHTML="";
+
+ document.getElementById("drawerTitle").textContent=t.drawerTitle;
+
+ // FULL WORK TITLE
+
+ const title=document.createElement("h2");
+ title.className="work-title";
+ title.textContent=safeText(data.workTitle||data.title);
+
+ content.appendChild(title);
+
+ // STATUS
+
+ const status=document.createElement("span");
+ status.className="status";
+ status.textContent="✓ COMPLETED";
+
+ content.appendChild(status);
+
+ // IDS
+
+ const ids=document.createElement("div");
+ ids.className="ids";
+
+ ids.textContent=
+  t.workId+": "+safeText(data.workId)+
+  "\n"+t.appId+": "+safeText(data.applicationId);
+
+ content.appendChild(ids);
+
+ // FULL WORK DETAILS
+
+ const grid=document.createElement("div");
+ grid.className="details-grid";
+
+ addDetail(grid,t.category,data.category);
+ addDetail(grid,t.location,data.location||data.area||data.city);
+ addDetail(grid,t.rate,data.expectedRate||data.proposedRate);
+ addDetail(grid,t.duration,data.estimatedDuration||data.estimatedTime);
+ addDetail(grid,t.description,data.description);
+
+ content.appendChild(grid);
+
+ // COMPLETION DETAILS
+
+ const completion=renderCompletion(data);
+
+ content.appendChild(completion);
+
+ document.getElementById("detailsDrawer").classList.add("open");
+ document.getElementById("drawerOverlay").classList.add("open");
+ document.body.classList.add("drawer-open");
+
+};
+
+window.closeDetails=function(){
+
+ document.getElementById("detailsDrawer").classList.remove("open");
+ document.getElementById("drawerOverlay").classList.remove("open");
+ document.body.classList.remove("drawer-open");
+
+};
 
 
 /* VIEW FILES */
@@ -584,12 +847,13 @@ function renderFiles(completion,panel){
  const t=words[lang];
 
  const photos=Array.isArray(completion.photoUrls)
-  ?completion.photoUrls:[ ];
+  ?completion.photoUrls:[];
 
  const pdfs=Array.isArray(completion.pdfUrls)
-  ?completion.pdfUrls:[ ];
+  ?completion.pdfUrls:[];
 
  // PHOTOS
+
  const photoHeading=document.createElement("h4");
  photoHeading.className="file-heading";
  photoHeading.textContent=t.photos;
@@ -600,7 +864,7 @@ function renderFiles(completion,panel){
 
  photos.forEach(url=>{
 
-  if(!validUrl(url)) return;
+  if(!validUrl(url))return;
 
   const link=document.createElement("a");
   link.href=url;
@@ -627,6 +891,7 @@ function renderFiles(completion,panel){
  }
 
  // PDF DOCUMENTS
+
  const pdfHeading=document.createElement("h4");
  pdfHeading.className="file-heading";
  pdfHeading.textContent=t.pdfs;
@@ -640,11 +905,11 @@ function renderFiles(completion,panel){
    ?pdf
    :pdf?.url;
 
-  const name=typeof pdf==="object" && pdf?.name
+  const name=typeof pdf==="object"&&pdf?.name
    ?pdf.name
    :"PDF Document "+(index+1);
 
-  if(!validUrl(url)) return;
+  if(!validUrl(url))return;
 
   validPDFCount++;
 
@@ -660,9 +925,11 @@ function renderFiles(completion,panel){
  });
 
  if(validPDFCount===0){
+
   const noPDFs=document.createElement("p");
   noPDFs.className="no-files";
   noPDFs.textContent=t.noPDFs;
+
   panel.appendChild(noPDFs);
  }
 
@@ -681,6 +948,7 @@ function renderCompletion(work){
 
  const heading=document.createElement("h3");
  heading.textContent="✓ "+t.completion;
+
  box.appendChild(heading);
 
  const descriptionLabel=document.createElement("small");
@@ -701,11 +969,12 @@ function renderCompletion(work){
  box.appendChild(grid);
 
  // FILE BUTTON ONLY IF FILES EXIST
+
  const photos=Array.isArray(completion.photoUrls)
-  ?completion.photoUrls:[ ];
+  ?completion.photoUrls:[];
 
  const pdfs=Array.isArray(completion.pdfUrls)
-  ?completion.pdfUrls:[ ];
+  ?completion.pdfUrls:[];
 
  const hasPhotos=photos.some(validUrl);
 
@@ -740,11 +1009,9 @@ function renderCompletion(work){
 }
 
 
-/* RENDER CARD */
+/* COMPACT WORK CARD */
 
 function renderWorkCard(data){
-
- const t=words[lang];
 
  const card=document.createElement("article");
  card.className="work-card";
@@ -754,9 +1021,7 @@ function renderWorkCard(data){
 
  const title=document.createElement("h2");
  title.className="work-title";
- title.textContent=safeText(
-  data.workTitle||data.title
- );
+ title.textContent=safeText(data.workTitle||data.title);
 
  const status=document.createElement("span");
  status.className="status";
@@ -764,26 +1029,26 @@ function renderWorkCard(data){
 
  top.append(title,status);
 
- const ids=document.createElement("div");
- ids.className="ids";
- ids.textContent=
-  t.workId+": "+safeText(data.workId)+
-  "\n"+t.appId+": "+safeText(data.applicationId);
+ const bottom=document.createElement("div");
+ bottom.className="compact-bottom";
 
- const grid=document.createElement("div");
- grid.className="details-grid";
+ const id=document.createElement("div");
+ id.className="compact-id";
 
- addDetail(grid,t.category,data.category);
- addDetail(grid,t.location,data.location||data.area||data.city);
- addDetail(grid,t.rate,data.expectedRate||data.proposedRate);
- addDetail(grid,t.duration,data.estimatedDuration||data.estimatedTime);
- addDetail(grid,t.description,data.description);
+ id.textContent="Work ID: "+safeText(data.workId);
 
- const completion=renderCompletion(data);
+ const button=document.createElement("button");
+ button.className="view-details";
+ button.textContent=words[lang].viewDetails;
 
- card.append(top,ids,grid,completion);
+ button.onclick=()=>openDetails(data);
+
+ bottom.append(id,button);
+
+ card.append(top,bottom);
 
  workList.appendChild(card);
+
 }
 
 
@@ -890,6 +1155,17 @@ onAuthStateChanged(auth,async user=>{
  currentUser=user;
 
  await loadCompletedWork(user);
+
+});
+
+
+/* KEYBOARD SUPPORT */
+
+document.addEventListener("keydown",event=>{
+
+ if(event.key==="Escape"){
+  closeDetails();
+ }
 
 });
 
