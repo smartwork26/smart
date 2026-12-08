@@ -9,48 +9,40 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-
 :root{
  --bg:#f1f6fd;
- --card:#ffffff;
+ --card:#fff;
  --text:#10213d;
  --muted:#718099;
  --line:#e7edf6;
  --blue:#2864df;
  --green:#07865e;
- --shadow:0 4px 14px rgba(24,55,99,.07);
+ --shadow:0 5px 18px rgba(24,55,99,.08);
 }
-
 *{box-sizing:border-box}
-
 body{
  margin:0;
  font-family:'Inter','Noto Sans Tamil',sans-serif;
  background:var(--bg);
  color:var(--text);
 }
-
 body.dark{
  --bg:#111d30;
  --card:#172944;
  --text:#e8f0fc;
  --muted:#a9bad2;
  --line:#29415f;
- --shadow:0 4px 14px rgba(0,0,0,.18);
+ --shadow:0 5px 18px rgba(0,0,0,.2);
 }
-
 button,a{font:inherit}
 a{text-decoration:none;color:inherit}
 
 /* HEADER */
-
 .header{
  background:linear-gradient(110deg,#102b52,#2864df);
  color:white;
- padding:19px 16px;
+ padding:18px 15px;
 }
-
 .header-inner{
  max-width:1050px;
  margin:auto;
@@ -59,15 +51,9 @@ a{text-decoration:none;color:inherit}
  align-items:center;
  gap:12px;
 }
-
 .brand{font-size:19px;font-weight:800}
 .tagline{font-size:11px;opacity:.8;margin-top:4px}
-
-.header-actions{
- display:flex;
- gap:7px;
-}
-
+.header-actions{display:flex;gap:7px}
 .header-actions button{
  padding:8px 10px;
  border:1px solid #ffffff55;
@@ -79,13 +65,11 @@ a{text-decoration:none;color:inherit}
 }
 
 /* MAIN */
-
 .container{
- max-width:1050px;
+ max-width:850px;
  margin:auto;
- padding:20px 16px;
+ padding:20px 15px;
 }
-
 .back{
  display:inline-block;
  color:var(--blue);
@@ -93,154 +77,102 @@ a{text-decoration:none;color:inherit}
  margin-bottom:17px;
  font-size:13px;
 }
-
 .page-title{
  margin:0;
  font-size:22px;
  font-weight:800;
 }
-
 .subtitle{
  color:var(--muted);
  font-size:13px;
- margin:7px 0 17px;
+ margin:7px 0 18px;
  line-height:1.5;
 }
 
 /* SUMMARY */
-
-.summary{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:10px;
- margin-bottom:17px;
-}
-
 .summary-card{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:13px;
- padding:13px;
+ border-radius:16px;
+ padding:17px;
+ margin-bottom:22px;
  box-shadow:var(--shadow);
 }
-
 .summary-card small{
  color:var(--muted);
- font-size:11px;
+ font-size:12px;
 }
-
 .summary-card strong{
  display:block;
- font-size:20px;
- margin-top:5px;
+ font-size:25px;
+ margin-top:7px;
 }
 
-/* WORK CARD */
-
+/* COMPACT WORK CARD */
 .work-card{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:14px;
- padding:14px;
- margin-bottom:11px;
+ border-radius:18px;
+ padding:15px;
+ margin-bottom:12px;
  box-shadow:var(--shadow);
-}
-
-.card-top{
- display:flex;
- justify-content:space-between;
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ gap:10px;
  align-items:center;
- gap:9px;
- margin-bottom:10px;
 }
-
 .work-title{
  font-size:16px;
  font-weight:800;
- margin:0;
+ margin:0 0 12px;
  overflow-wrap:anywhere;
 }
-
+.work-id{
+ color:var(--muted);
+ font-size:12px;
+ overflow-wrap:anywhere;
+}
+.card-right{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-end;
+ gap:10px;
+}
 .status{
- padding:6px 10px;
+ display:inline-block;
+ padding:7px 12px;
  border-radius:25px;
  background:#d9f7e9;
  color:#087b4d;
- font-size:10px;
+ font-size:11px;
  font-weight:800;
  white-space:nowrap;
 }
-
-.ids{
- color:var(--muted);
- font-size:11px;
- line-height:1.6;
- margin:7px 0 10px;
- overflow-wrap:anywhere;
- white-space:pre-line;
-}
-
-/* WORKER */
-
-.worker{
- padding:9px;
- background:var(--bg);
- border:1px solid var(--line);
- border-radius:9px;
- margin:9px 0;
+.view-btn{
+ border:0;
+ border-radius:10px;
+ background:#eaf1fc;
+ color:#164b9d;
+ padding:10px 13px;
  font-size:12px;
- line-height:1.5;
- overflow-wrap:anywhere;
+ font-weight:800;
+ cursor:pointer;
+ white-space:nowrap;
 }
+.view-btn:hover{background:#dce9fc}
 
-/* DETAILS */
-
-.details-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:7px;
- margin:10px 0;
-}
-
-.detail{
- background:var(--bg);
- border:1px solid var(--line);
- padding:9px;
- border-radius:9px;
- overflow-wrap:anywhere;
-}
-
-.detail small{
- display:block;
- color:var(--muted);
- font-size:10px;
- margin-bottom:4px;
-}
-
-.detail strong{
- font-size:12px;
- line-height:1.4;
- white-space:pre-wrap;
-}
-
-/* EMPTY AND MESSAGE */
-
+/* EMPTY */
 .empty{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:14px;
- padding:30px 16px;
+ border-radius:15px;
+ padding:35px 18px;
  text-align:center;
  color:var(--muted);
- line-height:1.6;
+ line-height:1.7;
  font-size:13px;
 }
-
-.empty-icon{
- font-size:32px;
- margin-bottom:9px;
-}
-
+.empty-icon{font-size:34px;margin-bottom:10px}
 .message{
  text-align:center;
  padding:12px;
@@ -248,91 +180,242 @@ a{text-decoration:none;color:inherit}
  font-size:13px;
  overflow-wrap:anywhere;
 }
-
 .error{color:#b42318}
 
-/* DARK MODE */
-
-body.dark .detail,
-body.dark .worker{
- background:#20334f;
- border-color:var(--line);
+/* DETAIL SLIDE PANEL */
+.detail-overlay{
+ position:fixed;
+ inset:0;
+ background:#071a3677;
+ z-index:100;
+ opacity:0;
+ visibility:hidden;
+ transition:.25s;
+}
+.detail-overlay.show{
+ opacity:1;
+ visibility:visible;
+}
+.detail-panel{
+ position:fixed;
+ top:0;
+ right:0;
+ width:min(520px,100%);
+ height:100%;
+ background:var(--card);
+ color:var(--text);
+ z-index:101;
+ transform:translateX(105%);
+ transition:transform .28s ease;
+ display:flex;
+ flex-direction:column;
+ box-shadow:-8px 0 30px rgba(0,0,0,.15);
+}
+.detail-panel.show{transform:translateX(0)}
+.detail-header{
+ padding:17px 18px;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-shrink:0;
+}
+.detail-header strong{font-size:16px}
+.close-btn{
+ width:36px;
+ height:36px;
+ border:0;
+ border-radius:10px;
+ background:var(--bg);
+ color:var(--text);
+ font-size:22px;
+ cursor:pointer;
+}
+.detail-body{
+ padding:17px;
+ overflow-y:auto;
+ flex:1;
+}
+.detail-work-title{
+ font-size:21px;
+ font-weight:800;
+ margin:0 0 10px;
+ overflow-wrap:anywhere;
+}
+.detail-id{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+ white-space:pre-line;
+ margin-bottom:15px;
+}
+.detail-section{
+ margin:15px 0;
+}
+.section-heading{
+ font-size:14px;
+ font-weight:800;
+ margin:0 0 9px;
+}
+.detail-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+}
+.detail-item{
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:10px;
+ overflow-wrap:anywhere;
+}
+.detail-item small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ margin-bottom:5px;
+}
+.detail-item strong{
+ display:block;
+ font-size:12px;
+ line-height:1.5;
+ white-space:pre-wrap;
+}
+.worker-box{
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:11px;
+ padding:12px;
+ font-size:13px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+.description-box{
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:11px;
+ padding:12px;
+ font-size:13px;
+ line-height:1.7;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.photo-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:9px;
+}
+.photo-grid img{
+ width:100%;
+ height:125px;
+ object-fit:cover;
+ border-radius:10px;
+ border:1px solid var(--line);
+ cursor:pointer;
+}
+.no-data{
+ color:var(--muted);
+ font-size:12px;
+ padding:8px 0;
+}
+.pdf-link{
+ display:block;
+ padding:11px;
+ border:1px solid var(--line);
+ background:var(--bg);
+ border-radius:9px;
+ color:var(--blue);
+ font-size:12px;
+ font-weight:700;
+ overflow-wrap:anywhere;
+ margin-bottom:8px;
 }
 
+/* IMAGE VIEWER */
+.image-viewer{
+ position:fixed;
+ inset:0;
+ background:#000e;
+ z-index:200;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+.image-viewer.show{display:flex}
+.image-viewer img{
+ max-width:100%;
+ max-height:85vh;
+ object-fit:contain;
+ border-radius:9px;
+}
+.image-close{
+ position:absolute;
+ top:15px;
+ right:15px;
+ background:#fff;
+ color:#111;
+ border:0;
+ border-radius:50%;
+ width:38px;
+ height:38px;
+ font-size:22px;
+ cursor:pointer;
+}
+
+/* DARK MODE */
 body.dark .status{
  background:#123f32;
  color:#56e4a2;
 }
-
-body.dark .header{
- background:linear-gradient(110deg,#102b52,#2454a0);
+body.dark .view-btn{
+ background:#203e68;
+ color:#c5dcff;
+}
+body.dark .detail-item,
+body.dark .worker-box,
+body.dark .description-box,
+body.dark .pdf-link{
+ background:#20334f;
+ border-color:var(--line);
 }
 
 /* MOBILE */
-
 @media(max-width:600px){
-
- .header{padding:16px 12px}
-
+ .header{padding:15px 12px}
  .header-inner{align-items:flex-start}
-
  .brand{font-size:16px}
-
- .header-actions{
-  flex-wrap:wrap;
-  justify-content:flex-end;
- }
-
- .header-actions button{
-  font-size:10px;
-  padding:7px 8px;
- }
-
+ .header-actions{flex-wrap:wrap;justify-content:flex-end}
+ .header-actions button{font-size:10px;padding:7px 8px}
  .container{padding:17px 12px}
-
  .page-title{font-size:19px}
-
  .subtitle{font-size:12px}
-
- .summary{gap:8px}
-
- .summary-card{padding:11px}
-
- .summary-card strong{font-size:18px}
-
- .work-card{
-  padding:12px;
-  margin-bottom:9px;
- }
-
+ .summary-card{padding:14px}
+ .summary-card strong{font-size:22px}
+ .work-card{padding:13px;border-radius:16px}
  .work-title{font-size:15px}
-
- .details-grid{
-  grid-template-columns:1fr 1fr;
-  gap:6px;
- }
-
- .detail{padding:8px}
-
- .detail strong{font-size:11px}
-
- .worker{font-size:11px}
-
- .ids{font-size:10px}
-
+ .work-id{font-size:11px}
+ .status{font-size:10px;padding:6px 9px}
+ .view-btn{font-size:11px;padding:9px 10px}
+ .detail-body{padding:13px}
+ .detail-header{padding:13px}
+ .detail-work-title{font-size:19px}
+ .detail-grid{gap:7px}
+ .detail-item{padding:9px}
+ .detail-item strong{font-size:11px}
+ .photo-grid img{height:110px}
 }
-
 @media(max-width:350px){
-
  .header-inner{flex-direction:column}
-
  .header-actions{justify-content:flex-start}
-
- .details-grid{grid-template-columns:1fr}
-
+ .work-card{grid-template-columns:minmax(0,1fr)}
+ .card-right{
+  flex-direction:row;
+  justify-content:space-between;
+  align-items:center;
+ }
 }
-
-
 </style>
 </head>
 
@@ -344,7 +427,6 @@ body.dark .header{
    <div class="brand">SMARTWORK26</div>
    <div class="tagline">Work for Everyone</div>
   </div>
-
   <div class="header-actions">
    <button onclick="changeLanguage('en')">English</button>
    <button onclick="changeLanguage('ta')">தமிழ்</button>
@@ -362,32 +444,40 @@ body.dark .header{
  <h1 class="page-title" id="pageTitle">🟢 Completed Works</h1>
 
  <p class="subtitle" id="subtitle">
-  View all work applications successfully completed by their selected workers.
+  View all successfully completed works.
  </p>
 
- <section class="summary">
-  <div class="summary-card">
-   <small id="totalLabel">Total Completed Works</small>
-   <strong id="totalCount">0</strong>
-  </div>
-
-  <div class="summary-card">
-   <small id="workerLabel">Completed Workers</small>
-   <strong id="workerCount">0</strong>
-  </div>
+ <section class="summary-card">
+  <small id="totalLabel">Total Completed Work</small>
+  <strong id="totalCount">0</strong>
  </section>
 
- <div id="message" class="message">
-  Loading completed works...
- </div>
+ <div id="message" class="message">Loading completed works...</div>
 
  <section id="workList"></section>
 
 </main>
 
+<!-- DETAIL SLIDE PANEL -->
+<div class="detail-overlay" id="detailOverlay" onclick="closeDetails()"></div>
+
+<aside class="detail-panel" id="detailPanel">
+ <div class="detail-header">
+  <strong id="detailHeaderTitle">Work Details</strong>
+  <button class="close-btn" onclick="closeDetails()">×</button>
+ </div>
+ <div class="detail-body" id="detailBody"></div>
+</aside>
+
+<!-- IMAGE VIEWER -->
+<div class="image-viewer" id="imageViewer" onclick="closeImage()">
+ <button class="image-close" onclick="closeImage()">×</button>
+ <img id="largeImage" src="" alt="Work photo">
+</div>
+
 <script type="module">
 
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
@@ -431,39 +521,50 @@ const message=document.getElementById("message");
 const workList=document.getElementById("workList");
 
 let currentUser=null;
+let completedWorks=[];
 
-/* Shared dashboard language preference */
 let lang=
  localStorage.getItem("smartwork26Language")||
  localStorage.getItem("sw26_language")||
  "en";
 
 
-/* LANGUAGE */
+/* TRANSLATIONS */
 
 const words={
 
  en:{
   back:"← Back to Owner Dashboard",
   title:"🟢 Completed Works",
-  subtitle:"View all work applications successfully completed by their selected workers.",
-  total:"Total Completed Works",
-  workers:"Completed Workers",
+  subtitle:"View all successfully completed works.",
+  total:"Total Completed Work",
   loading:"Loading completed works...",
   emptyTitle:"No Completed Works Yet",
-  emptyText:"Successfully completed work applications will appear here.",
+  emptyText:"Completed work records will appear here.",
+  completed:"✓ COMPLETED",
+  view:"View Details →",
+  details:"Work Details",
   workId:"Work ID",
   appId:"Application ID",
   worker:"Completed Worker",
-  status:"Status",
-  completed:"COMPLETED",
+  workerId:"Worker ID",
   category:"Category",
   location:"Location",
-  description:"Description",
   rate:"Expected Rate",
   duration:"Estimated Duration",
   resources:"Required Resources",
+  description:"Description",
   completedDate:"Completed Date",
+  completionHeading:"Completion Details",
+  completionDescription:"Completed Work Description",
+  notes:"Additional Notes",
+  photos:"Work Photos",
+  pdfs:"Work PDF Documents",
+  openPDF:"Open PDF",
+  noPhotos:"No photos uploaded.",
+  noPDFs:"No PDF documents uploaded.",
+  noNotes:"No additional notes.",
+  noCompletion:"No completion details available.",
   noValue:"Not provided",
   error:"Unable to load completed works: "
  },
@@ -471,24 +572,35 @@ const words={
  ta:{
   back:"← Owner Dashboard செல்லவும்",
   title:"🟢 முடிக்கப்பட்ட வேலைகள்",
-  subtitle:"Worker-களால் வெற்றிகரமாக முடிக்கப்பட்ட வேலைகளைப் பார்க்கவும்.",
+  subtitle:"வெற்றிகரமாக முடிக்கப்பட்ட வேலைகளைப் பார்க்கவும்.",
   total:"மொத்த முடிக்கப்பட்ட வேலைகள்",
-  workers:"வேலை முடித்த Worker-கள்",
   loading:"முடிக்கப்பட்ட வேலைகள் ஏற்றப்படுகின்றன...",
   emptyTitle:"முடிக்கப்பட்ட வேலைகள் இல்லை",
-  emptyText:"வெற்றிகரமாக முடிக்கப்பட்ட வேலைகள் இங்கே தோன்றும்.",
+  emptyText:"முடிக்கப்பட்ட வேலைகள் இங்கே தோன்றும்.",
+  completed:"✓ முடிக்கப்பட்டது",
+  view:"விவரங்கள் பார்க்க →",
+  details:"வேலை விவரங்கள்",
   workId:"வேலை எண்",
   appId:"விண்ணப்ப எண்",
   worker:"வேலை முடித்த Worker",
-  status:"நிலை",
-  completed:"முடிக்கப்பட்டது",
+  workerId:"Worker ID",
   category:"வகை",
   location:"இடம்",
-  description:"விவரம்",
   rate:"எதிர்பார்க்கும் தொகை",
   duration:"தேவையான காலம்",
   resources:"தேவையான பொருட்கள்",
+  description:"விவரம்",
   completedDate:"முடித்த தேதி",
+  completionHeading:"Completion விவரங்கள்",
+  completionDescription:"முடிக்கப்பட்ட வேலை விவரம்",
+  notes:"கூடுதல் குறிப்புகள்",
+  photos:"வேலை புகைப்படங்கள்",
+  pdfs:"வேலை PDF ஆவணங்கள்",
+  openPDF:"PDF திறக்கவும்",
+  noPhotos:"புகைப்படங்கள் பதிவேற்றப்படவில்லை.",
+  noPDFs:"PDF ஆவணங்கள் இல்லை.",
+  noNotes:"கூடுதல் குறிப்புகள் இல்லை.",
+  noCompletion:"Completion விவரங்கள் இல்லை.",
   noValue:"வழங்கப்படவில்லை",
   error:"முடிக்கப்பட்ட வேலைகளை ஏற்ற முடியவில்லை: "
  }
@@ -496,20 +608,19 @@ const words={
 };
 
 
-/* LANGUAGE UPDATE */
+/* LANGUAGE */
 
 function applyLanguage(){
 
  const t=words[lang];
 
- document.documentElement.lang=
-  lang==="ta"?"ta":"en";
+ document.documentElement.lang=lang==="ta"?"ta":"en";
 
  document.getElementById("back").textContent=t.back;
  document.getElementById("pageTitle").textContent=t.title;
  document.getElementById("subtitle").textContent=t.subtitle;
  document.getElementById("totalLabel").textContent=t.total;
- document.getElementById("workerLabel").textContent=t.workers;
+ document.getElementById("detailHeaderTitle").textContent=t.details;
 }
 
 window.changeLanguage=function(value){
@@ -520,10 +631,7 @@ window.changeLanguage=function(value){
  localStorage.setItem("sw26_language",value);
 
  applyLanguage();
-
- if(currentUser){
-  loadCompletedWorks(currentUser);
- }
+ renderCards();
 };
 
 
@@ -532,7 +640,6 @@ window.changeLanguage=function(value){
 function applyTheme(){
 
  const theme=localStorage.getItem("sw26_theme")||"light";
-
  document.body.classList.toggle("dark",theme==="dark");
 }
 
@@ -540,10 +647,7 @@ window.toggleTheme=function(){
 
  const dark=document.body.classList.toggle("dark");
 
- localStorage.setItem(
-  "sw26_theme",
-  dark?"dark":"light"
- );
+ localStorage.setItem("sw26_theme",dark?"dark":"light");
 };
 
 applyTheme();
@@ -573,13 +677,9 @@ function getDateValue(value){
 
  if(!value)return 0;
 
- if(value.toDate){
-  return value.toDate().getTime();
- }
+ if(value.toDate)return value.toDate().getTime();
 
- if(value instanceof Date){
-  return value.getTime();
- }
+ if(value instanceof Date)return value.getTime();
 
  const parsed=new Date(value).getTime();
 
@@ -590,24 +690,18 @@ function formatDate(value){
 
  const timestamp=getDateValue(value);
 
- if(!timestamp){
-  return words[lang].noValue;
- }
+ if(!timestamp)return words[lang].noValue;
 
  return new Date(timestamp).toLocaleDateString(
   lang==="ta"?"ta-IN":"en-IN",
-  {
-   day:"2-digit",
-   month:"short",
-   year:"numeric"
-  }
+  {day:"2-digit",month:"short",year:"numeric"}
  );
 }
 
 function addDetail(container,label,value){
 
  const box=document.createElement("div");
- box.className="detail";
+ box.className="detail-item";
 
  const small=document.createElement("small");
  small.textContent=label;
@@ -617,6 +711,15 @@ function addDetail(container,label,value){
 
  box.append(small,strong);
  container.appendChild(box);
+}
+
+function isSafeHttpUrl(url){
+ try{
+  const parsed=new URL(url);
+  return parsed.protocol==="https:"||parsed.protocol==="http:";
+ }catch{
+  return false;
+ }
 }
 
 
@@ -639,40 +742,31 @@ async function loadCompletedWorks(user){
 
   const snapshot=await getDocs(q);
 
-  const completedApplications=[];
+  const applications=[];
 
   snapshot.forEach(item=>{
 
    const data=item.data();
 
-   if(
-    String(data.status||"").toLowerCase()==="completed"
-   ){
-
-    completedApplications.push({
+   if(String(data.status||"").toLowerCase()==="completed"){
+    applications.push({
      id:item.id,
      data:data
     });
-
    }
 
   });
 
 
-  /* LOAD RELATED WORK DOCUMENTS */
-
   const results=await Promise.all(
-
-   completedApplications.map(async item=>{
+   applications.map(async item=>{
 
     const appData=item.data;
-
     let workData={};
 
     if(appData.workDocId){
 
      try{
-
       const workSnap=await getDoc(
        doc(db,"works",appData.workDocId)
       );
@@ -680,20 +774,13 @@ async function loadCompletedWorks(user){
       if(workSnap.exists()){
        workData=workSnap.data();
       }
-
      }catch(error){
-
-      console.warn(
-       "Work details unavailable:",
-       error
-      );
-
+      console.warn("Work details unavailable:",error);
      }
 
     }
 
     return {
-
      ...workData,
      ...appData,
 
@@ -705,18 +792,11 @@ async function loadCompletedWorks(user){
       workData.workTitle||
       workData.title,
 
-     workId:
-      appData.workId||
-      workData.workId,
+     workId:appData.workId||workData.workId,
 
-     applicationId:
-      appData.applicationId||
-      item.id,
+     applicationId:appData.applicationId||item.id,
 
-     workerUid:
-      appData.userId||
-      appData.workerUid||
-      null,
+     workerUid:appData.userId||appData.workerUid||null,
 
      completedWorkerUid:
       workData.completedWorkerUid||
@@ -727,67 +807,21 @@ async function loadCompletedWorks(user){
       workData.completedAt||
       appData.updatedAt||
       null
-
     };
 
    })
-
   );
 
+  completedWorks=results;
 
-  /* SORT NEWEST FIRST */
-
-  results.sort((a,b)=>
-   getDateValue(b.completedAt)-
-   getDateValue(a.completedAt)
-  );
-
-
-  /* SUMMARY */
-
-  const uniqueWorkers=new Set(
-   results
-    .map(work=>work.completedWorkerUid)
-    .filter(Boolean)
+  completedWorks.sort((a,b)=>
+   getDateValue(b.completedAt)-getDateValue(a.completedAt)
   );
 
   document.getElementById("totalCount").textContent=
-   results.length;
+   completedWorks.length;
 
-  document.getElementById("workerCount").textContent=
-   uniqueWorkers.size;
-
-
-  /* EMPTY STATE */
-
-  if(results.length===0){
-
-   message.textContent="";
-
-   const empty=document.createElement("div");
-   empty.className="empty";
-
-   const icon=document.createElement("div");
-   icon.className="empty-icon";
-   icon.textContent="🟢";
-
-   const heading=document.createElement("strong");
-   heading.textContent=t.emptyTitle;
-
-   const text=document.createElement("p");
-   text.textContent=t.emptyText;
-
-   empty.append(icon,heading,text);
-   workList.appendChild(empty);
-
-   return;
-  }
-
-  message.textContent="";
-
-  results.forEach(work=>{
-   renderWorkCard(work);
-  });
+  renderCards();
 
  }catch(error){
 
@@ -801,43 +835,111 @@ async function loadCompletedWorks(user){
 }
 
 
-/* RENDER COMPLETED WORK CARD */
+/* RENDER COMPACT CARDS */
 
-function renderWorkCard(work){
+function renderCards(){
 
  const t=words[lang];
 
- const card=document.createElement("article");
- card.className="work-card";
+ workList.innerHTML="";
+
+ if(!completedWorks.length){
+
+  message.textContent="";
+
+  const empty=document.createElement("div");
+  empty.className="empty";
+
+  const icon=document.createElement("div");
+  icon.className="empty-icon";
+  icon.textContent="🟢";
+
+  const heading=document.createElement("strong");
+  heading.textContent=t.emptyTitle;
+
+  const text=document.createElement("p");
+  text.textContent=t.emptyText;
+
+  empty.append(icon,heading,text);
+  workList.appendChild(empty);
+
+  return;
+ }
+
+ message.textContent="";
+
+ completedWorks.forEach((work,index)=>{
+
+  const card=document.createElement("article");
+  card.className="work-card";
+
+  const left=document.createElement("div");
+
+  const title=document.createElement("h2");
+  title.className="work-title";
+  title.textContent=safeText(work.workTitle);
+
+  const id=document.createElement("div");
+  id.className="work-id";
+  id.textContent=t.workId+": "+safeText(work.workId);
+
+  left.append(title,id);
+
+  const right=document.createElement("div");
+  right.className="card-right";
+
+  const status=document.createElement("span");
+  status.className="status";
+  status.textContent=t.completed;
+
+  const view=document.createElement("button");
+  view.className="view-btn";
+  view.textContent=t.view;
+  view.addEventListener("click",()=>{
+   openDetails(index);
+  });
+
+  right.append(status,view);
+  card.append(left,right);
+
+  workList.appendChild(card);
+
+ });
+
+}
 
 
- /* TOP */
+/* DETAIL PANEL */
 
- const top=document.createElement("div");
- top.className="card-top";
+function openDetails(index){
+
+ const work=completedWorks[index];
+
+ if(!work)return;
+
+ const t=words[lang];
+ const body=document.getElementById("detailBody");
+
+ body.innerHTML="";
 
  const title=document.createElement("h2");
- title.className="work-title";
+ title.className="detail-work-title";
  title.textContent=safeText(work.workTitle);
+
+ const ids=document.createElement("div");
+ ids.className="detail-id";
+ ids.textContent=
+  t.workId+": "+safeText(work.workId)+
+  "\n"+t.appId+": "+safeText(work.applicationId);
 
  const status=document.createElement("span");
  status.className="status";
  status.textContent=t.completed;
 
- top.append(title,status);
+ body.append(title,ids,status);
 
 
- /* IDS */
-
- const ids=document.createElement("div");
- ids.className="ids";
-
- ids.textContent=
-  t.workId+": "+safeText(work.workId)+
-  "\n"+t.appId+": "+safeText(work.applicationId);
-
-
- /* WORKER */
+ /* WORKER DETAILS */
 
  const profile=work.applicantProfile||{};
 
@@ -848,12 +950,20 @@ function renderWorkCard(work){
   work.userEmail||
   "Worker";
 
- const worker=document.createElement("div");
- worker.className="worker";
+ const workerBox=document.createElement("div");
+ workerBox.className="detail-section";
 
- worker.textContent=
-  t.worker+": "+workerName+
-  "\nWorker ID: "+safeText(
+ const workerHeading=document.createElement("h3");
+ workerHeading.className="section-heading";
+ workerHeading.textContent=t.worker;
+
+ const workerInfo=document.createElement("div");
+ workerInfo.className="worker-box";
+
+ workerInfo.textContent=
+  workerName+
+  "\n"+t.workerId+": "+
+  safeText(
    work.completedWorkerId||
    work.workerId||
    profile.userId||
@@ -861,61 +971,241 @@ function renderWorkCard(work){
    work.userId
   );
 
+ workerBox.append(workerHeading,workerInfo);
+ body.appendChild(workerBox);
 
- /* DETAILS */
+
+ /* WORK DETAILS */
+
+ const detailSection=document.createElement("div");
+ detailSection.className="detail-section";
+
+ const detailHeading=document.createElement("h3");
+ detailHeading.className="section-heading";
+ detailHeading.textContent=t.details;
 
  const grid=document.createElement("div");
- grid.className="details-grid";
+ grid.className="detail-grid";
 
  addDetail(grid,t.category,work.category);
+ addDetail(grid,t.location,work.location||work.area||work.city);
+ addDetail(grid,t.rate,work.expectedRate||work.expectedRateAmount||work.proposedRate);
+ addDetail(grid,t.duration,work.estimatedDuration||work.estimatedTime||work.workDuration);
+ addDetail(grid,t.resources,work.requiredResources||work.requiredTools||work.resources||work.materials);
+ addDetail(grid,t.completedDate,formatDate(work.completedAt));
 
- addDetail(
-  grid,
-  t.location,
-  work.location||work.area||work.city
- );
+ detailSection.append(detailHeading,grid);
+ body.appendChild(detailSection);
 
- addDetail(
-  grid,
-  t.rate,
-  work.expectedRate||
-  work.expectedRateAmount||
-  work.proposedRate
- );
 
- addDetail(
-  grid,
-  t.duration,
-  work.estimatedDuration||
-  work.estimatedTime||
-  work.workDuration
- );
+ /* WORK DESCRIPTION */
 
- addDetail(
-  grid,
-  t.resources,
-  work.requiredResources||
-  work.requiredTools||
-  work.resources||
-  work.materials
- );
+ const descriptionSection=document.createElement("div");
+ descriptionSection.className="detail-section";
 
- if(work.description){
-  addDetail(grid,t.description,work.description);
+ const descriptionHeading=document.createElement("h3");
+ descriptionHeading.className="section-heading";
+ descriptionHeading.textContent=t.description;
+
+ const description=document.createElement("div");
+ description.className="description-box";
+ description.textContent=safeText(work.description);
+
+ descriptionSection.append(descriptionHeading,description);
+ body.appendChild(descriptionSection);
+
+
+ /* COMPLETION REQUEST */
+
+ const completion=work.completionRequest;
+
+ const completionSection=document.createElement("div");
+ completionSection.className="detail-section";
+
+ const completionHeading=document.createElement("h3");
+ completionHeading.className="section-heading";
+ completionHeading.textContent=t.completionHeading;
+
+ completionSection.appendChild(completionHeading);
+
+ if(completion && typeof completion==="object"){
+
+  const completionGrid=document.createElement("div");
+  completionGrid.className="detail-grid";
+
+  addDetail(
+   completionGrid,
+   t.completionDescription,
+   completion.description
+  );
+
+  addDetail(
+   completionGrid,
+   t.completedDate,
+   completion.completionDate
+  );
+
+  completionSection.appendChild(completionGrid);
+
+
+  /* ADDITIONAL NOTES */
+
+  const notesHeading=document.createElement("h4");
+  notesHeading.className="section-heading";
+  notesHeading.style.marginTop="13px";
+  notesHeading.textContent=t.notes;
+
+  const notes=document.createElement("div");
+  notes.className="description-box";
+  notes.textContent=
+   completion.additionalNotes||t.noNotes;
+
+  completionSection.append(notesHeading,notes);
+
+
+  /* PHOTOS */
+
+  const photosHeading=document.createElement("h4");
+  photosHeading.className="section-heading";
+  photosHeading.style.marginTop="15px";
+  photosHeading.textContent=t.photos;
+
+  completionSection.appendChild(photosHeading);
+
+  const photoGrid=document.createElement("div");
+  photoGrid.className="photo-grid";
+
+  const photos=Array.isArray(completion.photoUrls)
+   ?completion.photoUrls:[];
+
+  photos.forEach(url=>{
+
+   if(!isSafeHttpUrl(url))return;
+
+   const img=document.createElement("img");
+   img.src=url;
+   img.alt="Completed work photo";
+   img.loading="lazy";
+
+   img.addEventListener("click",()=>{
+    openImage(url);
+   });
+
+   photoGrid.appendChild(img);
+
+  });
+
+  if(photoGrid.children.length){
+   completionSection.appendChild(photoGrid);
+  }else{
+   const noPhotos=document.createElement("div");
+   noPhotos.className="no-data";
+   noPhotos.textContent=t.noPhotos;
+   completionSection.appendChild(noPhotos);
+  }
+
+
+  /* PDF DOCUMENTS */
+
+  const pdfHeading=document.createElement("h4");
+  pdfHeading.className="section-heading";
+  pdfHeading.style.marginTop="15px";
+  pdfHeading.textContent=t.pdfs;
+
+  completionSection.appendChild(pdfHeading);
+
+  const pdfs=Array.isArray(completion.pdfUrls)
+   ?completion.pdfUrls:[];
+
+  let validPDFCount=0;
+
+  pdfs.forEach((pdf,index)=>{
+
+   const url=typeof pdf==="string"?pdf:pdf?.url;
+   const name=
+    typeof pdf==="object"&&pdf?.name
+     ?pdf.name
+     :"PDF Document "+(index+1);
+
+   if(!isSafeHttpUrl(url))return;
+
+   const link=document.createElement("a");
+   link.className="pdf-link";
+   link.href=url;
+   link.target="_blank";
+   link.rel="noopener noreferrer";
+   link.textContent="📄 "+name+" — "+t.openPDF;
+
+   completionSection.appendChild(link);
+   validPDFCount++;
+
+  });
+
+  if(!validPDFCount){
+   const noPDF=document.createElement("div");
+   noPDF.className="no-data";
+   noPDF.textContent=t.noPDFs;
+   completionSection.appendChild(noPDF);
+  }
+
+ }else{
+
+  const noCompletion=document.createElement("div");
+  noCompletion.className="no-data";
+  noCompletion.textContent=t.noCompletion;
+  completionSection.appendChild(noCompletion);
+
  }
 
- addDetail(
-  grid,
-  t.completedDate,
-  formatDate(work.completedAt)
- );
+ body.appendChild(completionSection);
 
 
- card.append(top,ids,worker,grid);
+ /* OPEN SLIDE */
 
- workList.appendChild(card);
+ document.getElementById("detailOverlay").classList.add("show");
+ document.getElementById("detailPanel").classList.add("show");
+
+ document.body.style.overflow="hidden";
 
 }
+
+window.closeDetails=function(){
+
+ document.getElementById("detailOverlay").classList.remove("show");
+ document.getElementById("detailPanel").classList.remove("show");
+
+ document.body.style.overflow="";
+
+};
+
+
+/* IMAGE VIEWER */
+
+function openImage(url){
+
+ document.getElementById("largeImage").src=url;
+ document.getElementById("imageViewer").classList.add("show");
+
+}
+
+window.closeImage=function(){
+
+ document.getElementById("imageViewer").classList.remove("show");
+ document.getElementById("largeImage").src="";
+
+};
+
+
+/* KEYBOARD */
+
+document.addEventListener("keydown",event=>{
+
+ if(event.key==="Escape"){
+  closeImage();
+  closeDetails();
+ }
+
+});
 
 
 /* AUTHENTICATION */
@@ -923,11 +1213,9 @@ function renderWorkCard(work){
 onAuthStateChanged(auth,async user=>{
 
  if(!user){
-
   currentUser=null;
   window.location.replace("login.html");
   return;
-
  }
 
  currentUser=user;
@@ -940,4 +1228,3 @@ onAuthStateChanged(auth,async user=>{
 
 </body>
 </html>
-
