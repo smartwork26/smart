@@ -9,335 +9,115 @@
 <style>
 *{box-sizing:border-box}
 :root{
-  --navy:#142B4A;
-  --blue:#246BCE;
-  --blue-light:#EAF2FF;
-  --bg:#F4F7FC;
-  --white:#FFFFFF;
-  --text:#1D2B3A;
-  --muted:#718096;
-  --border:#E2E8F0;
-  --green:#15966B;
-  --red:#D64545;
+  --navy:#142B4A;--blue:#246BCE;--blue-light:#EAF2FF;
+  --bg:#F4F7FC;--white:#FFFFFF;--text:#1D2B3A;
+  --muted:#718096;--border:#E2E8F0;--green:#15966B;--red:#D64545;
 }
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 button,input,textarea,select{font:inherit}
 .layout{display:flex;min-height:100vh}
 .sidebar{
-  width:245px;
-  background:var(--navy);
-  color:white;
-  padding:25px 16px;
-  position:fixed;
-  inset:0 auto 0 0;
-  overflow-y:auto;
-  z-index:20;
+  width:245px;background:var(--navy);color:white;padding:25px 16px;
+  position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20;
 }
-.brand{
-  font-size:22px;
-  font-weight:800;
-  padding:8px 12px 28px;
-  letter-spacing:.4px;
-}
+.brand{font-size:22px;font-weight:800;padding:8px 12px 28px;letter-spacing:.4px}
 .brand span{color:#70B5FF}
-.nav-label{
-  color:#9FB1C8;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1px;
-  padding:12px;
-}
+.nav-label{color:#9FB1C8;font-size:11px;font-weight:bold;letter-spacing:1px;padding:12px}
 .nav-link{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:13px 14px;
-  margin:5px 0;
-  border-radius:9px;
-  color:#DCE7F5;
-  text-decoration:none;
-  font-size:14px;
+  display:flex;align-items:center;gap:12px;padding:13px 14px;margin:5px 0;
+  border-radius:9px;color:#DCE7F5;text-decoration:none;font-size:14px;
 }
-.nav-link:hover,.nav-link.active{
-  background:#25476F;
-  color:white;
-}
+.nav-link:hover,.nav-link.active{background:#25476F;color:white}
 .nav-link.active{border-left:3px solid #63A9FF}
-.sidebar-bottom{
-  border-top:1px solid #35506F;
-  margin-top:25px;
-  padding-top:15px;
-}
-.main{
-  width:calc(100% - 245px);
-  margin-left:245px;
-  min-width:0;
-}
+.sidebar-bottom{border-top:1px solid #35506F;margin-top:25px;padding-top:15px}
+.main{width:calc(100% - 245px);margin-left:245px;min-width:0}
 .topbar{
-  height:76px;
-  background:white;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 30px;
+  height:76px;background:white;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 30px;
 }
 .user-info{font-weight:bold;font-size:15px}
 .user-id{font-size:12px;color:var(--muted);margin-top:4px}
-.menu-btn{
-  display:none;
-  background:var(--navy);
-  color:white;
-  border:0;
-  border-radius:8px;
-  padding:9px 12px;
-  cursor:pointer;
-}
-.language-btn{
-  background:var(--blue-light);
-  color:var(--navy);
-  border:0;
-  border-radius:8px;
-  padding:9px 13px;
-  cursor:pointer;
-  font-weight:bold;
-}
+.menu-btn{display:none;background:var(--navy);color:white;border:0;border-radius:8px;padding:9px 12px;cursor:pointer}
+.language-btn{background:var(--blue-light);color:var(--navy);border:0;border-radius:8px;padding:9px 13px;cursor:pointer;font-weight:bold}
 .content{padding:28px 30px 45px;max-width:1200px;margin:auto}
-.page-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:22px;
-}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
 .page-heading h1{font-size:25px;margin:0 0 7px}
 .page-heading p{color:var(--muted);margin:0;font-size:14px}
-.back-link{
-  text-decoration:none;
-  color:var(--blue);
-  font-weight:bold;
-  font-size:14px;
-}
+.back-link{text-decoration:none;color:var(--blue);font-weight:bold;font-size:14px}
 .search-panel{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:18px;
-  margin-bottom:20px;
-  display:grid;
-  grid-template-columns:1fr 220px;
-  gap:12px;
+  background:white;border:1px solid var(--border);border-radius:14px;
+  padding:18px;margin-bottom:20px;display:grid;grid-template-columns:1fr 220px;gap:12px;
 }
 .search-panel input,.search-panel select{
-  width:100%;
-  padding:13px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  outline:none;
-  background:white;
+  width:100%;padding:13px;border:1px solid var(--border);
+  border-radius:9px;outline:none;background:white;
 }
 .search-panel input:focus,.search-panel select:focus,
-.form-group input:focus,.form-group textarea:focus{
-  border-color:var(--blue);
-}
-.filter-row{
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-bottom:20px;
-}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--blue)}
+.filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
 .filter-btn{
-  border:1px solid var(--border);
-  background:white;
-  color:#526176;
-  padding:9px 16px;
-  border-radius:20px;
-  cursor:pointer;
-  font-size:13px;
+  border:1px solid var(--border);background:white;color:#526176;
+  padding:9px 16px;border-radius:20px;cursor:pointer;font-size:13px;
 }
-.filter-btn.active{
-  background:var(--blue);
-  border-color:var(--blue);
-  color:white;
-}
-.results-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:14px;
-}
+.filter-btn.active{background:var(--blue);border-color:var(--blue);color:white}
+.results-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .results-heading h2{font-size:17px;margin:0}
 .results-count{font-size:13px;color:var(--muted)}
-.work-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:17px;
-}
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .work-card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:20px;
-  box-shadow:0 3px 12px rgba(25,50,85,.035);
+  background:white;border:1px solid var(--border);border-radius:13px;
+  padding:20px;box-shadow:0 3px 12px rgba(25,50,85,.035);
 }
-.card-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:10px;
-}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .work-card h3{font-size:18px;margin:0 0 10px;line-height:1.4}
 .category-badge{
-  display:inline-block;
-  background:var(--blue-light);
-  color:#245DAA;
-  padding:6px 10px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:bold;
+  display:inline-block;background:var(--blue-light);color:#245DAA;
+  padding:6px 10px;border-radius:20px;font-size:11px;font-weight:bold;
 }
-.status-badge{
-  background:#E8F7F0;
-  color:#16845F;
-  padding:6px 9px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:bold;
-}
-.work-description{
-  color:#59697D;
-  font-size:13px;
-  line-height:1.6;
-  margin:15px 0;
-  overflow-wrap:anywhere;
-}
-.work-meta{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:11px;
-  padding:13px 0;
-  border-top:1px solid #EDF0F5;
-  border-bottom:1px solid #EDF0F5;
-}
+.status-badge{background:#E8F7F0;color:#16845F;padding:6px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.work-description{color:#59697D;font-size:13px;line-height:1.6;margin:15px 0;overflow-wrap:anywhere}
+.work-meta{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:13px 0;border-top:1px solid #EDF0F5;border-bottom:1px solid #EDF0F5}
 .meta-item{font-size:12px;color:var(--muted)}
-.meta-item strong{
-  display:block;
-  color:var(--text);
-  font-size:13px;
-  margin-top:5px;
-  overflow-wrap:anywhere;
-}
-.work-id{
-  color:#8090A4;
-  font-size:11px;
-  margin-top:13px;
-}
+.meta-item strong{display:block;color:var(--text);font-size:13px;margin-top:5px;overflow-wrap:anywhere}
+.work-id{color:#8090A4;font-size:11px;margin-top:13px}
 .apply-btn{
-  width:100%;
-  background:var(--blue);
-  color:white;
-  border:0;
-  border-radius:8px;
-  padding:12px;
-  font-weight:bold;
-  margin-top:15px;
-  cursor:pointer;
+  width:100%;background:var(--blue);color:white;border:0;border-radius:8px;
+  padding:12px;font-weight:bold;margin-top:15px;cursor:pointer;
 }
 .apply-btn:hover{background:#1959B3}
 .apply-btn:disabled{opacity:.55;cursor:not-allowed}
 .empty-state{
-  background:white;
-  border:1px dashed #C9D5E5;
-  border-radius:13px;
-  padding:40px 20px;
-  text-align:center;
-  color:var(--muted);
-  grid-column:1/-1;
+  background:white;border:1px dashed #C9D5E5;border-radius:13px;
+  padding:40px 20px;text-align:center;color:var(--muted);grid-column:1/-1;
 }
 .empty-state strong{display:block;color:var(--text);margin-bottom:8px}
-#message{
-  margin:0 0 18px;
-  font-size:14px;
-  font-weight:bold;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
+#message{margin:0 0 18px;font-size:14px;font-weight:bold;line-height:1.5;overflow-wrap:anywhere}
 .success{color:var(--green)}
 .error{color:var(--red)}
 .hidden{display:none!important}
-
-/* Application modal */
+.reapply-banner{
+  background:#EAF2FF;border:1px solid #C9DBF8;color:#214E89;
+  border-radius:10px;padding:13px 15px;margin-bottom:18px;font-size:13px;line-height:1.6;
+}
 .modal{
-  position:fixed;
-  inset:0;
-  background:rgba(10,25,45,.62);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
-  z-index:50;
+  position:fixed;inset:0;background:rgba(10,25,45,.62);display:none;
+  align-items:center;justify-content:center;padding:15px;z-index:50;
 }
 .modal.show{display:flex}
-.modal-box{
-  background:white;
-  width:100%;
-  max-width:520px;
-  max-height:90vh;
-  overflow-y:auto;
-  border-radius:15px;
-  padding:24px;
-}
-.modal-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:8px;
-}
+.modal-box{background:white;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;border-radius:15px;padding:24px}
+.modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 .modal-header h2{font-size:20px;margin:0}
-.close-btn{
-  background:#EDF2F8;
-  border:0;
-  border-radius:8px;
-  width:34px;
-  height:34px;
-  cursor:pointer;
-  font-size:20px;
-}
+.close-btn{background:#EDF2F8;border:0;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:20px}
 .modal-subtitle{font-size:13px;color:var(--muted);margin:0 0 18px}
 .form-group{margin:15px 0}
-.form-group label{
-  display:block;
-  font-weight:bold;
-  font-size:13px;
-  margin-bottom:7px;
-}
-.form-group input,.form-group textarea{
-  width:100%;
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:12px;
-  outline:none;
-}
+.form-group label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px}
+.form-group input,.form-group textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:12px;outline:none}
 .form-group textarea{min-height:85px;resize:vertical}
-.required-note{font-size:11px;color:var(--muted);margin-top:5px}
 .modal-actions{display:flex;gap:10px;margin-top:20px}
-.cancel-btn,.send-btn{
-  flex:1;
-  border:0;
-  border-radius:8px;
-  padding:13px;
-  cursor:pointer;
-  font-weight:bold;
-}
+.cancel-btn,.send-btn{flex:1;border:0;border-radius:8px;padding:13px;cursor:pointer;font-weight:bold}
 .cancel-btn{background:#EDF1F6;color:#43546A}
 .send-btn{background:var(--blue);color:white}
-.send-btn:disabled{opacity:.6}
+.send-btn:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:850px){
   .sidebar{transform:translateX(-100%);transition:.25s}
   .sidebar.open{transform:translateX(0)}
@@ -398,9 +178,10 @@ button,input,textarea,select{font:inherit}
       <a class="back-link" href="worker-dashboard.html" id="backLink">← Dashboard</a>
     </div>
 
+    <div id="reapplyBanner" class="reapply-banner hidden"></div>
     <div id="message"></div>
 
-    <div class="search-panel">
+    <div class="search-panel" id="searchPanel">
       <input id="searchInput" type="search" placeholder="Search by work title or description">
       <select id="categoryFilter">
         <option value="all">All Categories</option>
@@ -409,7 +190,7 @@ button,input,textarea,select{font:inherit}
       </select>
     </div>
 
-    <div class="filter-row">
+    <div class="filter-row" id="filterRow">
       <button class="filter-btn active" data-filter="all" id="filterAll">All Work</button>
       <button class="filter-btn" data-filter="Field Work" id="filterField">Field Work</button>
       <button class="filter-btn" data-filter="Remote Work" id="filterRemote">Remote Work</button>
@@ -427,7 +208,6 @@ button,input,textarea,select{font:inherit}
 </main>
 </div>
 
-<!-- Application form -->
 <div class="modal" id="applyModal">
   <div class="modal-box">
     <div class="modal-header">
@@ -488,13 +268,20 @@ toolsPlaceholder:"Mention tools or materials required",
 details:"Additional Details",
 detailsPlaceholder:"Write any additional information",
 cancel:"Cancel",submit:"Submit Application",submitting:"Submitting...",
-login:"Please login first.",profileIncomplete:"Please complete your profile before applying.",
-profileCheckError:"Unable to verify your profile. Please try again.",
+login:"Please login first.",
+profileIncomplete:"Please complete your profile before applying.",
 success:"Application submitted successfully!",
-already:"You have already applied for this work.",
+already:"You already have an active application for this work.",
 error:"Unable to submit application. Please try again.",
 loadError:"Unable to load work. Please refresh the page.",
-id:"Work ID"
+id:"Work ID",
+reapplyTitle:"Re-Apply for Work",
+reapplySubtitle:"You are applying again for this previously rejected work.",
+reapplyBanner:"Re-applying for Work ID:",
+unavailable:"This work is no longer available.",
+oldActive:"You already have an application that is not rejected for this work.",
+reapplySuccess:"Your new application was submitted successfully!",
+profileCheckError:"Unable to verify your profile. Please try again."
 },
 ta:{
 navHome:"முகப்பு",navFind:"வேலை தேடு",navApplications:"எனது விண்ணப்பங்கள்",
@@ -503,7 +290,8 @@ pageTitle:"வேலை தேடு",pageSubtitle:"கிடைக்கும�
 back:"← Dashboard",search:"வேலை பெயர் அல்லது விவரத்தைத் தேடு",
 allCategories:"அனைத்து வகைகள்",allWork:"அனைத்து வேலைகள்",
 field:"நேரடி வேலை",remote:"ஆன்லைன் வேலை",available:"கிடைக்கும் வேலைகள்",
-works:"வேலைகள்",work:"வேலை",apply:"விண்ணப்பிக்கவும்",applied:"ஏற்கனவே விண்ணப்பித்துவிட்டீர்கள்",
+works:"வேலைகள்",work:"வேலை",apply:"விண்ணப்பிக்கவும்",
+applied:"ஏற்கனவே விண்ணப்பித்துவிட்டீர்கள்",
 open:"திறந்துள்ளது",location:"இடம்",budget:"Budget",
 negotiable:"பேசித் தீர்மானிக்கலாம்",workers:"பணியாளர்கள்",duration:"கால அளவு",
 noWorks:"வேலைகள் இல்லை",noWorksText:"தற்போது திறந்த வேலை வாய்ப்புகள் இல்லை.",
@@ -517,13 +305,20 @@ toolsPlaceholder:"தேவையான பொருட்கள் அல்ல
 details:"கூடுதல் விவரங்கள்",
 detailsPlaceholder:"கூடுதல் தகவல்களை எழுதுங்கள்",
 cancel:"ரத்து செய்",submit:"விண்ணப்பத்தை சமர்ப்பி",submitting:"சமர்ப்பிக்கிறது...",
-login:"முதலில் Login செய்யவும்.",profileIncomplete:"விண்ணப்பிக்க உங்கள் Profile-ஐ முழுமையாக நிரப்பவும்.",
-profileCheckError:"Profile சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சி செய்யவும்.",
+login:"முதலில் Login செய்யவும்.",
+profileIncomplete:"விண்ணப்பிக்க உங்கள் Profile-ஐ முழுமையாக நிரப்பவும்.",
 success:"விண்ணப்பம் வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது!",
-already:"இந்த வேலைக்கு ஏற்கனவே விண்ணப்பித்துள்ளீர்கள்.",
+already:"இந்த வேலைக்கு ஏற்கனவே செயலிலுள்ள விண்ணப்பம் உள்ளது.",
 error:"விண்ணப்பிக்க முடியவில்லை. மீண்டும் முயற்சி செய்யவும்.",
 loadError:"வேலைகளை ஏற்ற முடியவில்லை. பக்கத்தை Refresh செய்யவும்.",
-id:"வேலை ID"
+id:"வேலை ID",
+reapplyTitle:"மீண்டும் விண்ணப்பிக்கவும்",
+reapplySubtitle:"முன்பு நிராகரிக்கப்பட்ட இந்த வேலைக்கு மீண்டும் விண்ணப்பிக்கிறீர்கள்.",
+reapplyBanner:"மீண்டும் விண்ணப்பிக்கும் வேலை ID:",
+unavailable:"இந்த வேலை தற்போது கிடைக்கவில்லை.",
+oldActive:"இந்த வேலைக்கு நிராகரிக்கப்படாத விண்ணப்பம் ஏற்கனவே உள்ளது.",
+reapplySuccess:"உங்கள் புதிய விண்ணப்பம் வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது!",
+profileCheckError:"Profile சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சி செய்யவும்."
 }
 };
 
@@ -534,12 +329,15 @@ let auth=null;
 let allWorks=[];
 let selectedWork=null;
 let appliedWorkIds=new Set();
+let applicationStatusByWork=new Map();
+
+const requestedWorkId=new URLSearchParams(window.location.search).get("workId")?.trim()||"";
 
 function t(){return translations[language]||translations.en}
 
-function setMessage(text,type=""){
+function setMessage(message,type=""){
 const el=document.getElementById("message");
-el.textContent=text;
+el.textContent=message;
 el.className=type;
 }
 
@@ -555,6 +353,7 @@ pageTitle:"pageTitle",pageSubtitle:"pageSubtitle",
 back:"backLink",available:"availableTitle",
 allWork:"filterAll",field:"filterField",remote:"filterRemote"
 };
+
 Object.keys(ids).forEach(key=>{
 document.getElementById(ids[key]).textContent=x[key];
 });
@@ -575,6 +374,12 @@ document.getElementById("additionalDetails").placeholder=x.detailsPlaceholder;
 document.getElementById("cancelApply").textContent=x.cancel;
 document.getElementById("submitApplication").textContent=x.submit;
 
+if(requestedWorkId){
+document.getElementById("pageTitle").textContent=x.reapplyTitle;
+document.getElementById("pageSubtitle").textContent=x.reapplySubtitle;
+document.getElementById("reapplyBanner").textContent=x.reapplyBanner+" "+requestedWorkId;
+}
+
 renderWorks();
 }
 
@@ -590,14 +395,14 @@ document.getElementById("sidebar").classList.toggle("open");
 
 document.addEventListener("click",event=>{
 const sidebar=document.getElementById("sidebar");
-if(window.innerWidth<=850 &&
- !sidebar.contains(event.target) &&
- !document.getElementById("menuBtn").contains(event.target)){
- sidebar.classList.remove("open");
+if(window.innerWidth<=850&&!sidebar.contains(event.target)&&
+!document.getElementById("menuBtn").contains(event.target)){
+sidebar.classList.remove("open");
 }
 });
 
 document.getElementById("searchInput").addEventListener("input",renderWorks);
+
 document.getElementById("categoryFilter").addEventListener("change",()=>{
 document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
 const value=document.getElementById("categoryFilter").value;
@@ -668,9 +473,7 @@ return `
   </div>
   <span class="status-badge">${x.open}</span>
  </div>
-
  <p class="work-description">${escapeHTML(work.description||"")}</p>
-
  <div class="work-meta">
   <div class="meta-item">${x.location}
    <strong>${escapeHTML(location||"Not specified")}</strong>
@@ -685,10 +488,8 @@ return `
    <strong>${escapeHTML(duration)}</strong>
   </div>
  </div>
-
  <div class="work-id">${x.id}: ${id}</div>
- <button class="apply-btn" data-work="${escapeHTML(item.id)}"
- ${isApplied?"disabled":""}>
+ <button class="apply-btn" data-work="${escapeHTML(item.id)}" ${isApplied?"disabled":""}>
  ${isApplied?x.applied:x.apply}
  </button>
 </article>`;
@@ -704,7 +505,8 @@ if(item)openApplyModal(item);
 
 function openApplyModal(item){
 selectedWork=item;
-document.getElementById("selectedWorkTitle").textContent=item.data.title||"";
+document.getElementById("selectedWorkTitle").textContent=
+(item.data.title||"")+" ("+(item.data.workId||item.id)+")";
 document.getElementById("applicationForm").reset();
 document.getElementById("applyModal").classList.add("show");
 }
@@ -720,20 +522,18 @@ document.getElementById("cancelApply").addEventListener("click",closeApplyModal)
 document.getElementById("applyModal").addEventListener("click",event=>{
 if(event.target.id==="applyModal")closeApplyModal();
 });
+
+changeLanguage();
 </script>
 
 <script type="module">
-import {initializeApp} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {getAuth,onAuthStateChanged} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
 getFirestore,collection,doc,getDoc,getDocs,
 query,where,runTransaction,serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
@@ -746,8 +546,8 @@ measurementId:"G-C6E06WXKSY"
 };
 
 const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const firebaseAuth=getAuth(app);
+const firestore=getFirestore(app);
 
 let currentProfile=null;
 
@@ -755,7 +555,7 @@ function currentText(){
 return translations[language]||translations.en;
 }
 
-onAuthStateChanged(auth,async user=>{
+onAuthStateChanged(firebaseAuth,async user=>{
 currentUser=user;
 
 if(!user){
@@ -768,17 +568,24 @@ return;
 }
 
 try{
-const profileSnap=await getDoc(doc(db,"users",user.uid));
+const profileSnap=await getDoc(doc(firestore,"users",user.uid));
 currentProfile=profileSnap.exists()?profileSnap.data():{};
 
 document.getElementById("userName").textContent=
 currentProfile.fullName||currentProfile.name||user.displayName||"User";
 
-document.getElementById("userId").textContent=
-currentProfile.userId||"";
+document.getElementById("userId").textContent=currentProfile.userId||"";
 
-await loadWorks();
+if(requestedWorkId){
+document.getElementById("reapplyBanner").classList.remove("hidden");
+document.getElementById("searchPanel").classList.add("hidden");
+document.getElementById("filterRow").classList.add("hidden");
+document.getElementById("reapplyBanner").textContent=
+currentText().reapplyBanner+" "+requestedWorkId;
+}
+
 await loadMyApplications();
+await loadWorks();
 
 }catch(error){
 console.error("Find Work initialization:",error);
@@ -788,7 +595,7 @@ setMessage(currentText().loadError,"error");
 
 async function loadWorks(){
 const worksQuery=query(
-collection(db,"works"),
+collection(firestore,"works"),
 where("status","==","open")
 );
 
@@ -798,39 +605,55 @@ allWorks=snapshot.docs
 .map(d=>({id:d.id,data:d.data()}))
 .filter(item=>item.data.createdBy!==currentUser.uid);
 
+if(requestedWorkId){
+allWorks=allWorks.filter(item=>
+String(item.data.workId||"").toLowerCase()===requestedWorkId.toLowerCase()
+);
+
+if(allWorks.length===0){
+setMessage(currentText().unavailable,"error");
+}
+}
+
 renderWorks();
 }
 
 async function loadMyApplications(){
 const applicationsQuery=query(
-collection(db,"applications"),
+collection(firestore,"applications"),
 where("userId","==",currentUser.uid)
 );
 
 const snapshot=await getDocs(applicationsQuery);
 
-appliedWorkIds=new Set(
-snapshot.docs.map(d=>{
-const data=d.data();
-return data.workDocId||"";
-}).filter(Boolean)
-);
+appliedWorkIds=new Set();
+applicationStatusByWork=new Map();
 
-renderWorks();
+snapshot.docs.forEach(d=>{
+const data=d.data();
+const workDocId=data.workDocId;
+if(!workDocId)return;
+
+const status=String(data.status||"").toLowerCase();
+
+if(!applicationStatusByWork.has(workDocId)){
+applicationStatusByWork.set(workDocId,[]);
+}
+
+applicationStatusByWork.get(workDocId).push(status);
+
+if(status!=="rejected"){
+appliedWorkIds.add(workDocId);
+}
+});
 }
 
 function isProfileComplete(profile){
-/*
-  Basic profile validation:
-  name and mobile are mandatory for an application.
-  Add more mandatory fields here only if those fields are
-  required by your existing Profile page.
-*/
 const name=profile.fullName||profile.name||"";
 const mobile=profile.mobile||profile.mobileNumber||"";
 
-return String(name).trim().length>0 &&
-       /^[6-9][0-9]{9}$/.test(String(mobile).trim());
+return String(name).trim().length>0&&
+/^[6-9][0-9]{9}$/.test(String(mobile).trim());
 }
 
 document.getElementById("applicationForm").addEventListener("submit",async event=>{
@@ -847,8 +670,10 @@ return;
 
 if(!selectedWork)return;
 
+const selectedItem=selectedWork;
+
 try{
-const profileSnap=await getDoc(doc(db,"users",currentUser.uid));
+const profileSnap=await getDoc(doc(firestore,"users",currentUser.uid));
 
 if(!profileSnap.exists()){
 setMessage(x.profileIncomplete,"error");
@@ -874,35 +699,86 @@ if(!expectedRate||!duration)return;
 button.disabled=true;
 button.textContent=x.submitting;
 
-const work=selectedWork.data;
-const workDocId=selectedWork.id;
-const applicationDocId=workDocId+"_"+currentUser.uid;
+const workDocId=selectedItem.id;
+const workRef=doc(firestore,"works",workDocId);
+const counterRef=doc(firestore,"counters","applicationIdCounter");
+const lockId=workDocId+"_"+currentUser.uid;
+const lockRef=doc(firestore,"applicationLocks",lockId);
 
-const applicationRef=doc(db,"applications",applicationDocId);
-const counterRef=doc(db,"counters","applicationIdCounter");
-const workRef=doc(db,"works",workDocId);
+/*
+  Each application gets a NEW Firestore document ID.
+  The readable application ID remains sequential (A0001, A0002...).
+*/
+const applicationRef=doc(collection(firestore,"applications"));
 
-const result=await runTransaction(db,async transaction=>{
-const existing=await transaction.get(applicationRef);
-if(existing.exists())return {already:true};
+/*
+  Check previous applications first.
+  Old rejected records are retained.
+  Any non-rejected old application blocks another application.
+*/
+const previousQuery=query(
+collection(firestore,"applications"),
+where("userId","==",currentUser.uid),
+where("workDocId","==",workDocId)
+);
 
+const previousSnapshot=await getDocs(previousQuery);
+
+const hasNonRejectedApplication=previousSnapshot.docs.some(d=>
+String(d.data().status||"").toLowerCase()!=="rejected"
+);
+
+if(hasNonRejectedApplication){
+setMessage(x.already,"error");
+return;
+}
+
+const result=await runTransaction(firestore,async transaction=>{
+
+// All transaction reads are performed before writes.
 const workSnapshot=await transaction.get(workRef);
-if(!workSnapshot.exists())throw new Error("WORK_NOT_FOUND");
+const counterSnapshot=await transaction.get(counterRef);
+const lockSnapshot=await transaction.get(lockRef);
+const newApplicationSnapshot=await transaction.get(applicationRef);
+
+if(newApplicationSnapshot.exists()){
+throw new Error("APPLICATION_ID_COLLISION");
+}
+
+if(!workSnapshot.exists()){
+throw new Error("WORK_NOT_FOUND");
+}
 
 const latestWork=workSnapshot.data();
-if(latestWork.status!=="open")throw new Error("WORK_NOT_OPEN");
 
-const counterSnapshot=await transaction.get(counterRef);
+if(latestWork.status!=="open"){
+throw new Error("WORK_NOT_OPEN");
+}
+
+if(latestWork.createdBy===currentUser.uid){
+throw new Error("CANNOT_APPLY_OWN_WORK");
+}
+
+if(lockSnapshot.exists()){
+const lockData=lockSnapshot.data();
+const lockStatus=String(lockData.status||"").toLowerCase();
+
+if(lockStatus!=="rejected"){
+throw new Error("APPLICATION_ALREADY_ACTIVE");
+}
+
+if(lockData.userId!==currentUser.uid||
+lockData.workDocId!==workDocId||
+lockData.ownerId!==latestWork.createdBy){
+throw new Error("LOCK_DATA_MISMATCH");
+}
+}
+
 const lastNumber=counterSnapshot.exists()
 ?Number(counterSnapshot.data().lastNumber||0):0;
 
 const nextNumber=lastNumber+1;
 const applicationId="A"+String(nextNumber).padStart(4,"0");
-
-transaction.set(counterRef,{
-lastNumber:nextNumber,
-updatedAt:serverTimestamp()
-});
 
 const applicantProfile={
 name:profile.fullName||profile.name||"",
@@ -917,7 +793,7 @@ education:profile.education||"",
 course:profile.course||""
 };
 
-transaction.set(applicationRef,{
+const newApplication={
 applicationId,
 workId:latestWork.workId||"",
 workDocId,
@@ -932,17 +808,41 @@ requiredTools,
 additionalDetails,
 status:"pending",
 appliedAt:serverTimestamp()
+};
+
+const newLock={
+userId:currentUser.uid,
+ownerId:latestWork.createdBy,
+workDocId,
+applicationDocId:applicationRef.id,
+status:"pending",
+updatedAt:serverTimestamp()
+};
+
+transaction.set(counterRef,{
+lastNumber:nextNumber,
+updatedAt:serverTimestamp()
 });
 
-return {already:false,applicationId};
-});
+transaction.set(applicationRef,newApplication);
 
-if(result.already){
-setMessage(x.already,"error");
+if(lockSnapshot.exists()){
+transaction.update(lockRef,newLock);
 }else{
-appliedWorkIds.add(workDocId);
-setMessage(x.success+" Application ID: "+result.applicationId,"success");
+transaction.set(lockRef,newLock);
 }
+
+return {applicationId};
+});
+
+appliedWorkIds.add(workDocId);
+applicationStatusByWork.set(workDocId,["pending"]);
+
+setMessage(
+(requestedWorkId?x.reapplySuccess:x.success)+
+" Application ID: "+result.applicationId,
+"success"
+);
 
 closeApplyModal();
 renderWorks();
@@ -951,18 +851,22 @@ renderWorks();
 console.error("Application error:",error);
 
 if(error.message==="WORK_NOT_FOUND"||error.message==="WORK_NOT_OPEN"){
-setMessage("This work is no longer available. Refresh the page.","error");
+setMessage(x.unavailable,"error");
+}else if(error.message==="APPLICATION_ALREADY_ACTIVE"){
+setMessage(x.already,"error");
+}else if(error.message==="CANNOT_APPLY_OWN_WORK"){
+setMessage(x.error,"error");
+}else if(error.message==="LOCK_DATA_MISMATCH"){
+setMessage(x.error+" Lock data mismatch.","error");
 }else{
 setMessage(x.error+" "+(error.code||error.message||""),"error");
 }
 
 }finally{
 button.disabled=false;
-button.textContent=x.submit;
+button.textContent=currentText().submit;
 }
 });
-
-changeLanguage();
 </script>
 </body>
 </html>
