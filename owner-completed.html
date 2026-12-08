@@ -1,1 +1,826 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Completed Works | SMARTWORK26</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#f1f6fd;
+ --card:#fff;
+ --text:#10213d;
+ --muted:#718099;
+ --line:#e7edf6;
+ --blue:#2864df;
+ --green:#07865e;
+ --shadow:0 7px 24px rgba(24,55,99,.09);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:'Inter','Noto Sans Tamil',sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+body.dark{
+ --bg:#111d30;
+ --card:#172944;
+ --text:#e8f0fc;
+ --muted:#a9bad2;
+ --line:#29415f;
+ --shadow:0 5px 18px rgba(0,0,0,.2);
+}
+button,a{font:inherit}
+a{text-decoration:none;color:inherit}
+
+.header{
+ background:linear-gradient(110deg,#102b52,#07865e);
+ color:white;
+ padding:24px 18px;
+}
+.header-inner{
+ max-width:1050px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+}
+.brand{font-size:20px;font-weight:800}
+.tagline{font-size:12px;opacity:.8;margin-top:5px}
+.header-actions{display:flex;gap:8px}
+.header-actions button{
+ padding:9px 12px;
+ border:1px solid #ffffff55;
+ border-radius:9px;
+ background:#ffffff18;
+ color:white;
+ cursor:pointer;
+}
+.container{
+ max-width:1050px;
+ margin:auto;
+ padding:25px 18px;
+}
+.back{
+ display:inline-block;
+ color:var(--blue);
+ font-weight:700;
+ margin-bottom:22px;
+ font-size:14px;
+}
+.page-title{
+ margin:0;
+ font-size:25px;
+ font-weight:800;
+}
+.subtitle{
+ color:var(--muted);
+ font-size:14px;
+ margin:9px 0 22px;
+ line-height:1.6;
+}
+.summary{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
+ margin-bottom:22px;
+}
+.summary-card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:17px;
+ box-shadow:var(--shadow);
+}
+.summary-card small{
+ color:var(--muted);
+ font-size:12px;
+}
+.summary-card strong{
+ display:block;
+ font-size:23px;
+ margin-top:8px;
+}
+.work-card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:18px;
+ padding:20px;
+ margin-bottom:16px;
+ box-shadow:var(--shadow);
+}
+.card-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-bottom:15px;
+}
+.work-title{
+ font-size:20px;
+ font-weight:800;
+ margin:0;
+ overflow-wrap:anywhere;
+}
+.status{
+ padding:8px 13px;
+ border-radius:30px;
+ background:#d9f7e9;
+ color:#087b4d;
+ font-size:11px;
+ font-weight:800;
+ white-space:nowrap;
+}
+.ids{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.9;
+ margin:10px 0 16px;
+ overflow-wrap:anywhere;
+ white-space:pre-line;
+}
+.worker{
+ padding:13px;
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:11px;
+ margin:14px 0;
+ font-size:14px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+.details-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+ margin:15px 0;
+}
+.detail{
+ background:var(--bg);
+ border:1px solid var(--line);
+ padding:12px;
+ border-radius:11px;
+ overflow-wrap:anywhere;
+}
+.detail small{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:6px;
+}
+.detail strong{
+ font-size:14px;
+ line-height:1.5;
+ white-space:pre-wrap;
+}
+.empty{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:40px 20px;
+ text-align:center;
+ color:var(--muted);
+ line-height:1.7;
+}
+.empty-icon{font-size:38px;margin-bottom:12px}
+.message{
+ text-align:center;
+ padding:15px;
+ color:var(--muted);
+ overflow-wrap:anywhere;
+}
+.error{color:#b42318}
+body.dark .detail,
+body.dark .worker{
+ background:#20334f;
+ border-color:var(--line);
+}
+body.dark .status{
+ background:#123f32;
+ color:#56e4a2;
+}
+@media(max-width:600px){
+ .header-inner{align-items:flex-start}
+ .brand{font-size:17px}
+ .header-actions{flex-wrap:wrap;justify-content:flex-end}
+ .header-actions button{font-size:11px;padding:8px}
+ .container{padding:19px 13px}
+ .page-title{font-size:21px}
+ .work-card{padding:15px}
+ .work-title{font-size:17px}
+ .details-grid{grid-template-columns:1fr}
+ .status{font-size:10px;padding:7px 9px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <div class="header-inner">
+  <div>
+   <div class="brand">SMARTWORK26</div>
+   <div class="tagline">Work for Everyone</div>
+  </div>
+
+  <div class="header-actions">
+   <button onclick="changeLanguage('en')">English</button>
+   <button onclick="changeLanguage('ta')">தமிழ்</button>
+   <button onclick="toggleTheme()">◐ Theme</button>
+  </div>
+ </div>
+</header>
+
+<main class="container">
+
+ <a class="back" href="owner-dashboard.html" id="back">
+  ← Back to Owner Dashboard
+ </a>
+
+ <h1 class="page-title" id="pageTitle">🟢 Completed Works</h1>
+
+ <p class="subtitle" id="subtitle">
+  View all work applications successfully completed by their selected workers.
+ </p>
+
+ <section class="summary">
+  <div class="summary-card">
+   <small id="totalLabel">Total Completed Works</small>
+   <strong id="totalCount">0</strong>
+  </div>
+
+  <div class="summary-card">
+   <small id="workerLabel">Completed Workers</small>
+   <strong id="workerCount">0</strong>
+  </div>
+ </section>
+
+ <div id="message" class="message">
+  Loading completed works...
+ </div>
+
+ <section id="workList"></section>
+
+</main>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ getDocs,
+ query,
+ where,
+ doc,
+ getDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* FIREBASE */
+
+const firebaseConfig={
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+
+/* VARIABLES */
+
+const message=document.getElementById("message");
+const workList=document.getElementById("workList");
+
+let currentUser=null;
+
+/* Shared dashboard language preference */
+let lang=
+ localStorage.getItem("smartwork26Language")||
+ localStorage.getItem("sw26_language")||
+ "en";
+
+
+/* LANGUAGE */
+
+const words={
+
+ en:{
+  back:"← Back to Owner Dashboard",
+  title:"🟢 Completed Works",
+  subtitle:"View all work applications successfully completed by their selected workers.",
+  total:"Total Completed Works",
+  workers:"Completed Workers",
+  loading:"Loading completed works...",
+  emptyTitle:"No Completed Works Yet",
+  emptyText:"Successfully completed work applications will appear here.",
+  workId:"Work ID",
+  appId:"Application ID",
+  worker:"Completed Worker",
+  status:"Status",
+  completed:"COMPLETED",
+  category:"Category",
+  location:"Location",
+  description:"Description",
+  rate:"Expected Rate",
+  duration:"Estimated Duration",
+  resources:"Required Resources",
+  completedDate:"Completed Date",
+  noValue:"Not provided",
+  error:"Unable to load completed works: "
+ },
+
+ ta:{
+  back:"← Owner Dashboard செல்லவும்",
+  title:"🟢 முடிக்கப்பட்ட வேலைகள்",
+  subtitle:"Worker-களால் வெற்றிகரமாக முடிக்கப்பட்ட வேலைகளைப் பார்க்கவும்.",
+  total:"மொத்த முடிக்கப்பட்ட வேலைகள்",
+  workers:"வேலை முடித்த Worker-கள்",
+  loading:"முடிக்கப்பட்ட வேலைகள் ஏற்றப்படுகின்றன...",
+  emptyTitle:"முடிக்கப்பட்ட வேலைகள் இல்லை",
+  emptyText:"வெற்றிகரமாக முடிக்கப்பட்ட வேலைகள் இங்கே தோன்றும்.",
+  workId:"வேலை எண்",
+  appId:"விண்ணப்ப எண்",
+  worker:"வேலை முடித்த Worker",
+  status:"நிலை",
+  completed:"முடிக்கப்பட்டது",
+  category:"வகை",
+  location:"இடம்",
+  description:"விவரம்",
+  rate:"எதிர்பார்க்கும் தொகை",
+  duration:"தேவையான காலம்",
+  resources:"தேவையான பொருட்கள்",
+  completedDate:"முடித்த தேதி",
+  noValue:"வழங்கப்படவில்லை",
+  error:"முடிக்கப்பட்ட வேலைகளை ஏற்ற முடியவில்லை: "
+ }
+
+};
+
+
+/* LANGUAGE UPDATE */
+
+function applyLanguage(){
+
+ const t=words[lang];
+
+ document.documentElement.lang=
+  lang==="ta"?"ta":"en";
+
+ document.getElementById("back").textContent=t.back;
+ document.getElementById("pageTitle").textContent=t.title;
+ document.getElementById("subtitle").textContent=t.subtitle;
+ document.getElementById("totalLabel").textContent=t.total;
+ document.getElementById("workerLabel").textContent=t.workers;
+}
+
+window.changeLanguage=function(value){
+
+ lang=value;
+
+ localStorage.setItem("smartwork26Language",value);
+ localStorage.setItem("sw26_language",value);
+
+ applyLanguage();
+
+ if(currentUser){
+  loadCompletedWorks(currentUser);
+ }
+};
+
+
+/* THEME */
+
+function applyTheme(){
+
+ const theme=localStorage.getItem("sw26_theme")||"light";
+
+ document.body.classList.toggle("dark",theme==="dark");
+}
+
+window.toggleTheme=function(){
+
+ const dark=document.body.classList.toggle("dark");
+
+ localStorage.setItem(
+  "sw26_theme",
+  dark?"dark":"light"
+ );
+};
+
+applyTheme();
+applyLanguage();
+
+
+/* HELPERS */
+
+function safeText(value){
+
+ if(value===undefined||value===null||value===""){
+  return words[lang].noValue;
+ }
+
+ if(Array.isArray(value)){
+  return value.join(", ");
+ }
+
+ if(typeof value==="object"){
+  return Object.values(value).join(", ");
+ }
+
+ return String(value);
+}
+
+function getDateValue(value){
+
+ if(!value)return 0;
+
+ if(value.toDate){
+  return value.toDate().getTime();
+ }
+
+ if(value instanceof Date){
+  return value.getTime();
+ }
+
+ const parsed=new Date(value).getTime();
+
+ return Number.isNaN(parsed)?0:parsed;
+}
+
+function formatDate(value){
+
+ const timestamp=getDateValue(value);
+
+ if(!timestamp){
+  return words[lang].noValue;
+ }
+
+ return new Date(timestamp).toLocaleDateString(
+  lang==="ta"?"ta-IN":"en-IN",
+  {
+   day:"2-digit",
+   month:"short",
+   year:"numeric"
+  }
+ );
+}
+
+function addDetail(container,label,value){
+
+ const box=document.createElement("div");
+ box.className="detail";
+
+ const small=document.createElement("small");
+ small.textContent=label;
+
+ const strong=document.createElement("strong");
+ strong.textContent=safeText(value);
+
+ box.append(small,strong);
+ container.appendChild(box);
+}
+
+
+/* LOAD OWNER COMPLETED WORKS */
+
+async function loadCompletedWorks(user){
+
+ const t=words[lang];
+
+ message.className="message";
+ message.textContent=t.loading;
+ workList.innerHTML="";
+
+ try{
+
+  const q=query(
+   collection(db,"applications"),
+   where("ownerId","==",user.uid)
+  );
+
+  const snapshot=await getDocs(q);
+
+  const completedApplications=[];
+
+  snapshot.forEach(item=>{
+
+   const data=item.data();
+
+   if(
+    String(data.status||"").toLowerCase()==="completed"
+   ){
+
+    completedApplications.push({
+     id:item.id,
+     data:data
+    });
+
+   }
+
+  });
+
+
+  /* LOAD RELATED WORK DOCUMENTS */
+
+  const results=await Promise.all(
+
+   completedApplications.map(async item=>{
+
+    const appData=item.data;
+
+    let workData={};
+
+    if(appData.workDocId){
+
+     try{
+
+      const workSnap=await getDoc(
+       doc(db,"works",appData.workDocId)
+      );
+
+      if(workSnap.exists()){
+       workData=workSnap.data();
+      }
+
+     }catch(error){
+
+      console.warn(
+       "Work details unavailable:",
+       error
+      );
+
+     }
+
+    }
+
+    return {
+
+     ...workData,
+     ...appData,
+
+     applicationDocId:item.id,
+
+     workTitle:
+      appData.workTitle||
+      appData.title||
+      workData.workTitle||
+      workData.title,
+
+     workId:
+      appData.workId||
+      workData.workId,
+
+     applicationId:
+      appData.applicationId||
+      item.id,
+
+     workerUid:
+      appData.userId||
+      appData.workerUid||
+      null,
+
+     completedWorkerUid:
+      workData.completedWorkerUid||
+      appData.userId||
+      null,
+
+     completedAt:
+      workData.completedAt||
+      appData.updatedAt||
+      null
+
+    };
+
+   })
+
+  );
+
+
+  /* SORT NEWEST FIRST */
+
+  results.sort((a,b)=>
+   getDateValue(b.completedAt)-
+   getDateValue(a.completedAt)
+  );
+
+
+  /* SUMMARY */
+
+  const uniqueWorkers=new Set(
+   results
+    .map(work=>work.completedWorkerUid)
+    .filter(Boolean)
+  );
+
+  document.getElementById("totalCount").textContent=
+   results.length;
+
+  document.getElementById("workerCount").textContent=
+   uniqueWorkers.size;
+
+
+  /* EMPTY STATE */
+
+  if(results.length===0){
+
+   message.textContent="";
+
+   const empty=document.createElement("div");
+   empty.className="empty";
+
+   const icon=document.createElement("div");
+   icon.className="empty-icon";
+   icon.textContent="🟢";
+
+   const heading=document.createElement("strong");
+   heading.textContent=t.emptyTitle;
+
+   const text=document.createElement("p");
+   text.textContent=t.emptyText;
+
+   empty.append(icon,heading,text);
+   workList.appendChild(empty);
+
+   return;
+  }
+
+  message.textContent="";
+
+  results.forEach(work=>{
+   renderWorkCard(work);
+  });
+
+ }catch(error){
+
+  console.error("Completed Works Error:",error);
+
+  message.textContent=t.error+error.message;
+  message.className="message error";
+
+ }
+
+}
+
+
+/* RENDER COMPLETED WORK CARD */
+
+function renderWorkCard(work){
+
+ const t=words[lang];
+
+ const card=document.createElement("article");
+ card.className="work-card";
+
+
+ /* TOP */
+
+ const top=document.createElement("div");
+ top.className="card-top";
+
+ const title=document.createElement("h2");
+ title.className="work-title";
+ title.textContent=safeText(work.workTitle);
+
+ const status=document.createElement("span");
+ status.className="status";
+ status.textContent=t.completed;
+
+ top.append(title,status);
+
+
+ /* IDS */
+
+ const ids=document.createElement("div");
+ ids.className="ids";
+
+ ids.textContent=
+  t.workId+": "+safeText(work.workId)+
+  "\n"+t.appId+": "+safeText(work.applicationId);
+
+
+ /* WORKER */
+
+ const profile=work.applicantProfile||{};
+
+ const workerName=
+  profile.name||
+  profile.fullName||
+  work.workerName||
+  work.userEmail||
+  "Worker";
+
+ const worker=document.createElement("div");
+ worker.className="worker";
+
+ worker.textContent=
+  t.worker+": "+workerName+
+  "\nWorker ID: "+safeText(
+   work.completedWorkerId||
+   work.workerId||
+   profile.userId||
+   work.completedWorkerUid||
+   work.userId
+  );
+
+
+ /* DETAILS */
+
+ const grid=document.createElement("div");
+ grid.className="details-grid";
+
+ addDetail(grid,t.category,work.category);
+
+ addDetail(
+  grid,
+  t.location,
+  work.location||work.area||work.city
+ );
+
+ addDetail(
+  grid,
+  t.rate,
+  work.expectedRate||
+  work.expectedRateAmount||
+  work.proposedRate
+ );
+
+ addDetail(
+  grid,
+  t.duration,
+  work.estimatedDuration||
+  work.estimatedTime||
+  work.workDuration
+ );
+
+ addDetail(
+  grid,
+  t.resources,
+  work.requiredResources||
+  work.requiredTools||
+  work.resources||
+  work.materials
+ );
+
+ if(work.description){
+  addDetail(grid,t.description,work.description);
+ }
+
+ addDetail(
+  grid,
+  t.completedDate,
+  formatDate(work.completedAt)
+ );
+
+
+ card.append(top,ids,worker,grid);
+
+ workList.appendChild(card);
+
+}
+
+
+/* AUTHENTICATION */
+
+onAuthStateChanged(auth,async user=>{
+
+ if(!user){
+
+  currentUser=null;
+  window.location.replace("login.html");
+  return;
+
+ }
+
+ currentUser=user;
+
+ await loadCompletedWorks(user);
+
+});
+
+</script>
+
+</body>
+</html>
+
