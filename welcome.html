@@ -195,14 +195,6 @@ body{
  transition:.2s;
 }
 
-.support-btn{
- background:#183B36;
- color:white;
-}
-
-.support-btn:hover{
- background:#087c5b;
-}
 
 .logout-btn{
  background:#FFFFFF;
@@ -226,7 +218,22 @@ body{
  font-size:13px;
  color:#B33B35;
 }
+.support-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin-top:10px;
+  padding:5px 10px;
+  background:transparent;
+  color:#718078;
+  border:0;
+  font-size:11px;
+  text-decoration:none;
+}
 
+.support-btn:hover{
+  color:#087c5b;
+}
 .footer{
  text-align:center;
  padding:20px;
@@ -395,17 +402,11 @@ body{
 
  <div class="account-actions">
 
-  <a class="action-btn support-btn"
-     href="mailto:smartwork26.support@gmail.com?subject=SMARTWORK26%20Support">
-
-   ✉️
-   <span data-en="Contact Support"
-         data-ta="ஆதரவைத் தொடர்புகொள்ள">
-    Contact Support
-   </span>
-
-  </a>
-
+  
+<a class="support-btn"
+   href="mailto:smartwork26.support@gmail.com">
+   ✉ Contact Support
+</a>
   <button type="button"
           class="action-btn logout-btn"
           id="logoutBtn"
