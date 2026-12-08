@@ -9,137 +9,210 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
+
 :root{
  --bg:#f1f6fd;
- --card:#fff;
+ --card:#ffffff;
  --text:#10213d;
  --muted:#718099;
  --line:#e7edf6;
  --blue:#2864df;
  --green:#07865e;
- --shadow:0 7px 24px rgba(24,55,99,.09);
+ --shadow:0 4px 14px rgba(24,55,99,.07);
 }
+
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:'Inter','Noto Sans Tamil',sans-serif;
  background:var(--bg);
  color:var(--text);
 }
+
 body.dark{
  --bg:#111d30;
  --card:#172944;
  --text:#e8f0fc;
  --muted:#a9bad2;
  --line:#29415f;
- --shadow:0 5px 18px rgba(0,0,0,.2);
+ --shadow:0 4px 14px rgba(0,0,0,.18);
 }
+
 button,a{font:inherit}
 a{text-decoration:none;color:inherit}
 
+/* HEADER */
+
 .header{
- background:linear-gradient(110deg,#102b52,#07865e);
+ background:linear-gradient(110deg,#102b52,#2864df);
  color:white;
- padding:24px 18px;
+ padding:19px 16px;
 }
+
 .header-inner{
  max-width:1050px;
  margin:auto;
  display:flex;
  justify-content:space-between;
  align-items:center;
- gap:15px;
+ gap:12px;
 }
-.brand{font-size:20px;font-weight:800}
-.tagline{font-size:12px;opacity:.8;margin-top:5px}
-.header-actions{display:flex;gap:8px}
+
+.brand{font-size:19px;font-weight:800}
+.tagline{font-size:11px;opacity:.8;margin-top:4px}
+
+.header-actions{
+ display:flex;
+ gap:7px;
+}
+
 .header-actions button{
- padding:9px 12px;
+ padding:8px 10px;
  border:1px solid #ffffff55;
  border-radius:9px;
  background:#ffffff18;
  color:white;
  cursor:pointer;
+ font-size:12px;
 }
+
+/* MAIN */
+
 .container{
  max-width:1050px;
  margin:auto;
- padding:25px 18px;
+ padding:20px 16px;
 }
+
 .back{
  display:inline-block;
  color:var(--blue);
  font-weight:700;
- margin-bottom:22px;
- font-size:14px;
+ margin-bottom:17px;
+ font-size:13px;
 }
+
 .page-title{
  margin:0;
- font-size:25px;
+ font-size:22px;
  font-weight:800;
 }
+
 .subtitle{
  color:var(--muted);
- font-size:14px;
- margin:9px 0 22px;
- line-height:1.6;
+ font-size:13px;
+ margin:7px 0 17px;
+ line-height:1.5;
 }
+
+/* SUMMARY */
+
 .summary{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px;
- margin-bottom:22px;
+ gap:10px;
+ margin-bottom:17px;
 }
+
 .summary-card{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:15px;
- padding:17px;
+ border-radius:13px;
+ padding:13px;
  box-shadow:var(--shadow);
 }
+
 .summary-card small{
  color:var(--muted);
- font-size:12px;
+ font-size:11px;
 }
+
 .summary-card strong{
  display:block;
- font-size:23px;
- margin-top:8px;
+ font-size:20px;
+ margin-top:5px;
 }
+
+/* WORK CARD */
+
 .work-card{
- padding:14px;
- margin-bottom:10px;
+ background:var(--card);
+ border:1px solid var(--line);
  border-radius:14px;
+ padding:14px;
+ margin-bottom:11px;
+ box-shadow:var(--shadow);
+}
+
+.card-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:9px;
+ margin-bottom:10px;
 }
 
 .work-title{
  font-size:16px;
+ font-weight:800;
+ margin:0;
+ overflow-wrap:anywhere;
+}
+
+.status{
+ padding:6px 10px;
+ border-radius:25px;
+ background:#d9f7e9;
+ color:#087b4d;
+ font-size:10px;
+ font-weight:800;
+ white-space:nowrap;
 }
 
 .ids{
+ color:var(--muted);
  font-size:11px;
  line-height:1.6;
  margin:7px 0 10px;
+ overflow-wrap:anywhere;
+ white-space:pre-line;
 }
+
+/* WORKER */
 
 .worker{
  padding:9px;
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:9px;
  margin:9px 0;
  font-size:12px;
  line-height:1.5;
+ overflow-wrap:anywhere;
 }
 
+/* DETAILS */
+
 .details-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
  gap:7px;
  margin:10px 0;
 }
 
 .detail{
+ background:var(--bg);
+ border:1px solid var(--line);
  padding:9px;
  border-radius:9px;
+ overflow-wrap:anywhere;
 }
 
 .detail small{
+ display:block;
+ color:var(--muted);
  font-size:10px;
  margin-bottom:4px;
 }
@@ -147,50 +220,119 @@ a{text-decoration:none;color:inherit}
 .detail strong{
  font-size:12px;
  line-height:1.4;
+ white-space:pre-wrap;
 }
 
-.status{
- padding:6px 10px;
- font-size:10px;
-}
+/* EMPTY AND MESSAGE */
+
 .empty{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:16px;
- padding:40px 20px;
+ border-radius:14px;
+ padding:30px 16px;
  text-align:center;
  color:var(--muted);
- line-height:1.7;
+ line-height:1.6;
+ font-size:13px;
 }
-.empty-icon{font-size:38px;margin-bottom:12px}
+
+.empty-icon{
+ font-size:32px;
+ margin-bottom:9px;
+}
+
 .message{
  text-align:center;
- padding:15px;
+ padding:12px;
  color:var(--muted);
+ font-size:13px;
  overflow-wrap:anywhere;
 }
+
 .error{color:#b42318}
+
+/* DARK MODE */
+
 body.dark .detail,
 body.dark .worker{
  background:#20334f;
  border-color:var(--line);
 }
+
 body.dark .status{
  background:#123f32;
  color:#56e4a2;
 }
-@media(max-width:600px){
- .header-inner{align-items:flex-start}
- .brand{font-size:17px}
- .header-actions{flex-wrap:wrap;justify-content:flex-end}
- .header-actions button{font-size:11px;padding:8px}
- .container{padding:19px 13px}
- .page-title{font-size:21px}
- .work-card{padding:15px}
- .work-title{font-size:17px}
- .details-grid{grid-template-columns:1fr}
- .status{font-size:10px;padding:7px 9px}
+
+body.dark .header{
+ background:linear-gradient(110deg,#102b52,#2454a0);
 }
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+ .header{padding:16px 12px}
+
+ .header-inner{align-items:flex-start}
+
+ .brand{font-size:16px}
+
+ .header-actions{
+  flex-wrap:wrap;
+  justify-content:flex-end;
+ }
+
+ .header-actions button{
+  font-size:10px;
+  padding:7px 8px;
+ }
+
+ .container{padding:17px 12px}
+
+ .page-title{font-size:19px}
+
+ .subtitle{font-size:12px}
+
+ .summary{gap:8px}
+
+ .summary-card{padding:11px}
+
+ .summary-card strong{font-size:18px}
+
+ .work-card{
+  padding:12px;
+  margin-bottom:9px;
+ }
+
+ .work-title{font-size:15px}
+
+ .details-grid{
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+ }
+
+ .detail{padding:8px}
+
+ .detail strong{font-size:11px}
+
+ .worker{font-size:11px}
+
+ .ids{font-size:10px}
+
+}
+
+@media(max-width:350px){
+
+ .header-inner{flex-direction:column}
+
+ .header-actions{justify-content:flex-start}
+
+ .details-grid{grid-template-columns:1fr}
+
+}
+
+
 </style>
 </head>
 
