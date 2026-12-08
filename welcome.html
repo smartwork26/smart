@@ -220,10 +220,12 @@ body{
 }
 .support-btn{
   position:fixed;
-  bottom:28px;
-  left:50%;
-  transform:translateX(-50%);
-  display:inline-flex;
+  left:0;
+  right:0;
+  bottom:32px;
+  width:max-content;
+  margin:0 auto;
+  display:flex;
   align-items:center;
   gap:5px;
   padding:5px 10px;
@@ -232,7 +234,8 @@ body{
   border:0;
   font-size:11px;
   text-decoration:none;
-  z-index:10;
+  transform:none;
+  z-index:1000;
 }
 }
 .footer{
