@@ -114,8 +114,6 @@ a{text-decoration:none;color:inherit}
  margin-top:7px;
 }
 
-/* COMPACT CARD */
-
 .work-card{
  background:var(--card);
  border:1px solid var(--line);
@@ -177,8 +175,6 @@ a{text-decoration:none;color:inherit}
 }
 
 .view-details:hover{background:#dce9fc}
-
-/* DETAILS */
 
 .details-grid{
  display:grid;
@@ -246,8 +242,6 @@ body.dark .rejection-box{
 body.dark .rejection-box h3{color:#ff9b9b}
 body.dark .rejection-description{color:#ffd4d4}
 body.dark .rejection-date{color:#e9aaaa}
-
-/* DRAWER */
 
 .drawer-overlay{
  position:fixed;
@@ -328,7 +322,39 @@ body.dark .rejection-date{color:#e9aaaa}
 
 body.drawer-open{overflow:hidden}
 
-/* EMPTY */
+/* RE-APPLY BUTTON */
+
+.reapply-section{
+ margin-top:20px;
+ padding-top:17px;
+ border-top:1px solid var(--line);
+}
+
+.reapply-info{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+ margin-bottom:12px;
+}
+
+.reapply-btn{
+ width:100%;
+ border:0;
+ border-radius:10px;
+ padding:14px;
+ background:var(--blue);
+ color:white;
+ font-size:14px;
+ font-weight:800;
+ cursor:pointer;
+}
+
+.reapply-btn:hover{background:#1954bd}
+
+.reapply-btn:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
 
 .empty{
  background:var(--card);
@@ -351,8 +377,6 @@ body.drawer-open{overflow:hidden}
 
 .error{color:#b42318}
 
-/* DARK THEME */
-
 body.dark .detail{
  background:#20334f;
  border-color:var(--line);
@@ -367,8 +391,6 @@ body.dark .view-details{
  background:#203e68;
  color:#c5dcff;
 }
-
-/* MOBILE */
 
 @media(max-width:600px){
 
@@ -402,7 +424,6 @@ body.dark .view-details{
  .drawer-content .details-grid{
   grid-template-columns:1fr;
  }
-
 }
 </style>
 </head>
@@ -411,7 +432,6 @@ body.dark .view-details{
 
 <header class="header">
  <div class="header-inner">
-
   <div>
    <div class="brand">SMARTWORK26</div>
    <div class="tagline">Work for Everyone</div>
@@ -422,7 +442,6 @@ body.dark .view-details{
    <button onclick="changeLanguage('ta')">தமிழ்</button>
    <button onclick="toggleTheme()">◐ Theme</button>
   </div>
-
  </div>
 </header>
 
@@ -451,7 +470,7 @@ body.dark .view-details{
 
 </main>
 
-<!-- SLIDE PANEL -->
+<!-- SLIDE DRAWER -->
 
 <div class="drawer-overlay" id="drawerOverlay"
      onclick="closeDetails()"></div>
@@ -549,7 +568,10 @@ const words={
   drawerTitle:"Application Details",
   status:"✕ REJECTED",
   error:"Unable to load rejected applications: ",
-  noValue:"Not provided"
+  noValue:"Not provided",
+  reapply:"↻ Re-Apply for This Work",
+  reapplyInfo:"You will be redirected to Find Work with this Work ID already filtered.",
+  missingWorkId:"Work ID is missing. Unable to re-apply.",
  },
 
  ta:{
@@ -576,7 +598,10 @@ const words={
   drawerTitle:"விண்ணப்ப விவரங்கள்",
   status:"✕ நிராகரிக்கப்பட்டது",
   error:"நிராகரிக்கப்பட்ட விண்ணப்பங்களை ஏற்ற முடியவில்லை: ",
-  noValue:"வழங்கப்படவில்லை"
+  noValue:"வழங்கப்படவில்லை",
+  reapply:"↻ மீண்டும் விண்ணப்பிக்கவும்",
+  reapplyInfo:"இந்த வேலை எண்ணுடன் Find Work பக்கத்திற்கு அழைத்துச் செல்லப்படுவீர்கள்.",
+  missingWorkId:"வேலை எண் இல்லை. மீண்டும் விண்ணப்பிக்க முடியவில்லை."
  }
 
 };
@@ -742,6 +767,24 @@ function getRejectionDate(data){
 }
 
 
+/* RE-APPLY NAVIGATION */
+
+function goToReApply(data){
+
+ const workId=String(data.workId||"").trim();
+
+ if(!workId){
+  alert(words[lang].missingWorkId);
+  return;
+ }
+
+ const url=
+  "find-work.html?workId="+encodeURIComponent(workId);
+
+ window.location.href=url;
+}
+
+
 /* OPEN AND CLOSE DRAWER */
 
 window.openDetails=function(data){
@@ -774,6 +817,7 @@ window.openDetails=function(data){
 
  content.appendChild(ids);
 
+
  /* WORK DETAILS */
 
  const grid=document.createElement("div");
@@ -786,6 +830,7 @@ window.openDetails=function(data){
  addDetail(grid,t.description,data.description);
 
  content.appendChild(grid);
+
 
  /* REJECTION DETAILS */
 
@@ -808,6 +853,29 @@ window.openDetails=function(data){
 
  rejectionBox.append(heading,reasonLabel,reason,date);
  content.appendChild(rejectionBox);
+
+
+ /* RE-APPLY SECTION */
+
+ const reapplySection=document.createElement("section");
+ reapplySection.className="reapply-section";
+
+ const info=document.createElement("div");
+ info.className="reapply-info";
+ info.textContent=t.reapplyInfo;
+
+ const reapplyButton=document.createElement("button");
+ reapplyButton.className="reapply-btn";
+ reapplyButton.type="button";
+ reapplyButton.textContent=t.reapply;
+
+ reapplyButton.addEventListener("click",()=>{
+  goToReApply(data);
+ });
+
+ reapplySection.append(info,reapplyButton);
+ content.appendChild(reapplySection);
+
 
  document.getElementById("detailsDrawer").classList.add("open");
  document.getElementById("drawerOverlay").classList.add("open");
@@ -855,6 +923,7 @@ function renderWorkCard(data){
 
  const button=document.createElement("button");
  button.className="view-details";
+ button.type="button";
  button.textContent=words[lang].viewDetails;
 
  button.onclick=()=>openDetails(data);
