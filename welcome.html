@@ -11,7 +11,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
 *{
  box-sizing:border-box;
 }
@@ -25,8 +24,6 @@ body{
  display:flex;
  flex-direction:column;
 }
-
-/* TOPBAR */
 
 .topbar{
  width:100%;
@@ -50,8 +47,6 @@ body{
  color:#087c5b;
 }
 
-/* MAIN */
-
 .main{
  flex:1;
  display:flex;
@@ -64,7 +59,7 @@ body{
  width:100%;
  max-width:800px;
  text-align:center;
- padding:25px 15px 45px;
+ padding:25px 15px 35px;
 }
 
 .welcome-title{
@@ -111,32 +106,40 @@ body{
 }
 
 .role-card{
+ background:#FFFFFF;
  border:2px solid #D8CDBD;
  border-radius:18px;
  padding:30px 20px;
  text-align:center;
- transition:all .2s ease;
-}
-
-.owner-card,
-.worker-card {
-  background: #FFFFFF;
-  border: 2px solid #D8CDBD;
-}
-
-.owner-card.selected {
-  background: #EAF5EF;
-  border-color: #183B36;
-}
-
-.worker-card.selected {
-  background: #DCEEFF;
-  border-color: #5B9BD5;
+ cursor:pointer;
+ transition:background .18s ease,
+            border-color .18s ease,
+            transform .18s ease,
+            box-shadow .18s ease;
+ user-select:none;
+ -webkit-tap-highlight-color:transparent;
 }
 
 .role-card:hover{
  transform:translateY(-4px);
  box-shadow:0 10px 25px rgba(24,59,54,.12);
+}
+
+.owner-card.selected{
+ background:#EAF5EF;
+ border-color:#183B36;
+ box-shadow:0 8px 22px rgba(24,59,54,.15);
+}
+
+.worker-card.selected{
+ background:#DCEEFF;
+ border-color:#5B9BD5;
+ box-shadow:0 8px 22px rgba(91,155,213,.18);
+}
+
+.role-card:focus-visible{
+ outline:3px solid #C18B55;
+ outline-offset:4px;
 }
 
 .role-icon{
@@ -159,49 +162,70 @@ body{
  margin:0;
 }
 
-/* BUTTONS */
+.role-hint{
+ margin-top:20px;
+ font-size:12px;
+ color:#718078;
+}
 
-.choose-btn{
- display:block;
- width:100%;
- padding:13px 10px;
- margin-top:22px;
+/* SUPPORT AND LOGOUT */
+
+.account-actions{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:28px;
+}
+
+.action-btn{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+ padding:12px 20px;
  border:0;
  border-radius:9px;
- color:#FFFFFF;
+ text-decoration:none;
  font-family:Roboto,'Noto Sans Tamil',sans-serif;
- font-size:14px;
+ font-size:13px;
  font-weight:700;
  cursor:pointer;
  transition:.2s;
 }
 
-.owner-btn{
+.support-btn{
  background:#183B36;
+ color:white;
 }
 
-.owner-btn:hover{
+.support-btn:hover{
  background:#087c5b;
 }
 
-.worker-btn{
- background:#5B9BD5;
+.logout-btn{
+ background:#FFFFFF;
+ color:#B33B35;
+ border:1px solid #D8CDBD;
 }
 
-.worker-btn:hover{
- background:#4388C5;
+.logout-btn:hover{
+ background:#FCEAE8;
+ border-color:#B33B35;
 }
 
-.choose-btn:active{
- transform:scale(.98);
+.action-btn:disabled{
+ opacity:.6;
+ cursor:not-allowed;
 }
 
-.choose-btn:focus-visible{
- outline:3px solid #C18B55;
- outline-offset:3px;
+#roleMessage{
+ min-height:20px;
+ margin-top:12px;
+ font-size:13px;
+ color:#B33B35;
 }
-
-/* FOOTER */
 
 .footer{
  text-align:center;
@@ -251,9 +275,9 @@ body{
   font-size:12px;
  }
 
- .choose-btn{
+ .action-btn{
   font-size:12px;
-  padding:12px 6px;
+  padding:12px 16px;
  }
 
 }
@@ -266,181 +290,190 @@ body{
  }
 
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- TOPBAR -->
-
 <header class="topbar">
-
  <div class="logo">
   SMARTWORK<span>26</span>
  </div>
-
 </header>
-
-
-<!-- MAIN WELCOME -->
 
 <main class="main">
 
- <section class="welcome-container">
+<section class="welcome-container">
 
-  <h1 class="welcome-title">
-   <span data-en="Welcome to "
-         data-ta="வரவேற்கிறோம் ">
-    Welcome to
-   </span>
-   SMARTWORK26
-  </h1>
+ <h1 class="welcome-title">
+  <span data-en="Welcome to "
+        data-ta="வரவேற்கிறோம் ">
+   Welcome to
+  </span>
+  SMARTWORK26
+ </h1>
 
-  <p class="welcome-description"
-     data-en="One Platform. Every Work. Every Skill."
-     data-ta="ஒரே தளம். எல்லா வேலைகளும். எல்லாத் திறமைகளும்.">
+ <p class="welcome-description"
+    data-en="One Platform. Every Work. Every Skill."
+    data-ta="ஒரே தளம். எல்லா வேலைகளும். எல்லாத் திறமைகளும்.">
+  One Platform. Every Work. Every Skill.
+ </p>
 
-   One Platform. Every Work. Every Skill.
+ <h2 class="choose-title"
+     data-en="Choose Your Role"
+     data-ta="உங்கள் பணியைத் தேர்வு செய்யுங்கள்">
+  Choose Your Role
+ </h2>
 
-  </p>
+ <p class="choose-description"
+    data-en="How would you like to use SMARTWORK26?"
+    data-ta="SMARTWORK26-ஐ எப்படிப் பயன்படுத்த விரும்புகிறீர்கள்?">
+  How would you like to use SMARTWORK26?
+ </p>
 
+ <!-- ROLE CARDS -->
 
-  <h2 class="choose-title"
-      data-en="Choose Your Role"
-      data-ta="உங்கள் பணியைத் தேர்வு செய்யுங்கள்">
+ <div class="role-area">
 
-   Choose Your Role
+  <!-- OWNER -->
 
-  </h2>
+  <div class="role-card owner-card"
+       role="button"
+       tabindex="0"
+       aria-label="Continue as Owner"
+       onclick="selectRole('owner')"
+       onkeydown="handleRoleKey(event,'owner')">
 
+   <div class="role-icon">🏢</div>
 
-  <p class="choose-description"
-     data-en="How would you like to use SMARTWORK26?"
-     data-ta="SMARTWORK26-ஐ எப்படிப் பயன்படுத்த விரும்புகிறீர்கள்?">
+   <h2 data-en="WORK OWNER"
+       data-ta="வேலை வழங்குபவர்">
+    WORK OWNER
+   </h2>
 
-   How would you like to use SMARTWORK26?
-
-  </p>
-
-
-  <!-- ROLE CARDS -->
-
-  <div class="role-area">
-
-
-   <!-- OWNER -->
-
-   <div class="role-card owner-card">
-
-    <div class="role-icon">
-     🏢
-    </div>
-
-    <h2
-     data-en="WORK OWNER"
-     data-ta="வேலை வழங்குபவர்">
-
-     WORK OWNER
-
-    </h2>
-
-    <p
-     data-en="Post work, receive applications and hire workers."
-     data-ta="வேலை பதிவிடுங்கள், விண்ணப்பங்களைப் பெற்று பணியாளர்களைத் தேர்வு செய்யுங்கள்.">
-
-     Post work, receive applications and hire workers.
-
-    </p>
-
-    <button
-     type="button"
-     class="choose-btn owner-btn"
-     onclick="selectRole('owner')"
-     data-en="Continue as Owner"
-     data-ta="Owner ஆக தொடரவும்">
-
-     Continue as Owner
-
-    </button>
-
-   </div>
-
-
-   <!-- WORKER -->
-
-   <div class="role-card worker-card">
-
-    <div class="role-icon">
-     👷
-    </div>
-
-    <h2
-     data-en="WORKER"
-     data-ta="பணியாளர்">
-
-     WORKER
-
-    </h2>
-
-    <p
-     data-en="Find available work, submit applications and earn money."
-     data-ta="வேலைகளைத் தேடி, விண்ணப்பித்து வருமானம் பெறுங்கள்.">
-
-     Find available work, submit applications and earn money.
-
-    </p>
-
-    <button
-     type="button"
-     class="choose-btn worker-btn"
-     onclick="selectRole('worker')"
-     data-en="Continue as Worker"
-     data-ta="Worker ஆக தொடரவும்">
-
-     Continue as Worker
-
-    </button>
-
-   </div>
+   <p data-en="Post work, receive applications and hire workers."
+      data-ta="வேலை பதிவிடுங்கள், விண்ணப்பங்களைப் பெற்று பணியாளர்களைத் தேர்வு செய்யுங்கள்.">
+    Post work, receive applications and hire workers.
+   </p>
 
   </div>
 
-  <p id="roleMessage" aria-live="polite"></p>
+  <!-- WORKER -->
 
- </section>
+  <div class="role-card worker-card"
+       role="button"
+       tabindex="0"
+       aria-label="Continue as Worker"
+       onclick="selectRole('worker')"
+       onkeydown="handleRoleKey(event,'worker')">
+
+   <div class="role-icon">👷</div>
+
+   <h2 data-en="WORKER"
+       data-ta="பணியாளர்">
+    WORKER
+   </h2>
+
+   <p data-en="Find available work, submit applications and earn money."
+      data-ta="வேலைகளைத் தேடி, விண்ணப்பித்து வருமானம் பெறுங்கள்.">
+    Find available work, submit applications and earn money.
+   </p>
+
+  </div>
+
+ </div>
+
+ <p class="role-hint"
+    data-en="Touch a card to continue"
+    data-ta="தொடர ஏதாவது ஒரு அட்டையைத் தொடவும்">
+  Touch a card to continue
+ </p>
+
+ <p id="roleMessage" aria-live="polite"></p>
+
+ <!-- SUPPORT AND LOGOUT -->
+
+ <div class="account-actions">
+
+  <a class="action-btn support-btn"
+     href="mailto:smartwork26.support@gmail.com?subject=SMARTWORK26%20Support">
+
+   ✉️
+   <span data-en="Contact Support"
+         data-ta="ஆதரவைத் தொடர்புகொள்ள">
+    Contact Support
+   </span>
+
+  </a>
+
+  <button type="button"
+          class="action-btn logout-btn"
+          id="logoutBtn"
+          onclick="logoutUser()">
+
+   ↪
+   <span data-en="Logout"
+         data-ta="வெளியேறு">
+    Logout
+   </span>
+
+  </button>
+
+ </div>
+
+</section>
 
 </main>
-
-
-<!-- FOOTER -->
 
 <footer class="footer">
  SMARTWORK26 © 2026
 </footer>
 
+<!-- FIREBASE + JAVASCRIPT -->
 
-<!-- JAVASCRIPT -->
+<script type="module">
 
-<script>
+import { initializeApp, getApps }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-// =====================================
-// 1. LANGUAGE SYSTEM
-// =====================================
+import {
+ getAuth,
+ signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// Use language already selected in Login / Signup
+/* =====================================
+   FIREBASE CONFIG
+   login.html-ல் உள்ள அதே config பயன்படுத்தவும்
+===================================== */
+
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "YOUR_PROJECT.firebaseapp.com",
+ projectId: "YOUR_PROJECT_ID",
+ storageBucket: "YOUR_PROJECT.appspot.com",
+ messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+ appId: "YOUR_APP_ID"
+};
+
+const app = getApps().length
+ ? getApps()[0]
+ : initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+/* =====================================
+   LANGUAGE SYSTEM
+===================================== */
 
 let currentLanguage =
- localStorage.getItem("sw26_language") || "en";
+ localStorage.getItem("smartwork26Language") ||
+ localStorage.getItem("sw26_language") ||
+ "en";
 
 if(!["en","ta"].includes(currentLanguage)){
  currentLanguage = "en";
 }
-
-
-// =====================================
-// 2. APPLY SELECTED LANGUAGE
-// =====================================
 
 function applyLanguage(){
 
@@ -460,41 +493,118 @@ function applyLanguage(){
 
 }
 
-
-// =====================================
-// 3. ROLE SELECTION
-// =====================================
-
-
-function selectRole(role) {
-
-  const ownerCard = document.querySelector(".owner-card");
-  const workerCard = document.querySelector(".worker-card");
-
-  if (role === "owner") {
-
-    ownerCard.classList.add("selected");
-    workerCard.classList.remove("selected");
-
-    window.location.href = "owner-dashboard.html";
-
-  } 
-  else if (role === "worker") {
-
-    workerCard.classList.add("selected");
-    ownerCard.classList.remove("selected");
-
-    window.location.href = "worker-dashboard.html";
-
-  }
-
-}
-
-// =====================================
-// 4. INITIAL LANGUAGE
-// =====================================
-
 applyLanguage();
+
+/* =====================================
+   ROLE SELECTION
+===================================== */
+
+let roleOpening = false;
+
+window.selectRole = function(role){
+
+ if(roleOpening) return;
+
+ const ownerCard =
+ document.querySelector(".owner-card");
+
+ const workerCard =
+ document.querySelector(".worker-card");
+
+ const message =
+ document.getElementById("roleMessage");
+
+ if(role === "owner"){
+
+  ownerCard.classList.add("selected");
+  workerCard.classList.remove("selected");
+
+ }else if(role === "worker"){
+
+  workerCard.classList.add("selected");
+  ownerCard.classList.remove("selected");
+
+ }else{
+  return;
+ }
+
+ roleOpening = true;
+
+ message.textContent =
+ currentLanguage === "ta"
+ ? "தயவுசெய்து காத்திருக்கவும்..."
+ : "Please wait...";
+
+ const destination =
+ role === "owner"
+ ? "owner-dashboard.html"
+ : "worker-dashboard.html";
+
+ setTimeout(() => {
+  window.location.href = destination;
+ },180);
+
+};
+
+/* Keyboard accessibility */
+
+window.handleRoleKey = function(event,role){
+
+ if(event.key === "Enter" || event.key === " "){
+  event.preventDefault();
+  window.selectRole(role);
+ }
+
+};
+
+/* =====================================
+   LOGOUT
+===================================== */
+
+window.logoutUser = async function(){
+
+ const logoutBtn =
+ document.getElementById("logoutBtn");
+
+ const message =
+ document.getElementById("roleMessage");
+
+ if(!auth.currentUser){
+
+  window.location.replace("login.html");
+  return;
+
+ }
+
+ try{
+
+  logoutBtn.disabled = true;
+
+  message.textContent =
+   currentLanguage === "ta"
+   ? "வெளியேறுகிறது..."
+   : "Logging out...";
+
+  await signOut(auth);
+
+  localStorage.removeItem("selectedRole");
+
+  window.location.replace("login.html");
+
+ }catch(error){
+
+  console.error("Logout Error:",error);
+
+  message.textContent =
+   currentLanguage === "ta"
+   ? "Logout செய்ய முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
+   : "Logout failed. Please try again.";
+
+  logoutBtn.disabled = false;
+
+ }
+
+};
 
 </script>
 
