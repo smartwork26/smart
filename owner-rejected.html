@@ -1,0 +1,1038 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Rejected Works | SMARTWORK26</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#f1f6fd;
+ --card:#fff;
+ --text:#10213d;
+ --muted:#718099;
+ --line:#e7edf6;
+ --blue:#2864df;
+ --red:#c62828;
+ --shadow:0 5px 18px rgba(24,55,99,.08);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:'Inter','Noto Sans Tamil',sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+body.dark{
+ --bg:#111d30;
+ --card:#172944;
+ --text:#e8f0fc;
+ --muted:#a9bad2;
+ --line:#29415f;
+ --shadow:0 5px 18px rgba(0,0,0,.2);
+}
+button,a{font:inherit}
+a{text-decoration:none;color:inherit}
+
+/* HEADER */
+.header{
+ background:linear-gradient(110deg,#102b52,#2864df);
+ color:white;
+ padding:18px 15px;
+}
+.header-inner{
+ max-width:850px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+}
+.brand{font-size:19px;font-weight:800}
+.tagline{font-size:11px;opacity:.8;margin-top:4px}
+.header-actions{display:flex;gap:7px}
+.header-actions button{
+ padding:8px 10px;
+ border:1px solid #ffffff55;
+ border-radius:9px;
+ background:#ffffff18;
+ color:white;
+ cursor:pointer;
+ font-size:12px;
+}
+
+/* MAIN */
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:20px 15px;
+}
+.back{
+ display:inline-block;
+ color:var(--blue);
+ font-weight:700;
+ margin-bottom:17px;
+ font-size:13px;
+}
+.page-title{
+ margin:0;
+ font-size:22px;
+ font-weight:800;
+}
+.subtitle{
+ color:var(--muted);
+ font-size:13px;
+ margin:7px 0 18px;
+ line-height:1.5;
+}
+
+/* SUMMARY */
+.summary-card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:17px;
+ margin-bottom:22px;
+ box-shadow:var(--shadow);
+}
+.summary-card small{
+ color:var(--muted);
+ font-size:12px;
+}
+.summary-card strong{
+ display:block;
+ font-size:25px;
+ margin-top:7px;
+}
+
+/* COMPACT CARD */
+.work-card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:18px;
+ padding:15px;
+ margin-bottom:12px;
+ box-shadow:var(--shadow);
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ gap:10px;
+ align-items:center;
+}
+.work-title{
+ font-size:16px;
+ font-weight:800;
+ margin:0 0 12px;
+ overflow-wrap:anywhere;
+}
+.work-id{
+ color:var(--muted);
+ font-size:12px;
+ overflow-wrap:anywhere;
+}
+.card-right{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-end;
+ gap:10px;
+}
+.status{
+ display:inline-block;
+ padding:7px 12px;
+ border-radius:25px;
+ background:#ffe3e3;
+ color:#b42318;
+ font-size:11px;
+ font-weight:800;
+ white-space:nowrap;
+}
+.view-btn{
+ border:0;
+ border-radius:10px;
+ background:#eaf1fc;
+ color:#164b9d;
+ padding:10px 13px;
+ font-size:12px;
+ font-weight:800;
+ cursor:pointer;
+ white-space:nowrap;
+}
+.view-btn:hover{background:#dce9fc}
+
+/* EMPTY */
+.empty{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:35px 18px;
+ text-align:center;
+ color:var(--muted);
+ line-height:1.7;
+ font-size:13px;
+}
+.empty-icon{font-size:34px;margin-bottom:10px}
+.message{
+ text-align:center;
+ padding:12px;
+ color:var(--muted);
+ font-size:13px;
+ overflow-wrap:anywhere;
+}
+.error{color:#b42318}
+
+/* SLIDE PANEL */
+.detail-overlay{
+ position:fixed;
+ inset:0;
+ background:#071a3677;
+ z-index:100;
+ opacity:0;
+ visibility:hidden;
+ transition:.25s;
+}
+.detail-overlay.show{
+ opacity:1;
+ visibility:visible;
+}
+.detail-panel{
+ position:fixed;
+ top:0;
+ right:0;
+ width:min(520px,100%);
+ height:100%;
+ background:var(--card);
+ color:var(--text);
+ z-index:101;
+ transform:translateX(105%);
+ transition:transform .28s ease;
+ display:flex;
+ flex-direction:column;
+ box-shadow:-8px 0 30px rgba(0,0,0,.15);
+}
+.detail-panel.show{transform:translateX(0)}
+.detail-header{
+ padding:17px 18px;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-shrink:0;
+}
+.detail-header strong{font-size:16px}
+.close-btn{
+ width:36px;
+ height:36px;
+ border:0;
+ border-radius:10px;
+ background:var(--bg);
+ color:var(--text);
+ font-size:22px;
+ cursor:pointer;
+}
+.detail-body{
+ padding:17px;
+ overflow-y:auto;
+ flex:1;
+}
+.detail-work-title{
+ font-size:21px;
+ font-weight:800;
+ margin:0 0 10px;
+ overflow-wrap:anywhere;
+}
+.detail-id{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+ white-space:pre-line;
+ margin-bottom:15px;
+}
+.detail-section{margin:15px 0}
+.section-heading{
+ font-size:14px;
+ font-weight:800;
+ margin:0 0 9px;
+}
+.detail-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+}
+.detail-item{
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:10px;
+ overflow-wrap:anywhere;
+}
+.detail-item small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ margin-bottom:5px;
+}
+.detail-item strong{
+ display:block;
+ font-size:12px;
+ line-height:1.5;
+ white-space:pre-wrap;
+}
+.worker-box,.description-box{
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:11px;
+ padding:12px;
+ font-size:13px;
+ line-height:1.7;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.reason-box{
+ background:#fff0f0;
+ border:1px solid #f3cccc;
+ color:#8f2020;
+ border-radius:11px;
+ padding:12px;
+ font-size:13px;
+ line-height:1.7;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.no-data{
+ color:var(--muted);
+ font-size:12px;
+ padding:8px 0;
+}
+
+/* DARK MODE */
+body.dark .status{
+ background:#4b252b;
+ color:#ffaaaa;
+}
+body.dark .view-btn{
+ background:#203e68;
+ color:#c5dcff;
+}
+body.dark .detail-item,
+body.dark .worker-box,
+body.dark .description-box{
+ background:#20334f;
+ border-color:var(--line);
+}
+body.dark .reason-box{
+ background:#42282f;
+ border-color:#70404a;
+ color:#ffc5c5;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+ .header{padding:15px 12px}
+ .header-inner{align-items:flex-start}
+ .brand{font-size:16px}
+ .header-actions{flex-wrap:wrap;justify-content:flex-end}
+ .header-actions button{font-size:10px;padding:7px 8px}
+ .container{padding:17px 12px}
+ .page-title{font-size:19px}
+ .subtitle{font-size:12px}
+ .summary-card{padding:14px}
+ .summary-card strong{font-size:22px}
+ .work-card{padding:13px;border-radius:16px}
+ .work-title{font-size:15px}
+ .work-id{font-size:11px}
+ .status{font-size:10px;padding:6px 9px}
+ .view-btn{font-size:11px;padding:9px 10px}
+ .detail-body{padding:13px}
+ .detail-header{padding:13px}
+ .detail-work-title{font-size:19px}
+ .detail-grid{gap:7px}
+ .detail-item{padding:9px}
+ .detail-item strong{font-size:11px}
+}
+@media(max-width:350px){
+ .header-inner{flex-direction:column}
+ .header-actions{justify-content:flex-start}
+ .work-card{grid-template-columns:minmax(0,1fr)}
+ .card-right{
+  flex-direction:row;
+  justify-content:space-between;
+  align-items:center;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <div class="header-inner">
+  <div>
+   <div class="brand">SMARTWORK26</div>
+   <div class="tagline">Work for Everyone</div>
+  </div>
+  <div class="header-actions">
+   <button onclick="changeLanguage('en')">English</button>
+   <button onclick="changeLanguage('ta')">தமிழ்</button>
+   <button onclick="toggleTheme()">◐ Theme</button>
+  </div>
+ </div>
+</header>
+
+<main class="container">
+
+ <a class="back" href="owner-dashboard.html" id="back">
+  ← Back to Owner Dashboard
+ </a>
+
+ <h1 class="page-title" id="pageTitle">🔴 Rejected Works</h1>
+
+ <p class="subtitle" id="subtitle">
+  View work applications rejected by you.
+ </p>
+
+ <section class="summary-card">
+  <small id="totalLabel">Total Rejected Applications</small>
+  <strong id="totalCount">0</strong>
+ </section>
+
+ <div id="message" class="message">Loading rejected works...</div>
+
+ <section id="workList"></section>
+
+</main>
+
+<!-- DETAIL SLIDE PANEL -->
+<div class="detail-overlay" id="detailOverlay" onclick="closeDetails()"></div>
+
+<aside class="detail-panel" id="detailPanel">
+ <div class="detail-header">
+  <strong id="detailHeaderTitle">Work Details</strong>
+  <button class="close-btn" onclick="closeDetails()">×</button>
+ </div>
+ <div class="detail-body" id="detailBody"></div>
+</aside>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ getDocs,
+ query,
+ where,
+ doc,
+ getDoc
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* FIREBASE */
+
+const firebaseConfig={
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+
+/* VARIABLES */
+
+const message=document.getElementById("message");
+const workList=document.getElementById("workList");
+
+let currentUser=null;
+let rejectedWorks=[];
+
+let lang=
+ localStorage.getItem("smartwork26Language")||
+ localStorage.getItem("sw26_language")||
+ "en";
+
+
+/* TRANSLATIONS */
+
+const words={
+
+ en:{
+  back:"← Back to Owner Dashboard",
+  title:"🔴 Rejected Works",
+  subtitle:"View work applications rejected by you.",
+  total:"Total Rejected Applications",
+  loading:"Loading rejected works...",
+  emptyTitle:"No Rejected Works",
+  emptyText:"Applications rejected by you will appear here.",
+  rejected:"✕ REJECTED",
+  view:"View Details →",
+  details:"Work Details",
+  workId:"Work ID",
+  appId:"Application ID",
+  worker:"Applicant / Worker",
+  workerId:"Worker ID",
+  category:"Category",
+  location:"Location",
+  rate:"Expected Rate",
+  duration:"Estimated Duration",
+  resources:"Required Resources",
+  description:"Description",
+  rejectedDate:"Rejected Date",
+  reason:"Rejection Reason",
+  noReason:"No rejection reason was saved.",
+  noValue:"Not provided",
+  error:"Unable to load rejected works: "
+ },
+
+ ta:{
+  back:"← Owner Dashboard செல்லவும்",
+  title:"🔴 நிராகரிக்கப்பட்ட வேலைகள்",
+  subtitle:"நீங்கள் நிராகரித்த வேலை விண்ணப்பங்களைப் பார்க்கவும்.",
+  total:"மொத்த நிராகரிக்கப்பட்ட விண்ணப்பங்கள்",
+  loading:"நிராகரிக்கப்பட்ட வேலைகள் ஏற்றப்படுகின்றன...",
+  emptyTitle:"நிராகரிக்கப்பட்ட வேலைகள் இல்லை",
+  emptyText:"நீங்கள் நிராகரித்த விண்ணப்பங்கள் இங்கே தோன்றும்.",
+  rejected:"✕ நிராகரிக்கப்பட்டது",
+  view:"விவரங்கள் பார்க்க →",
+  details:"வேலை விவரங்கள்",
+  workId:"வேலை எண்",
+  appId:"விண்ணப்ப எண்",
+  worker:"விண்ணப்பித்தவர் / Worker",
+  workerId:"Worker ID",
+  category:"வகை",
+  location:"இடம்",
+  rate:"எதிர்பார்க்கும் தொகை",
+  duration:"தேவையான காலம்",
+  resources:"தேவையான பொருட்கள்",
+  description:"விவரம்",
+  rejectedDate:"நிராகரிக்கப்பட்ட தேதி",
+  reason:"நிராகரிப்பு காரணம்",
+  noReason:"நிராகரிப்பு காரணம் சேமிக்கப்படவில்லை.",
+  noValue:"வழங்கப்படவில்லை",
+  error:"நிராகரிக்கப்பட்ட வேலைகளை ஏற்ற முடியவில்லை: "
+ }
+
+};
+
+
+/* LANGUAGE */
+
+function applyLanguage(){
+
+ const t=words[lang];
+
+ document.documentElement.lang=lang==="ta"?"ta":"en";
+
+ document.getElementById("back").textContent=t.back;
+ document.getElementById("pageTitle").textContent=t.title;
+ document.getElementById("subtitle").textContent=t.subtitle;
+ document.getElementById("totalLabel").textContent=t.total;
+ document.getElementById("detailHeaderTitle").textContent=t.details;
+}
+
+window.changeLanguage=function(value){
+
+ lang=value;
+
+ localStorage.setItem("smartwork26Language",value);
+ localStorage.setItem("sw26_language",value);
+
+ applyLanguage();
+ renderCards();
+};
+
+
+/* THEME */
+
+function applyTheme(){
+
+ const theme=localStorage.getItem("sw26_theme")||"light";
+ document.body.classList.toggle("dark",theme==="dark");
+}
+
+window.toggleTheme=function(){
+
+ const dark=document.body.classList.toggle("dark");
+
+ localStorage.setItem("sw26_theme",dark?"dark":"light");
+};
+
+applyTheme();
+applyLanguage();
+
+
+/* HELPERS */
+
+function safeText(value){
+
+ if(value===undefined||value===null||value===""){
+  return words[lang].noValue;
+ }
+
+ if(Array.isArray(value)){
+  return value.join(", ");
+ }
+
+ if(typeof value==="object"){
+  return Object.values(value).join(", ");
+ }
+
+ return String(value);
+}
+
+function getDateValue(value){
+
+ if(!value)return 0;
+
+ if(value.toDate)return value.toDate().getTime();
+
+ if(value instanceof Date)return value.getTime();
+
+ const parsed=new Date(value).getTime();
+
+ return Number.isNaN(parsed)?0:parsed;
+}
+
+function formatDate(value){
+
+ const timestamp=getDateValue(value);
+
+ if(!timestamp)return words[lang].noValue;
+
+ return new Date(timestamp).toLocaleDateString(
+  lang==="ta"?"ta-IN":"en-IN",
+  {day:"2-digit",month:"short",year:"numeric"}
+ );
+}
+
+function addDetail(container,label,value){
+
+ const box=document.createElement("div");
+ box.className="detail-item";
+
+ const small=document.createElement("small");
+ small.textContent=label;
+
+ const strong=document.createElement("strong");
+ strong.textContent=safeText(value);
+
+ box.append(small,strong);
+ container.appendChild(box);
+}
+
+
+/* LOAD OWNER REJECTED APPLICATIONS */
+
+async function loadRejectedWorks(user){
+
+ const t=words[lang];
+
+ message.className="message";
+ message.textContent=t.loading;
+ workList.innerHTML="";
+
+ try{
+
+  const q=query(
+   collection(db,"applications"),
+   where("ownerId","==",user.uid)
+  );
+
+  const snapshot=await getDocs(q);
+
+  const applications=[];
+
+  snapshot.forEach(item=>{
+
+   const data=item.data();
+
+   if(String(data.status||"").toLowerCase()==="rejected"){
+
+    applications.push({
+     id:item.id,
+     data:data
+    });
+
+   }
+
+  });
+
+
+  /* LOAD WORK DOCUMENTS */
+
+  const results=await Promise.all(
+   applications.map(async item=>{
+
+    const appData=item.data;
+    let workData={};
+
+    if(appData.workDocId){
+
+     try{
+
+      const workSnap=await getDoc(
+       doc(db,"works",appData.workDocId)
+      );
+
+      if(workSnap.exists()){
+       workData=workSnap.data();
+      }
+
+     }catch(error){
+
+      console.warn("Work details unavailable:",error);
+
+     }
+
+    }
+
+    return {
+
+     ...workData,
+     ...appData,
+
+     applicationDocId:item.id,
+
+     workTitle:
+      appData.workTitle||
+      appData.title||
+      workData.workTitle||
+      workData.title,
+
+     workId:appData.workId||workData.workId,
+
+     applicationId:appData.applicationId||item.id,
+
+     workerUid:appData.userId||appData.workerUid||null,
+
+     rejectedAt:
+      appData.rejectedAt||
+      appData.updatedAt||
+      null
+
+    };
+
+   })
+  );
+
+  rejectedWorks=results;
+
+  rejectedWorks.sort((a,b)=>
+   getDateValue(b.rejectedAt)-getDateValue(a.rejectedAt)
+  );
+
+  document.getElementById("totalCount").textContent=
+   rejectedWorks.length;
+
+  renderCards();
+
+ }catch(error){
+
+  console.error("Rejected Works Error:",error);
+
+  message.textContent=t.error+error.message;
+  message.className="message error";
+
+ }
+
+}
+
+
+/* COMPACT CARDS */
+
+function renderCards(){
+
+ const t=words[lang];
+
+ workList.innerHTML="";
+
+ if(!rejectedWorks.length){
+
+  message.textContent="";
+
+  const empty=document.createElement("div");
+  empty.className="empty";
+
+  const icon=document.createElement("div");
+  icon.className="empty-icon";
+  icon.textContent="🔴";
+
+  const heading=document.createElement("strong");
+  heading.textContent=t.emptyTitle;
+
+  const text=document.createElement("p");
+  text.textContent=t.emptyText;
+
+  empty.append(icon,heading,text);
+  workList.appendChild(empty);
+
+  return;
+ }
+
+ message.textContent="";
+
+ rejectedWorks.forEach((work,index)=>{
+
+  const card=document.createElement("article");
+  card.className="work-card";
+
+  const left=document.createElement("div");
+
+  const title=document.createElement("h2");
+  title.className="work-title";
+  title.textContent=safeText(work.workTitle);
+
+  const id=document.createElement("div");
+  id.className="work-id";
+  id.textContent=t.workId+": "+safeText(work.workId);
+
+  left.append(title,id);
+
+  const right=document.createElement("div");
+  right.className="card-right";
+
+  const status=document.createElement("span");
+  status.className="status";
+  status.textContent=t.rejected;
+
+  const view=document.createElement("button");
+  view.className="view-btn";
+  view.textContent=t.view;
+
+  view.addEventListener("click",()=>{
+   openDetails(index);
+  });
+
+  right.append(status,view);
+  card.append(left,right);
+
+  workList.appendChild(card);
+
+ });
+
+}
+
+
+/* DETAIL SLIDE PANEL */
+
+function openDetails(index){
+
+ const work=rejectedWorks[index];
+
+ if(!work)return;
+
+ const t=words[lang];
+ const body=document.getElementById("detailBody");
+
+ body.innerHTML="";
+
+
+ /* TITLE AND IDS */
+
+ const title=document.createElement("h2");
+ title.className="detail-work-title";
+ title.textContent=safeText(work.workTitle);
+
+ const ids=document.createElement("div");
+ ids.className="detail-id";
+
+ ids.textContent=
+  t.workId+": "+safeText(work.workId)+
+  "\n"+t.appId+": "+safeText(work.applicationId);
+
+ const status=document.createElement("span");
+ status.className="status";
+ status.textContent=t.rejected;
+
+ body.append(title,ids,status);
+
+
+ /* WORKER */
+
+ const profile=work.applicantProfile||{};
+
+ const workerName=
+  profile.name||
+  profile.fullName||
+  work.workerName||
+  work.userEmail||
+  "Worker";
+
+ const workerSection=document.createElement("div");
+ workerSection.className="detail-section";
+
+ const workerHeading=document.createElement("h3");
+ workerHeading.className="section-heading";
+ workerHeading.textContent=t.worker;
+
+ const workerBox=document.createElement("div");
+ workerBox.className="worker-box";
+
+ workerBox.textContent=
+  workerName+
+  "\n"+t.workerId+": "+
+  safeText(
+   profile.userId||
+   work.workerId||
+   work.userId
+  );
+
+ workerSection.append(workerHeading,workerBox);
+ body.appendChild(workerSection);
+
+
+ /* WORK DETAILS */
+
+ const detailSection=document.createElement("div");
+ detailSection.className="detail-section";
+
+ const detailHeading=document.createElement("h3");
+ detailHeading.className="section-heading";
+ detailHeading.textContent=t.details;
+
+ const grid=document.createElement("div");
+ grid.className="detail-grid";
+
+ addDetail(grid,t.category,work.category);
+
+ addDetail(
+  grid,
+  t.location,
+  work.location||work.area||work.city
+ );
+
+ addDetail(
+  grid,
+  t.rate,
+  work.expectedRate||work.expectedRateAmount||work.proposedRate
+ );
+
+ addDetail(
+  grid,
+  t.duration,
+  work.estimatedDuration||work.estimatedTime||work.workDuration
+ );
+
+ addDetail(
+  grid,
+  t.resources,
+  work.requiredResources||work.requiredTools||work.resources||work.materials
+ );
+
+ addDetail(
+  grid,
+  t.rejectedDate,
+  formatDate(work.rejectedAt)
+ );
+
+ detailSection.append(detailHeading,grid);
+ body.appendChild(detailSection);
+
+
+ /* DESCRIPTION */
+
+ const descriptionSection=document.createElement("div");
+ descriptionSection.className="detail-section";
+
+ const descriptionHeading=document.createElement("h3");
+ descriptionHeading.className="section-heading";
+ descriptionHeading.textContent=t.description;
+
+ const description=document.createElement("div");
+ description.className="description-box";
+ description.textContent=safeText(work.description);
+
+ descriptionSection.append(descriptionHeading,description);
+ body.appendChild(descriptionSection);
+
+
+ /* REJECTION REASON - SHOW ONLY IF SAVED */
+
+ const reasonValue=
+  work.rejectionReason||
+  work.rejectReason||
+  work.reason||
+  "";
+
+ const reasonSection=document.createElement("div");
+ reasonSection.className="detail-section";
+
+ const reasonHeading=document.createElement("h3");
+ reasonHeading.className="section-heading";
+ reasonHeading.textContent=t.reason;
+
+ const reason=document.createElement("div");
+ reason.className="reason-box";
+ reason.textContent=reasonValue||t.noReason;
+
+ reasonSection.append(reasonHeading,reason);
+ body.appendChild(reasonSection);
+
+
+ document.getElementById("detailOverlay").classList.add("show");
+ document.getElementById("detailPanel").classList.add("show");
+
+ document.body.style.overflow="hidden";
+
+}
+
+window.closeDetails=function(){
+
+ document.getElementById("detailOverlay").classList.remove("show");
+ document.getElementById("detailPanel").classList.remove("show");
+
+ document.body.style.overflow="";
+
+};
+
+
+/* KEYBOARD */
+
+document.addEventListener("keydown",event=>{
+
+ if(event.key==="Escape"){
+  closeDetails();
+ }
+
+});
+
+
+/* AUTHENTICATION */
+
+onAuthStateChanged(auth,async user=>{
+
+ if(!user){
+
+  currentUser=null;
+  window.location.replace("login.html");
+  return;
+
+ }
+
+ currentUser=user;
+
+ await loadRejectedWorks(user);
+
+});
+
+</script>
+
+</body>
+</html>
