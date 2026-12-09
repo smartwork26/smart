@@ -38,6 +38,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:10px;ma
  color:#183B36;font-size:17px;font-weight:800;
  display:flex;align-items:center;justify-content:center;
 }
+.photo-edit:disabled{opacity:.5;cursor:not-allowed}
 .photo-hint{font-size:11px;color:#64736D;margin-top:4px}
 h1{font-size:22px;margin:8px 0}
 h2{font-size:17px;margin:0 0 18px}
@@ -95,6 +96,7 @@ button{cursor:pointer;font-family:inherit}
   <button type="button" class="photo-edit" id="photoEditBtn" title="Change profile photo">✎</button>
   <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
  </div>
+
  <div class="photo-hint" data-en="Tap pencil to change photo (Max 2 MB)" data-ta="புகைப்படத்தை மாற்ற பென்சிலை அழுத்தவும் (அதிகபட்சம் 2 MB)">Tap pencil to change photo (Max 2 MB)</div>
 
  <h1 id="displayName">Loading...</h1>
@@ -113,28 +115,36 @@ button{cursor:pointer;font-family:inherit}
  <h2 data-en="Personal Information" data-ta="தனிப்பட்ட விவரங்கள்">Personal Information</h2>
  <label data-en="Full Name *" data-ta="முழுப் பெயர் *">Full Name *</label>
  <input id="name" required maxlength="70">
+
  <label data-en="Mobile Number" data-ta="கைபேசி எண்">Mobile Number</label>
  <input id="mobile" type="tel" maxlength="15">
+
  <label>Email</label>
  <input id="email" type="email" readonly>
+
  <label data-en="City / District" data-ta="நகரம் / மாவட்டம்">City / District</label>
  <input id="city" maxlength="80">
+
  <label data-en="Languages Known" data-ta="தெரிந்த மொழிகள்">Languages Known</label>
  <input id="languages" maxlength="100" placeholder="Tamil, English">
 </div>
 
 <div class="card">
  <h2 data-en="Professional Information" data-ta="தொழில் விவரங்கள்">Professional Information</h2>
+
  <label data-en="Profession *" data-ta="தொழில் *">Profession *</label>
  <input id="profession" required maxlength="80" placeholder="Electrician, Driver, Designer...">
+
  <label data-en="Work Category" data-ta="வேலை வகை">Work Category</label>
  <select id="workCategory">
   <option value="">Select Category</option>
   <option value="Field Work">Field Work</option>
   <option value="Remote Work">Remote Work</option>
  </select>
+
  <label data-en="Skills" data-ta="திறமைகள்">Skills</label>
  <textarea id="skills" maxlength="500" placeholder="Enter your skills"></textarea>
+
  <label data-en="Experience" data-ta="அனுபவம்">Experience</label>
  <select id="experience">
   <option value="">Select Experience</option>
@@ -144,12 +154,14 @@ button{cursor:pointer;font-family:inherit}
   <option value="3–5 years">3–5 years</option>
   <option value="5+ years">5+ years</option>
  </select>
+
  <label data-en="About Me" data-ta="என்னைப் பற்றி">About Me</label>
  <textarea id="about" maxlength="700" placeholder="Tell people about yourself"></textarea>
 </div>
 
 <div class="card">
  <h2 data-en="Education Details" data-ta="கல்வி விவரங்கள்">Education Details</h2>
+
  <label data-en="Education Level" data-ta="கல்வித் தகுதி">Education Level</label>
  <select id="education">
   <option value="">Select Education</option>
@@ -162,20 +174,26 @@ button{cursor:pointer;font-family:inherit}
   <option value="PG">Postgraduate</option>
   <option value="Other">Other</option>
  </select>
+
  <label data-en="Course / Qualification" data-ta="படிப்பு / பாடநெறி">Course / Qualification</label>
  <input id="course" maxlength="100">
+
  <label data-en="College / Institution" data-ta="கல்லூரி / நிறுவனம்">College / Institution</label>
  <input id="institution" maxlength="120">
+
  <label data-en="Passing Year" data-ta="தேர்ச்சி பெற்ற ஆண்டு">Passing Year</label>
  <input id="passingYear" type="number" min="1950" max="2100">
 </div>
 
 <div class="card">
  <h2 data-en="Work Experience Details" data-ta="பணி அனுபவ விவரங்கள்">Work Experience Details</h2>
+
  <label data-en="Previous Job Role" data-ta="முந்தைய வேலை">Previous Job Role</label>
  <input id="previousRole" maxlength="100">
+
  <label data-en="Previous Employer" data-ta="முந்தைய நிறுவனம்">Previous Employer</label>
  <input id="previousEmployer" maxlength="120">
+
  <label data-en="Previous Work Description" data-ta="முந்தைய பணி விளக்கம்">Previous Work Description</label>
  <textarea id="previousDescription" maxlength="500"></textarea>
 </div>
@@ -183,9 +201,16 @@ button{cursor:pointer;font-family:inherit}
 <div class="card">
  <h2 data-en="Work Performance" data-ta="பணி செயல்திறன்">Work Performance</h2>
  <div class="stats">
-  <div class="stat"><strong id="completedWorks">—</strong><span data-en="Completed Works" data-ta="முடித்த வேலைகள்">Completed Works</span></div>
-  <div class="stat"><strong id="rating">—</strong><span data-en="Average Rating" data-ta="சராசரி மதிப்பீடு">Average Rating</span></div>
+  <div class="stat">
+   <strong id="completedWorks">—</strong>
+   <span data-en="Completed Works" data-ta="முடித்த வேலைகள்">Completed Works</span>
+  </div>
+  <div class="stat">
+   <strong id="rating">—</strong>
+   <span data-en="Average Rating" data-ta="சராசரி மதிப்பீடு">Average Rating</span>
+  </div>
  </div>
+
  <p class="note" data-en="Completed work count and ratings are calculated from work records. Work details are not displayed here." data-ta="முடித்த வேலைகளும் மதிப்பீடும் வேலைப் பதிவுகளிலிருந்து கணக்கிடப்படும். வேலை விவரங்கள் இங்கு காட்டப்படாது.">
  Completed work count and ratings are calculated from work records. Work details are not displayed here.
  </p>
@@ -203,12 +228,20 @@ button{cursor:pointer;font-family:inherit}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth, onAuthStateChanged
+ getAuth,
+ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore, doc, getDoc, setDoc, serverTimestamp,
- collection, query, where, getDocs
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc,
+ serverTimestamp,
+ collection,
+ query,
+ where,
+ getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -226,6 +259,7 @@ const MEDIA_API = "https://smartwork26-media-api.babuv1358.workers.dev";
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
 const $ = id => document.getElementById(id);
 
 let currentUser = null;
@@ -233,7 +267,9 @@ let currentPhotoKey = "";
 let currentPhotoURL = "";
 let language = localStorage.getItem("sw26_language") || "en";
 
-if (language !== "en" && language !== "ta") language = "en";
+if(language !== "en" && language !== "ta"){
+ language = "en";
+}
 
 const fields = [
  "name","mobile","city","languages",
@@ -254,7 +290,9 @@ const translations = {
   photoUploaded:"Profile photo uploaded successfully!",
   photoError:"Photo upload failed: ",
   invalidPhoto:"Choose JPG, PNG or WebP image under 2 MB.",
-  login:"Please login again."
+  login:"Please login again.",
+  uploadFailed:"Cloudflare upload failed",
+  firestoreFailed:"Firestore photo save failed"
  },
  ta:{
   saved:"சுயவிவரம் வெற்றிகரமாக சேமிக்கப்பட்டது!",
@@ -267,41 +305,58 @@ const translations = {
   photoUploaded:"சுயவிவரப் புகைப்படம் வெற்றிகரமாக பதிவேற்றப்பட்டது!",
   photoError:"புகைப்படப் பதிவேற்றம் தோல்வியடைந்தது: ",
   invalidPhoto:"2 MB-க்கு குறைவான JPG, PNG அல்லது WebP புகைப்படத்தைத் தேர்ந்தெடுக்கவும்.",
-  login:"மீண்டும் Login செய்யவும்."
+  login:"மீண்டும் Login செய்யவும்.",
+  uploadFailed:"Cloudflare பதிவேற்றம் தோல்வியடைந்தது",
+  firestoreFailed:"Firestore புகைப்பட சேமிப்பு தோல்வியடைந்தது"
  }
 };
 
-function t(key){return translations[language][key];}
+function t(key){
+ return translations[language][key];
+}
+
+function setMessage(message,color="#52645D"){
+ $("message").style.color=color;
+ $("message").textContent=message;
+}
 
 window.changeLanguage = function(lang){
- language = lang;
+ if(lang!=="en" && lang!=="ta") return;
+
+ language=lang;
  localStorage.setItem("sw26_language",lang);
- document.documentElement.lang = lang;
+ document.documentElement.lang=lang;
 
  document.querySelectorAll("[data-en]").forEach(el=>{
-  el.textContent = el.getAttribute("data-"+lang);
+  el.textContent=el.getAttribute("data-"+lang);
  });
 
  $("englishBtn").classList.toggle("active",lang==="en");
  $("tamilBtn").classList.toggle("active",lang==="ta");
  $("progressLabel").textContent=t("complete");
  $("saveBtn").textContent=t("save");
+
  updateProgress();
 };
 
 function showPhoto(url){
- $("avatar").innerHTML="";
+ const avatar=$("avatar");
+ avatar.innerHTML="";
+
  const img=document.createElement("img");
  img.src=url;
  img.alt="Profile Photo";
+
  img.onerror=()=>{
-  $("avatar").textContent=($("name").value.trim()||"U").charAt(0).toUpperCase();
+  avatar.textContent=($("name").value.trim()||"U").charAt(0).toUpperCase();
  };
- $("avatar").appendChild(img);
+
+ avatar.appendChild(img);
 }
 
 function updateHeader(){
  const name=$("name").value.trim()||"User";
+
  $("displayName").textContent=name;
 
  if(!currentPhotoURL){
@@ -315,6 +370,7 @@ function updateHeader(){
 function updateProgress(){
  const filled=fields.filter(id=>$(id).value.trim()!=="").length;
  const percent=Math.round(filled/fields.length*100);
+
  $("progressBar").style.width=percent+"%";
  $("progressText").textContent=
   percent+(language==="ta"?"% நிறைவு":"% completed");
@@ -322,47 +378,65 @@ function updateProgress(){
 
 fields.forEach(id=>{
  $(id).addEventListener("input",()=>{
-  if(id==="name"||id==="profession")updateHeader();
+  if(id==="name"||id==="profession"){
+   updateHeader();
+  }
   updateProgress();
  });
+
  $(id).addEventListener("change",updateProgress);
 });
 
+// ---------------------------------
 // PHOTO PICKER
+// ---------------------------------
+
 $("photoEditBtn").addEventListener("click",()=>{
  if(!currentUser){
-  $("message").textContent=t("login");
+  setMessage(t("login"),"#A33D32");
   return;
  }
+
  $("photoInput").click();
 });
 
 $("photoInput").addEventListener("change",async()=>{
  const file=$("photoInput").files[0];
- if(!file)return;
+ if(!file) return;
 
- const allowed=["image/jpeg","image/png","image/webp"];
+ const allowedTypes=["image/jpeg","image/png","image/webp"];
 
- if(!allowed.includes(file.type)||file.size>2*1024*1024){
-  $("message").style.color="#A33D32";
-  $("message").textContent=t("invalidPhoto");
+ if(!allowedTypes.includes(file.type)||file.size>2*1024*1024){
+  setMessage(t("invalidPhoto"),"#A33D32");
+  $("photoInput").value="";
+  return;
+ }
+
+ if(!currentUser){
+  setMessage(t("login"),"#A33D32");
   $("photoInput").value="";
   return;
  }
 
  const photoBtn=$("photoEditBtn");
  photoBtn.disabled=true;
- $("message").style.color="#52645D";
- $("message").textContent=t("photoUploading");
 
-let newKey="";
-let uploadStage="Cloudflare R2 upload";
+ let newKey="";
+ let uploadedSuccessfully=false;
+ let firestoreSaved=false;
+ let token="";
+
+ setMessage(t("photoUploading"));
 
  try{
-  uploadStage="Getting Firebase authentication token";
-const token=await currentUser.getIdToken();
-  
+  // STEP 1: Get Firebase authentication token
+  token=await currentUser.getIdToken();
 
+  if(!token){
+   throw new Error("Firebase authentication token unavailable");
+  }
+
+  // STEP 2: Upload image to Cloudflare R2
   const response=await fetch(
    MEDIA_API+"/upload?purpose=profile-photo",
    {
@@ -375,80 +449,116 @@ const token=await currentUser.getIdToken();
    }
   );
 
-  const result=await response.json();
+  const responseText=await response.text();
+  let result={};
+
+  try{
+   result=JSON.parse(responseText);
+  }catch{
+   throw new Error("Invalid response from Cloudflare: "+responseText.slice(0,150));
+  }
 
   if(!response.ok||!result.success){
-   throw new Error(result.error||"Upload failed");
+   throw new Error(
+    result.error||"Cloudflare upload failed (HTTP "+response.status+")"
+   );
   }
 
   newKey=result.key;
   const newURL=result.publicUrl;
 
   if(!newKey||!newURL){
-   throw new Error("Upload response missing photo URL or key");
+   throw new Error("Cloudflare response is missing key or publicUrl");
   }
 
-  // Save the new photo reference first.
-  await setDoc(
-   doc(db,"users",currentUser.uid),
-   {
-    photoURL:newURL,
-    photoKey:newKey,
-    photoUpdatedAt:serverTimestamp()
-   },
-   {merge:true}
-  );
+  uploadedSuccessfully=true;
 
+  // STEP 3: Save new photo details in Firestore
+  try{
+   await setDoc(
+    doc(db,"users",currentUser.uid),
+    {
+     photoURL:newURL,
+     photoKey:newKey,
+     photoUpdatedAt:serverTimestamp()
+    },
+    {merge:true}
+   );
+
+   firestoreSaved=true;
+
+  }catch(firestoreError){
+   throw new Error(
+    "Firestore permission/save error: "+firestoreError.message
+   );
+  }
+
+  // STEP 4: Update current profile photo
   const oldKey=currentPhotoKey;
 
   currentPhotoKey=newKey;
   currentPhotoURL=newURL;
+
   showPhoto(newURL);
 
-  $("message").style.color="#159B70";
-  $("message").textContent=t("photoUploaded");
+  setMessage(t("photoUploaded"),"#159B70");
 
-  // Delete old photo only after the new photo is safely saved.
-  uploadStage="Checking Cloudflare upload response";
-  
-  if(oldKey&&oldKey!==newKey){
+  // STEP 5: Delete old photo only after successful Firestore save
+  if(oldKey && oldKey!==newKey){
    try{
-    await fetch(
+    const deleteResponse=await fetch(
      MEDIA_API+"/file?key="+encodeURIComponent(oldKey),
      {
       method:"DELETE",
-      headers:{"Authorization":"Bearer "+token}
+      headers:{
+       "Authorization":"Bearer "+token
+      }
      }
     );
+
+    if(!deleteResponse.ok){
+     console.warn(
+      "Old profile photo could not be deleted:",
+      await deleteResponse.text()
+     );
+    }
    }catch(deleteError){
     console.warn("Old photo cleanup failed:",deleteError);
    }
   }
 
  }catch(error){
-  console.error("Photo upload error:",error);
-  $("message").style.color="#A33D32";
-  $("message").textContent=t("photoError")+error.message;
+  console.error("Profile photo upload error:",error);
 
-  // If Firestore save failed, remove the newly uploaded orphan file.
-  if(newKey){
+  setMessage(t("photoError")+error.message,"#A33D32");
+
+  // Delete new uploaded file only if Firestore did not save it.
+  if(newKey && uploadedSuccessfully && !firestoreSaved && token){
    try{
-    const token=await currentUser.getIdToken();
     await fetch(
      MEDIA_API+"/file?key="+encodeURIComponent(newKey),
-     {method:"DELETE",headers:{"Authorization":"Bearer "+token}}
+     {
+      method:"DELETE",
+      headers:{
+       "Authorization":"Bearer "+token
+      }
+     }
     );
    }catch(cleanupError){
     console.warn("New photo cleanup failed:",cleanupError);
    }
   }
+
  }finally{
   photoBtn.disabled=false;
   $("photoInput").value="";
  }
 });
 
+// ---------------------------------
 // LOAD PROFILE
+// ---------------------------------
+
 onAuthStateChanged(auth,async user=>{
  if(!user){
   location.href="login.html";
@@ -457,7 +567,7 @@ onAuthStateChanged(auth,async user=>{
 
  currentUser=user;
  $("email").value=user.email||"";
- $("message").textContent=t("loading");
+ setMessage(t("loading"));
 
  try{
   const userRef=doc(db,"users",user.uid);
@@ -467,7 +577,7 @@ onAuthStateChanged(auth,async user=>{
    const data=userSnap.data();
 
    fields.forEach(id=>{
-    if(data[id]!==undefined&&data[id]!==null){
+    if(data[id]!==undefined && data[id]!==null){
      $(id).value=String(data[id]);
     }
    });
@@ -480,6 +590,7 @@ onAuthStateChanged(auth,async user=>{
    }
   }
 
+  // Completed work count
   const completedQuery=query(
    collection(db,"applications"),
    where("userId","==",user.uid),
@@ -487,38 +598,44 @@ onAuthStateChanged(auth,async user=>{
   );
 
   const completedSnapshot=await getDocs(completedQuery);
+
   $("completedWorks").textContent=completedSnapshot.size;
   $("rating").textContent="—";
 
   updateHeader();
   updateProgress();
-  $("message").textContent="";
+
+  setMessage("");
 
  }catch(error){
   console.error("Profile loading error:",error);
-  $("message").style.color="#A33D32";
-  $("message").textContent=t("error")+error.message;
+  setMessage(t("error")+error.message,"#A33D32");
  }
 },error=>{
  console.error("Authentication error:",error);
- $("message").textContent="Login error: "+error.message;
+ setMessage("Login error: "+error.message,"#A33D32");
 });
 
+// ---------------------------------
 // SAVE PROFILE
+// ---------------------------------
+
 $("profileForm").addEventListener("submit",async event=>{
  event.preventDefault();
 
  if(!currentUser){
-  $("message").textContent=t("login");
+  setMessage(t("login"),"#A33D32");
   return;
  }
 
  const saveBtn=$("saveBtn");
+
  saveBtn.disabled=true;
  saveBtn.textContent=t("saving");
- $("message").textContent="";
+ setMessage("");
 
  const profileData={};
+
  fields.forEach(id=>{
   profileData[id]=$(id).value.trim();
  });
@@ -527,33 +644,28 @@ $("profileForm").addEventListener("submit",async event=>{
  profileData.updatedAt=serverTimestamp();
 
  try{
-  uploadStage="Saving photo details to Firestore";
   await setDoc(
    doc(db,"users",currentUser.uid),
    profileData,
    {merge:true}
   );
 
-  $("message").style.color="#159B70";
-  $("message").textContent=t("saved");
+  setMessage(t("saved"),"#159B70");
   updateHeader();
-}catch(error){
-  console.error("Photo upload failed at:",uploadStage,error);
 
-  $("message").style.color="#A33D32";
-  $("message").textContent=
-    uploadStage+" failed: "+error.message;
+ }catch(error){
+  console.error("Profile save error:",error);
+  setMessage(t("error")+error.message,"#A33D32");
 
-  if(newKey){
-    console.warn("Uploaded file key:",newKey);
-  }
-
-}finally{
-  photoBtn.disabled=false;
-  $("photoInput").value="";
-}
-
+ }finally{
+  saveBtn.disabled=false;
+  saveBtn.textContent=t("save");
+ }
 });
+
+// ---------------------------------
+// BACK TO DASHBOARD
+// ---------------------------------
 
 const params=new URLSearchParams(location.search);
 const from=params.get("from");
