@@ -523,13 +523,30 @@ body.dark .photo-edit{
  <textarea id="previousDescription" maxlength="500"></textarea>
 </div>
 
+
 <div class="card">
  <h2 data-en="Work Performance" data-ta="பணி செயல்திறன்">Work Performance</h2>
- <div class="stats">
+
+ <div class="stats" id="statsContainer">
   <div class="stat">
    <strong id="completedWorks">—</strong>
    <span data-en="Completed Works" data-ta="முடித்த வேலைகள்">Completed Works</span>
   </div>
+
+  <div class="stat" id="ratingStat">
+   <strong id="rating">—</strong>
+   <span data-en="Average Rating" data-ta="சராசரி மதிப்பீடு">Average Rating</span>
+  </div>
+ </div>
+
+ <p class="note" id="performanceNote"
+    data-en="Performance details are calculated from verified work records."
+    data-ta="செயல்திறன் விவரங்கள் சரிபார்க்கப்பட்ட வேலைப் பதிவுகளிலிருந்து கணக்கிடப்படும்.">
+  Performance details are calculated from verified work records.
+ </p>
+</div>
+
+ 
   <div class="stat">
    <strong id="rating">—</strong>
    <span data-en="Average Rating" data-ta="சராசரி மதிப்பீடு">Average Rating</span>
@@ -592,6 +609,21 @@ let currentPhotoKey = "";
 let currentPhotoURL = "";
 let language = localStorage.getItem("sw26_language") || "en";
 
+const params = new URLSearchParams(location.search);
+const from = params.get("from");
+const isOwner = from === "owner";
+
+// Owner: Completed Works மட்டும்
+// Worker: Completed Works + Average Rating
+if (isOwner) {
+ $("ratingStat").style.display = "none";
+ $("statsContainer").style.gridTemplateColumns = "1fr";
+} else {
+ $("ratingStat").style.display = "";
+ $("statsContainer").style.gridTemplateColumns = "1fr 1fr";
+}
+ 
+ 
 if(language !== "en" && language !== "ta"){
  language = "en";
 }
@@ -921,13 +953,42 @@ onAuthStateChanged(auth,async user=>{
 //   where("userId","==",user.uid),
 //   where("status","==","completed")
 //  );
-$("completedWorks").textContent="—";
-$("rating").textContent="—";
+//$("completedWorks").textContent="—";
+//$("rating").textContent="—";
 //  const completedSnapshot=await getDocs(completedQuery);
 
 //  $("completedWorks").textContent=completedSnapshot.size;
 //  $("rating").textContent="—";
 
+  // Completed Works count based on profile role
+  let completedQuery;
+
+  if (isOwner) {
+   completedQuery = query(
+    collection(db, "works"),
+    where("ownerId", "==", user.uid),
+    where("status", "==", "completed")
+   );
+  } else {
+   completedQuery = query(
+    collection(db, "applications"),
+    where("userId", "==", user.uid),
+    where("status", "==", "completed")
+   );
+  }
+
+  const completedSnapshot = await getDocs(completedQuery);
+
+  $("completedWorks").textContent = completedSnapshot.size;
+
+  // Rating calculation will be connected after confirming
+  // the existing Firestore rating collection and field names.
+  if (!isOwner) {
+   $("rating").textContent = "—";
+  }
+//complete work finished 
+  
+  
   updateHeader();
   updateProgress();
 
@@ -993,8 +1054,6 @@ $("profileForm").addEventListener("submit",async event=>{
 // BACK TO DASHBOARD
 // ---------------------------------
 
-const params=new URLSearchParams(location.search);
-const from=params.get("from");
 
 $("backDashboard").onclick=()=>{
  location.href=from==="owner"
