@@ -10,206 +10,62 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- padding:18px;
- background:#E8E1D5;
- color:#183B36;
+ margin:0;padding:18px;background:#E8E1D5;color:#183B36;
  font-family:Inter,'Noto Sans Tamil',sans-serif;
 }
+.container{max-width:650px;margin:20px auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
+.logo{font-size:21px;font-weight:800;letter-spacing:.5px}
+.language{display:flex;gap:4px;background:#183B36;padding:4px;border-radius:25px}
+.language button{border:0;background:transparent;color:white;padding:8px 12px;border-radius:20px;font-size:12px}
+.language button.active{background:#20D68A;color:#183B36}
+.card{background:white;padding:23px;margin-bottom:16px;border:1px solid #D8CDBD;border-radius:17px;box-shadow:0 5px 18px rgba(24,59,54,.06)}
+.profile-top{text-align:center;padding:28px 20px}
 
-.container{
- max-width:650px;
- margin:20px auto;
+.avatar-wrap{
+ width:92px;height:92px;position:relative;margin:0 auto 14px;
 }
-
-header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- margin-bottom:20px;
-}
-
-.logo{
- font-size:21px;
- font-weight:800;
- letter-spacing:.5px;
-}
-
-.language{
- display:flex;
- gap:4px;
- background:#183B36;
- padding:4px;
- border-radius:25px;
-}
-
-.language button{
- border:0;
- background:transparent;
- color:white;
- padding:8px 12px;
- border-radius:20px;
- font-size:12px;
-}
-
-.language button.active{
- background:#20D68A;
- color:#183B36;
-}
-
-.card{
- background:white;
- padding:23px;
- margin-bottom:16px;
- border:1px solid #D8CDBD;
- border-radius:17px;
- box-shadow:0 5px 18px rgba(24,59,54,.06);
-}
-
-.profile-top{
- text-align:center;
- padding:28px 20px;
-}
-
 .avatar{
- width:82px;
- height:82px;
- border-radius:50%;
- background:#183B36;
- color:white;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:34px;
- font-weight:700;
- margin:0 auto 14px;
+ width:82px;height:82px;border-radius:50%;background:#183B36;color:white;
+ display:flex;align-items:center;justify-content:center;font-size:34px;
+ font-weight:700;overflow:hidden;margin:0 auto;
 }
-
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.photo-edit{
+ position:absolute;right:0;bottom:0;width:32px;height:32px;
+ border-radius:50%;border:3px solid white;background:#20D68A;
+ color:#183B36;font-size:17px;font-weight:800;
+ display:flex;align-items:center;justify-content:center;
+}
+.photo-hint{font-size:11px;color:#64736D;margin-top:4px}
 h1{font-size:22px;margin:8px 0}
 h2{font-size:17px;margin:0 0 18px}
 p{color:#64736D;line-height:1.6;font-size:14px}
-
-.progress{
- height:8px;
- background:#E8E1D5;
- border-radius:20px;
- overflow:hidden;
- margin-top:12px;
-}
-
-.progress-bar{
- height:100%;
- width:0%;
- background:#159B70;
- transition:.3s;
-}
-
-.progress-text{
- font-size:12px;
- color:#64736D;
- margin-top:8px;
-}
-
-label{
- display:block;
- font-size:13px;
- font-weight:600;
- margin:15px 0 7px;
-}
-
+.progress{height:8px;background:#E8E1D5;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress-bar{height:100%;width:0%;background:#159B70;transition:.3s}
+.progress-text{font-size:12px;color:#64736D;margin-top:8px}
+label{display:block;font-size:13px;font-weight:600;margin:15px 0 7px}
 input,select,textarea{
- width:100%;
- padding:13px;
- border:1px solid #D8DCD8;
- border-radius:9px;
- font-size:14px;
- font-family:inherit;
- background:#FFFEFC;
- color:#183B36;
- outline:none;
+ width:100%;padding:13px;border:1px solid #D8DCD8;border-radius:9px;
+ font-size:14px;font-family:inherit;background:#FFFEFC;color:#183B36;outline:none;
 }
-
-input:focus,select:focus,textarea:focus{
- border-color:#159B70;
- box-shadow:0 0 0 2px rgba(21,155,112,.10);
-}
-
-textarea{
- min-height:95px;
- resize:vertical;
-}
-
-button{
- cursor:pointer;
- font-family:inherit;
-}
-
+input:focus,select:focus,textarea:focus{border-color:#159B70;box-shadow:0 0 0 2px rgba(21,155,112,.10)}
+textarea{min-height:95px;resize:vertical}
+button{cursor:pointer;font-family:inherit}
 .save-btn{
- width:100%;
- background:#183B36;
- color:white;
- border:0;
- padding:15px;
- border-radius:10px;
- font-weight:700;
- font-size:15px;
- margin-top:15px;
+ width:100%;background:#183B36;color:white;border:0;padding:15px;
+ border-radius:10px;font-weight:700;font-size:15px;margin-top:15px;
 }
-
 .save-btn:hover{background:#24534B}
 .save-btn:disabled{opacity:.6;cursor:not-allowed}
-
-.back-btn{
- background:transparent;
- border:1px solid #183B36;
- color:#183B36;
- padding:9px 13px;
- border-radius:8px;
- font-weight:600;
-}
-
-.stats{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-
-.stat{
- background:#F5F1E8;
- padding:17px;
- border-radius:12px;
-}
-
-.stat strong{
- display:block;
- font-size:22px;
- margin-bottom:5px;
-}
-
-.stat span{
- color:#64736D;
- font-size:12px;
-}
-
-#message{
- font-size:14px;
- text-align:center;
- margin-top:12px;
- overflow-wrap:anywhere;
-}
-
-.note{
- background:#F5F1E8;
- padding:12px;
- border-radius:9px;
- font-size:12px;
- color:#52645D;
- line-height:1.6;
-}
-
+.back-btn{background:transparent;border:1px solid #183B36;color:#183B36;padding:9px 13px;border-radius:8px;font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#F5F1E8;padding:17px;border-radius:12px}
+.stat strong{display:block;font-size:22px;margin-bottom:5px}
+.stat span{color:#64736D;font-size:12px}
+#message{font-size:14px;text-align:center;margin-top:12px;overflow-wrap:anywhere}
+.note{background:#F5F1E8;padding:12px;border-radius:9px;font-size:12px;color:#52645D;line-height:1.6}
 @media(max-width:480px){
  body{padding:13px}
  .card{padding:19px}
@@ -223,28 +79,30 @@ button{
 
 <header>
  <div class="logo">SMARTWORK26</div>
-
  <div class="language">
   <button id="englishBtn" onclick="changeLanguage('en')">EN</button>
   <button id="tamilBtn" onclick="changeLanguage('ta')">தமிழ்</button>
  </div>
 </header>
+
 <button class="back-btn" id="backDashboard">
-  ← <span data-en="Back to Dashboard"
-           data-ta="டாஷ்போர்டுக்குத் திரும்பு">
-    Back to Dashboard
-  </span>
+ ← <span data-en="Back to Dashboard" data-ta="டாஷ்போர்டுக்குத் திரும்பு">Back to Dashboard</span>
 </button>
+
 <div class="card profile-top">
- <div class="avatar" id="avatar">U</div>
+ <div class="avatar-wrap">
+  <div class="avatar" id="avatar">U</div>
+  <button type="button" class="photo-edit" id="photoEditBtn" title="Change profile photo">✎</button>
+  <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
+ </div>
+ <div class="photo-hint" data-en="Tap pencil to change photo (Max 2 MB)" data-ta="புகைப்படத்தை மாற்ற பென்சிலை அழுத்தவும் (அதிகபட்சம் 2 MB)">Tap pencil to change photo (Max 2 MB)</div>
+
  <h1 id="displayName">Loading...</h1>
  <p id="displayProfession">SMARTWORK26 Member</p>
 
  <div style="text-align:left;margin-top:22px">
   <strong id="progressLabel">Profile Completion</strong>
-  <div class="progress">
-   <div class="progress-bar" id="progressBar"></div>
-  </div>
+  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
   <div class="progress-text" id="progressText">0% completed</div>
  </div>
 </div>
@@ -253,39 +111,30 @@ button{
 
 <div class="card">
  <h2 data-en="Personal Information" data-ta="தனிப்பட்ட விவரங்கள்">Personal Information</h2>
-
  <label data-en="Full Name *" data-ta="முழுப் பெயர் *">Full Name *</label>
  <input id="name" required maxlength="70">
-
  <label data-en="Mobile Number" data-ta="கைபேசி எண்">Mobile Number</label>
  <input id="mobile" type="tel" maxlength="15">
-
  <label>Email</label>
  <input id="email" type="email" readonly>
-
  <label data-en="City / District" data-ta="நகரம் / மாவட்டம்">City / District</label>
  <input id="city" maxlength="80">
-
  <label data-en="Languages Known" data-ta="தெரிந்த மொழிகள்">Languages Known</label>
  <input id="languages" maxlength="100" placeholder="Tamil, English">
 </div>
 
 <div class="card">
  <h2 data-en="Professional Information" data-ta="தொழில் விவரங்கள்">Professional Information</h2>
-
  <label data-en="Profession *" data-ta="தொழில் *">Profession *</label>
  <input id="profession" required maxlength="80" placeholder="Electrician, Driver, Designer...">
-
  <label data-en="Work Category" data-ta="வேலை வகை">Work Category</label>
  <select id="workCategory">
   <option value="">Select Category</option>
   <option value="Field Work">Field Work</option>
   <option value="Remote Work">Remote Work</option>
  </select>
-
  <label data-en="Skills" data-ta="திறமைகள்">Skills</label>
  <textarea id="skills" maxlength="500" placeholder="Enter your skills"></textarea>
-
  <label data-en="Experience" data-ta="அனுபவம்">Experience</label>
  <select id="experience">
   <option value="">Select Experience</option>
@@ -295,14 +144,12 @@ button{
   <option value="3–5 years">3–5 years</option>
   <option value="5+ years">5+ years</option>
  </select>
-
  <label data-en="About Me" data-ta="என்னைப் பற்றி">About Me</label>
  <textarea id="about" maxlength="700" placeholder="Tell people about yourself"></textarea>
 </div>
 
 <div class="card">
  <h2 data-en="Education Details" data-ta="கல்வி விவரங்கள்">Education Details</h2>
-
  <label data-en="Education Level" data-ta="கல்வித் தகுதி">Education Level</label>
  <select id="education">
   <option value="">Select Education</option>
@@ -315,48 +162,31 @@ button{
   <option value="PG">Postgraduate</option>
   <option value="Other">Other</option>
  </select>
-
  <label data-en="Course / Qualification" data-ta="படிப்பு / பாடநெறி">Course / Qualification</label>
  <input id="course" maxlength="100">
-
  <label data-en="College / Institution" data-ta="கல்லூரி / நிறுவனம்">College / Institution</label>
  <input id="institution" maxlength="120">
-
  <label data-en="Passing Year" data-ta="தேர்ச்சி பெற்ற ஆண்டு">Passing Year</label>
  <input id="passingYear" type="number" min="1950" max="2100">
 </div>
 
 <div class="card">
  <h2 data-en="Work Experience Details" data-ta="பணி அனுபவ விவரங்கள்">Work Experience Details</h2>
-
  <label data-en="Previous Job Role" data-ta="முந்தைய வேலை">Previous Job Role</label>
  <input id="previousRole" maxlength="100">
-
  <label data-en="Previous Employer" data-ta="முந்தைய நிறுவனம்">Previous Employer</label>
  <input id="previousEmployer" maxlength="120">
-
  <label data-en="Previous Work Description" data-ta="முந்தைய பணி விளக்கம்">Previous Work Description</label>
  <textarea id="previousDescription" maxlength="500"></textarea>
 </div>
 
 <div class="card">
  <h2 data-en="Work Performance" data-ta="பணி செயல்திறன்">Work Performance</h2>
-
  <div class="stats">
-  <div class="stat">
-   <strong id="completedWorks">—</strong>
-   <span data-en="Completed Works" data-ta="முடித்த வேலைகள்">Completed Works</span>
-  </div>
-
-  <div class="stat">
-   <strong id="rating">—</strong>
-   <span data-en="Average Rating" data-ta="சராசரி மதிப்பீடு">Average Rating</span>
-  </div>
+  <div class="stat"><strong id="completedWorks">—</strong><span data-en="Completed Works" data-ta="முடித்த வேலைகள்">Completed Works</span></div>
+  <div class="stat"><strong id="rating">—</strong><span data-en="Average Rating" data-ta="சராசரி மதிப்பீடு">Average Rating</span></div>
  </div>
-
- <p class="note"
- data-en="Completed work count and ratings are calculated from work records. Work details are not displayed here."
- data-ta="முடித்த வேலைகளும் மதிப்பீடும் வேலைப் பதிவுகளிலிருந்து கணக்கிடப்படும். வேலை விவரங்கள் இங்கு காட்டப்படாது.">
+ <p class="note" data-en="Completed work count and ratings are calculated from work records. Work details are not displayed here." data-ta="முடித்த வேலைகளும் மதிப்பீடும் வேலைப் பதிவுகளிலிருந்து கணக்கிடப்படும். வேலை விவரங்கள் இங்கு காட்டப்படாது.">
  Completed work count and ratings are calculated from work records. Work details are not displayed here.
  </p>
 </div>
@@ -373,20 +203,12 @@ button{
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,
- onAuthStateChanged
+ getAuth, onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,
- doc,
- getDoc,
- setDoc,
- serverTimestamp,
- collection,
- query,
- where,
- getDocs
+ getFirestore, doc, getDoc, setDoc, serverTimestamp,
+ collection, query, where, getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -399,18 +221,19 @@ const firebaseConfig = {
  measurementId: "G-C6E06WXKSY"
 };
 
+const MEDIA_API = "https://smartwork26-media-api.babuv1358.workers.dev";
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
 const $ = id => document.getElementById(id);
 
 let currentUser = null;
+let currentPhotoKey = "";
+let currentPhotoURL = "";
 let language = localStorage.getItem("sw26_language") || "en";
 
-if (language !== "en" && language !== "ta") {
- language = "en";
-}
+if (language !== "en" && language !== "ta") language = "en";
 
 const fields = [
  "name","mobile","city","languages",
@@ -420,202 +243,315 @@ const fields = [
 ];
 
 const translations = {
- en: {
-  saved: "Profile saved successfully!",
-  error: "Unable to load/save profile: ",
-  loading: "Loading profile...",
-  save: "Save Profile",
-  saving: "Saving...",
-  complete: "Profile Completion"
+ en:{
+  saved:"Profile saved successfully!",
+  error:"Unable to load/save profile: ",
+  loading:"Loading profile...",
+  save:"Save Profile",
+  saving:"Saving...",
+  complete:"Profile Completion",
+  photoUploading:"Uploading profile photo...",
+  photoUploaded:"Profile photo uploaded successfully!",
+  photoError:"Photo upload failed: ",
+  invalidPhoto:"Choose JPG, PNG or WebP image under 2 MB.",
+  login:"Please login again."
  },
- ta: {
-  saved: "சுயவிவரம் வெற்றிகரமாக சேமிக்கப்பட்டது!",
-  error: "சுயவிவரத்தை ஏற்ற/சேமிக்க முடியவில்லை: ",
-  loading: "சுயவிவரம் ஏற்றப்படுகிறது...",
-  save: "சுயவிவரத்தை சேமிக்கவும்",
-  saving: "சேமிக்கப்படுகிறது...",
-  complete: "சுயவிவர நிறைவு"
+ ta:{
+  saved:"சுயவிவரம் வெற்றிகரமாக சேமிக்கப்பட்டது!",
+  error:"சுயவிவரத்தை ஏற்ற/சேமிக்க முடியவில்லை: ",
+  loading:"சுயவிவரம் ஏற்றப்படுகிறது...",
+  save:"சுயவிவரத்தை சேமிக்கவும்",
+  saving:"சேமிக்கப்படுகிறது...",
+  complete:"சுயவிவர நிறைவு",
+  photoUploading:"சுயவிவரப் புகைப்படம் பதிவேற்றப்படுகிறது...",
+  photoUploaded:"சுயவிவரப் புகைப்படம் வெற்றிகரமாக பதிவேற்றப்பட்டது!",
+  photoError:"புகைப்படப் பதிவேற்றம் தோல்வியடைந்தது: ",
+  invalidPhoto:"2 MB-க்கு குறைவான JPG, PNG அல்லது WebP புகைப்படத்தைத் தேர்ந்தெடுக்கவும்.",
+  login:"மீண்டும் Login செய்யவும்."
  }
 };
 
-function t(key) {
- return translations[language][key];
-}
+function t(key){return translations[language][key];}
 
-window.changeLanguage = function(lang) {
+window.changeLanguage = function(lang){
  language = lang;
- localStorage.setItem("sw26_language", lang);
+ localStorage.setItem("sw26_language",lang);
  document.documentElement.lang = lang;
 
- document.querySelectorAll("[data-en]").forEach(el => {
-  el.textContent = el.getAttribute("data-" + lang);
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent = el.getAttribute("data-"+lang);
  });
 
- $("englishBtn").classList.toggle("active", lang === "en");
- $("tamilBtn").classList.toggle("active", lang === "ta");
-
- $("progressLabel").textContent = t("complete");
- $("saveBtn").textContent = t("save");
-
+ $("englishBtn").classList.toggle("active",lang==="en");
+ $("tamilBtn").classList.toggle("active",lang==="ta");
+ $("progressLabel").textContent=t("complete");
+ $("saveBtn").textContent=t("save");
  updateProgress();
 };
 
-function updateHeader() {
- const name = $("name").value.trim() || "User";
-
- $("displayName").textContent = name;
- $("avatar").textContent = name.charAt(0).toUpperCase();
-
- $("displayProfession").textContent =
-  $("profession").value.trim() || "SMARTWORK26 Member";
+function showPhoto(url){
+ $("avatar").innerHTML="";
+ const img=document.createElement("img");
+ img.src=url;
+ img.alt="Profile Photo";
+ img.onerror=()=>{
+  $("avatar").textContent=($("name").value.trim()||"U").charAt(0).toUpperCase();
+ };
+ $("avatar").appendChild(img);
 }
 
-function updateProgress() {
- const filled = fields.filter(id => $(id).value.trim() !== "").length;
- const percent = Math.round(filled / fields.length * 100);
+function updateHeader(){
+ const name=$("name").value.trim()||"User";
+ $("displayName").textContent=name;
 
- $("progressBar").style.width = percent + "%";
+ if(!currentPhotoURL){
+  $("avatar").textContent=name.charAt(0).toUpperCase();
+ }
 
- $("progressText").textContent =
-  percent + (language === "ta" ? "% நிறைவு" : "% completed");
+ $("displayProfession").textContent=
+  $("profession").value.trim()||"SMARTWORK26 Member";
 }
 
-fields.forEach(id => {
- $(id).addEventListener("input", () => {
-  if (id === "name" || id === "profession") {
-   updateHeader();
-  }
+function updateProgress(){
+ const filled=fields.filter(id=>$(id).value.trim()!=="").length;
+ const percent=Math.round(filled/fields.length*100);
+ $("progressBar").style.width=percent+"%";
+ $("progressText").textContent=
+  percent+(language==="ta"?"% நிறைவு":"% completed");
+}
+
+fields.forEach(id=>{
+ $(id).addEventListener("input",()=>{
+  if(id==="name"||id==="profession")updateHeader();
   updateProgress();
  });
-
- $(id).addEventListener("change", updateProgress);
+ $(id).addEventListener("change",updateProgress);
 });
 
-// Load profile
-onAuthStateChanged(auth, async user => {
+// PHOTO PICKER
+$("photoEditBtn").addEventListener("click",()=>{
+ if(!currentUser){
+  $("message").textContent=t("login");
+  return;
+ }
+ $("photoInput").click();
+});
 
- if (!user) {
-  location.href = "login.html";
+$("photoInput").addEventListener("change",async()=>{
+ const file=$("photoInput").files[0];
+ if(!file)return;
+
+ const allowed=["image/jpeg","image/png","image/webp"];
+
+ if(!allowed.includes(file.type)||file.size>2*1024*1024){
+  $("message").style.color="#A33D32";
+  $("message").textContent=t("invalidPhoto");
+  $("photoInput").value="";
   return;
  }
 
- currentUser = user;
+ const photoBtn=$("photoEditBtn");
+ photoBtn.disabled=true;
+ $("message").style.color="#52645D";
+ $("message").textContent=t("photoUploading");
 
- $("email").value = user.email || "";
- $("message").textContent = t("loading");
+ let newKey="";
 
- try {
+ try{
+  const token=await currentUser.getIdToken();
 
-  const userRef = doc(db, "users", user.uid);
-  const userSnap = await getDoc(userRef);
+  const response=await fetch(
+   MEDIA_API+"/upload?purpose=profile-photo",
+   {
+    method:"POST",
+    headers:{
+     "Authorization":"Bearer "+token,
+     "Content-Type":file.type
+    },
+    body:file
+   }
+  );
 
-  if (userSnap.exists()) {
+  const result=await response.json();
 
-   const data = userSnap.data();
+  if(!response.ok||!result.success){
+   throw new Error(result.error||"Upload failed");
+  }
 
-   fields.forEach(id => {
-    if (data[id] !== undefined && data[id] !== null) {
-     $(id).value = String(data[id]);
+  newKey=result.key;
+  const newURL=result.publicUrl;
+
+  if(!newKey||!newURL){
+   throw new Error("Upload response missing photo URL or key");
+  }
+
+  // Save the new photo reference first.
+  await setDoc(
+   doc(db,"users",currentUser.uid),
+   {
+    photoURL:newURL,
+    photoKey:newKey,
+    photoUpdatedAt:serverTimestamp()
+   },
+   {merge:true}
+  );
+
+  const oldKey=currentPhotoKey;
+
+  currentPhotoKey=newKey;
+  currentPhotoURL=newURL;
+  showPhoto(newURL);
+
+  $("message").style.color="#159B70";
+  $("message").textContent=t("photoUploaded");
+
+  // Delete old photo only after the new photo is safely saved.
+  if(oldKey&&oldKey!==newKey){
+   try{
+    await fetch(
+     MEDIA_API+"/file?key="+encodeURIComponent(oldKey),
+     {
+      method:"DELETE",
+      headers:{"Authorization":"Bearer "+token}
+     }
+    );
+   }catch(deleteError){
+    console.warn("Old photo cleanup failed:",deleteError);
+   }
+  }
+
+ }catch(error){
+  console.error("Photo upload error:",error);
+  $("message").style.color="#A33D32";
+  $("message").textContent=t("photoError")+error.message;
+
+  // If Firestore save failed, remove the newly uploaded orphan file.
+  if(newKey){
+   try{
+    const token=await currentUser.getIdToken();
+    await fetch(
+     MEDIA_API+"/file?key="+encodeURIComponent(newKey),
+     {method:"DELETE",headers:{"Authorization":"Bearer "+token}}
+    );
+   }catch(cleanupError){
+    console.warn("New photo cleanup failed:",cleanupError);
+   }
+  }
+ }finally{
+  photoBtn.disabled=false;
+  $("photoInput").value="";
+ }
+});
+
+// LOAD PROFILE
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.href="login.html";
+  return;
+ }
+
+ currentUser=user;
+ $("email").value=user.email||"";
+ $("message").textContent=t("loading");
+
+ try{
+  const userRef=doc(db,"users",user.uid);
+  const userSnap=await getDoc(userRef);
+
+  if(userSnap.exists()){
+   const data=userSnap.data();
+
+   fields.forEach(id=>{
+    if(data[id]!==undefined&&data[id]!==null){
+     $(id).value=String(data[id]);
     }
    });
+
+   currentPhotoKey=data.photoKey||"";
+   currentPhotoURL=data.photoURL||"";
+
+   if(currentPhotoURL){
+    showPhoto(currentPhotoURL);
+   }
   }
 
-  // Count only this user's completed applications
-  const completedQuery = query(
-   collection(db, "applications"),
-   where("userId", "==", user.uid),
-   where("status", "==", "completed")
+  const completedQuery=query(
+   collection(db,"applications"),
+   where("userId","==",user.uid),
+   where("status","==","completed")
   );
 
-  const completedSnapshot = await getDocs(completedQuery);
-
-  $("completedWorks").textContent = completedSnapshot.size;
-
-  // Rating system is not implemented yet
-  $("rating").textContent = "—";
+  const completedSnapshot=await getDocs(completedQuery);
+  $("completedWorks").textContent=completedSnapshot.size;
+  $("rating").textContent="—";
 
   updateHeader();
   updateProgress();
+  $("message").textContent="";
 
-  $("message").textContent = "";
-
- } catch (error) {
-
-  console.error("Profile loading error:", error);
-
-  $("message").style.color = "#A33D32";
-  $("message").textContent = t("error") + error.message;
+ }catch(error){
+  console.error("Profile loading error:",error);
+  $("message").style.color="#A33D32";
+  $("message").textContent=t("error")+error.message;
  }
-},
-error => {
- console.error("Authentication error:", error);
- $("message").textContent = "Login error: " + error.message;
+},error=>{
+ console.error("Authentication error:",error);
+ $("message").textContent="Login error: "+error.message;
 });
 
-// Save profile
-$("profileForm").addEventListener("submit", async event => {
-
+// SAVE PROFILE
+$("profileForm").addEventListener("submit",async event=>{
  event.preventDefault();
 
- if (!currentUser) {
-  $("message").textContent = "Please login again.";
+ if(!currentUser){
+  $("message").textContent=t("login");
   return;
  }
 
- const saveBtn = $("saveBtn");
+ const saveBtn=$("saveBtn");
+ saveBtn.disabled=true;
+ saveBtn.textContent=t("saving");
+ $("message").textContent="";
 
- saveBtn.disabled = true;
- saveBtn.textContent = t("saving");
-
- $("message").textContent = "";
-
- const profileData = {};
-
- fields.forEach(id => {
-  profileData[id] = $(id).value.trim();
+ const profileData={};
+ fields.forEach(id=>{
+  profileData[id]=$(id).value.trim();
  });
 
- profileData.email = currentUser.email || "";
- profileData.updatedAt = serverTimestamp();
+ profileData.email=currentUser.email||"";
+ profileData.updatedAt=serverTimestamp();
 
- try {
-
+ try{
   await setDoc(
-   doc(db, "users", currentUser.uid),
+   doc(db,"users",currentUser.uid),
    profileData,
-   { merge: true }
+   {merge:true}
   );
 
-  $("message").style.color = "#159B70";
-  $("message").textContent = t("saved");
-
+  $("message").style.color="#159B70";
+  $("message").textContent=t("saved");
   updateHeader();
-  updateProgress();
 
- } catch (error) {
-
-  console.error("Profile save error:", error);
-
-  $("message").style.color = "#A33D32";
-  $("message").textContent = t("error") + error.message;
-
- } finally {
-
-  saveBtn.disabled = false;
-  saveBtn.textContent = t("save");
+ }catch(error){
+  console.error("Profile save error:",error);
+  $("message").style.color="#A33D32";
+  $("message").textContent=t("error")+error.message;
+ }finally{
+  saveBtn.disabled=false;
+  saveBtn.textContent=t("save");
  }
 });
-const params = new URLSearchParams(location.search);
-const from = params.get("from");
 
-document.getElementById("backDashboard").onclick = () => {
-  location.href = from === "owner"
-    ? "owner-dashboard.html"
-    : "worker-dashboard.html";
+const params=new URLSearchParams(location.search);
+const from=params.get("from");
+
+$("backDashboard").onclick=()=>{
+ location.href=from==="owner"
+  ?"owner-dashboard.html"
+  :"worker-dashboard.html";
 };
- 
+
 changeLanguage(language);
- 
 </script>
 
 </body>
