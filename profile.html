@@ -355,10 +355,13 @@ $("photoInput").addEventListener("change",async()=>{
  $("message").style.color="#52645D";
  $("message").textContent=t("photoUploading");
 
- let newKey="";
+let newKey="";
+let uploadStage="Cloudflare R2 upload";
 
  try{
-  const token=await currentUser.getIdToken();
+  uploadStage="Getting Firebase authentication token";
+const token=await currentUser.getIdToken();
+  
 
   const response=await fetch(
    MEDIA_API+"/upload?purpose=profile-photo",
@@ -406,6 +409,8 @@ $("photoInput").addEventListener("change",async()=>{
   $("message").textContent=t("photoUploaded");
 
   // Delete old photo only after the new photo is safely saved.
+  uploadStage="Checking Cloudflare upload response";
+  
   if(oldKey&&oldKey!==newKey){
    try{
     await fetch(
@@ -522,6 +527,7 @@ $("profileForm").addEventListener("submit",async event=>{
  profileData.updatedAt=serverTimestamp();
 
  try{
+  uploadStage="Saving photo details to Firestore";
   await setDoc(
    doc(db,"users",currentUser.uid),
    profileData,
@@ -531,15 +537,22 @@ $("profileForm").addEventListener("submit",async event=>{
   $("message").style.color="#159B70";
   $("message").textContent=t("saved");
   updateHeader();
+}catch(error){
+  console.error("Photo upload failed at:",uploadStage,error);
 
- }catch(error){
-  console.error("Profile save error:",error);
   $("message").style.color="#A33D32";
-  $("message").textContent=t("error")+error.message;
- }finally{
-  saveBtn.disabled=false;
-  saveBtn.textContent=t("save");
- }
+  $("message").textContent=
+    uploadStage+" failed: "+error.message;
+
+  if(newKey){
+    console.warn("Uploaded file key:",newKey);
+  }
+
+}finally{
+  photoBtn.disabled=false;
+  $("photoInput").value="";
+}
+
 });
 
 const params=new URLSearchParams(location.search);
