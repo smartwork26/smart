@@ -70,6 +70,7 @@ textarea{min-height:110px;resize:vertical}
 <select id="paymentType" required>
 <option value="negotiable">Negotiable</option>
 </select>
+
 <p class="small-note" id="negotiableNote">Payment can be discussed and agreed between the owner and worker.</p>
 
 <label id="paymentLabel" for="payment">Optional Budget Amount (₹)</label>
@@ -105,9 +106,15 @@ textarea{min-height:110px;resize:vertical}
 <input id="pincode" type="text" inputmode="numeric" maxlength="6" placeholder="6 digit pincode">
 
 <h3 class="section-title" id="photoTitle">Work Photo</h3>
+
 <label id="photoLabel" for="workPhoto">Choose Photo</label>
-<input id="workPhoto" type="file" accept="image/*">
-<p class="small-note" id="photoNote">You can select and preview a photo now. Actual upload will be enabled after Firebase Storage is activated.</p>
+<input id="workPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+
+<p class="small-note" id="photoNote">
+Upload a JPG, PNG or WebP photo. Maximum size: 25 MB.
+Your work photo will be visible to everyone viewing this work.
+</p>
+
 <img id="photoPreview" class="photo-preview" alt="Work photo preview">
 
 </div>
@@ -124,6 +131,7 @@ textarea{min-height:110px;resize:vertical}
 <button class="submit-button" id="submitButton" type="submit">Post Work</button>
 
 </form>
+
 <p id="message"></p>
 </div>
 
@@ -168,7 +176,7 @@ pincodeLabel:"Pincode",
 pincodePlaceholder:"6 digit pincode",
 photoTitle:"Work Photo",
 photoLabel:"Choose Photo",
-photoNote:"You can select and preview a photo now. Actual upload will be enabled after Firebase Storage is activated.",
+photoNote:"Upload JPG, PNG or WebP. Maximum 25 MB. Your work photo will be visible to everyone viewing this work.",
 contactTitle:"Private Contact Details",
 contactNote:"Your contact information will not be shown publicly.",
 contactNameLabel:"Contact Person Name",
@@ -176,15 +184,19 @@ contactNamePlaceholder:"Enter contact person name",
 mobileLabel:"Mobile Number",
 mobilePlaceholder:"10 digit mobile number",
 submit:"Post Work",
-posting:"Posting...",
+posting:"Uploading photo and posting work...",
 back:"← Back to Dashboard",
 login:"Please login first.",
 invalidMobile:"Enter a valid 10-digit mobile number.",
 invalidPincode:"Enter a valid 6-digit pincode.",
 locationRequired:"Please enter area and city.",
 addressRequired:"Please fill in all address details.",
+invalidPhoto:"Select a valid JPG, PNG or WebP photo.",
+photoTooLarge:"Photo must be 25 MB or smaller.",
+uploading:"Uploading photo...",
+uploadFailed:"Photo upload failed. Work was not posted.",
 success:"Work posted successfully! Your private details are protected.",
-successPhoto:"Work posted! Photo upload is pending until Storage is activated.",
+successPhoto:"Work and photo posted successfully!",
 workId:"Work ID",
 error:"Unable to post work. Please try again."
 },
@@ -225,7 +237,7 @@ pincodeLabel:"அஞ்சல் குறியீடு",
 pincodePlaceholder:"6 இலக்க PIN Code",
 photoTitle:"வேலை புகைப்படம்",
 photoLabel:"புகைப்படத்தை தேர்வு செய்",
-photoNote:"இப்போது புகைப்படத்தை தேர்வு செய்து preview பார்க்கலாம். Firebase Storage activate செய்த பிறகு upload வசதி இயங்கும்.",
+photoNote:"JPG, PNG அல்லது WebP புகைப்படம் தேர்வு செய்யவும். அதிகபட்சம் 25 MB. இந்த வேலையைப் பார்ப்பவர்கள் அனைவரும் புகைப்படத்தைப் பார்க்கலாம்.",
 contactTitle:"தனிப்பட்ட தொடர்பு விவரங்கள்",
 contactNote:"உங்கள் Contact விவரங்கள் பொதுவாகக் காட்டப்படாது.",
 contactNameLabel:"தொடர்பு நபரின் பெயர்",
@@ -233,15 +245,19 @@ contactNamePlaceholder:"பெயரை உள்ளிடு",
 mobileLabel:"மொபைல் எண்",
 mobilePlaceholder:"10 இலக்க மொபைல் எண்",
 submit:"வேலையை பதிவு செய்",
-posting:"பதிவு செய்கிறது...",
+posting:"புகைப்படம் பதிவேற்றம் மற்றும் வேலை பதிவு நடைபெறுகிறது...",
 back:"← Dashboard-க்கு திரும்பு",
 login:"முதலில் Login செய்யவும்.",
 invalidMobile:"சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடு.",
 invalidPincode:"சரியான 6 இலக்க PIN Code உள்ளிடு.",
 locationRequired:"பகுதி மற்றும் நகரத்தை உள்ளிடு.",
 addressRequired:"முகவரி விவரங்கள் அனைத்தையும் உள்ளிடு.",
+invalidPhoto:"சரியான JPG, PNG அல்லது WebP புகைப்படத்தை தேர்வு செய்.",
+photoTooLarge:"புகைப்படம் 25 MB அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்.",
+uploading:"புகைப்படம் பதிவேற்றப்படுகிறது...",
+uploadFailed:"புகைப்படம் பதிவேற்ற முடியவில்லை. வேலை பதிவு செய்யப்படவில்லை.",
 success:"வேலை வெற்றிகரமாக பதிவு செய்யப்பட்டது! தனிப்பட்ட விவரங்கள் பாதுகாக்கப்பட்டுள்ளன.",
-successPhoto:"வேலை பதிவு செய்யப்பட்டது! Storage activate செய்யும் வரை Photo upload நிலுவையில் இருக்கும்.",
+successPhoto:"வேலையும் புகைப்படமும் வெற்றிகரமாக பதிவு செய்யப்பட்டன!",
 workId:"வேலை ID",
 error:"பதிவு செய்ய முடியவில்லை. மீண்டும் முயற்சி செய்."
 }
@@ -331,17 +347,33 @@ document.getElementById("workPhoto").addEventListener("change",function(){
 const file=this.files[0];
 const preview=document.getElementById("photoPreview");
 
-if(photoPreviewURL)URL.revokeObjectURL(photoPreviewURL);
+if(photoPreviewURL){
+URL.revokeObjectURL(photoPreviewURL);
 photoPreviewURL=null;
+}
 
 if(!file){
 preview.style.display="none";
 return;
 }
 
-if(!file.type.startsWith("image/")){
+const allowedTypes=[
+"image/jpeg",
+"image/png",
+"image/webp"
+];
+
+if(!allowedTypes.includes(file.type)){
 this.value="";
 preview.style.display="none";
+alert(currentText().invalidPhoto);
+return;
+}
+
+if(file.size>25*1024*1024){
+this.value="";
+preview.style.display="none";
+alert(currentText().photoTooLarge);
 return;
 }
 
@@ -350,10 +382,15 @@ preview.src=photoPreviewURL;
 preview.style.display="block";
 });
 
+function currentText(){
+return window.translations[window.currentLanguage];
+}
+
 changeLanguage(window.currentLanguage);
 </script>
 
 <script type="module">
+
 import {initializeApp} from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
@@ -361,7 +398,11 @@ import {getAuth,onAuthStateChanged} from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
-getFirestore,collection,doc,runTransaction,serverTimestamp
+getFirestore,
+collection,
+doc,
+runTransaction,
+serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -374,6 +415,9 @@ messagingSenderId:"616191630483",
 appId:"1:616191630483:web:6a6e4d58719c21fc744166",
 measurementId:"G-C6E06WXKSY"
 };
+
+const MEDIA_API=
+"https://smartwork26-media-api.babuv1358.workers.dev";
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
@@ -399,7 +443,58 @@ document.getElementById("message").textContent="";
 }
 });
 
+async function uploadWorkPhoto(file,user){
+
+const token=await user.getIdToken();
+
+const response=await fetch(
+MEDIA_API+"/upload?purpose=work-photo",
+{
+method:"POST",
+headers:{
+"Authorization":"Bearer "+token,
+"Content-Type":file.type
+},
+body:file
+}
+);
+
+const result=await response.json();
+
+if(!response.ok||!result.success||!result.key){
+throw new Error(
+result.error||"Photo upload failed"
+);
+}
+
+return result.key;
+}
+
+async function deleteUploadedPhoto(key,user){
+
+if(!key||!user)return;
+
+try{
+
+const token=await user.getIdToken();
+
+await fetch(
+MEDIA_API+"/file?key="+encodeURIComponent(key),
+{
+method:"DELETE",
+headers:{
+"Authorization":"Bearer "+token
+}
+}
+);
+
+}catch(error){
+console.error("Photo cleanup error:",error);
+}
+}
+
 document.getElementById("workForm").addEventListener("submit",async event=>{
+
 event.preventDefault();
 
 const t=currentText();
@@ -431,6 +526,7 @@ const pincode=document.getElementById("pincode").value.trim();
 
 const contactName=document.getElementById("contactName").value.trim();
 const mobile=document.getElementById("mobile").value.trim();
+
 const photoFile=document.getElementById("workPhoto").files[0];
 
 if(!/^[6-9][0-9]{9}$/.test(mobile)){
@@ -439,6 +535,7 @@ return;
 }
 
 if(category==="Field Work"){
+
 if(!area||!city){
 message.textContent=t.locationRequired;
 return;
@@ -448,6 +545,7 @@ if(!street||!district||!/^[0-9]{6}$/.test(pincode)){
 message.textContent=t.invalidPincode;
 return;
 }
+
 }
 
 if(paymentText!==""&&(!Number.isFinite(budgetAmount)||budgetAmount<0)){
@@ -460,17 +558,51 @@ message.textContent=t.error;
 return;
 }
 
+if(photoFile){
+
+if(!["image/jpeg","image/png","image/webp"].includes(photoFile.type)){
+message.textContent=t.invalidPhoto;
+return;
+}
+
+if(photoFile.size>25*1024*1024){
+message.textContent=t.photoTooLarge;
+return;
+}
+
+}
+
 button.disabled=true;
-button.textContent=t.posting;
 message.textContent="";
 
+let uploadedPhotoKey=null;
+
 try{
+
+// Upload photo first, if selected.
+if(photoFile){
+
+button.textContent=t.uploading;
+
+uploadedPhotoKey=await uploadWorkPhoto(
+photoFile,
+currentUser
+);
+
+}
+
+button.textContent=t.posting;
 
 const workRef=doc(collection(db,"works"));
 const privateRef=doc(db,"workPrivate",workRef.id);
 const counterRef=doc(db,"counters","workIdCounter");
 
-const publicLocation=category==="Field Work"?`${area}, ${city}`:"";
+const publicLocation=
+category==="Field Work"?`${area}, ${city}`:"";
+
+const photoUrl=uploadedPhotoKey
+?MEDIA_API+"/public-file?key="+encodeURIComponent(uploadedPhotoKey)
+:null;
 
 const newWorkId=await runTransaction(db,async transaction=>{
 
@@ -481,7 +613,9 @@ const lastNumber=counterSnapshot.exists()
 :0;
 
 const nextNumber=lastNumber+1;
-const generatedWorkId="W"+String(nextNumber).padStart(4,"0");
+
+const generatedWorkId=
+"W"+String(nextNumber).padStart(4,"0");
 
 transaction.set(counterRef,{
 lastNumber:nextNumber,
@@ -489,27 +623,39 @@ updatedAt:serverTimestamp()
 });
 
 transaction.set(workRef,{
+
 workId:generatedWorkId,
+
 title,
 category,
 location:publicLocation,
 description,
+
 paymentType:"negotiable",
 payment:budgetAmount,
 budgetAmount:budgetAmount,
+
 workDuration:workDuration||null,
 numberOfWorkers:numberOfWorkers,
+
 createdBy:currentUser.uid,
 createdByEmail:currentUser.email||"",
 createdAt:serverTimestamp(),
+
 status:"open",
-photoStatus:photoFile?"pending_storage":"no_photo"
+
+photoKey:uploadedPhotoKey,
+photoUrl:photoUrl,
+photoStatus:uploadedPhotoKey?"uploaded":"no_photo"
+
 });
 
 transaction.set(privateRef,{
+
 createdBy:currentUser.uid,
 contactName,
 mobile,
+
 fullAddress:category==="Field Work"?{
 street,
 area,
@@ -517,10 +663,13 @@ city,
 district,
 pincode
 }:null,
+
 createdAt:serverTimestamp()
+
 });
 
 return generatedWorkId;
+
 });
 
 message.textContent=
@@ -528,7 +677,9 @@ message.textContent=
 " "+t.workId+": "+newWorkId;
 
 document.getElementById("workForm").reset();
+
 document.getElementById("fieldGroup").classList.add("hidden");
+
 document.getElementById("photoPreview").style.display="none";
 
 if(photoPreviewURL){
@@ -540,8 +691,18 @@ photoPreviewURL=null;
 
 console.error("Work posting error:",error);
 
+// If Firestore posting fails after photo upload,
+// attempt to remove the uploaded R2 object.
+if(uploadedPhotoKey){
+await deleteUploadedPhoto(
+uploadedPhotoKey,
+currentUser
+);
+}
+
 message.textContent=
-"ERROR: "+(error.code||"Unknown error")+" - "+error.message;
+"ERROR: "+(error.code||"Unknown error")+
+" - "+error.message;
 
 }finally{
 
@@ -551,6 +712,7 @@ button.textContent=currentText().submit;
 }
 
 });
+
 </script>
 
 </body>
