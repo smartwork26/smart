@@ -591,16 +591,17 @@ onAuthStateChanged(auth,async user=>{
   }
 
   // Completed work count
-  const completedQuery=query(
-   collection(db,"applications"),
-   where("userId","==",user.uid),
-   where("status","==","completed")
-  );
+//  const completedQuery=query(
+//   collection(db,"applications"),
+//   where("userId","==",user.uid),
+//   where("status","==","completed")
+//  );
+$("completedWorks").textContent="—";
+$("rating").textContent="—";
+//  const completedSnapshot=await getDocs(completedQuery);
 
-  const completedSnapshot=await getDocs(completedQuery);
-
-  $("completedWorks").textContent=completedSnapshot.size;
-  $("rating").textContent="—";
+//  $("completedWorks").textContent=completedSnapshot.size;
+//  $("rating").textContent="—";
 
   updateHeader();
   updateProgress();
