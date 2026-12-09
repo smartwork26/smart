@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>SMARTWORK26 - Login</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -133,7 +132,7 @@ button:disabled{
  margin:5px 0;
  color:#087c5b;
  font-size:13px;
- cursor:pointer;
+ text-decoration:none;
 }
 
 .note{
@@ -169,16 +168,14 @@ data-en="← Home"
 data-ta="← முகப்பு">← Home</a>
 
 <div class="language">
-
 <button type="button" id="englishBtn"
 onclick="changeLanguage('en')">EN</button>
 
 <button type="button" id="tamilBtn"
 onclick="changeLanguage('ta')">தமிழ்</button>
-
-</div>
 </div>
 
+</div>
 
 <div class="container">
 
@@ -186,7 +183,6 @@ onclick="changeLanguage('ta')">தமிழ்</button>
 
 <h2 data-en="Login"
 data-ta="உள்நுழைவு">Login</h2>
-
 
 <form id="loginForm">
 
@@ -208,11 +204,11 @@ data-ta-placeholder="கடவுச்சொல்"
 autocomplete="current-password"
 required>
 
-<a href="forgot-password.html" class="small-link"
-   id="forgotBtn"
-   data-en="Forgot Password?"
-   data-ta="கடவுச்சொல் மறந்துவிட்டதா?">
-   Forgot Password?
+<a href="forgot-password.html"
+class="small-link"
+data-en="Forgot Password?"
+data-ta="கடவுச்சொல் மறந்துவிட்டதா?">
+Forgot Password?
 </a>
 
 <button type="submit" id="loginBtn"
@@ -223,13 +219,11 @@ Login
 
 </form>
 
-
 <a href="signup.html" class="switch"
 data-en="Create New Account"
 data-ta="புதிய கணக்கு உருவாக்கு">
 Create New Account
 </a>
-
 
 <div class="note"
 data-en="Email and password login is available now. Mobile number login and OTP will be added later."
@@ -243,11 +237,17 @@ Email and password login is available now. Mobile number login and OTP will be a
 
 </div>
 
-
 <script type="module">
 
-import {initializeApp}
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ signOut
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
  getFirestore,
@@ -257,96 +257,80 @@ import {
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-// FIREBASE CONFIG
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+/* FIREBASE CONFIG */
+
 const firebaseConfig = {
-  apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
-  authDomain: "smartwork26.firebaseapp.com",
-  projectId: "smartwork26",
-  storageBucket: "smartwork26.firebasestorage.app",
-  messagingSenderId: "616191630483",
-  appId: "1:616191630483:web:6a6e4d58719c21fc744166",
-  measurementId: "G-C6E06WXKSY"
+ apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain: "smartwork26.firebaseapp.com",
+ projectId: "smartwork26",
+ storageBucket: "smartwork26.firebasestorage.app",
+ messagingSenderId: "616191630483",
+ appId: "1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId: "G-C6E06WXKSY"
 };
 
 
-// FIREBASE INITIALIZATION
+/* FIREBASE INITIALIZATION */
 
-const app=initializeApp(firebaseConfig);
-
-const auth=getAuth(app);
-
-const db=getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
 
-// LANGUAGE
+/* LANGUAGE */
 
-let currentLanguage=
- localStorage.getItem("sw26_language")||"en";
+let currentLanguage =
+ localStorage.getItem("sw26_language") || "en";
 
-if(currentLanguage!=="en" && currentLanguage!=="ta"){
- currentLanguage="en";
+if(currentLanguage !== "en" && currentLanguage !== "ta"){
+ currentLanguage = "en";
 }
 
 function msg(en,ta){
- return currentLanguage==="ta"?ta:en;
+ return currentLanguage === "ta" ? ta : en;
 }
 
+window.changeLanguage = function(lang){
 
-window.changeLanguage=function(lang){
-
- currentLanguage=lang;
+ currentLanguage = lang;
 
  localStorage.setItem("sw26_language",lang);
 
- document.documentElement.lang=lang;
+ document.documentElement.lang = lang;
 
  document.querySelectorAll("[data-en]").forEach(el=>{
-
-  el.textContent=el.getAttribute("data-"+lang);
-
+  el.textContent = el.getAttribute("data-" + lang);
  });
 
  document.querySelectorAll("[data-en-placeholder]").forEach(el=>{
-
-  el.placeholder=el.getAttribute("data-"+lang+"-placeholder");
-
+  el.placeholder = el.getAttribute("data-" + lang + "-placeholder");
  });
 
  document.getElementById("englishBtn")
- .classList.toggle("active",lang==="en");
+ .classList.toggle("active",lang === "en");
 
  document.getElementById("tamilBtn")
- .classList.toggle("active",lang==="ta");
+ .classList.toggle("active",lang === "ta");
 
 };
 
 
-// ELEMENTS
+/* ELEMENTS */
 
-const form=document.getElementById("loginForm");
-
-const message=document.getElementById("message");
-
-const loginBtn=document.getElementById("loginBtn");
-
-const identifier=document.getElementById("identifier");
-
-const passwordInput=document.getElementById("password");
-
-const forgotBtn=document.getElementById("forgotBtn");
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const loginBtn = document.getElementById("loginBtn");
+const identifier = document.getElementById("identifier");
+const passwordInput = document.getElementById("password");
 
 
 function showMessage(text,color="red"){
-
- message.style.color=color;
-
- message.textContent=text;
-
+ message.style.color = color;
+ message.textContent = text;
 }
 
 
-// ROLE BASED REDIRECT
+/* ROLE BASED REDIRECT */
 
 async function redirectByRole(user){
 
@@ -358,24 +342,18 @@ async function redirectByRole(user){
   "#52645D"
  );
 
- const userRef=doc(db,"users",user.uid);
-
- const userSnap=await getDoc(userRef);
+ const userRef = doc(db,"users",user.uid);
+ const userSnap = await getDoc(userRef);
 
  if(!userSnap.exists()){
-
   throw new Error("PROFILE_NOT_FOUND");
-
  }
 
- const userData=userSnap.data();
+ const userData = userSnap.data();
+ const role = userData.role;
 
- const role=userData.role;
 
-
- // WORKER
-
- if(role==="worker"){
+ if(role === "worker"){
 
   showMessage(
    msg(
@@ -386,15 +364,12 @@ async function redirectByRole(user){
   );
 
   window.location.replace("worker-dashboard.html");
-
   return;
 
  }
 
 
- // OWNER
-
- if(role==="owner"){
+ if(role === "owner"){
 
   showMessage(
    msg(
@@ -405,44 +380,36 @@ async function redirectByRole(user){
   );
 
   window.location.replace("owner-dashboard.html");
-
   return;
 
  }
 
 
- // ROLE NOT SELECTED
-
- if(!role || (typeof role==="string" && !role.trim())){
+ if(!role || (typeof role === "string" && !role.trim())){
 
   window.location.replace("welcome.html");
-
   return;
 
  }
-
-
- // INVALID ROLE
 
  throw new Error("INVALID_ROLE");
 
 }
 
 
-// LOGIN
+/* LOGIN */
 
 form.addEventListener("submit",async(e)=>{
 
  e.preventDefault();
 
- const value=identifier.value.trim();
+ const value = identifier.value.trim();
+ const password = passwordInput.value;
 
- const password=passwordInput.value;
-
- const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+ const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 
- // MOBILE LOGIN DISABLED
+ /* MOBILE LOGIN DISABLED */
 
  if(!isEmail){
 
@@ -458,9 +425,9 @@ form.addEventListener("submit",async(e)=>{
  }
 
 
- loginBtn.disabled=true;
+ loginBtn.disabled = true;
 
- loginBtn.textContent=msg(
+ loginBtn.textContent = msg(
   "Please wait...",
   "காத்திருக்கவும்..."
  );
@@ -470,7 +437,7 @@ form.addEventListener("submit",async(e)=>{
 
  try{
 
-  const result=await signInWithEmailAndPassword(
+  const result = await signInWithEmailAndPassword(
    auth,
    value.toLowerCase(),
    password
@@ -482,13 +449,13 @@ form.addEventListener("submit",async(e)=>{
  catch(error){
 
   console.error("LOGIN ERROR:",error);
-
   console.error("ERROR CODE:",error.code);
-
   console.error("ERROR MESSAGE:",error.message);
 
 
-  if(error.code==="auth/invalid-credential"){
+  if(error.code === "auth/invalid-credential" ||
+     error.code === "auth/wrong-password" ||
+     error.code === "auth/user-not-found"){
 
    showMessage(
     msg(
@@ -499,7 +466,7 @@ form.addEventListener("submit",async(e)=>{
 
   }
 
-  else if(error.code==="auth/invalid-email"){
+  else if(error.code === "auth/invalid-email"){
 
    showMessage(
     msg(
@@ -510,7 +477,7 @@ form.addEventListener("submit",async(e)=>{
 
   }
 
-  else if(error.code==="auth/user-disabled"){
+  else if(error.code === "auth/user-disabled"){
 
    showMessage(
     msg(
@@ -521,7 +488,7 @@ form.addEventListener("submit",async(e)=>{
 
   }
 
-  else if(error.code==="auth/too-many-requests"){
+  else if(error.code === "auth/too-many-requests"){
 
    showMessage(
     msg(
@@ -532,7 +499,7 @@ form.addEventListener("submit",async(e)=>{
 
   }
 
-  else if(error.code==="auth/network-request-failed"){
+  else if(error.code === "auth/network-request-failed"){
 
    showMessage(
     msg(
@@ -543,12 +510,11 @@ form.addEventListener("submit",async(e)=>{
 
   }
 
-  else if(error.message==="PROFILE_NOT_FOUND"){
+  else if(error.message === "PROFILE_NOT_FOUND"){
 
    try{
     await signOut(auth);
-   }
-   catch(signOutError){
+   }catch(signOutError){
     console.error("SIGNOUT ERROR:",signOutError);
    }
 
@@ -561,12 +527,11 @@ form.addEventListener("submit",async(e)=>{
 
   }
 
-  else if(error.message==="INVALID_ROLE"){
+  else if(error.message === "INVALID_ROLE"){
 
    try{
     await signOut(auth);
-   }
-   catch(signOutError){
+   }catch(signOutError){
     console.error("SIGNOUT ERROR:",signOutError);
    }
 
@@ -579,10 +544,13 @@ form.addEventListener("submit",async(e)=>{
 
   }
 
-  else if(error.code==="permission-denied"){
+  else if(error.code === "permission-denied"){
 
    showMessage(
-    "Firestore Error: permission-denied\nCheck Firestore Rules."
+    msg(
+     "Firestore Error: permission-denied. Check Firestore Rules.",
+     "Firestore அனுமதி மறுக்கப்பட்டது. Firestore Rules சரிபார்க்கவும்."
+    )
    );
 
   }
@@ -590,8 +558,8 @@ form.addEventListener("submit",async(e)=>{
   else{
 
    showMessage(
-    "ERROR CODE: "+(error.code||"UNKNOWN")+
-    "\nERROR MESSAGE: "+(error.message||"Unknown error")
+    "ERROR CODE: " + (error.code || "UNKNOWN") +
+    "\nERROR MESSAGE: " + (error.message || "Unknown error")
    );
 
   }
@@ -599,9 +567,9 @@ form.addEventListener("submit",async(e)=>{
  }
  finally{
 
-  loginBtn.disabled=false;
+  loginBtn.disabled = false;
 
-  loginBtn.textContent=msg(
+  loginBtn.textContent = msg(
    "Login",
    "உள்நுழைவு"
   );
@@ -611,71 +579,7 @@ form.addEventListener("submit",async(e)=>{
 });
 
 
-// FORGOT PASSWORD
-
-forgotBtn.addEventListener("click",async()=>{
-
- const email=identifier.value.trim().toLowerCase();
-
-
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-
-  showMessage(
-   msg(
-    "Enter your registered email first.",
-    "முதலில் பதிவு செய்த மின்னஞ்சலை உள்ளிடவும்."
-   )
-  );
-
-  return;
-
- }
-
-
- forgotBtn.style.pointerEvents="none";
-
- showMessage(
-  msg(
-   "Sending password reset email...",
-   "கடவுச்சொல் மாற்றும் மின்னஞ்சல் அனுப்பப்படுகிறது..."
-  ),
-  "#52645D"
- );
-
-
- try{
-
-  await sendPasswordResetEmail(auth,email);
-
-  showMessage(
-   msg(
-    "Password reset email sent. Check your inbox.",
-    "கடவுச்சொல் மாற்றும் மின்னஞ்சல் அனுப்பப்பட்டது. உங்கள் Inbox பார்க்கவும்."
-   ),
-   "green"
-  );
-
- }
- catch(error){
-
-  console.error("PASSWORD RESET ERROR:",error);
-
-  showMessage(
-   "ERROR CODE: "+(error.code||"UNKNOWN")+
-   "\nERROR MESSAGE: "+(error.message||"Unknown error")
-  );
-
- }
- finally{
-
-  forgotBtn.style.pointerEvents="auto";
-
- }
-
-});
-
-
-// INITIAL LANGUAGE
+/* INITIAL LANGUAGE */
 
 changeLanguage(currentLanguage);
 
