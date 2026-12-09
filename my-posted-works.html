@@ -1,15 +1,16 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>My Posted Works | SMARTWORK26</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+
 :root{
  --bg:#f1f6fd;
  --card:#fff;
@@ -20,7 +21,9 @@
  --shadow:0 7px 24px rgba(24,55,99,.09);
 }
 
-*{box-sizing:border-box}
+*{
+ box-sizing:border-box;
+}
 
 body{
  margin:0;
@@ -38,8 +41,16 @@ body.dark{
  --shadow:0 5px 18px rgba(0,0,0,.2);
 }
 
-button,a{font:inherit}
-a{text-decoration:none;color:inherit}
+button,a{
+ font:inherit;
+}
+
+a{
+ text-decoration:none;
+ color:inherit;
+}
+
+/* HEADER */
 
 .header{
  background:linear-gradient(110deg,#102b52,#2864df);
@@ -55,8 +66,18 @@ a{text-decoration:none;color:inherit}
  align-items:center;
 }
 
-.brand{font-size:20px;font-weight:800}
-.tagline{font-size:12px;opacity:.8;margin-top:5px}
+.brand{
+ font-size:20px;
+ font-weight:800;
+}
+
+.tagline{
+ font-size:12px;
+ opacity:.8;
+ margin-top:5px;
+}
+
+/* CONTAINER */
 
 .container{
  max-width:1100px;
@@ -85,6 +106,8 @@ a{text-decoration:none;color:inherit}
  line-height:1.6;
 }
 
+/* SUMMARY */
+
 .summary{
  display:grid;
  grid-template-columns:repeat(4,minmax(0,1fr));
@@ -95,7 +118,7 @@ a{text-decoration:none;color:inherit}
 .summary-card{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:15px;
+ border-radius:18px;
  padding:17px;
  box-shadow:var(--shadow);
 }
@@ -111,36 +134,55 @@ a{text-decoration:none;color:inherit}
  margin-top:8px;
 }
 
+/* COMPACT WORK CARD */
+
 .work-card{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:18px;
- padding:20px;
- margin-bottom:16px;
+ border-radius:20px;
+ padding:16px;
+ margin-bottom:14px;
  box-shadow:var(--shadow);
-}
 
-.card-top{
  display:flex;
  justify-content:space-between;
- align-items:flex-start;
+ align-items:center;
  gap:12px;
- margin-bottom:12px;
+
+ min-height:115px;
+}
+
+.compact-left{
+ flex:1;
+ min-width:0;
 }
 
 .work-title{
- font-size:20px;
+ font-size:17px;
  font-weight:800;
- margin:0;
+ margin:0 0 8px;
  overflow-wrap:anywhere;
 }
 
 .work-id{
  color:var(--muted);
- font-size:12px;
- margin-top:8px;
+ font-size:13px;
+ margin-top:0;
  overflow-wrap:anywhere;
 }
+
+/* RIGHT SIDE */
+
+.compact-right{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-end;
+ justify-content:center;
+ gap:9px;
+ flex-shrink:0;
+}
+
+/* STATUS */
 
 .status{
  display:inline-block;
@@ -183,60 +225,26 @@ a{text-decoration:none;color:inherit}
  color:#a32e36;
 }
 
-.details-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:11px;
- margin:18px 0;
-}
-
-.detail{
- background:var(--bg);
- border:1px solid var(--line);
- padding:13px;
- border-radius:11px;
- overflow-wrap:anywhere;
- min-width:0;
-}
-
-.detail small{
- display:block;
- color:var(--muted);
- font-size:11px;
- margin-bottom:7px;
-}
-
-.detail strong{
- font-size:14px;
- line-height:1.5;
- overflow-wrap:anywhere;
-}
-
-.card-bottom{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- margin-top:15px;
-}
-
-.date{
- color:var(--muted);
- font-size:12px;
-}
+/* VIEW DETAILS BUTTON */
 
 .details-btn{
  border:0;
- border-radius:10px;
+ border-radius:11px;
  min-height:43px;
- padding:10px 18px;
+ padding:10px 16px;
  background:#eaf1fc;
  color:#164b9d;
  font-weight:700;
+ font-size:13px;
  cursor:pointer;
+ white-space:nowrap;
 }
 
-.details-btn:hover{filter:brightness(.96)}
+.details-btn:hover{
+ filter:brightness(.96);
+}
+
+/* EMPTY STATE */
 
 .empty{
  background:var(--card);
@@ -260,12 +268,11 @@ a{text-decoration:none;color:inherit}
  overflow-wrap:anywhere;
 }
 
-.error{color:#b42318}
-
-body.dark .detail{
- background:#20334f;
- border-color:var(--line);
+.error{
+ color:#b42318;
 }
+
+/* DARK MODE */
 
 body.dark .details-btn{
  background:#203e68;
@@ -298,52 +305,123 @@ body.dark .status.rejected{
  color:#ffb9bd;
 }
 
+/* TABLET */
+
+@media(max-width:900px){
+
+ .summary{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+
+}
+
+/* MOBILE */
+
 @media(max-width:650px){
 
- .container{padding:19px 13px}
+ .container{
+  padding:19px 13px;
+ }
 
- .page-title{font-size:22px}
+ .page-title{
+  font-size:22px;
+ }
 
  .summary{
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:9px;
  }
 
- .summary-card{padding:13px}
- .summary-card strong{font-size:21px}
+ .summary-card{
+  padding:13px;
+  border-radius:16px;
+ }
 
- .work-card{padding:15px}
- .work-title{font-size:17px}
+ .summary-card strong{
+  font-size:21px;
+ }
 
- .details-grid{grid-template-columns:1fr}
+ .work-card{
+  padding:16px;
+  min-height:115px;
+  gap:8px;
+  border-radius:22px;
+  margin-bottom:14px;
+ }
 
- .card-top{gap:8px}
+ .work-title{
+  font-size:16px;
+ }
+
+ .work-id{
+  font-size:12px;
+ }
+
+ .compact-right{
+  gap:9px;
+ }
 
  .status{
   font-size:10px;
-  padding:7px 9px;
+  padding:7px 10px;
  }
 
- .card-bottom{
-  align-items:flex-start;
-  flex-direction:column;
+ .details-btn{
+  width:auto;
+  min-height:42px;
+  padding:9px 12px;
+  font-size:12px;
  }
 
- .details-btn{width:100%}
 }
+
+/* SMALL MOBILE */
+
+@media(max-width:360px){
+
+ .work-card{
+  padding:12px;
+  gap:6px;
+ }
+
+ .work-title{
+  font-size:14px;
+ }
+
+ .work-id{
+  font-size:11px;
+ }
+
+ .status{
+  font-size:9px;
+  padding:6px 8px;
+ }
+
+ .details-btn{
+  font-size:11px;
+  padding:8px 9px;
+ }
+
+}
+
 </style>
 </head>
 
 <body>
 
 <header class="header">
+
  <div class="header-inner">
+
   <div>
    <div class="brand">SMARTWORK26</div>
    <div class="tagline">Work for Everyone</div>
   </div>
+
  </div>
+
 </header>
+
 
 <main class="container">
 
@@ -351,11 +429,16 @@ body.dark .status.rejected{
   ← Back to Owner Dashboard
  </a>
 
- <h1 class="page-title" id="pageTitle">▤ My Posted Works</h1>
+ <h1 class="page-title" id="pageTitle">
+  ▤ My Posted Works
+ </h1>
 
  <p class="subtitle" id="subtitle">
   View and manage all the work opportunities you have posted.
  </p>
+
+
+ <!-- SUMMARY -->
 
  <section class="summary">
 
@@ -380,6 +463,7 @@ body.dark .status.rejected{
   </div>
 
  </section>
+
 
  <div class="message" id="message">
   Loading your posted works...
@@ -413,11 +497,10 @@ import {
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-/* =================================
-   FIREBASE CONFIGURATION
-================================= */
+/* FIREBASE CONFIGURATION */
 
 const firebaseConfig={
+
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
  authDomain:"smartwork26.firebaseapp.com",
  projectId:"smartwork26",
@@ -425,140 +508,199 @@ const firebaseConfig={
  messagingSenderId:"616191630483",
  appId:"1:616191630483:web:6a6e4d58719c21fc744166",
  measurementId:"G-C6E06WXKSY"
+
 };
 
 const app=initializeApp(firebaseConfig);
+
 const auth=getAuth(app);
+
 const db=getFirestore(app);
 
 
-/* =================================
-   VARIABLES
-================================= */
+/* VARIABLES */
 
 const message=document.getElementById("message");
+
 const workList=document.getElementById("workList");
 
 let currentUser=null;
+
 let lang="en";
 
 let postedWorks=[];
+
 let applications=[];
 
 
-/* =================================
-   LANGUAGE
-   SAME AS OWNER DASHBOARD
-================================= */
+/* LANGUAGE */
 
 const words={
 
  en:{
+
   back:"← Back to Owner Dashboard",
+
   title:"▤ My Posted Works",
+
   subtitle:"View and manage all the work opportunities you have posted.",
 
   total:"Total Posted Works",
+
   applications:"Total Applications",
+
   active:"Active Works",
+
   completed:"Completed Works",
 
   loading:"Loading your posted works...",
+
   emptyTitle:"No Posted Works Yet",
+
   emptyText:"The work you post will appear here.",
 
   workId:"Work ID",
+
   titleLabel:"Work Title",
+
   status:"Work Status",
+
   category:"Category",
+
   location:"Location",
+
   payment:"Budget Amount",
+
   duration:"Work Duration",
+
   workers:"Number of Workers",
+
   description:"Description",
 
   applicationCount:"Application Count",
+
   selectedWorker:"Selected Worker ID",
+
   completedWorker:"Completed Worker ID",
+
   pendingCount:"Pending Applications",
+
   rejectedCount:"Rejected Applications",
 
   open:"OPEN",
+
   accepted:"ACCEPTED",
+
   in_progress:"IN PROGRESS",
+
   completion_requested:"COMPLETION REQUESTED",
+
   completedStatus:"COMPLETED",
+
   rejected:"REJECTED",
 
   details:"View Details",
+
   created:"Posted Date",
+
   noValue:"Not assigned",
+
   noApplications:"No applications yet",
 
   error:"Unable to load posted works: ",
+
   workerError:"Worker ID unavailable",
 
   detailHeading:"WORK DETAILS",
 
   notFound:"Work details unavailable"
+
  },
 
  ta:{
+
   back:"← Owner Dashboard செல்லவும்",
+
   title:"▤ நான் பதிவு செய்த வேலைகள்",
+
   subtitle:"நீங்கள் பதிவு செய்த அனைத்து வேலைகளையும் இங்கே பார்க்கலாம்.",
 
   total:"மொத்த பதிவு செய்யப்பட்ட வேலைகள்",
+
   applications:"மொத்த விண்ணப்பங்கள்",
+
   active:"செயலில் உள்ள வேலைகள்",
+
   completed:"முடிக்கப்பட்ட வேலைகள்",
 
   loading:"உங்கள் வேலைகள் ஏற்றப்படுகின்றன...",
+
   emptyTitle:"இன்னும் வேலைகள் பதிவு செய்யப்படவில்லை",
+
   emptyText:"நீங்கள் பதிவு செய்யும் வேலைகள் இங்கே தோன்றும்.",
 
   workId:"வேலை எண்",
+
   titleLabel:"வேலையின் பெயர்",
+
   status:"வேலையின் நிலை",
+
   category:"வகை",
+
   location:"இடம்",
+
   payment:"Budget தொகை",
+
   duration:"வேலை கால அளவு",
+
   workers:"பணியாளர்கள் எண்ணிக்கை",
+
   description:"விவரம்",
 
   applicationCount:"விண்ணப்பங்களின் எண்ணிக்கை",
+
   selectedWorker:"தேர்வு செய்யப்பட்ட Worker ID",
+
   completedWorker:"வேலை முடித்த Worker ID",
+
   pendingCount:"நிலுவை விண்ணப்பங்கள்",
+
   rejectedCount:"நிராகரிக்கப்பட்ட விண்ணப்பங்கள்",
 
   open:"கிடைக்கிறது",
+
   accepted:"ஏற்றுக்கொள்ளப்பட்டது",
+
   in_progress:"நடைபெறுகிறது",
+
   completion_requested:"முடிப்பு கோரிக்கை",
+
   completedStatus:"முடிக்கப்பட்டது",
+
   rejected:"நிராகரிக்கப்பட்டது",
 
   details:"விவரங்களைப் பார்க்க",
+
   created:"பதிவு செய்யப்பட்ட தேதி",
+
   noValue:"ஒதுக்கப்படவில்லை",
+
   noApplications:"இன்னும் விண்ணப்பங்கள் இல்லை",
 
   error:"வேலைகளை ஏற்ற முடியவில்லை: ",
+
   workerError:"Worker ID கிடைக்கவில்லை",
 
   detailHeading:"வேலை விவரங்கள்",
 
   notFound:"வேலை விவரங்கள் கிடைக்கவில்லை"
+
  }
 
 };
 
 
-/* =================================
-   LANGUAGE SYNC
-================================= */
+/* APPLY LANGUAGE */
 
 function applyLanguage(){
 
@@ -571,12 +713,17 @@ function applyLanguage(){
  document.documentElement.lang=lang==="ta"?"ta":"en";
 
  document.getElementById("back").textContent=t.back;
+
  document.getElementById("pageTitle").textContent=t.title;
+
  document.getElementById("subtitle").textContent=t.subtitle;
 
  document.getElementById("totalLabel").textContent=t.total;
+
  document.getElementById("applicationLabel").textContent=t.applications;
+
  document.getElementById("activeLabel").textContent=t.active;
+
  document.getElementById("completedLabel").textContent=t.completed;
 
 }
@@ -584,9 +731,7 @@ function applyLanguage(){
 applyLanguage();
 
 
-/* =================================
-   THEME SYNC
-================================= */
+/* THEME SYNC */
 
 function applyTheme(){
 
@@ -599,9 +744,7 @@ function applyTheme(){
 applyTheme();
 
 
-/* =================================
-   HELPERS
-================================= */
+/* HELPERS */
 
 function safeText(value){
 
@@ -618,6 +761,7 @@ function safeText(value){
  }
 
  return String(value);
+
 }
 
 
@@ -636,8 +780,15 @@ function dateText(value){
  if(Number.isNaN(date.getTime()))return "—";
 
  return date.toLocaleDateString(
+
   lang==="ta"?"ta-IN":"en-IN",
-  {day:"2-digit",month:"short",year:"numeric"}
+
+  {
+   day:"2-digit",
+   month:"short",
+   year:"numeric"
+  }
+
  );
 
 }
@@ -654,23 +805,6 @@ function statusText(status){
 }
 
 
-function createDetail(container,label,value){
-
- const box=document.createElement("div");
- box.className="detail";
-
- const small=document.createElement("small");
- small.textContent=label;
-
- const strong=document.createElement("strong");
- strong.textContent=safeText(value);
-
- box.append(small,strong);
- container.appendChild(box);
-
-}
-
-
 function getApplicationStatus(app){
 
  return String(app.status||"pending").toLowerCase();
@@ -678,9 +812,7 @@ function getApplicationStatus(app){
 }
 
 
-/* =================================
-   WORKER READABLE ID LOOKUP
-================================= */
+/* WORKER READABLE ID LOOKUP */
 
 const userIdCache=new Map();
 
@@ -699,8 +831,11 @@ async function getReadableWorkerId(uid){
   );
 
   if(!userSnap.exists()){
+
    userIdCache.set(uid,words[lang].workerError);
+
    return words[lang].workerError;
+
   }
 
   const readableId=userSnap.data().userId||
@@ -721,25 +856,28 @@ async function getReadableWorkerId(uid){
 }
 
 
-/* =================================
-   LOAD OWNER POSTED WORKS
-================================= */
+/* LOAD OWNER POSTED WORKS */
 
 async function loadPostedWorks(user){
 
  const t=words[lang];
 
  message.className="message";
+
  message.textContent=t.loading;
+
  workList.innerHTML="";
 
  try{
 
-  // LOAD WORKS CREATED BY THIS OWNER
+  /* LOAD OWNER WORKS */
 
   const worksQuery=query(
+
    collection(db,"works"),
+
    where("createdBy","==",user.uid)
+
   );
 
   const worksSnapshot=await getDocs(worksQuery);
@@ -749,18 +887,24 @@ async function loadPostedWorks(user){
   worksSnapshot.forEach(item=>{
 
    postedWorks.push({
+
     ...item.data(),
+
     id:item.id
+
    });
 
   });
 
 
-  // LOAD ALL APPLICATIONS RECEIVED BY OWNER
+  /* LOAD OWNER APPLICATIONS */
 
   const applicationsQuery=query(
+
    collection(db,"applications"),
+
    where("ownerId","==",user.uid)
+
   );
 
   const applicationsSnapshot=await getDocs(applicationsQuery);
@@ -770,14 +914,17 @@ async function loadPostedWorks(user){
   applicationsSnapshot.forEach(item=>{
 
    applications.push({
+
     ...item.data(),
+
     id:item.id
+
    });
 
   });
 
 
-  // GROUP APPLICATIONS BY WORK DOCUMENT ID
+  /* GROUP APPLICATIONS BY WORK */
 
   const applicationsByWork={};
 
@@ -788,7 +935,9 @@ async function loadPostedWorks(user){
    if(!workDocId)return;
 
    if(!applicationsByWork[workDocId]){
+
     applicationsByWork[workDocId]=[];
+
    }
 
    applicationsByWork[workDocId].push(app);
@@ -796,23 +945,36 @@ async function loadPostedWorks(user){
   });
 
 
-  // CALCULATE SUMMARY
+  /* SUMMARY COUNTS */
 
   let totalApplications=applications.length;
 
   let activeCount=0;
+
   let completedCount=0;
 
   postedWorks.forEach(work=>{
 
    const status=String(work.status||"open").toLowerCase();
 
-   if(["accepted","in_progress","completion_requested"].includes(status)){
+   if([
+
+    "accepted",
+
+    "in_progress",
+
+    "completion_requested"
+
+   ].includes(status)){
+
     activeCount++;
+
    }
 
    if(status==="completed"){
+
     completedCount++;
+
    }
 
   });
@@ -831,23 +993,28 @@ async function loadPostedWorks(user){
    completedCount;
 
 
-  // EMPTY STATE
+  /* EMPTY STATE */
 
   if(postedWorks.length===0){
 
    message.textContent="";
 
    const empty=document.createElement("div");
+
    empty.className="empty";
 
    const icon=document.createElement("div");
+
    icon.className="empty-icon";
+
    icon.textContent="▤";
 
    const heading=document.createElement("strong");
+
    heading.textContent=t.emptyTitle;
 
    const description=document.createElement("p");
+
    description.textContent=t.emptyText;
 
    empty.append(icon,heading,description);
@@ -859,11 +1026,12 @@ async function loadPostedWorks(user){
   }
 
 
-  // SORT BY CREATED DATE
+  /* SORT BY DATE */
 
   postedWorks.sort((a,b)=>{
 
    const dateA=a.createdAt?.toMillis?.()||0;
+
    const dateB=b.createdAt?.toMillis?.()||0;
 
    return dateB-dateA;
@@ -871,7 +1039,7 @@ async function loadPostedWorks(user){
   });
 
 
-  // RENDER ALL WORK CARDS
+  /* ENRICH WORK DATA */
 
   const enrichedWorks=await Promise.all(
 
@@ -885,15 +1053,22 @@ async function loadPostedWorks(user){
 
     const completedUid=work.completedWorkerUid||null;
 
-    const selectedWorkerId=await getReadableWorkerId(selectedUid);
+    const selectedWorkerId=
+     await getReadableWorkerId(selectedUid);
 
-    const completedWorkerId=await getReadableWorkerId(completedUid);
+    const completedWorkerId=
+     await getReadableWorkerId(completedUid);
 
-    return {
+    return{
+
      work,
+
      workApplications,
+
      selectedWorkerId,
+
      completedWorkerId
+
     };
 
    })
@@ -904,7 +1079,9 @@ async function loadPostedWorks(user){
   message.textContent="";
 
   enrichedWorks.forEach(item=>{
+
    renderWorkCard(item);
+
   });
 
 
@@ -913,6 +1090,7 @@ async function loadPostedWorks(user){
   console.error("My Posted Works error:",error);
 
   message.textContent=t.error+error.message;
+
   message.className="message error";
 
  }
@@ -920,137 +1098,128 @@ async function loadPostedWorks(user){
 }
 
 
-/* =================================
-   RENDER WORK CARD
-================================= */
+/* RENDER COMPACT WORK CARD */
 
 function renderWorkCard(item){
 
  const t=words[lang];
 
  const work=item.work;
+
  const workApplications=item.workApplications;
 
  const card=document.createElement("article");
+
  card.className="work-card";
 
 
- // HEADER
+ /* LEFT SIDE */
 
- const top=document.createElement("div");
- top.className="card-top";
+ const left=document.createElement("div");
 
- const titleArea=document.createElement("div");
+ left.className="compact-left";
+
 
  const title=document.createElement("h2");
+
  title.className="work-title";
- title.textContent=safeText(work.title||work.workTitle);
+
+ title.textContent=safeText(
+  work.title||work.workTitle
+ );
+
 
  const id=document.createElement("div");
+
  id.className="work-id";
- id.textContent=t.workId+": "+safeText(work.workId);
 
- titleArea.append(title,id);
+ id.textContent=
+  t.workId+": "+safeText(work.workId);
 
+
+ left.append(title,id);
+
+
+ /* RIGHT SIDE */
+
+ const right=document.createElement("div");
+
+ right.className="compact-right";
+
+
+ /* STATUS */
+
+ const currentStatus=
+  String(work.status||"open").toLowerCase();
 
  const status=document.createElement("span");
 
- const currentStatus=String(work.status||"open").toLowerCase();
-
  status.className="status "+currentStatus;
+
  status.textContent=statusText(currentStatus);
 
- top.append(titleArea,status);
 
-
- // APPLICATION COUNTS
+ /* APPLICATION COUNTS */
 
  const pendingCount=workApplications.filter(
+
   app=>getApplicationStatus(app)==="pending"
+
  ).length;
+
 
  const rejectedCount=workApplications.filter(
+
   app=>getApplicationStatus(app)==="rejected"
+
  ).length;
 
 
- // DETAILS GRID
-
- const grid=document.createElement("div");
- grid.className="details-grid";
-
- createDetail(
-  grid,
-  t.applicationCount,
-  workApplications.length
- );
-
- createDetail(
-  grid,
-  t.selectedWorker,
-  item.selectedWorkerId
- );
-
- createDetail(
-  grid,
-  t.completedWorker,
-  item.completedWorkerId
- );
-
- createDetail(
-  grid,
-  t.pendingCount,
-  pendingCount
- );
-
- createDetail(
-  grid,
-  t.rejectedCount,
-  rejectedCount
- );
-
- createDetail(
-  grid,
-  t.category,
-  work.category
- );
-
-
- // CARD BOTTOM
-
- const bottom=document.createElement("div");
- bottom.className="card-bottom";
-
- const date=document.createElement("div");
- date.className="date";
- date.textContent=t.created+": "+dateText(work.createdAt);
-
-
- // VIEW DETAILS BUTTON
+ /* VIEW DETAILS */
 
  const detailsButton=document.createElement("button");
+
  detailsButton.className="details-btn";
- detailsButton.textContent=t.details;
+
+ detailsButton.textContent=t.details+" →";
+
 
  detailsButton.addEventListener("click",()=>{
 
   const details=[
+
    t.detailHeading,
+
    "",
+
    t.workId+": "+safeText(work.workId),
+
    t.titleLabel+": "+safeText(work.title||work.workTitle),
+
    t.status+": "+statusText(currentStatus),
+
    t.category+": "+safeText(work.category),
+
    t.location+": "+safeText(work.location),
+
    t.description+": "+safeText(work.description),
+
    t.payment+": "+safeText(work.budgetAmount??work.payment),
+
    t.duration+": "+safeText(work.workDuration),
+
    t.workers+": "+safeText(work.numberOfWorkers),
+
    t.applicationCount+": "+workApplications.length,
+
    t.selectedWorker+": "+item.selectedWorkerId,
+
    t.completedWorker+": "+item.completedWorkerId,
+
    t.pendingCount+": "+pendingCount,
+
    t.rejectedCount+": "+rejectedCount
+
   ];
 
   alert(details.join("\n"));
@@ -1058,18 +1227,16 @@ function renderWorkCard(item){
  });
 
 
- bottom.append(date,detailsButton);
+ right.append(status,detailsButton);
 
- card.append(top,grid,bottom);
+ card.append(left,right);
 
  workList.appendChild(card);
 
 }
 
 
-/* =================================
-   AUTHENTICATION
-================================= */
+/* AUTHENTICATION */
 
 onAuthStateChanged(auth,async user=>{
 
