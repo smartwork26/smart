@@ -208,11 +208,11 @@ data-ta-placeholder="கடவுச்சொல்"
 autocomplete="current-password"
 required>
 
-<a class="small-link"
-id="forgotBtn"
-data-en="Forgot Password?"
-data-ta="கடவுச்சொல் மறந்துவிட்டதா?">
-Forgot Password?
+<a href="forgot-password.html" class="small-link"
+   id="forgotBtn"
+   data-en="Forgot Password?"
+   data-ta="கடவுச்சொல் மறந்துவிட்டதா?">
+   Forgot Password?
 </a>
 
 <button type="submit" id="loginBtn"
@@ -248,14 +248,6 @@ Email and password login is available now. Mobile number login and OTP will be a
 
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
- getAuth,
- signInWithEmailAndPassword,
- sendPasswordResetEmail,
- signOut
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
  getFirestore,
