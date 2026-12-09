@@ -80,6 +80,16 @@ button,input,textarea,select{font:inherit}
 .meta-item{font-size:12px;color:var(--muted)}
 .meta-item strong{display:block;color:var(--text);font-size:13px;margin-top:5px;overflow-wrap:anywhere}
 .work-id{color:#8090A4;font-size:11px;margin-top:13px}
+
+/* Work photo button */
+.photo-actions{margin-top:14px}
+.view-photo-btn{
+  width:100%;background:#EAF2FF;color:#245DAA;
+  border:1px solid #C9DBF8;border-radius:8px;
+  padding:11px;font-weight:bold;cursor:pointer;
+}
+.view-photo-btn:hover{background:#DCEAFF}
+
 .apply-btn{
   width:100%;background:var(--blue);color:white;border:0;border-radius:8px;
   padding:12px;font-weight:bold;margin-top:15px;cursor:pointer;
@@ -257,6 +267,7 @@ field:"Field Work",remote:"Remote Work",available:"Available Work",
 works:"works",work:"work",apply:"Apply Now",applied:"Already Applied",
 open:"OPEN",location:"Location",budget:"Budget",
 negotiable:"Negotiable",workers:"Workers",duration:"Duration",
+viewPhoto:"View Photo",
 noWorks:"No work available",noWorksText:"There are no open work opportunities right now.",
 noMatch:"No matching work found",noMatchText:"Try another search or category.",
 modalTitle:"Apply for Work",rate:"Expected Rate *",
@@ -294,6 +305,7 @@ works:"வேலைகள்",work:"வேலை",apply:"விண்ணப்�
 applied:"ஏற்கனவே விண்ணப்பித்துவிட்டீர்கள்",
 open:"திறந்துள்ளது",location:"இடம்",budget:"Budget",
 negotiable:"பேசித் தீர்மானிக்கலாம்",workers:"பணியாளர்கள்",duration:"கால அளவு",
+viewPhoto:"புகைப்படத்தைப் பார்க்க",
 noWorks:"வேலைகள் இல்லை",noWorksText:"தற்போது திறந்த வேலை வாய்ப்புகள் இல்லை.",
 noMatch:"பொருத்தமான வேலை இல்லை",noMatchText:"வேறு தேடல் அல்லது வகையை முயற்சி செய்யுங்கள்.",
 modalTitle:"வேலைக்கு விண்ணப்பிக்கவும்",rate:"எதிர்பார்க்கும் சம்பளம் *",
@@ -341,8 +353,130 @@ el.textContent=message;
 el.className=type;
 }
 
+/* Open photo in a separate tab with download option */
+function openPhotoViewer(photoUrl,workTitle){
+
+  let url;
+
+  try{
+    url=new URL(photoUrl);
+
+    if(
+      url.origin!=="https://smartwork26-media-api.babuv1358.workers.dev"||
+      url.pathname!=="/public-file"
+    ){
+      alert("Invalid photo URL");
+      return;
+    }
+
+  }catch(error){
+    alert("Invalid photo URL");
+    return;
+  }
+
+  const photoTab=window.open("","_blank");
+
+  if(!photoTab){
+    alert("Please allow pop-ups to view the photo.");
+    return;
+  }
+
+  const safeUrl=escapeHTML(url.href);
+  const safeTitle=escapeHTML(workTitle||"Work Photo");
+
+  photoTab.document.open();
+
+  photoTab.document.write(`
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${safeTitle} - SMARTWORK26</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:20px;background:#142B4A;color:white;
+  font-family:Arial,sans-serif;text-align:center;
+}
+h2{font-size:19px;margin:10px 0 20px;overflow-wrap:anywhere}
+.image-box{
+  width:100%;max-width:1000px;margin:0 auto;min-height:200px;
+  display:flex;align-items:center;justify-content:center;
+}
+img{
+  max-width:100%;max-height:75vh;object-fit:contain;
+  border-radius:10px;background:white;
+}
+.download-btn{
+  margin-top:22px;padding:13px 25px;border:0;border-radius:9px;
+  background:#246BCE;color:white;font-size:15px;font-weight:bold;cursor:pointer;
+}
+.download-btn:disabled{opacity:.6}
+#status{font-size:13px;margin-top:12px;color:#DCE7F5}
+</style>
+</head>
+
+<body>
+<h2>${safeTitle}</h2>
+
+<div class="image-box">
+  <img id="workPhoto" src="${safeUrl}" alt="Work Photo">
+</div>
+
+<button class="download-btn" id="downloadBtn">Download Photo</button>
+<p id="status"></p>
+
+<script>
+const photo=document.getElementById("workPhoto");
+const downloadBtn=document.getElementById("downloadBtn");
+const statusText=document.getElementById("status");
+
+photo.onerror=()=>{
+  statusText.textContent="Unable to load photo.";
+};
+
+downloadBtn.addEventListener("click",async()=>{
+  try{
+    downloadBtn.disabled=true;
+    statusText.textContent="Downloading...";
+
+    const response=await fetch(photo.src);
+
+    if(!response.ok)throw new Error("Download failed");
+
+    const blob=await response.blob();
+    const objectUrl=URL.createObjectURL(blob);
+
+    const link=document.createElement("a");
+    link.href=objectUrl;
+    link.download="SMARTWORK26-Work-Photo";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(objectUrl),3000);
+
+    statusText.textContent="Download started.";
+
+  }catch(error){
+    statusText.textContent="Download failed. Please try again.";
+  }finally{
+    downloadBtn.disabled=false;
+  }
+});
+<\/script>
+</body>
+</html>
+  `);
+
+  photoTab.document.close();
+}
+
 function changeLanguage(){
 const x=t();
+
 document.documentElement.lang=language;
 
 const ids={
@@ -464,6 +598,10 @@ const duration=work.workDuration||"—";
 const workers=work.numberOfWorkers||"—";
 const isApplied=appliedWorkIds.has(item.id);
 
+/* Photo URL saved in the Firestore work document */
+const photoUrl=work.photoUrl||"";
+const hasPhoto=Boolean(photoUrl);
+
 return `
 <article class="work-card">
  <div class="card-top">
@@ -473,7 +611,9 @@ return `
   </div>
   <span class="status-badge">${x.open}</span>
  </div>
+
  <p class="work-description">${escapeHTML(work.description||"")}</p>
+
  <div class="work-meta">
   <div class="meta-item">${x.location}
    <strong>${escapeHTML(location||"Not specified")}</strong>
@@ -488,7 +628,21 @@ return `
    <strong>${escapeHTML(duration)}</strong>
   </div>
  </div>
+
  <div class="work-id">${x.id}: ${id}</div>
+
+ ${hasPhoto?`
+ <div class="photo-actions">
+  <button
+   type="button"
+   class="view-photo-btn"
+   data-photo="${escapeHTML(photoUrl)}"
+   data-title="${escapeHTML(work.title||"Work Photo")}">
+   ${x.viewPhoto}
+  </button>
+ </div>
+ `:""}
+
  <button class="apply-btn" data-work="${escapeHTML(item.id)}" ${isApplied?"disabled":""}>
  ${isApplied?x.applied:x.apply}
  </button>
@@ -499,6 +653,16 @@ grid.querySelectorAll(".apply-btn:not(:disabled)").forEach(button=>{
 button.addEventListener("click",()=>{
 const item=allWorks.find(w=>w.id===button.dataset.work);
 if(item)openApplyModal(item);
+});
+});
+
+/* View Photo button event */
+grid.querySelectorAll(".view-photo-btn").forEach(button=>{
+button.addEventListener("click",()=>{
+openPhotoViewer(
+button.dataset.photo,
+button.dataset.title
+);
 });
 });
 }
