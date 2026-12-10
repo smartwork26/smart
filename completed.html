@@ -567,7 +567,9 @@ import {
  collection,
  getDocs,
  query,
- where
+ where,
+ doc,
+ getDoc
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -1079,11 +1081,41 @@ async function loadCompletedWork(user){
 
    if(String(data.status||"").toLowerCase()==="completed"){
 
-    completed.push({
-     ...data,
-     applicationDocId:item.id,
-     applicationId:data.applicationId||item.id
-    });
+    const attemptId = data.latestCompletionAttemptId;
+let completionData = {};
+
+if (attemptId) {
+ try {
+  const attemptSnap = await getDoc(
+   doc(db,"applications",item.id,"completionAttempts",attemptId)
+  );
+
+  if (attemptSnap.exists()) {
+   const attempt = attemptSnap.data();
+
+   if (attempt.decision === "approved") {
+    completionData = {
+     description: attempt.description,
+     completionDate: attempt.completionDate,
+     additionalNotes: attempt.notes,
+     workerPhotoFiles: attempt.workerPhotoFiles || [],
+     workerPdfFiles: attempt.workerPdfFiles || [],
+     ownerPhotoFiles: attempt.ownerPhotoFiles || [],
+     ownerPdfFiles: attempt.ownerPdfFiles || []
+    };
+   }
+  }
+ } catch(error) {
+  console.error("Completion attempt read error:",error);
+ }
+}
+
+completed.push({
+ ...data,
+ completionRequest: completionData,
+ applicationDocId:item.id,
+ applicationId:data.applicationId||item.id
+});
 
    }
 
