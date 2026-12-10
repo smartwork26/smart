@@ -284,7 +284,22 @@ $("completionForm").addEventListener("submit",async event=>{
    const a=as.data(),w=ws.data();
    if(a.userId!==currentUser.uid||a.status!=="in_progress")throw new Error("Application status has changed.");
    if(w.status!=="in_progress"||w.selectedWorkerUid!==currentUser.uid||w.selectedApplicationId!==work.applicationDocId)throw new Error("Work is not assigned to you.");
-   tx.set(attemptRef,{workerUid:currentUser.uid,description,completionDate,notes,workerPhotoFiles,workerPdfFiles,decision:"pending",submittedAt:serverTimestamp()});
+   //tx.set(attemptRef,{workerUid:currentUser.uid,description,completionDate,notes,workerPhotoFiles,workerPdfFiles,decision:"pending",submittedAt:serverTimestamp()});
+    tx.set(attemptRef, {
+  workerUid: currentUser.uid,
+  ownerUid: a.ownerId,
+  workDocId: work.workDocId,
+
+  description: description,
+  completionDate: completionDate,
+  notes: notes,
+
+  workerPhotoFiles: workerPhotoFiles,
+  workerPdfFiles: workerPdfFiles,
+
+  decision: "pending",
+  submittedAt: serverTimestamp()
+});
    tx.update(appRef,{status:"completion_requested",latestCompletionAttemptId:attemptRef.id,updatedAt:serverTimestamp()});
    tx.update(workRef,{status:"completion_requested",updatedAt:serverTimestamp()});
   });
