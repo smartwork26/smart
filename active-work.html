@@ -4,1421 +4,837 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Active Work | SMARTWORK26</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Active Work - SMARTWORK26</title>
 
 <style>
-:root{
- --bg:#f1f6fd;
- --card:#fff;
- --text:#10213d;
- --muted:#718099;
- --line:#e7edf6;
- --blue:#2864df;
- --green:#07865e;
- --shadow:0 7px 24px rgba(24,55,99,.09);
-}
-
 *{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:'Inter','Noto Sans Tamil',sans-serif;
- background:var(--bg);
- color:var(--text);
-}
-
-body.dark{
- --bg:#111d30;
- --card:#172944;
- --text:#e8f0fc;
- --muted:#a9bad2;
- --line:#29415f;
- --shadow:0 5px 18px rgba(0,0,0,.2);
-}
-
-button,a{font:inherit}
-a{text-decoration:none;color:inherit}
-
-.header{
- background:linear-gradient(110deg,#102b52,#2864df);
- color:white;
- padding:24px 18px;
-}
-
-.header-inner{
- max-width:1050px;
- margin:auto;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
-}
-
-.brand{font-size:20px;font-weight:800}
-.tagline{font-size:12px;opacity:.8;margin-top:5px}
-
-.header-actions{
- display:flex;
- gap:8px;
-}
-
-.header-actions button{
- padding:9px 12px;
- border:1px solid #ffffff55;
- border-radius:9px;
- background:#ffffff18;
- color:white;
- cursor:pointer;
-}
-
-.container{
- max-width:1050px;
- margin:auto;
- padding:25px 18px;
-}
-
-.back{
- display:inline-block;
- color:var(--blue);
- font-weight:700;
- margin-bottom:22px;
- font-size:14px;
-}
-
-.page-title{
- margin:0;
- font-size:25px;
- font-weight:800;
-}
-
-.subtitle{
- color:var(--muted);
- font-size:14px;
- margin:9px 0 22px;
- line-height:1.6;
-}
-
-.summary{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:13px;
- margin-bottom:22px;
-}
-
-.summary-card{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:15px;
- padding:17px;
- box-shadow:var(--shadow);
-}
-
-.summary-card strong{
- display:block;
- font-size:23px;
- margin-top:8px;
-}
-
-.summary-card small{
- color:var(--muted);
- font-size:12px;
-}
-
-.work-card{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:18px;
- padding:20px;
- margin-bottom:16px;
- box-shadow:var(--shadow);
-}
-
-.card-top{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- margin-bottom:17px;
-}
-
-.work-title{
- font-size:20px;
- font-weight:800;
- margin:0;
- overflow-wrap:anywhere;
-}
-
-.status{
- padding:8px 13px;
- border-radius:30px;
- background:#d9f7e9;
- color:#087b4d;
- font-size:11px;
- font-weight:800;
- white-space:nowrap;
-}
-
-.status.progress{
- background:#e1edff;
- color:#245a91;
-}
-
-.ids{
- color:var(--muted);
- font-size:12px;
- line-height:1.8;
- margin:10px 0 16px;
- overflow-wrap:anywhere;
- white-space:pre-line;
-}
-
-.details-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:10px;
- margin:15px 0;
-}
-
-.detail{
- background:var(--bg);
- border:1px solid var(--line);
- padding:12px;
- border-radius:11px;
- overflow-wrap:anywhere;
-}
-
-.detail small{
- display:block;
- color:var(--muted);
- font-size:11px;
- margin-bottom:6px;
-}
-
-.detail strong{
- font-size:14px;
- line-height:1.5;
-}
-
-.worker{
- padding:13px;
- background:var(--bg);
- border-radius:11px;
- margin:14px 0;
- font-size:14px;
- line-height:1.7;
- white-space:pre-line;
- overflow-wrap:anywhere;
-}
-
-.completion-panel{
- background:var(--bg);
- border:1px solid var(--line);
- border-radius:14px;
- padding:16px;
- margin:17px 0;
-}
-
-.completion-heading{
- font-size:17px;
- font-weight:800;
- margin:0 0 14px;
-}
-
-.completion-description{
- white-space:pre-wrap;
- overflow-wrap:anywhere;
- line-height:1.7;
-}
-
-.completion-photos{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:10px;
- margin-top:12px;
-}
-
-.completion-photos a{display:block}
-
-.completion-photos img{
- width:100%;
- height:145px;
- object-fit:cover;
- border-radius:10px;
- border:1px solid var(--line);
-}
-
-.no-photos{
- color:var(--muted);
- font-size:13px;
-}
-
-.buttons{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:11px;
- margin-top:17px;
-}
-
-.action-btn{
- border:0;
- border-radius:12px;
- min-height:53px;
- padding:12px;
- font-size:14px;
- font-weight:700;
- cursor:pointer;
- background:#eaf1fc;
- color:#164b9d;
-}
-
-.chat-btn{
- background:#e4f7ef;
- color:#07834e;
-}
-
-.confirm-btn{
- background:#07865e;
- color:white;
-}
-
-.action-btn:hover{filter:brightness(.97)}
-
-.action-btn:disabled{
- opacity:.6;
- cursor:not-allowed;
-}
-
-.empty{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:16px;
- padding:40px 20px;
- text-align:center;
- color:var(--muted);
- line-height:1.7;
-}
-
-.empty-icon{
- font-size:38px;
- margin-bottom:12px;
-}
-
-.message{
- text-align:center;
- padding:15px;
- color:var(--muted);
- overflow-wrap:anywhere;
-}
-
-.error{color:#b42318}
-
-body.dark .detail,
-body.dark .worker,
-body.dark .completion-panel{
- background:#20334f;
- border-color:var(--line);
-}
-
-body.dark .status{
- background:#123f32;
- color:#56e4a2;
-}
-
-body.dark .status.progress{
- background:#203e68;
- color:#c5dcff;
-}
-
-body.dark .action-btn{
- background:#203e68;
- color:#c5dcff;
-}
-
-body.dark .chat-btn{
- background:#123f32;
- color:#56e4a2;
-}
-
-body.dark .confirm-btn{
- background:#07865e;
- color:white;
-}
-
-@media(max-width:600px){
-
- .header-inner{align-items:flex-start}
- .brand{font-size:17px}
-
- .header-actions{
-  flex-wrap:wrap;
-  justify-content:flex-end;
- }
-
- .header-actions button{
-  font-size:11px;
-  padding:8px;
- }
-
- .container{padding:19px 13px}
- .page-title{font-size:21px}
-
- .summary{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
- }
-
- .summary-card{padding:12px}
- .summary-card strong{font-size:19px}
- .summary-card small{font-size:10px}
-
- .work-card{padding:15px}
- .work-title{font-size:17px}
-
- .details-grid{grid-template-columns:1fr}
-
- .buttons{gap:8px}
-
- .action-btn{
-  font-size:12px;
-  min-height:50px;
-  padding:9px;
- }
-
- .status{
-  font-size:10px;
-  padding:7px 9px;
- }
-
- .completion-photos{
-  grid-template-columns:repeat(2,minmax(0,1fr));
- }
-
- .completion-photos img{height:120px}
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172033}
+header{background:#172554;color:white;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none}
+main{max-width:1000px;margin:25px auto;padding:0 15px}
+h2{margin-top:0}
+.card{background:white;border-radius:13px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #0000000c}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.muted{color:#64748b;font-size:14px}
+.status{display:inline-block;padding:5px 10px;border-radius:20px;background:#e0e7ff;color:#3730a3;font-size:12px;font-weight:bold}
+button{border:0;border-radius:8px;padding:10px 14px;font-weight:600;cursor:pointer;margin:4px 3px}
+.primary{background:#2563eb;color:white}
+.success{background:#15803d;color:white}
+.danger{background:#dc2626;color:white}
+.secondary{background:#e2e8f0;color:#172033}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;margin:7px 0 13px;font:inherit}
+textarea{min-height:95px;resize:vertical}
+label{font-weight:600;font-size:14px}
+.file-list{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
+.file-item{padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px}
+.history{border-left:4px solid #cbd5e1;padding:10px 14px;margin:12px 0;background:#f8fafc;border-radius:7px}
+.history.approved{border-color:#16a34a}
+.history.rejected{border-color:#dc2626}
+.preview{max-width:150px;max-height:130px;object-fit:cover;border-radius:8px;margin:5px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;overflow:auto;padding:20px}
+.modal-box{max-width:650px;background:white;color:#172033;margin:25px auto;padding:20px;border-radius:14px}
+.empty{text-align:center;color:#64748b;padding:25px}
+body.dark{background:#0f172a;color:#e2e8f0}
+body.dark .card,body.dark .modal-box{background:#1e293b;color:#e2e8f0}
+body.dark .history{background:#263449}
+body.dark input,body.dark textarea{background:#0f172a;color:white;border-color:#475569}
+body.dark .muted{color:#cbd5e1}
+@media(max-width:600px){main{margin:15px auto}.card{padding:14px}header{padding:15px}}
 </style>
 </head>
 
 <body>
 
-<header class="header">
- <div class="header-inner">
+<header>
   <div>
-   <div class="brand">SMARTWORK26</div>
-   <div class="tagline">Work for Everyone</div>
+    <strong>SMARTWORK26</strong>
+    <div style="font-size:13px;margin-top:4px">Owner – Active Work</div>
   </div>
-
-  <div class="header-actions">
-   <button onclick="changeLanguage('en')">English</button>
-   <button onclick="changeLanguage('ta')">தமிழ்</button>
-   <button onclick="toggleTheme()">◐ Theme</button>
+  <div>
+    <a href="owner-dashboard.html">Dashboard</a>
+    <button class="secondary" onclick="toggleTheme()">Theme</button>
   </div>
- </div>
 </header>
 
-<main class="container">
+<main>
+  <h2>My Active Work</h2>
+  <p class="muted">Review completion requests and manage your active works.</p>
 
- <a class="back" href="owner-dashboard.html" id="back">
-  ← Back to Owner Dashboard
- </a>
-
- <h1 class="page-title" id="pageTitle">⚡ My Active Work</h1>
-
- <p class="subtitle" id="subtitle">
-  Manage your accepted and ongoing work applications.
- </p>
-
- <section class="summary">
-
-  <div class="summary-card">
-   <small id="totalLabel">Total Active Work</small>
-   <strong id="totalCount">0</strong>
+  <div class="row">
+    <div class="card" style="flex:1">
+      <div class="muted">Total Active Work</div>
+      <h2 id="totalCount">0</h2>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="muted">Waiting Approval</div>
+      <h2 id="waitingCount">0</h2>
+    </div>
   </div>
 
-  <div class="summary-card">
-   <small id="acceptedLabel">Accepted</small>
-   <strong id="acceptedCount">0</strong>
+  <div id="workList">
+    <div class="empty">Loading works...</div>
   </div>
-
-  <div class="summary-card">
-   <small id="progressLabel">In Progress</small>
-   <strong id="progressCount">0</strong>
-  </div>
-
-  <div class="summary-card">
-   <small id="waitingLabel">Waiting Approval</small>
-   <strong id="waitingCount">0</strong>
-  </div>
-
- </section>
-
- <div id="message" class="message">
-  Loading active work...
- </div>
-
- <section id="workList"></section>
-
 </main>
 
+<!-- Completion details modal -->
+<div class="modal" id="detailsModal">
+  <div class="modal-box">
+    <div class="row">
+      <h2>Completion Details</h2>
+      <button class="secondary" onclick="closeModal('detailsModal')">Close</button>
+    </div>
+    <div id="completionDetails"></div>
+  </div>
+</div>
+
+<!-- Reject modal -->
+<div class="modal" id="rejectModal">
+  <div class="modal-box">
+    <div class="row">
+      <h2>Reject Completion Request</h2>
+      <button class="secondary" onclick="closeModal('rejectModal')">Close</button>
+    </div>
+
+    <p class="muted">Rejection reason is required. You can optionally attach a photo or PDF.</p>
+
+    <label>Reason for Rejection *</label>
+    <textarea id="rejectionReason" placeholder="Explain what needs to be corrected..." required></textarea>
+
+    <label>Optional Photo</label>
+    <input type="file" id="ownerRejectPhoto" accept="image/jpeg,image/png,image/webp">
+
+    <label>Optional PDF</label>
+    <input type="file" id="ownerRejectPdf" accept="application/pdf">
+
+    <button class="danger" id="submitRejectBtn" onclick="submitRejection()">Submit Rejection</button>
+  </div>
+</div>
+
 <script type="module">
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,
- onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,
- collection,
- getDocs,
- query,
- where,
- doc,
- getDoc,
- runTransaction,
- serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-/* FIREBASE */
-
-const firebaseConfig={
- apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
- authDomain:"smartwork26.firebaseapp.com",
- projectId:"smartwork26",
- storageBucket:"smartwork26.firebasestorage.app",
- messagingSenderId:"616191630483",
- appId:"1:616191630483:web:6a6e4d58719c21fc744166",
- measurementId:"G-C6E06WXKSY"
-};
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+  getFirestore,
+  collection,
+  query,
+  where,
+  getDocs,
+  getDoc,
+  doc,
+  runTransaction,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-/* VARIABLES */
+/* --------------------------------------------------
+   1. FIREBASE CONFIG
+   -------------------------------------------------- */
 
-const message=document.getElementById("message");
-const workList=document.getElementById("workList");
+// Use the SAME complete Firebase config from your existing
+// SMARTWORK26 owner active-work.html.
 
-let currentUser=null;
-let lang=localStorage.getItem("sw26_language")||"en";
+const firebaseConfig = {
+apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",  
+ authDomain:"smartwork26.firebaseapp.com",  
+ projectId:"smartwork26",  
+ storageBucket:"smartwork26.firebasestorage.app",  
+ messagingSenderId:"616191630483",  
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",  
+ measurementId:"G-C6E06WXKSY"  
+};  
 
-const activeStatuses=[
- "accepted",
- "in_progress",
- "completion_requested"
-];
-
-
-/* LANGUAGE */
-
-const words={
-
- en:{
-  back:"← Back to Owner Dashboard",
-  title:"⚡ My Active Work",
-  subtitle:"Manage your accepted and ongoing work applications.",
-
-  total:"Total Active Work",
-  accepted:"Accepted",
-  progress:"In Progress",
-  waiting:"Waiting Approval",
-
-  loading:"Loading active work...",
-  emptyTitle:"No Active Work Yet",
-  emptyText:"Accepted applications will appear here.",
-
-  workId:"Work ID",
-  appId:"Application ID",
-  worker:"Worker",
-  status:"Status",
-
-  acceptedStatus:"APPROVED",
-  progressStatus:"IN PROGRESS",
-  requestStatus:"COMPLETION REQUESTED",
-
-  category:"Category",
-  location:"Location",
-  description:"Description",
-  rate:"Expected Rate",
-  duration:"Estimated Duration",
-  resources:"Required Resources",
-
-  details:"View Details",
-  chat:"Chat with Worker",
-
-  completionHeading:"Worker Completion Request",
-  completionDescription:"Completed Work Description",
-  completionDate:"Completion Date",
-  additionalNotes:"Additional Notes",
-  photos:"Work Photos",
-  noNotes:"No additional notes.",
-  noPhotos:"No photos uploaded.",
-  pdfs:"Work PDF Documents",
-  noPDFs:"No PDF documents uploaded.",
-  viewPDF:"Open PDF",
-  
-  confirm:"Confirm Complete",
-  confirmAsk:"Confirm that this work is completed?",
-  completed:"Work marked as completed successfully.",
-  confirmError:"Unable to confirm completion: ",
-  processing:"Processing...",
-
-  workerMissing:"Worker details are not available.",
-  chatMissing:"Application ID is missing.",
-
-  error:"Unable to load active work: ",
-  noValue:"Not provided"
- },
-
- ta:{
-  back:"← Owner Dashboard செல்லவும்",
-  title:"⚡ எனது செயலில் உள்ள வேலைகள்",
-  subtitle:"ஏற்றுக்கொள்ளப்பட்ட மற்றும் நடைபெறும் வேலைகளை நிர்வகிக்கவும்.",
-
-  total:"மொத்த Active Work",
-  accepted:"ஏற்றுக்கொள்ளப்பட்டது",
-  progress:"நடைபெறுகிறது",
-  waiting:"ஒப்புதலுக்காக காத்திருக்கிறது",
-
-  loading:"Active Work ஏற்றப்படுகிறது...",
-  emptyTitle:"இன்னும் Active Work இல்லை",
-  emptyText:"ஏற்றுக்கொள்ளப்பட்ட விண்ணப்பங்கள் இங்கே தோன்றும்.",
-
-  workId:"வேலை எண்",
-  appId:"விண்ணப்ப எண்",
-  worker:"Worker",
-  status:"நிலை",
-
-  acceptedStatus:"ஏற்றுக்கொள்ளப்பட்டது",
-  progressStatus:"நடைபெறுகிறது",
-  requestStatus:"முடிப்பு கோரிக்கை வந்துள்ளது",
-
-  category:"வகை",
-  location:"இடம்",
-  description:"விவரம்",
-  rate:"எதிர்பார்க்கும் தொகை",
-  duration:"தேவையான காலம்",
-  resources:"தேவையான பொருட்கள்",
-
-  details:"விவரங்களைப் பார்க்க",
-  chat:"Worker உடன் Chat",
-
-  completionHeading:"Worker அனுப்பிய Completion Request",
-  completionDescription:"முடிக்கப்பட்ட வேலை விவரம்",
-  completionDate:"வேலை முடித்த தேதி",
-  additionalNotes:"கூடுதல் குறிப்புகள்",
-  photos:"வேலை புகைப்படங்கள்",
-  noNotes:"கூடுதல் குறிப்புகள் இல்லை.",
-  noPhotos:"புகைப்படங்கள் பதிவேற்றப்படவில்லை.",
-  pdfs:"வேலை தொடர்பான PDF ஆவணங்கள்",
-  noPDFs:"PDF ஆவணங்கள் பதிவேற்றப்படவில்லை.",
-  viewPDF:"PDF திறக்கவும்",
-
-  confirm:"வேலை முடிவை உறுதிசெய்",
-  confirmAsk:"இந்த வேலை முடிந்துவிட்டது என்பதை உறுதிசெய்கிறீர்களா?",
-  completed:"வேலை வெற்றிகரமாக Completed ஆனது.",
-  confirmError:"முடிவை உறுதிசெய்ய முடியவில்லை: ",
-  processing:"செயல்படுத்தப்படுகிறது...",
-
-  workerMissing:"Worker விவரங்கள் கிடைக்கவில்லை.",
-  chatMissing:"Application ID இல்லை.",
-
-  error:"Active Work ஏற்ற முடியவில்லை: ",
-  noValue:"வழங்கப்படவில்லை"
- }
-
-};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
 
-/* LANGUAGE UPDATE */
+/* --------------------------------------------------
+   2. CLOUDFLARE R2 MEDIA API
+   -------------------------------------------------- */
 
-function applyLanguage(){
+// Replace this with your deployed Cloudflare Worker URL.
+// Example format:
+// https://your-worker.your-subdomain.workers.dev
 
- const t=words[lang];
+const MEDIA_API_BASE = "https://smartwork26-media-api.babuv1358.workers.dev";
 
- document.documentElement.lang=lang==="ta"?"ta":"en";
+let currentUser = null;
+let selectedApplication = null;
+let selectedWork = null;
+let selectedAttempt = null;
+let currentAttempts = [];
 
- document.getElementById("back").textContent=t.back;
- document.getElementById("pageTitle").textContent=t.title;
- document.getElementById("subtitle").textContent=t.subtitle;
 
- document.getElementById("totalLabel").textContent=t.total;
- document.getElementById("acceptedLabel").textContent=t.accepted;
- document.getElementById("progressLabel").textContent=t.progress;
- document.getElementById("waitingLabel").textContent=t.waiting;
+/* --------------------------------------------------
+   3. COMMON HELPERS
+   -------------------------------------------------- */
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[char]));
 }
 
-window.changeLanguage=function(value){
-
- lang=value;
- localStorage.setItem("sw26_language",value);
-
- applyLanguage();
-
- if(currentUser){
-  loadActiveWork(currentUser);
- }
-};
-
-
-/* THEME */
-
-function applyTheme(){
-
- const theme=localStorage.getItem("sw26_theme")||"light";
-
- document.body.classList.toggle("dark",theme==="dark");
+function closeModal(id) {
+  $(id).style.display = "none";
 }
 
-window.toggleTheme=function(){
-
- const dark=document.body.classList.toggle("dark");
-
- localStorage.setItem(
-  "sw26_theme",
-  dark?"dark":"light"
- );
-};
-
-applyTheme();
-applyLanguage();
-
-
-/* HELPERS */
-
-function safeText(value){
-
- if(value===undefined||value===null||value===""){
-  return words[lang].noValue;
- }
-
- if(Array.isArray(value)){
-  return value.join(", ");
- }
-
- if(typeof value==="object"){
-  return Object.values(value).join(", ");
- }
-
- return String(value);
-}
-
-function addDetail(container,label,value){
-
- const box=document.createElement("div");
- box.className="detail";
-
- const small=document.createElement("small");
- small.textContent=label;
-
- const strong=document.createElement("strong");
- strong.textContent=safeText(value);
-
- box.append(small,strong);
- container.appendChild(box);
-}
-
-
-/* COMPLETION REQUEST DETAILS */
-
-
-
-/* COMPLETION REQUEST DETAILS */
-
-function renderCompletionDetails(work){
-
- const t=words[lang];
- const completion=work.completionRequest;
-
- if(!completion || typeof completion!=="object"){
-  return null;
- }
-
- const panel=document.createElement("section");
- panel.className="completion-panel";
-
- const heading=document.createElement("h3");
- heading.className="completion-heading";
- heading.textContent="✓ "+t.completionHeading;
- panel.appendChild(heading);
-
- // DESCRIPTION
- const descriptionBox=document.createElement("div");
- descriptionBox.className="detail";
-
- const descriptionLabel=document.createElement("small");
- descriptionLabel.textContent=t.completionDescription;
-
- const descriptionText=document.createElement("div");
- descriptionText.className="completion-description";
- descriptionText.textContent=safeText(completion.description);
-
- descriptionBox.append(descriptionLabel,descriptionText);
- panel.appendChild(descriptionBox);
-
- // COMPLETION DATE
- const dateBox=document.createElement("div");
- dateBox.className="detail";
-
- const dateLabel=document.createElement("small");
- dateLabel.textContent=t.completionDate;
-
- const dateValue=document.createElement("strong");
- dateValue.textContent=safeText(completion.completionDate);
-
- dateBox.append(dateLabel,dateValue);
- panel.appendChild(dateBox);
-
- // ADDITIONAL NOTES
- const notesBox=document.createElement("div");
- notesBox.className="detail";
-
- const notesLabel=document.createElement("small");
- notesLabel.textContent=t.additionalNotes;
-
- const notesValue=document.createElement("strong");
- notesValue.textContent=
-  completion.additionalNotes||t.noNotes;
-
- notesBox.append(notesLabel,notesValue);
- panel.appendChild(notesBox);
-
- // PHOTOS
- const photos=Array.isArray(completion.photoUrls)
-  ?completion.photoUrls:[];
-
- const photosHeading=document.createElement("h4");
- photosHeading.textContent=t.photos;
- photosHeading.style.margin="16px 0 8px";
- panel.appendChild(photosHeading);
-
- const photoGrid=document.createElement("div");
- photoGrid.className="completion-photos";
-
- photos.forEach(url=>{
-
-  if(typeof url!=="string" ||
-     !/^https?:\/\//i.test(url)){
-   return;
-  }
-
-  const link=document.createElement("a");
-  link.href=url;
-  link.target="_blank";
-  link.rel="noopener noreferrer";
-
-  const img=document.createElement("img");
-  img.src=url;
-  img.alt="Work completion photo";
-  img.loading="lazy";
-
-  link.appendChild(img);
-  photoGrid.appendChild(link);
-
- });
-
- if(photoGrid.children.length){
-  panel.appendChild(photoGrid);
- }else{
-  const noPhotos=document.createElement("p");
-  noPhotos.className="no-photos";
-  noPhotos.textContent=t.noPhotos;
-  panel.appendChild(noPhotos);
- }
-
- // PDF DOCUMENTS
- const pdfs=Array.isArray(completion.pdfUrls)
-  ?completion.pdfUrls:[];
-
- const pdfHeading=document.createElement("h4");
- pdfHeading.textContent=t.pdfs;
- pdfHeading.style.margin="18px 0 8px";
- panel.appendChild(pdfHeading);
-
- if(pdfs.length){
-
-  const pdfList=document.createElement("div");
-  pdfList.style.display="grid";
-  pdfList.style.gap="9px";
-
-  pdfs.forEach((pdf,index)=>{
-
-   const url=typeof pdf==="string"
-    ?pdf
-    :pdf?.url;
-
-   const name=typeof pdf==="object" && pdf?.name
-    ?pdf.name
-    :"PDF Document "+(index+1);
-
-   if(typeof url!=="string" ||
-      !/^https?:\/\//i.test(url)){
-    return;
-   }
-
-   const link=document.createElement("a");
-   link.href=url;
-   link.target="_blank";
-   link.rel="noopener noreferrer";
-   link.textContent="📄 "+name+" — "+t.viewPDF;
-
-   link.style.display="block";
-   link.style.padding="12px";
-   link.style.borderRadius="10px";
-   link.style.background="var(--card)";
-   link.style.border="1px solid var(--line)";
-   link.style.color="var(--blue)";
-   link.style.fontWeight="700";
-   link.style.fontSize="13px";
-   link.style.overflowWrap="anywhere";
-
-   pdfList.appendChild(link);
-
-  });
-
-  if(pdfList.children.length){
-   panel.appendChild(pdfList);
-  }else{
-   const noPDFs=document.createElement("p");
-   noPDFs.className="no-photos";
-   noPDFs.textContent=t.noPDFs;
-   panel.appendChild(noPDFs);
-  }
-
- }else{
-
-  const noPDFs=document.createElement("p");
-  noPDFs.className="no-photos";
-  noPDFs.textContent=t.noPDFs;
-  panel.appendChild(noPDFs);
-
- }
-
- return panel;
-}
-
-
-
-/* CONFIRM COMPLETION */
-
-
-
-
-async function confirmCompletion(work,button){
-
- const t=words[lang];
-
- if(!confirm(t.confirmAsk)) return;
-
- button.disabled=true;
- button.textContent=t.processing;
-
- try{
-
-  const appRef=doc(
-   db,
-   "applications",
-   work.applicationDocId
+window.closeModal = closeModal;
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  localStorage.setItem(
+    "smartwork26-theme",
+    document.body.classList.contains("dark") ? "dark" : "light"
   );
+}
+window.toggleTheme = toggleTheme;
 
-  const workRef=doc(
-   db,
-   "works",
-   work.workDocId
-  );
+if (localStorage.getItem("smartwork26-theme") === "dark") {
+  document.body.classList.add("dark");
+}
 
-  await runTransaction(db,async transaction=>{
+async function authHeaders(extra = {}) {
+  if (!currentUser) throw new Error("Please login again.");
 
-   const appSnap=await transaction.get(appRef);
-   const workSnap=await transaction.get(workRef);
+  const token = await currentUser.getIdToken();
 
-   if(!appSnap.exists()){
-    throw new Error("APPLICATION_NOT_FOUND");
-   }
+  return {
+    Authorization: `Bearer ${token}`,
+    ...extra
+  };
+}
 
-   if(!workSnap.exists()){
-    throw new Error("WORK_NOT_FOUND");
-   }
+function showError(error) {
+  console.error(error);
+  alert(error.message || "Something went wrong.");
+}
 
-   const appData=appSnap.data();
-   const workData=workSnap.data();
-
-   // VERIFY OWNER
-   if(
-    appData.ownerId!==currentUser.uid ||
-    workData.createdBy!==currentUser.uid
-   ){
-    throw new Error("UNAUTHORIZED");
-   }
-
-   // VERIFY APPLICATION STATUS
-   if(appData.status!=="completion_requested"){
-    throw new Error("INVALID_APPLICATION_STATUS");
-   }
-
-   // VERIFY WORK STATUS
-   if(workData.status!=="completion_requested"){
-    throw new Error("INVALID_WORK_STATUS");
-   }
-
-   // VERIFY SELECTED WORKER
-   if(
-    workData.selectedWorkerUid!==appData.userId ||
-    workData.selectedApplicationId!==work.applicationDocId
-   ){
-    throw new Error("WORKER_MISMATCH");
-   }
-
-   // UPDATE APPLICATION
-   transaction.update(appRef,{
-    status:"completed",
-    updatedAt:serverTimestamp()
-   });
-
-   // UPDATE WORK
-   transaction.update(workRef,{
-    status:"completed",
-    completedWorkerUid:appData.userId,
-    completedAt:serverTimestamp(),
-    updatedAt:serverTimestamp()
-   });
-
-  });
-
-  alert(t.completed);
-
-  await loadActiveWork(currentUser);
-
- }catch(error){
-
-  console.error("Completion error:",error);
-
-  alert(t.confirmError+error.message);
-
-  button.disabled=false;
-  button.textContent="✓ "+t.confirm;
-
- }
-
+function getFileName(file, fallback) {
+  return file?.name || fallback || "Attachment";
 }
 
 
+/* --------------------------------------------------
+   4. LOAD OWNER WORKS
+   -------------------------------------------------- */
 
+async function loadWorks() {
+  const list = $("workList");
+  list.innerHTML = '<div class="empty">Loading...</div>';
 
-/* LOAD OWNER ACTIVE APPLICATIONS */
+  try {
+    const q = query(
+      collection(db, "applications"),
+      where("ownerId", "==", currentUser.uid)
+    );
 
-async function loadActiveWork(user){
+    const snapshot = await getDocs(q);
 
- const t=words[lang];
+    const items = [];
 
- message.className="message";
- message.textContent=t.loading;
- workList.innerHTML="";
+    for (const applicationSnapshot of snapshot.docs) {
+      const application = applicationSnapshot.data();
 
- try{
-
-  const q=query(
-   collection(db,"applications"),
-   where("ownerId","==",user.uid)
-  );
-
-  const snapshot=await getDocs(q);
-
-  const activeApplications=[];
-
-  snapshot.forEach(item=>{
-
-   const data=item.data();
-
-   const status=String(data.status||"").toLowerCase();
-
-   if(activeStatuses.includes(status)){
-
-    activeApplications.push({
-     id:item.id,
-     data:data
-    });
-
-   }
-
-  });
-
-  const results=await Promise.all(
-
-   activeApplications.map(async item=>{
-
-    const appData=item.data;
-    let workData={};
-
-    if(appData.workDocId){
-
-     try{
-
-      const workSnap=await getDoc(
-       doc(db,"works",appData.workDocId)
-      );
-
-      if(workSnap.exists()){
-       workData=workSnap.data();
+      if (!["accepted", "in_progress", "completion_requested"].includes(application.status)) {
+        continue;
       }
 
-     }catch(error){
+      const workDocId = application.workDocId || application.workId;
 
-      console.warn(
-       "Work details unavailable:",
-       error
-      );
+      if (!workDocId) continue;
 
-     }
+      const workSnapshot = await getDoc(doc(db, "works", workDocId));
 
+      if (!workSnapshot.exists()) continue;
+
+      const work = workSnapshot.data();
+
+      items.push({
+        applicationId: applicationSnapshot.id,
+        application,
+        workDocId,
+        work
+      });
     }
 
-    return {
+    $("totalCount").textContent = items.length;
 
-     ...workData,
-     ...appData,
+    $("waitingCount").textContent =
+      items.filter(x => x.application.status === "completion_requested").length;
 
-     applicationDocId:item.id,
-     workDocId:appData.workDocId||null,
+    if (!items.length) {
+      list.innerHTML = '<div class="empty">No active works found.</div>';
+      return;
+    }
 
-     workTitle:
-      appData.workTitle||
-      appData.title||
-      workData.workTitle||
-      workData.title,
+    list.innerHTML = items.map(item => {
+      const title = item.work.workTitle || item.work.title || "Work";
+      const workId = item.work.workId || item.workDocId;
 
-     workId:appData.workId||workData.workId,
+      const status = item.application.status.replaceAll("_", " ");
 
-     applicationId:
-      appData.applicationId||item.id,
+      return `
+        <div class="card">
+          <div class="row">
+            <div>
+              <h3>${escapeHTML(title)}</h3>
+              <div class="muted">Work ID: ${escapeHTML(workId)}</div>
+              <div class="muted">Application ID: ${escapeHTML(item.application.applicationId || item.applicationId)}</div>
+            </div>
+            <span class="status">${escapeHTML(status.toUpperCase())}</span>
+          </div>
 
-     status:String(appData.status||"").toLowerCase(),
+          <button class="primary"
+            onclick="openCompletion('${item.applicationId}','${item.workDocId}')">
+            View Details
+          </button>
+        </div>
+      `;
+    }).join("");
 
-     workerUid:
-      appData.userId||
-      appData.workerUid||null,
+  } catch (error) {
+    showError(error);
+    list.innerHTML = '<div class="empty">Unable to load works.</div>';
+  }
+}
 
-     workerEmail:
-      appData.userEmail||
-      appData.workerEmail||null
 
+/* --------------------------------------------------
+   5. OPEN COMPLETION DETAILS + ATTEMPT HISTORY
+   -------------------------------------------------- */
+
+async function openCompletion(applicationId, workDocId) {
+  try {
+    const applicationSnapshot = await getDoc(
+      doc(db, "applications", applicationId)
+    );
+
+    const workSnapshot = await getDoc(
+      doc(db, "works", workDocId)
+    );
+
+    if (!applicationSnapshot.exists() || !workSnapshot.exists()) {
+      throw new Error("Application or work not found.");
+    }
+
+    selectedApplication = {
+      id: applicationId,
+      ...applicationSnapshot.data()
     };
 
-   })
+    selectedWork = {
+      id: workDocId,
+      ...workSnapshot.data()
+    };
 
+    const attemptsSnapshot = await getDocs(
+      collection(db, "applications", applicationId, "completionAttempts")
+    );
+
+    currentAttempts = attemptsSnapshot.docs.map(d => ({
+      id: d.id,
+      ...d.data()
+    }));
+
+    currentAttempts.sort((a, b) => {
+      const aTime = a.submittedAt?.toMillis?.() || 0;
+      const bTime = b.submittedAt?.toMillis?.() || 0;
+      return bTime - aTime;
+    });
+
+    selectedAttempt = currentAttempts.find(
+      a => a.id === selectedApplication.latestCompletionAttemptId
+    ) || currentAttempts[0] || null;
+
+    renderCompletionDetails();
+
+    $("detailsModal").style.display = "block";
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+window.openCompletion = openCompletion;
+
+
+function renderFileButtons(files, type) {
+  if (!Array.isArray(files) || !files.length) {
+    return '<p class="muted">No attachments.</p>';
+  }
+
+  return `
+    <div class="file-list">
+      ${files.map((file, index) => `
+        <div class="file-item">
+          ${escapeHTML(getFileName(file, `${type} ${index + 1}`))}
+          <br>
+          <button class="secondary"
+            onclick="previewPrivateFile('${encodeURIComponent(file.key || "")}','${type}')">
+            View ${type.toUpperCase()}
+          </button>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+
+function renderCompletionDetails() {
+  const box = $("completionDetails");
+
+  if (!selectedAttempt) {
+    box.innerHTML = '<div class="empty">No completion attempts found.</div>';
+    return;
+  }
+
+  const pending = selectedApplication.status === "completion_requested"
+    && selectedAttempt.decision === "pending";
+
+  let html = `
+    <div class="card">
+      <h3>${escapeHTML(selectedWork.workTitle || selectedWork.title || "Work")}</h3>
+      <p class="muted">Work ID: ${escapeHTML(selectedWork.workId || selectedWork.id)}</p>
+      <p><b>Worker ID:</b> ${escapeHTML(selectedApplication.userId || "")}</p>
+      <p><b>Completion Date:</b> ${escapeHTML(selectedAttempt.completionDate || "-")}</p>
+      <p><b>Description:</b><br>${escapeHTML(selectedAttempt.description || "-")}</p>
+      <p><b>Additional Notes:</b><br>${escapeHTML(selectedAttempt.notes || "-")}</p>
+
+      <h4>Worker Photos</h4>
+      ${renderFileButtons(selectedAttempt.workerPhotoFiles, "photo")}
+
+      <h4>Worker PDF Files</h4>
+      ${renderFileButtons(selectedAttempt.workerPdfFiles, "pdf")}
+    </div>
+  `;
+
+  html += `<h3>Completion Request History</h3>`;
+
+  html += currentAttempts.map((attempt, index) => {
+    const decision = attempt.decision || "pending";
+    const className = decision === "approved" ? "approved" :
+                      decision === "rejected" ? "rejected" : "";
+
+    return `
+      <div class="history ${className}">
+        <b>Attempt ${currentAttempts.length - index}</b>
+        <span class="status">${escapeHTML(decision.toUpperCase())}</span>
+
+        <p class="muted">Submitted: ${
+          attempt.submittedAt?.toDate
+            ? escapeHTML(attempt.submittedAt.toDate().toLocaleString())
+            : "-"
+        }</p>
+
+        ${
+          attempt.rejectionReason
+          ? `<p><b>Owner Rejection Reason:</b><br>${escapeHTML(attempt.rejectionReason)}</p>`
+          : ""
+        }
+
+        ${
+          attempt.ownerPhotoFiles?.length
+          ? `<b>Owner Rejection Photo</b>${renderFileButtons(attempt.ownerPhotoFiles, "photo")}`
+          : ""
+        }
+
+        ${
+          attempt.ownerPdfFiles?.length
+          ? `<b>Owner Rejection PDF</b>${renderFileButtons(attempt.ownerPdfFiles, "pdf")}`
+          : ""
+        }
+      </div>
+    `;
+  }).join("");
+
+  if (pending) {
+    html += `
+      <div class="card">
+        <h3>Review this request</h3>
+        <button class="success" onclick="approveCompletion()">
+          Approve Completion
+        </button>
+        <button class="danger" onclick="openRejectModal()">
+          Reject Completion
+        </button>
+      </div>
+    `;
+  } else if (selectedApplication.status === "in_progress") {
+    html += `
+      <p class="muted">
+        This request was rejected. The worker can continue the work
+        and submit another completion request.
+      </p>
+    `;
+  } else if (selectedApplication.status === "completed") {
+    html += `<p class="muted">This work has been completed and approved.</p>`;
+  }
+
+  box.innerHTML = html;
+}
+
+
+/* --------------------------------------------------
+   6. PRIVATE FILE PREVIEW USING CLOUDFLARE R2
+   -------------------------------------------------- */
+
+async function previewPrivateFile(encodedKey, type) {
+  const key = decodeURIComponent(encodedKey);
+
+  if (!key) {
+    alert("File key is missing.");
+    return;
+  }
+
+  // Open a blank tab immediately to avoid popup blockers.
+  const newWindow = window.open("about:blank", "_blank");
+
+  try {
+    const response = await fetch(
+      `${MEDIA_API_BASE}/file?key=${encodeURIComponent(key)}`,
+      {
+        method: "GET",
+        headers: await authHeaders()
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Unable to access this file. Check login and file permissions.");
+    }
+
+    const blob = await response.blob();
+    const objectUrl = URL.createObjectURL(blob);
+
+    if (newWindow) {
+      newWindow.location.href = objectUrl;
+    } else {
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.target = "_blank";
+      link.click();
+    }
+
+    // Keep the object URL available while the new tab is open.
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 10 * 60 * 1000);
+
+  } catch (error) {
+    if (newWindow) newWindow.close();
+    showError(error);
+  }
+}
+
+window.previewPrivateFile = previewPrivateFile;
+
+
+/* --------------------------------------------------
+   7. APPROVE COMPLETION
+   -------------------------------------------------- */
+
+async function approveCompletion() {
+  if (!selectedApplication || !selectedWork || !selectedAttempt) return;
+
+  if (!confirm("Approve this completion request?")) return;
+
+  try {
+    await runTransaction(db, async transaction => {
+      const appRef = doc(db, "applications", selectedApplication.id);
+      const workRef = doc(db, "works", selectedWork.id);
+      const attemptRef = doc(
+        db,
+        "applications",
+        selectedApplication.id,
+        "completionAttempts",
+        selectedAttempt.id
+      );
+
+      const appSnap = await transaction.get(appRef);
+      const workSnap = await transaction.get(workRef);
+      const attemptSnap = await transaction.get(attemptRef);
+
+      if (!appSnap.exists() || !workSnap.exists() || !attemptSnap.exists()) {
+        throw new Error("Required record not found.");
+      }
+
+      const appData = appSnap.data();
+      const workData = workSnap.data();
+      const attemptData = attemptSnap.data();
+
+      if (appData.ownerId !== currentUser.uid ||
+          workData.createdBy !== currentUser.uid) {
+        throw new Error("You are not authorized to approve this work.");
+      }
+
+      if (appData.status !== "completion_requested" ||
+          workData.status !== "completion_requested" ||
+          attemptData.decision !== "pending") {
+        throw new Error("This request is no longer pending.");
+      }
+
+      if (workData.selectedWorkerUid !== appData.userId ||
+          workData.selectedApplicationId !== selectedApplication.id) {
+        throw new Error("Selected worker/application does not match.");
+      }
+
+      transaction.update(attemptRef, {
+        decision: "approved",
+        ownerDecisionAt: serverTimestamp()
+      });
+
+      transaction.update(appRef, {
+        status: "completed",
+        updatedAt: serverTimestamp()
+      });
+
+      transaction.update(workRef, {
+        status: "completed",
+        completedWorkerUid: appData.userId,
+        completedAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+    });
+
+    alert("Completion approved successfully.");
+    closeModal("detailsModal");
+    await loadWorks();
+
+  } catch (error) {
+    showError(error);
+  }
+}
+
+window.approveCompletion = approveCompletion;
+
+
+/* --------------------------------------------------
+   8. REJECTION MODAL
+   -------------------------------------------------- */
+
+function openRejectModal() {
+  if (!selectedAttempt ||
+      selectedApplication.status !== "completion_requested" ||
+      selectedAttempt.decision !== "pending") {
+    alert("No pending completion request to reject.");
+    return;
+  }
+
+  $("rejectionReason").value = "";
+  $("ownerRejectPhoto").value = "";
+  $("ownerRejectPdf").value = "";
+
+  $("rejectModal").style.display = "block";
+}
+
+window.openRejectModal = openRejectModal;
+
+
+/* --------------------------------------------------
+   9. UPLOAD OWNER REJECTION ATTACHMENTS TO R2
+   -------------------------------------------------- */
+
+async function uploadOwnerFile(file, purpose) {
+  const params = new URLSearchParams({
+    purpose,
+    applicationId: selectedApplication.id,
+    workDocId: selectedWork.id
+  });
+
+  const response = await fetch(
+    `${MEDIA_API_BASE}/upload?${params.toString()}`,
+    {
+      method: "POST",
+      headers: await authHeaders({
+        "Content-Type": file.type,
+        "X-File-Name": encodeURIComponent(file.name)
+      }),
+      body: file
+    }
   );
 
+  const result = await response.json().catch(() => ({}));
 
-  /* SUMMARY COUNTS */
-
-  const accepted=results.filter(
-   w=>w.status==="accepted"
-  ).length;
-
-  const progress=results.filter(
-   w=>w.status==="in_progress"
-  ).length;
-
-  const waiting=results.filter(
-   w=>w.status==="completion_requested"
-  ).length;
-
-  document.getElementById("totalCount").textContent=results.length;
-  document.getElementById("acceptedCount").textContent=accepted;
-  document.getElementById("progressCount").textContent=progress;
-  document.getElementById("waitingCount").textContent=waiting;
-
-
-  /* EMPTY STATE */
-
-  if(results.length===0){
-
-   message.textContent="";
-
-   const empty=document.createElement("div");
-   empty.className="empty";
-
-   const icon=document.createElement("div");
-   icon.className="empty-icon";
-   icon.textContent="⚡";
-
-   const heading=document.createElement("strong");
-   heading.textContent=t.emptyTitle;
-
-   const text=document.createElement("p");
-   text.textContent=t.emptyText;
-
-   empty.append(icon,heading,text);
-   workList.appendChild(empty);
-
-   return;
+  if (!response.ok) {
+    throw new Error(result.error || result.message || "File upload failed.");
   }
 
-  message.textContent="";
+  if (!result.key) {
+    throw new Error("Upload response did not contain a file key.");
+  }
 
-  results.forEach(work=>{
-   renderWorkCard(work);
-  });
-
- }catch(error){
-
-  console.error("Active Work error:",error);
-
-  message.textContent=t.error+error.message;
-  message.className="message error";
-
- }
-
+  return {
+    key: result.key,
+    name: file.name,
+    contentType: result.contentType || file.type,
+    size: result.size || file.size
+  };
 }
 
 
-/* RENDER WORK CARD */
+/* --------------------------------------------------
+   10. SUBMIT REJECTION
+   -------------------------------------------------- */
 
-function renderWorkCard(work){
+async function submitRejection() {
+  const reason = $("rejectionReason").value.trim();
+  const photo = $("ownerRejectPhoto").files[0] || null;
+  const pdf = $("ownerRejectPdf").files[0] || null;
 
- const t=words[lang];
-
- const card=document.createElement("article");
- card.className="work-card";
-
-
- /* TOP */
-
- const top=document.createElement("div");
- top.className="card-top";
-
- const title=document.createElement("h2");
- title.className="work-title";
- title.textContent=safeText(work.workTitle);
-
- const status=document.createElement("span");
- status.className="status";
-
- if(work.status==="in_progress"){
-
-  status.classList.add("progress");
-  status.textContent=t.progressStatus;
-
- }else if(work.status==="completion_requested"){
-
-  status.classList.add("progress");
-  status.textContent=t.requestStatus;
-
- }else{
-
-  status.textContent=t.acceptedStatus;
-
- }
-
- top.append(title,status);
-
-
- /* IDS */
-
- const ids=document.createElement("div");
- ids.className="ids";
-
- ids.textContent=
-  t.workId+": "+safeText(work.workId)+
-  "\n"+t.appId+": "+safeText(work.applicationId);
-
-
- /* WORKER DETAILS */
-
- const worker=document.createElement("div");
- worker.className="worker";
-
- const profile=work.applicantProfile||{};
-
- const workerName=
-  profile.name||
-  profile.fullName||
-  work.workerName||
-  work.workerEmail||
-  "Worker";
-
- worker.textContent=t.worker+": "+workerName;
-
-
- /* WORK DETAILS */
-
- const grid=document.createElement("div");
- grid.className="details-grid";
-
- addDetail(grid,t.category,work.category);
-
- addDetail(
-  grid,
-  t.location,
-  work.location||work.area||work.city
- );
-
- addDetail(
-  grid,
-  t.rate,
-  work.expectedRate||
-  work.expectedRateAmount||
-  work.proposedRate
- );
-
- addDetail(
-  grid,
-  t.duration,
-  work.estimatedDuration||
-  work.estimatedTime||
-  work.workDuration
- );
-
- addDetail(
-  grid,
-  t.resources,
-  work.requiredResources||
-  work.requiredTools||
-  work.resources||
-  work.materials
- );
-
- if(work.description){
-  addDetail(grid,t.description,work.description);
- }
-
-
- /* COMPLETION DETAILS */
-
- const completionPanel=
-  work.status==="completion_requested"
-   ?renderCompletionDetails(work)
-   :null;
-
-
- /* BUTTONS */
-
- const buttons=document.createElement("div");
- buttons.className="buttons";
-
-
- /* VIEW DETAILS */
-
- const detailsButton=document.createElement("button");
- detailsButton.className="action-btn";
- detailsButton.textContent=t.details;
-
- detailsButton.addEventListener("click",()=>{
-
-  const details=[
-   t.workId+": "+safeText(work.workId),
-   t.appId+": "+safeText(work.applicationId),
-   t.worker+": "+workerName,
-   t.status+": "+status.textContent,
-   t.category+": "+safeText(work.category),
-   t.location+": "+safeText(work.location||work.area||work.city),
-   t.rate+": "+safeText(work.expectedRate||work.expectedRateAmount||work.proposedRate),
-   t.duration+": "+safeText(work.estimatedDuration||work.estimatedTime||work.workDuration),
-   t.resources+": "+safeText(work.requiredResources||work.requiredTools||work.resources||work.materials),
-   t.description+": "+safeText(work.description)
-  ];
-
-  alert(details.join("\n\n"));
-
- });
-
- buttons.appendChild(detailsButton);
-
-
- /* CHAT WITH WORKER */
-
- const chatButton=document.createElement("button");
- chatButton.className="action-btn chat-btn";
- chatButton.textContent="💬 "+t.chat;
-
- chatButton.addEventListener("click",()=>{
-
-  if(!work.workerUid){
-   alert(t.workerMissing);
-   return;
+  if (!reason) {
+    alert("Please enter the rejection reason.");
+    $("rejectionReason").focus();
+    return;
   }
 
-  if(!work.applicationDocId){
-   alert(t.chatMissing);
-   return;
+  if (!selectedApplication || !selectedWork || !selectedAttempt) {
+    alert("Completion request details are missing.");
+    return;
   }
 
-  const params=new URLSearchParams({
-   applicationDocId:work.applicationDocId
-  });
+  if (photo && !["image/jpeg", "image/png", "image/webp"].includes(photo.type)) {
+    alert("Photo must be JPG, PNG or WebP.");
+    return;
+  }
 
-  window.location.href="chat.html?"+params.toString();
+  if (pdf && pdf.type !== "application/pdf") {
+    alert("Only PDF files are allowed.");
+    return;
+  }
 
- });
+  if (photo && photo.size > 25 * 1024 * 1024) {
+    alert("Photo file must be under 25 MB.");
+    return;
+  }
 
- buttons.appendChild(chatButton);
+  if (pdf && pdf.size > 25 * 1024 * 1024) {
+    alert("PDF file must be under 25 MB.");
+    return;
+  }
 
+  const button = $("submitRejectBtn");
+  button.disabled = true;
+  button.textContent = "Submitting...";
 
- /* CONFIRM COMPLETION BUTTON */
+  try {
+    // Upload optional files first.
+    const ownerPhotoFiles = [];
+    const ownerPdfFiles = [];
 
- if(work.status==="completion_requested"){
+    if (photo) {
+      ownerPhotoFiles.push(
+        await uploadOwnerFile(photo, "completion-owner")
+      );
+    }
 
-  const confirmButton=document.createElement("button");
+    if (pdf) {
+      ownerPdfFiles.push(
+        await uploadOwnerFile(pdf, "completion-owner")
+      );
+    }
 
-  confirmButton.className="action-btn confirm-btn";
-  confirmButton.textContent="✓ "+t.confirm;
+    await runTransaction(db, async transaction => {
+      const appRef = doc(db, "applications", selectedApplication.id);
+      const workRef = doc(db, "works", selectedWork.id);
+      const attemptRef = doc(
+        db,
+        "applications",
+        selectedApplication.id,
+        "completionAttempts",
+        selectedAttempt.id
+      );
 
-  confirmButton.addEventListener("click",()=>{
-   confirmCompletion(work,confirmButton);
-  });
+      const appSnap = await transaction.get(appRef);
+      const workSnap = await transaction.get(workRef);
+      const attemptSnap = await transaction.get(attemptRef);
 
-  buttons.appendChild(confirmButton);
+      if (!appSnap.exists() || !workSnap.exists() || !attemptSnap.exists()) {
+        throw new Error("Required record not found.");
+      }
 
- }
+      const appData = appSnap.data();
+      const workData = workSnap.data();
+      const attemptData = attemptSnap.data();
 
+      if (appData.ownerId !== currentUser.uid ||
+          workData.createdBy !== currentUser.uid) {
+        throw new Error("You are not authorized to reject this request.");
+      }
 
- /* APPEND CARD IN CORRECT ORDER */
+      if (appData.status !== "completion_requested" ||
+          workData.status !== "completion_requested" ||
+          attemptData.decision !== "pending") {
+        throw new Error("This request is no longer pending.");
+      }
 
- card.append(
-  top,
-  ids,
-  worker,
-  grid
- );
+      if (workData.selectedWorkerUid !== appData.userId ||
+          workData.selectedApplicationId !== selectedApplication.id) {
+        throw new Error("Selected worker/application does not match.");
+      }
 
- if(completionPanel){
-  card.appendChild(completionPanel);
- }
+      // Preserve the old attempt and its attachments.
+      transaction.update(attemptRef, {
+        decision: "rejected",
+        rejectionReason: reason,
+        ownerPhotoFiles,
+        ownerPdfFiles,
+        ownerDecisionAt: serverTimestamp()
+      });
 
- card.appendChild(buttons);
+      // Allow the worker to continue and submit another attempt.
+      transaction.update(appRef, {
+        status: "in_progress",
+        updatedAt: serverTimestamp()
+      });
 
- workList.appendChild(card);
+      transaction.update(workRef, {
+        status: "in_progress",
+        updatedAt: serverTimestamp()
+      });
+    });
 
+    alert("Completion request rejected. Worker can continue the work.");
+
+    closeModal("rejectModal");
+    closeModal("detailsModal");
+
+    await loadWorks();
+
+  } catch (error) {
+    showError(error);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Rejection";
+  }
 }
 
+window.submitRejection = submitRejection;
 
-/* AUTHENTICATION */
 
-onAuthStateChanged(auth,async user=>{
+/* --------------------------------------------------
+   11. AUTHENTICATION
+   -------------------------------------------------- */
 
- if(!user){
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    location.href = "login.html";
+    return;
+  }
 
-  currentUser=null;
-  window.location.replace("login.html");
-  return;
-
- }
-
- currentUser=user;
-
- await loadActiveWork(user);
-
+  currentUser = user;
+  await loadWorks();
 });
 
 </script>
-
 </body>
 </html>
