@@ -589,9 +589,12 @@ async function approveCompletion() {
       }
 
       transaction.update(attemptRef, {
-        decision: "approved",
-        ownerDecisionAt: serverTimestamp()
-      });
+  decision: "approved",
+  rejectionReason: "",
+  ownerPhotoFiles: [],
+  ownerPdfFiles: [],
+  ownerDecisionAt: serverTimestamp()
+});
 
       transaction.update(appRef, {
         status: "completed",
