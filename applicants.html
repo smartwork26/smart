@@ -771,56 +771,73 @@ function showApplication(applicationId,data){
  const actions=document.createElement("div");
  actions.className="actions";
 
- async function handleAction(newStatus){
+async function handleAction(newStatus){
 
-  const currentWords=t();
+ const currentWords=t();
+ let rejectionReason="";
 
-  if(newStatus==="accepted"&&!confirm(currentWords.acceptConfirm))return;
-  if(newStatus==="rejected"&&!confirm(currentWords.rejectConfirm))return;
+ // ACCEPT CONFIRMATION
+ if(newStatus==="accepted"){
+  if(!confirm(currentWords.acceptConfirm))return;
+ }
 
-  const buttons=actions.querySelectorAll("button");
-  buttons.forEach(button=>button.disabled=true);
+ // REJECTION REASON
+ if(newStatus==="rejected"){
 
-  status.textContent=currentWords.updating;
+  rejectionReason=prompt(currentWords.rejectReasonPrompt);
 
-  try{
+  if(rejectionReason===null)return;
 
-   if(newStatus==="accepted"){
+  rejectionReason=rejectionReason.trim();
 
-    // ACCEPT SELECTED APPLICATION
-    await acceptApplication(applicationId);
-
-    /*
-      After acceptance, reject every other pending
-      application and release its lock.
-    */
-    await rejectOtherPendingApplications(
-     applicationId,
-     data.workDocId
-    );
-
-    alert(t().acceptedSuccess+"\n"+t().autoRejected);
-
-   }else{
-
-    // REJECT APPLICATION AND RELEASE ITS LOCK
-    await rejectApplication(applicationId);
-
-    alert(t().rejectedSuccess);
-   }
-
-   await loadApplications(currentUser);
-
-  }catch(error){
-
-   console.error("Application update error:",error);
-
-   status.textContent=readableError(error);
-
-   buttons.forEach(button=>button.disabled=false);
-
+  if(!rejectionReason){
+   alert(currentWords.reasonRequired);
+   return;
   }
  }
+
+ const buttons=actions.querySelectorAll("button");
+ buttons.forEach(button=>button.disabled=true);
+
+ status.textContent=currentWords.updating;
+
+ try{
+
+  if(newStatus==="accepted"){
+
+   await acceptApplication(applicationId);
+
+   await rejectOtherPendingApplications(
+    applicationId,
+    data.workDocId
+   );
+
+   alert(t().acceptedSuccess+"\n"+t().autoRejected);
+
+  }else{
+
+   await rejectApplication(
+    applicationId,
+    rejectionReason
+   );
+
+   alert(t().rejectedSuccess);
+  }
+
+  await loadApplications(currentUser);
+
+ }catch(error){
+
+  console.error("Application update error:",error);
+
+  status.textContent=readableError(error);
+
+  buttons.forEach(button=>button.disabled=false);
+
+ }
+}
+
+
 
  function createButton(label,className,newStatus){
 
