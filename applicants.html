@@ -201,7 +201,9 @@ const words={
   workNotOpen:"This work is no longer open.",
   permissionError:"Permission denied. Check Firestore Rules.",
   lockError:"Unable to update application lock: ",
-  workerMissing:"Worker information is missing."
+  workerMissing:"Worker information is missing.",
+  rejectReasonPrompt:"Enter rejection reason:",
+  reasonRequired:"Rejection reason is required."
  },
 
  ta:{
@@ -250,7 +252,9 @@ const words={
   workNotOpen:"இந்த வேலை இனி திறந்த நிலையில் இல்லை.",
   permissionError:"Permission denied. Firestore Rules சரிபார்க்கவும்.",
   lockError:"Application Lock மாற்ற முடியவில்லை: ",
-  workerMissing:"பணியாளர் விவரம் இல்லை."
+  workerMissing:"பணியாளர் விவரம் இல்லை.",
+  rejectReasonPrompt:"நிராகரிப்பதற்கான காரணத்தை உள்ளிடவும்:",
+  reasonRequired:"நிராகரிப்பதற்கான காரணம் கட்டாயம்."
  }
 
 };
@@ -400,7 +404,9 @@ async function loadApplications(user){
    REJECT APPLICATION + RELEASE LOCK
 ================================= */
 
-async function rejectApplication(applicationId){
+
+
+async function rejectApplication(applicationId, rejectionReason){
 
  const applicationRef=doc(db,"applications",applicationId);
 
@@ -430,15 +436,21 @@ async function rejectApplication(applicationId){
    throw new Error("WORKER_OR_WORK_ID_MISSING");
   }
 
+  if(!rejectionReason || !rejectionReason.trim()){
+   throw new Error("REJECTION_REASON_REQUIRED");
+  }
+
   const lockId=workDocId+"_"+workerUid;
   const lockRef=doc(db,"applicationLocks",lockId);
 
   // READ LOCK BEFORE ANY WRITE
   const lockSnap=await transaction.get(lockRef);
 
-  // UPDATE APPLICATION
+  // UPDATE APPLICATION WITH REJECTION DETAILS
   transaction.update(applicationRef,{
    status:"rejected",
+   rejectionReason:rejectionReason.trim(),
+   rejectedAt:serverTimestamp(),
    updatedAt:serverTimestamp()
   });
 
