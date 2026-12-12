@@ -115,29 +115,20 @@ a{text-decoration:none;color:inherit}
 .panel-head h2{font-size:18px;margin:0}
 .view-all{color:#174fae;font-weight:700;font-size:13px}
 
-/* ACTIVE WORK CARD - MATCH WORKER DASHBOARD */
+/* NORMAL ACTIVE WORK CARD */
 .active-card{
- width:100%;
- max-width:none;
- display:block;
- border:1px solid var(--line);
- border-radius:19px;
- padding:20px;
- margin-top:12px;
- background:var(--card);
+ width:100%;max-width:none;display:block;
+ border:1px solid var(--line);border-radius:19px;
+ padding:20px;margin-top:12px;background:var(--card);
 }
 .active-top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- margin-bottom:22px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin-bottom:22px;
 }
 .active-heading{font-size:21px;font-weight:700}
 .active-label{
  background:#d9f7e9;color:#07834e;
- border-radius:30px;padding:7px 18px;
- font-size:13px;font-weight:700;
+ border-radius:30px;padding:7px 18px;font-size:13px;font-weight:700;
 }
 .active-title{font-size:23px;font-weight:700;margin-bottom:10px}
 .active-id{font-size:15px;color:var(--muted);margin-bottom:16px}
@@ -147,8 +138,7 @@ a{text-decoration:none;color:inherit}
 }
 .status{
  display:inline-block;padding:9px 17px;border-radius:25px;
- background:#d9f7e9;color:#087b4d;
- font-size:13px;font-weight:700;
+ background:#d9f7e9;color:#087b4d;font-size:13px;font-weight:700;
 }
 .worker-info{font-size:15px;color:#53637c}
 .active-buttons{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -160,6 +150,58 @@ a{text-decoration:none;color:inherit}
 .active-btn:hover{background:#dce9fc}
 .chat-btn{background:#e4f7ef;color:#07834e}
 .chat-btn:hover{background:#d5f1e5}
+
+/* COMPACT WAITING FOR APPROVAL CARD */
+.waiting-card{
+ width:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:12px 15px;
+ margin-top:10px;
+ border:1px solid #f2d28a;
+ border-radius:13px;
+ background:#fffdf6;
+}
+.waiting-left{min-width:0}
+.waiting-id{
+ font-size:14px;
+ font-weight:700;
+ margin-bottom:5px;
+}
+.waiting-title{
+ font-size:13px;
+ color:#59677d;
+ overflow-wrap:anywhere;
+}
+.waiting-right{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-shrink:0;
+}
+.waiting-badge{
+ background:#fff0c2;
+ color:#956000;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:11px;
+ font-weight:700;
+ white-space:nowrap;
+}
+.waiting-view-btn{
+ border:0;
+ border-radius:8px;
+ padding:8px 12px;
+ background:#2864df;
+ color:white;
+ font-size:12px;
+ font-weight:700;
+ cursor:pointer;
+ white-space:nowrap;
+}
+.waiting-view-btn:hover{background:#174db8}
 
 .empty{padding:25px 15px;text-align:center;color:var(--muted);font-size:14px}
 .error{color:#b42318}
@@ -187,6 +229,9 @@ body.dark .active-label{background:#123f32;color:#56e4a2}
 body.dark .status{background:#123f32;color:#56e4a2}
 body.dark .active-btn{background:#203e68;color:#c5dcff}
 body.dark .chat-btn{background:#123f32;color:#56e4a2}
+body.dark .waiting-card{background:#293044;border-color:#725b2b}
+body.dark .waiting-title{color:#c0cce0}
+body.dark .waiting-badge{background:#55451e;color:#ffdc82}
 body.dark .info-row,body.dark .update{border-color:var(--line)}
 
 .mobile-overlay{display:none}
@@ -221,43 +266,31 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
  .active-buttons{gap:9px}
  .active-btn{min-height:58px;padding:8px;font-size:14px}
  .lower-grid{grid-template-columns:1fr}
-.user{
- display:flex;
- align-items:center;
- justify-content:flex-end;
- gap:12px;
- padding-left:22px;
- text-align:right;
-}
 
-.user-details{
- display:flex;
- flex-direction:column;
- align-items:flex-end;
- gap:4px;
-}
+ .user{
+  display:flex;align-items:center;justify-content:flex-end;
+  gap:12px;padding-left:22px;text-align:right;
+ }
+ .user-details{
+  display:flex;flex-direction:column;align-items:flex-end;gap:4px;
+ }
+ .user strong{display:block;font-size:14px;font-weight:700}
+ .user small{display:block;color:var(--muted);font-size:12px}
+ .profile-avatar{
+  width:52px;height:52px;border-radius:50%;object-fit:cover;
+  border:2px solid #dce8fa;background:#edf3fc;flex-shrink:0;
+ }
 
-.user strong{
- display:block;
- font-size:14px;
- font-weight:700;
+ .waiting-card{padding:11px;gap:8px}
+ .waiting-right{gap:6px}
+ .waiting-badge{font-size:9px;padding:5px 7px}
+ .waiting-view-btn{font-size:11px;padding:8px 9px}
+ .waiting-id{font-size:12px}
+ .waiting-title{font-size:11px}
 }
-
-.user small{
- display:block;
- color:var(--muted);
- font-size:12px;
-}
-
-.profile-avatar{
- width:52px;
- height:52px;
- border-radius:50%;
- object-fit:cover;
- border:2px solid #dce8fa;
- background:#edf3fc;
- flex-shrink:0;
-}
+@media(max-width:420px){
+ .waiting-card{align-items:flex-start;flex-direction:column}
+ .waiting-right{width:100%;justify-content:space-between}
 }
 @media(max-width:360px){.active-buttons{grid-template-columns:1fr}}
 </style>
@@ -282,16 +315,15 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
   <a class="active" href="owner-dashboard.html"><span class="ico">⌂</span>Home</a>
   <a href="active-work.html"><span class="ico">ϟ</span>Active Work</a>
   <button type="button" onclick="toggleHistory()"><span class="ico">◷</span>History<span style="margin-left:auto">⌄</span></button>
-  
+
   <div class="subnav" id="historyNav" hidden>
-  <a href="owner-completed.html">🟢 Completed</a>
-  <a href="owner-rejected.html">🔴 Rejected</a>
-</div>
+   <a href="owner-completed.html">🟢 Completed</a>
+   <a href="owner-rejected.html">🔴 Rejected</a>
+  </div>
+
   <a href="give-work.html"><span class="ico">⊕</span>Give Work</a>
   <a href="applicants.html"><span class="ico">♙</span>My Work Applicants</a>
-  <a href="my-posted-works.html">
- <span class="ico">▤</span>My Posted Works
-  </a>
+  <a href="my-posted-works.html"><span class="ico">▤</span>My Posted Works</a>
   <a href="profile.html?from=owner">My Profile</a>
   <button type="button" onclick="logout()"><span class="ico">↪</span>Logout</button>
  </nav>
@@ -324,19 +356,11 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
  </div>
  <div class="top-actions">
   <div class="user">
-   <div class="user">
- <div class="user-details">
-  <strong id="userId">Loading...</strong>
-  <small id="userName">Loading...</small>
- </div>
-
- <img
-  id="profileAvatar"
-  class="profile-avatar"
-  src="profile.png"
-  alt="Profile"
- >
-</div>
+   <div class="user-details">
+    <strong id="userId">Loading...</strong>
+    <small id="userName">Loading...</small>
+   </div>
+   <img id="profileAvatar" class="profile-avatar" src="profile.png" alt="Profile">
   </div>
  </div>
 </header>
@@ -486,6 +510,25 @@ function getDateValue(value){
  return Number.isNaN(parsed)?0:parsed;
 }
 
+/* =====================================
+   OPEN EXISTING COMPLETION DETAILS
+===================================== */
+
+function openCompletionDetails(work){
+
+ if(!work.applicationDocId || !work.workDocId){
+  alert('Application or Work document ID is missing.');
+  return;
+ }
+
+ const url=new URL('active-work.html',window.location.href);
+
+ url.searchParams.set('applicationId',work.applicationDocId);
+ url.searchParams.set('workDocId',work.workDocId);
+ url.searchParams.set('openCompletion','1');
+
+ window.location.href=url.toString();
+}
 
 /* =====================================
    OWNER ACTIVE WORK RENDER
@@ -503,6 +546,49 @@ function renderActive(){
 
  activeWorks.forEach(work=>{
 
+  const currentStatus=String(work.status||'').toLowerCase();
+
+  /* WAITING FOR APPROVAL - COMPACT CARD */
+  if(currentStatus==='completion_requested'){
+
+   const card=document.createElement('div');
+   card.className='waiting-card';
+
+   const left=document.createElement('div');
+   left.className='waiting-left';
+
+   const id=document.createElement('div');
+   id.className='waiting-id';
+   id.textContent='Work ID: '+safeText(work.workId);
+
+   const title=document.createElement('div');
+   title.className='waiting-title';
+   title.textContent=safeText(work.workTitle||work.title);
+
+   left.append(id,title);
+
+   const right=document.createElement('div');
+   right.className='waiting-right';
+
+   const badge=document.createElement('span');
+   badge.className='waiting-badge';
+   badge.textContent='WAITING FOR APPROVAL';
+
+   const view=document.createElement('button');
+   view.type='button';
+   view.className='waiting-view-btn';
+   view.textContent='View Details';
+
+   view.onclick=()=>openCompletionDetails(work);
+
+   right.append(badge,view);
+   card.append(left,right);
+   list.appendChild(card);
+
+   return;
+  }
+
+  /* NORMAL ACTIVE WORK CARD */
   const card=document.createElement('div');
   card.className='active-card';
 
@@ -532,10 +618,7 @@ function renderActive(){
 
   const status=document.createElement('span');
   status.className='status';
-  status.textContent=
-   String(work.status||'').toLowerCase()==='accepted'
-   ?'Approved'
-   :'In Progress';
+  status.textContent=currentStatus==='accepted'?'Approved':'In Progress';
 
   const worker=document.createElement('span');
   worker.className='worker-info';
@@ -553,7 +636,6 @@ function renderActive(){
   const buttons=document.createElement('div');
   buttons.className='active-buttons';
 
-  // VIEW DETAILS
   const details=document.createElement('button');
   details.className='active-btn';
   details.textContent='View Details';
@@ -581,44 +663,35 @@ function renderActive(){
    );
   };
 
+  const chat=document.createElement('button');
+  chat.className='active-btn chat-btn';
+  chat.textContent='Chat with Worker';
 
-  // CHAT WITH WORKER
+  chat.onclick=()=>{
 
-// CHAT WITH WORKER
-const chat=document.createElement('button');
-chat.className='active-btn chat-btn';
-chat.textContent='Chat with Worker';
+   if(!work.workerUid){
+    alert('Worker details are not available.');
+    return;
+   }
 
-chat.onclick=()=>{
+   if(!work.applicationDocId){
+    alert('Application ID is missing.');
+    return;
+   }
 
- if(!work.workerUid){
-  alert('Worker details are not available.');
-  return;
- }
+   const params=new URLSearchParams({
+    applicationDocId:work.applicationDocId
+   });
 
- const params=new URLSearchParams({
-  applicationDocId:work.applicationDocId||''
- });
+   location.href='chat.html?'+params.toString();
+  };
 
- if(!work.applicationDocId){
-  alert('Application ID is missing.');
-  return;
- }
-
- location.href='chat.html?'+params.toString();
-
-};
-
-buttons.append(details,chat);
-
-  
+  buttons.append(details,chat);
   card.append(top,title,id,middle,buttons);
-
   list.appendChild(card);
 
  });
 }
-
 
 /* =====================================
    RECENT UPDATES
@@ -663,16 +736,13 @@ function renderUpdates(){
   const time=document.createElement('time');
   const date=getDateValue(r.appliedAt||r.updatedAt||r.createdAt);
 
-  time.textContent=date
-   ?new Date(date).toLocaleDateString()
-   :'';
+  time.textContent=date?new Date(date).toLocaleDateString():'';
 
   row.append(icon,body,time);
   box.appendChild(row);
 
  });
 }
-
 
 /* =====================================
    OWNER DASHBOARD DATA
@@ -685,7 +755,6 @@ async function loadDashboard(){
  try{
 
   // LOAD OWNER POSTED WORKS
-  // Give Work page saves createdBy
   const worksSnap=await db.collection('works')
    .where('createdBy','==',currentUser.uid)
    .get();
@@ -698,7 +767,6 @@ async function loadDashboard(){
     id:doc.id
    });
   });
-
 
   // LOAD APPLICATIONS RECEIVED BY OWNER
   const applicationsSnap=await db.collection('applications')
@@ -714,14 +782,12 @@ async function loadDashboard(){
    });
   });
 
-
-  // ACCEPTED AND ONGOING APPLICATIONS
+  // INCLUDE COMPLETION REQUESTED APPLICATIONS
   const activeApplications=records.filter(app=>
-   ['accepted','in_progress'].includes(
+   ['accepted','in_progress','completion_requested'].includes(
     String(app.status||'').toLowerCase()
    )
   );
-
 
   // LOAD ACTUAL WORK DOCUMENTS
   const activeResults=await Promise.all(
@@ -771,18 +837,15 @@ async function loadDashboard(){
 
   activeWorks=activeResults.filter(Boolean);
 
-
   // COMPLETED APPLICATIONS
   const completedWorks=records.filter(app=>
    String(app.status||'').toLowerCase()==='completed'
   );
 
-
   // REJECTED APPLICATIONS
   const rejectedApplications=records.filter(app=>
    String(app.status||'').toLowerCase()==='rejected'
   );
-
 
   // VERIFIED RATINGS
   const verifiedRatings=completedWorks
@@ -797,7 +860,6 @@ async function loadDashboard(){
     ).toFixed(1)
    :'—';
 
-
   // UPDATE STATISTICS
   document.getElementById('activeCount').textContent=
    activeWorks.length;
@@ -807,14 +869,14 @@ async function loadDashboard(){
 
   document.getElementById('mainRecordCount').textContent=
    postedWorks.length;
-// PENDING APPLICATIONS ONLY
-const pendingApplications = records.filter(app =>
- String(app.status || '').toLowerCase() === 'pending'
-);
 
-document.getElementById('secondaryRecordCount').textContent =
- pendingApplications.length;
-  
+  // PENDING APPLICATIONS ONLY
+  const pendingApplications=records.filter(app=>
+   String(app.status||'').toLowerCase()==='pending'
+  );
+
+  document.getElementById('secondaryRecordCount').textContent=
+   pendingApplications.length;
 
   document.getElementById('completedCount').textContent=
    completedWorks.length;
@@ -827,7 +889,6 @@ document.getElementById('secondaryRecordCount').textContent =
 
   document.getElementById('ratingValue').textContent=
    average;
-
 
   // RENDER
   renderActive();
@@ -847,43 +908,38 @@ document.getElementById('secondaryRecordCount').textContent =
  }
 }
 
+const DEFAULT_PROFILE_IMAGE="profile.png";
 
-const DEFAULT_PROFILE_IMAGE = "profile.png";
+function updateProfileDisplay(profile,user){
 
-function updateProfileDisplay(profile, user){
-
- const name =
-  profile.fullName ||
-  profile.name ||
-  user.displayName ||
-  user.email?.split('@')[0] ||
+ const name=
+  profile.fullName||
+  profile.name||
+  user.displayName||
+  user.email?.split('@')[0]||
   'SMARTWORK26 User';
 
- const uid = profile.userId || 'User ID';
+ const uid=profile.userId||'User ID';
 
- document.getElementById('userName').textContent = name;
- document.getElementById('userId').textContent = uid;
+ document.getElementById('userName').textContent=name;
+ document.getElementById('userId').textContent=uid;
+ document.getElementById('statUserId').textContent=uid;
 
- document.getElementById('statUserId').textContent = uid;
+ const avatar=document.getElementById('profileAvatar');
 
- const avatar = document.getElementById('profileAvatar');
-
- avatar.onerror = function(){
-  this.onerror = null;
-  this.src = DEFAULT_PROFILE_IMAGE;
+ avatar.onerror=function(){
+  this.onerror=null;
+  this.src=DEFAULT_PROFILE_IMAGE;
  };
 
- avatar.src =
-  profile.photoURL ||
-  DEFAULT_PROFILE_IMAGE;
+ avatar.src=profile.photoURL||DEFAULT_PROFILE_IMAGE;
 }
 
- 
 /* =====================================
    AUTHENTICATION
 ===================================== */
- 
-let profileUnsubscribe = null;
+
+let profileUnsubscribe=null;
 
 auth.onAuthStateChanged(async user=>{
 
@@ -902,14 +958,11 @@ auth.onAuthStateChanged(async user=>{
  document.getElementById('userName').textContent='Loading...';
  document.getElementById('userId').textContent='Loading...';
 
- profileUnsubscribe = db.collection('users')
+ profileUnsubscribe=db.collection('users')
   .doc(user.uid)
   .onSnapshot(snapshot=>{
 
-   const profile = snapshot.exists
-    ? snapshot.data()
-    : {};
-
+   const profile=snapshot.exists?snapshot.data():{};
    updateProfileDisplay(profile,user);
 
   },error=>{
@@ -919,7 +972,6 @@ auth.onAuthStateChanged(async user=>{
  await loadDashboard();
 
 });
-
 </script>
 
 </body>
