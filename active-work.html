@@ -77,7 +77,7 @@ body.dark .muted{color:#cbd5e1}
   </div>
 </main>
 
-<!-- Completion details modal -->
+<!-- EXISTING COMPLETION DETAILS MODAL -->
 <div class="modal" id="detailsModal">
   <div class="modal-box">
     <div class="row">
@@ -88,7 +88,7 @@ body.dark .muted{color:#cbd5e1}
   </div>
 </div>
 
-<!-- Reject modal -->
+<!-- EXISTING REJECT MODAL -->
 <div class="modal" id="rejectModal">
   <div class="modal-box">
     <div class="row">
@@ -131,36 +131,27 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-
-/* --------------------------------------------------
+/* =====================================
    1. FIREBASE CONFIG
-   -------------------------------------------------- */
-
-// Use the SAME complete Firebase config from your existing
-// SMARTWORK26 owner active-work.html.
+===================================== */
 
 const firebaseConfig = {
-apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",  
- authDomain:"smartwork26.firebaseapp.com",  
- projectId:"smartwork26",  
- storageBucket:"smartwork26.firebasestorage.app",  
- messagingSenderId:"616191630483",  
- appId:"1:616191630483:web:6a6e4d58719c21fc744166",  
- measurementId:"G-C6E06WXKSY"  
-};  
+  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+  authDomain:"smartwork26.firebaseapp.com",
+  projectId:"smartwork26",
+  storageBucket:"smartwork26.firebasestorage.app",
+  messagingSenderId:"616191630483",
+  appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+  measurementId:"G-C6E06WXKSY"
+};
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-
-/* --------------------------------------------------
-   2. CLOUDFLARE R2 MEDIA API
-   -------------------------------------------------- */
-
-// Replace this with your deployed Cloudflare Worker URL.
-// Example format:
-// https://your-worker.your-subdomain.workers.dev
+/* =====================================
+   2. CLOUDFLARE R2
+===================================== */
 
 const MEDIA_API_BASE = "https://smartwork26-media-api.babuv1358.workers.dev";
 
@@ -170,10 +161,9 @@ let selectedWork = null;
 let selectedAttempt = null;
 let currentAttempts = [];
 
-
-/* --------------------------------------------------
+/* =====================================
    3. COMMON HELPERS
-   -------------------------------------------------- */
+===================================== */
 
 const $ = id => document.getElementById(id);
 
@@ -195,11 +185,13 @@ window.closeModal = closeModal;
 
 function toggleTheme() {
   document.body.classList.toggle("dark");
+
   localStorage.setItem(
     "smartwork26-theme",
     document.body.classList.contains("dark") ? "dark" : "light"
   );
 }
+
 window.toggleTheme = toggleTheme;
 
 if (localStorage.getItem("smartwork26-theme") === "dark") {
@@ -226,10 +218,9 @@ function getFileName(file, fallback) {
   return file?.name || fallback || "Attachment";
 }
 
-
-/* --------------------------------------------------
+/* =====================================
    4. LOAD OWNER WORKS
-   -------------------------------------------------- */
+===================================== */
 
 async function loadWorks() {
   const list = $("workList");
@@ -248,7 +239,14 @@ async function loadWorks() {
     for (const applicationSnapshot of snapshot.docs) {
       const application = applicationSnapshot.data();
 
-      if (!["accepted", "in_progress", "completion_requested"].includes(application.status)) {
+      const applicationStatus = String(application.status || "")
+        .toLowerCase();
+
+      if (![
+        "accepted",
+        "in_progress",
+        "completion_requested"
+      ].includes(applicationStatus)) {
         continue;
       }
 
@@ -256,7 +254,9 @@ async function loadWorks() {
 
       if (!workDocId) continue;
 
-      const workSnapshot = await getDoc(doc(db, "works", workDocId));
+      const workSnapshot = await getDoc(
+        doc(db, "works", workDocId)
+      );
 
       if (!workSnapshot.exists()) continue;
 
@@ -273,7 +273,10 @@ async function loadWorks() {
     $("totalCount").textContent = items.length;
 
     $("waitingCount").textContent =
-      items.filter(x => x.application.status === "completion_requested").length;
+      items.filter(x =>
+        String(x.application.status || "").toLowerCase()
+        === "completion_requested"
+      ).length;
 
     if (!items.length) {
       list.innerHTML = '<div class="empty">No active works found.</div>';
@@ -284,7 +287,8 @@ async function loadWorks() {
       const title = item.work.workTitle || item.work.title || "Work";
       const workId = item.work.workId || item.workDocId;
 
-      const status = item.application.status.replaceAll("_", " ");
+      const status = String(item.application.status || "")
+        .replaceAll("_", " ");
 
       return `
         <div class="card">
@@ -311,10 +315,9 @@ async function loadWorks() {
   }
 }
 
-
-/* --------------------------------------------------
-   5. OPEN COMPLETION DETAILS + ATTEMPT HISTORY
-   -------------------------------------------------- */
+/* =====================================
+   5. OPEN COMPLETION DETAILS
+===================================== */
 
 async function openCompletion(applicationId, workDocId) {
   try {
@@ -341,7 +344,12 @@ async function openCompletion(applicationId, workDocId) {
     };
 
     const attemptsSnapshot = await getDocs(
-      collection(db, "applications", applicationId, "completionAttempts")
+      collection(
+        db,
+        "applications",
+        applicationId,
+        "completionAttempts"
+      )
     );
 
     currentAttempts = attemptsSnapshot.docs.map(d => ({
@@ -370,7 +378,6 @@ async function openCompletion(applicationId, workDocId) {
 
 window.openCompletion = openCompletion;
 
-
 function renderFileButtons(files, type) {
   if (!Array.isArray(files) || !files.length) {
     return '<p class="muted">No attachments.</p>';
@@ -392,7 +399,6 @@ function renderFileButtons(files, type) {
   `;
 }
 
-
 function renderCompletionDetails() {
   const box = $("completionDetails");
 
@@ -401,8 +407,9 @@ function renderCompletionDetails() {
     return;
   }
 
-  const pending = selectedApplication.status === "completion_requested"
-    && selectedAttempt.decision === "pending";
+  const pending =
+    selectedApplication.status === "completion_requested" &&
+    selectedAttempt.decision === "pending";
 
   let html = `
     <div class="card">
@@ -425,8 +432,10 @@ function renderCompletionDetails() {
 
   html += currentAttempts.map((attempt, index) => {
     const decision = attempt.decision || "pending";
-    const className = decision === "approved" ? "approved" :
-                      decision === "rejected" ? "rejected" : "";
+
+    const className =
+      decision === "approved" ? "approved" :
+      decision === "rejected" ? "rejected" : "";
 
     return `
       <div class="history ${className}">
@@ -486,10 +495,9 @@ function renderCompletionDetails() {
   box.innerHTML = html;
 }
 
-
-/* --------------------------------------------------
-   6. PRIVATE FILE PREVIEW USING CLOUDFLARE R2
-   -------------------------------------------------- */
+/* =====================================
+   6. PRIVATE FILE PREVIEW - R2
+===================================== */
 
 async function previewPrivateFile(encodedKey, type) {
   const key = decodeURIComponent(encodedKey);
@@ -499,7 +507,6 @@ async function previewPrivateFile(encodedKey, type) {
     return;
   }
 
-  // Open a blank tab immediately to avoid popup blockers.
   const newWindow = window.open("about:blank", "_blank");
 
   try {
@@ -527,7 +534,6 @@ async function previewPrivateFile(encodedKey, type) {
       link.click();
     }
 
-    // Keep the object URL available while the new tab is open.
     setTimeout(() => URL.revokeObjectURL(objectUrl), 10 * 60 * 1000);
 
   } catch (error) {
@@ -538,10 +544,9 @@ async function previewPrivateFile(encodedKey, type) {
 
 window.previewPrivateFile = previewPrivateFile;
 
-
-/* --------------------------------------------------
+/* =====================================
    7. APPROVE COMPLETION
-   -------------------------------------------------- */
+===================================== */
 
 async function approveCompletion() {
   if (!selectedApplication || !selectedWork || !selectedAttempt) return;
@@ -552,6 +557,7 @@ async function approveCompletion() {
     await runTransaction(db, async transaction => {
       const appRef = doc(db, "applications", selectedApplication.id);
       const workRef = doc(db, "works", selectedWork.id);
+
       const attemptRef = doc(
         db,
         "applications",
@@ -572,29 +578,35 @@ async function approveCompletion() {
       const workData = workSnap.data();
       const attemptData = attemptSnap.data();
 
-      if (appData.ownerId !== currentUser.uid ||
-          workData.createdBy !== currentUser.uid) {
+      if (
+        appData.ownerId !== currentUser.uid ||
+        workData.createdBy !== currentUser.uid
+      ) {
         throw new Error("You are not authorized to approve this work.");
       }
 
-      if (appData.status !== "completion_requested" ||
-          workData.status !== "completion_requested" ||
-          attemptData.decision !== "pending") {
+      if (
+        appData.status !== "completion_requested" ||
+        workData.status !== "completion_requested" ||
+        attemptData.decision !== "pending"
+      ) {
         throw new Error("This request is no longer pending.");
       }
 
-      if (workData.selectedWorkerUid !== appData.userId ||
-          workData.selectedApplicationId !== selectedApplication.id) {
+      if (
+        workData.selectedWorkerUid !== appData.userId ||
+        workData.selectedApplicationId !== selectedApplication.id
+      ) {
         throw new Error("Selected worker/application does not match.");
       }
 
       transaction.update(attemptRef, {
-  decision: "approved",
-  rejectionReason: "",
-  ownerPhotoFiles: [],
-  ownerPdfFiles: [],
-  ownerDecisionAt: serverTimestamp()
-});
+        decision: "approved",
+        rejectionReason: "",
+        ownerPhotoFiles: [],
+        ownerPdfFiles: [],
+        ownerDecisionAt: serverTimestamp()
+      });
 
       transaction.update(appRef, {
         status: "completed",
@@ -610,7 +622,9 @@ async function approveCompletion() {
     });
 
     alert("Completion approved successfully.");
+
     closeModal("detailsModal");
+
     await loadWorks();
 
   } catch (error) {
@@ -620,15 +634,16 @@ async function approveCompletion() {
 
 window.approveCompletion = approveCompletion;
 
-
-/* --------------------------------------------------
+/* =====================================
    8. REJECTION MODAL
-   -------------------------------------------------- */
+===================================== */
 
 function openRejectModal() {
-  if (!selectedAttempt ||
-      selectedApplication.status !== "completion_requested" ||
-      selectedAttempt.decision !== "pending") {
+  if (
+    !selectedAttempt ||
+    selectedApplication.status !== "completion_requested" ||
+    selectedAttempt.decision !== "pending"
+  ) {
     alert("No pending completion request to reject.");
     return;
   }
@@ -642,10 +657,9 @@ function openRejectModal() {
 
 window.openRejectModal = openRejectModal;
 
-
-/* --------------------------------------------------
-   9. UPLOAD OWNER REJECTION ATTACHMENTS TO R2
-   -------------------------------------------------- */
+/* =====================================
+   9. UPLOAD OWNER REJECTION FILES
+===================================== */
 
 async function uploadOwnerFile(file, purpose) {
   const params = new URLSearchParams({
@@ -684,10 +698,9 @@ async function uploadOwnerFile(file, purpose) {
   };
 }
 
-
-/* --------------------------------------------------
+/* =====================================
    10. SUBMIT REJECTION
-   -------------------------------------------------- */
+===================================== */
 
 async function submitRejection() {
   const reason = $("rejectionReason").value.trim();
@@ -730,7 +743,6 @@ async function submitRejection() {
   button.textContent = "Submitting...";
 
   try {
-    // Upload optional files first.
     const ownerPhotoFiles = [];
     const ownerPdfFiles = [];
 
@@ -749,6 +761,7 @@ async function submitRejection() {
     await runTransaction(db, async transaction => {
       const appRef = doc(db, "applications", selectedApplication.id);
       const workRef = doc(db, "works", selectedWork.id);
+
       const attemptRef = doc(
         db,
         "applications",
@@ -769,23 +782,28 @@ async function submitRejection() {
       const workData = workSnap.data();
       const attemptData = attemptSnap.data();
 
-      if (appData.ownerId !== currentUser.uid ||
-          workData.createdBy !== currentUser.uid) {
+      if (
+        appData.ownerId !== currentUser.uid ||
+        workData.createdBy !== currentUser.uid
+      ) {
         throw new Error("You are not authorized to reject this request.");
       }
 
-      if (appData.status !== "completion_requested" ||
-          workData.status !== "completion_requested" ||
-          attemptData.decision !== "pending") {
+      if (
+        appData.status !== "completion_requested" ||
+        workData.status !== "completion_requested" ||
+        attemptData.decision !== "pending"
+      ) {
         throw new Error("This request is no longer pending.");
       }
 
-      if (workData.selectedWorkerUid !== appData.userId ||
-          workData.selectedApplicationId !== selectedApplication.id) {
+      if (
+        workData.selectedWorkerUid !== appData.userId ||
+        workData.selectedApplicationId !== selectedApplication.id
+      ) {
         throw new Error("Selected worker/application does not match.");
       }
 
-      // Preserve the old attempt and its attachments.
       transaction.update(attemptRef, {
         decision: "rejected",
         rejectionReason: reason,
@@ -794,7 +812,6 @@ async function submitRejection() {
         ownerDecisionAt: serverTimestamp()
       });
 
-      // Allow the worker to continue and submit another attempt.
       transaction.update(appRef, {
         status: "in_progress",
         updatedAt: serverTimestamp()
@@ -823,19 +840,47 @@ async function submitRejection() {
 
 window.submitRejection = submitRejection;
 
+/* =====================================
+   11. DASHBOARD AUTO-OPEN SUPPORT
+===================================== */
 
-/* --------------------------------------------------
-   11. AUTHENTICATION
-   -------------------------------------------------- */
+async function openDashboardCompletionIfRequested() {
+  const params = new URLSearchParams(window.location.search);
+
+  const shouldOpen = params.get("openCompletion");
+  const applicationId = params.get("applicationId");
+  const workDocId = params.get("workDocId");
+
+  if (shouldOpen !== "1") return;
+
+  if (!applicationId || !workDocId) {
+    alert("Application ID or Work ID is missing from the dashboard link.");
+    return;
+  }
+
+  // Open the existing Completion Details modal.
+  await openCompletion(applicationId, workDocId);
+}
+
+/* =====================================
+   12. AUTHENTICATION
+===================================== */
 
 onAuthStateChanged(auth, async user => {
+
   if (!user) {
     location.href = "login.html";
     return;
   }
 
   currentUser = user;
+
+  // First load the normal Active Work list.
   await loadWorks();
+
+  // Then check whether Dashboard requested a specific modal.
+  await openDashboardCompletionIfRequested();
+
 });
 
 </script>
