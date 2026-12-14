@@ -546,11 +546,17 @@ body.dark .photo-edit{
  </p>
 </div>
 
- 
-  <div class="stat">
-   <strong id="rating">—</strong>
-   <span data-en="Average Rating" data-ta="சராசரி மதிப்பீடு">Average Rating</span>
-  </div>
+ <div class="stat">
+ <strong id="rating">—</strong>
+ <span data-en="Average Rating" data-ta="சராசரி மதிப்பீடு">Average Rating</span>
+</div>
+</div>
+
+<p class="note" data-en="Completed work count and ratings are calculated from work records. Work details are not displayed here." data-ta="முடித்த வேலைகளும் மதிப்பீடும் வேலைப் பதிவுகளிலிருந்து கணக்கிடப்படும். வேலை விவரங்கள் இங்கு காட்டப்படாது.">
+ Completed work count and ratings are calculated from work records. Work details are not displayed here.
+</p>
+</div>
+  
  </div>
 
  <p class="note" data-en="Completed work count and ratings are calculated from work records. Work details are not displayed here." data-ta="முடித்த வேலைகளும் மதிப்பீடும் வேலைப் பதிவுகளிலிருந்து கணக்கிடப்படும். வேலை விவரங்கள் இங்கு காட்டப்படாது.">
@@ -961,26 +967,114 @@ onAuthStateChanged(auth,async user=>{
 //  $("rating").textContent="—";
 
   // Completed Works count based on profile role
-  let completedQuery;
+  // ---------------------------------
+// COMPLETED WORKS + AVERAGE RATING
+// ---------------------------------
 
-  if (isOwner) {
-   completedQuery = query(
-    collection(db, "works"),
-    where("ownerId", "==", user.uid),
-    where("status", "==", "completed")
-   );
-  } else {
-   completedQuery = query(
-    collection(db, "applications"),
-    where("userId", "==", user.uid),
-    where("status", "==", "completed")
-   );
-  }
+let completedQuery;
 
-  const completedSnapshot = await getDocs(completedQuery);
+if (isOwner) {
 
-  $("completedWorks").textContent = completedSnapshot.size;
+ completedQuery = query(
+  collection(db, "works"),
+  where("ownerId", "==", user.uid),
+  where("status", "==", "completed")
+ );
 
+} else {
+
+ completedQuery = query(
+  collection(db, "applications"),
+  where("userId", "==", user.uid),
+  where("status", "==", "completed")
+ );
+
+}
+
+const completedSnapshot = await getDocs(completedQuery);
+
+$("completedWorks").textContent = completedSnapshot.size;
+
+
+// OWNER: Rating not applicable
+if (isOwner) {
+
+ $("ratingStat").style.display = "none";
+ $("statsContainer").style.gridTemplateColumns = "1fr";
+
+} else {
+
+ $("ratingStat").style.display = "";
+ $("statsContainer").style.gridTemplateColumns = "1fr 1fr";
+
+ // Read ratings from completed applications
+ const ratingResults = await Promise.all(
+  completedSnapshot.docs.map(async application => {
+
+   try {
+
+    const ratingRef = doc(
+     db,
+     "applications",
+     application.id,
+     "ratings",
+     "ownerRating"
+    );
+
+    const ratingSnap = await getDoc(ratingRef);
+
+    if (!ratingSnap.exists()) return null;
+
+    const ratingData = ratingSnap.data();
+    const stars = Number(ratingData.stars);
+
+    if (
+     Number.isInteger(stars) &&
+     stars >= 1 &&
+     stars <= 5
+    ) {
+     return stars;
+    }
+
+    return null;
+
+   } catch (error) {
+
+    console.warn(
+     "Unable to load rating:",
+     application.id,
+     error
+    );
+
+    return null;
+
+   }
+
+  })
+ );
+
+ const validRatings = ratingResults.filter(
+  value => value !== null
+ );
+
+ if (validRatings.length > 0) {
+
+  const totalStars = validRatings.reduce(
+   (total, stars) => total + stars,
+   0
+  );
+
+  const average = totalStars / validRatings.length;
+
+  $("rating").textContent = average.toFixed(1) + " ⭐";
+
+ } else {
+
+  $("rating").textContent = "—";
+
+ }
+
+}
   // Rating calculation will be connected after confirming
   // the existing Firestore rating collection and field names.
   if (!isOwner) {
