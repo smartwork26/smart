@@ -332,6 +332,33 @@ a{text-decoration:none;color:inherit}
  margin-bottom:8px;
 }
 
+/* RATING BUTTON */
+.rating-section{
+ margin-top:22px;
+ padding-top:17px;
+ border-top:1px solid var(--line);
+}
+.rating-btn{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:12px;
+ background:#fff1c2;
+ color:#805500;
+ font-size:15px;
+ font-weight:800;
+ cursor:pointer;
+ transition:.2s;
+}
+.rating-btn:hover{
+ background:#ffe69a;
+ transform:translateY(-1px);
+}
+body.dark .rating-btn{
+ background:#493b1c;
+ color:#ffdc79;
+}
+
 /* IMAGE VIEWER */
 .image-viewer{
  position:fixed;
@@ -362,6 +389,58 @@ a{text-decoration:none;color:inherit}
  height:38px;
  font-size:22px;
  cursor:pointer;
+}
+
+/* RATING IFRAME MODAL */
+.rating-modal{
+ position:fixed;
+ inset:0;
+ z-index:300;
+ background:#071a36bb;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:12px;
+}
+.rating-modal.show{
+ display:flex;
+}
+.rating-modal-box{
+ width:min(650px,100%);
+ height:min(850px,94vh);
+ background:var(--card);
+ border-radius:18px;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ box-shadow:0 15px 45px #0005;
+}
+.rating-modal-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:13px 16px;
+ border-bottom:1px solid var(--line);
+ flex-shrink:0;
+}
+.rating-modal-header strong{
+ font-size:15px;
+}
+.rating-modal-close{
+ border:0;
+ background:var(--bg);
+ color:var(--text);
+ border-radius:9px;
+ padding:9px 15px;
+ font-weight:700;
+ cursor:pointer;
+}
+.rating-frame{
+ width:100%;
+ height:100%;
+ flex:1;
+ border:0;
+ background:var(--bg);
 }
 
 /* DARK MODE */
@@ -405,6 +484,12 @@ body.dark .pdf-link{
  .detail-item{padding:9px}
  .detail-item strong{font-size:11px}
  .photo-grid img{height:110px}
+ .rating-modal{padding:5px}
+ .rating-modal-box{
+  width:100%;
+  height:96vh;
+  border-radius:13px;
+ }
 }
 @media(max-width:350px){
  .header-inner{flex-direction:column}
@@ -475,6 +560,30 @@ body.dark .pdf-link{
  <img id="largeImage" src="" alt="Work photo">
 </div>
 
+<!-- RATING IFRAME MODAL -->
+<div class="rating-modal" id="ratingModal">
+ <div class="rating-modal-box">
+
+  <div class="rating-modal-header">
+   <strong>⭐ Worker Rating</strong>
+
+   <button
+    class="rating-modal-close"
+    onclick="closeRatingModal()">
+    Close
+   </button>
+  </div>
+
+  <iframe
+   id="ratingFrame"
+   class="rating-frame"
+   src="about:blank"
+   title="Worker Rating">
+  </iframe>
+
+ </div>
+</div>
+
 <script type="module">
 
 import {initializeApp}
@@ -501,7 +610,7 @@ from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 /* FIREBASE */
 
 const firebaseConfig={
- apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9z",
  authDomain:"smartwork26.firebaseapp.com",
  projectId:"smartwork26",
  storageBucket:"smartwork26.firebasestorage.app",
@@ -566,6 +675,7 @@ const words={
   noNotes:"No additional notes.",
   noCompletion:"No completion details available.",
   noValue:"Not provided",
+  rating:"⭐ Rating",
   error:"Unable to load completed works: "
  },
 
@@ -602,6 +712,7 @@ const words={
   noNotes:"கூடுதல் குறிப்புகள் இல்லை.",
   noCompletion:"Completion விவரங்கள் இல்லை.",
   noValue:"வழங்கப்படவில்லை",
+  rating:"⭐ மதிப்பீடு",
   error:"முடிக்கப்பட்ட வேலைகளை ஏற்ற முடியவில்லை: "
  }
 
@@ -784,7 +895,11 @@ async function loadCompletedWorks(user){
      ...workData,
      ...appData,
 
+     // Firestore application document ID
      applicationDocId:item.id,
+
+     // Firestore work document ID - NOT display Work ID
+     workDocId:appData.workDocId||null,
 
      workTitle:
       appData.workTitle||
@@ -1160,6 +1275,28 @@ function openDetails(index){
  body.appendChild(completionSection);
 
 
+ /* RATING BUTTON - BOTTOM OF DETAILS */
+
+ const ratingSection=document.createElement("div");
+ ratingSection.className="rating-section";
+
+ const ratingButton=document.createElement("button");
+ ratingButton.className="rating-btn";
+ ratingButton.textContent=t.rating;
+
+ ratingButton.addEventListener("click",()=>{
+
+  openRatingModal(
+   work.applicationDocId,
+   work.workDocId
+  );
+
+ });
+
+ ratingSection.appendChild(ratingButton);
+ body.appendChild(ratingSection);
+
+
  /* OPEN SLIDE */
 
  document.getElementById("detailOverlay").classList.add("show");
@@ -1171,12 +1308,83 @@ function openDetails(index){
 
 window.closeDetails=function(){
 
+ // Do not close the details panel while rating popup is open
+ if(document.getElementById("ratingModal").classList.contains("show")){
+  return;
+ }
+
  document.getElementById("detailOverlay").classList.remove("show");
  document.getElementById("detailPanel").classList.remove("show");
 
  document.body.style.overflow="";
 
 };
+
+
+/* RATING IFRAME MODAL */
+
+window.openRatingModal=function(applicationId,workDocId){
+
+ if(!applicationId || !workDocId){
+
+  alert(
+   "Rating details unavailable. Application ID or Work Document ID is missing."
+  );
+
+  console.error("Rating parameters missing:",{
+   applicationId,
+   workDocId
+  });
+
+  return;
+ }
+
+ const modal=document.getElementById("ratingModal");
+ const frame=document.getElementById("ratingFrame");
+
+ const ratingUrl=
+  "rating.html?applicationId="+
+  encodeURIComponent(applicationId)+
+  "&workDocId="+
+  encodeURIComponent(workDocId);
+
+ frame.src=ratingUrl;
+
+ modal.classList.add("show");
+ document.body.style.overflow="hidden";
+
+};
+
+window.closeRatingModal=function(){
+
+ const modal=document.getElementById("ratingModal");
+ const frame=document.getElementById("ratingFrame");
+
+ modal.classList.remove("show");
+ frame.src="about:blank";
+
+ // Details panel remains open underneath
+ document.body.style.overflow=
+  document.getElementById("detailPanel").classList.contains("show")
+   ?"hidden":"";
+
+};
+
+
+/* RECEIVE CLOSE MESSAGE FROM rating.html */
+
+window.addEventListener("message",function(event){
+
+ if(event.origin!==window.location.origin)return;
+
+ if(
+  event.data &&
+  event.data.type==="SMARTWORK26_CLOSE_RATING"
+ ){
+  closeRatingModal();
+ }
+
+});
 
 
 /* IMAGE VIEWER */
@@ -1201,8 +1409,15 @@ window.closeImage=function(){
 document.addEventListener("keydown",event=>{
 
  if(event.key==="Escape"){
+
+  if(document.getElementById("ratingModal").classList.contains("show")){
+   closeRatingModal();
+   return;
+  }
+
   closeImage();
   closeDetails();
+
  }
 
 });
