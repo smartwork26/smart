@@ -9,9 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-
- 
 :root{
  --bg:#f1f6fd;
  --card:#ffffff;
@@ -309,8 +306,6 @@ button{
  line-height:1.6;
 }
 
-/* MOBILE */
-
 @media(max-width:480px){
  body{padding:13px}
 
@@ -347,8 +342,6 @@ button{
   padding:14px;
  }
 }
-
-/* DARK THEME SUPPORT */
 
 body.dark{
  --bg:#111d30;
@@ -396,7 +389,6 @@ body.dark .back-btn:hover{
 body.dark .photo-edit{
  border-color:var(--card);
 }
-
 </style>
 </head>
 
@@ -438,6 +430,7 @@ body.dark .photo-edit{
 
 <div class="card">
  <h2 data-en="Personal Information" data-ta="தனிப்பட்ட விவரங்கள்">Personal Information</h2>
+
  <label data-en="Full Name *" data-ta="முழுப் பெயர் *">Full Name *</label>
  <input id="name" required maxlength="70">
 
@@ -523,11 +516,11 @@ body.dark .photo-edit{
  <textarea id="previousDescription" maxlength="500"></textarea>
 </div>
 
-
 <div class="card">
  <h2 data-en="Work Performance" data-ta="பணி செயல்திறன்">Work Performance</h2>
 
  <div class="stats" id="statsContainer">
+
   <div class="stat">
    <strong id="completedWorks">—</strong>
    <span data-en="Completed Works" data-ta="முடித்த வேலைகள்">Completed Works</span>
@@ -537,30 +530,13 @@ body.dark .photo-edit{
    <strong id="rating">—</strong>
    <span data-en="Average Rating" data-ta="சராசரி மதிப்பீடு">Average Rating</span>
   </div>
+
  </div>
 
  <p class="note" id="performanceNote"
-    data-en="Performance details are calculated from verified work records."
-    data-ta="செயல்திறன் விவரங்கள் சரிபார்க்கப்பட்ட வேலைப் பதிவுகளிலிருந்து கணக்கிடப்படும்.">
-  Performance details are calculated from verified work records.
- </p>
-</div>
-
- <div class="stat">
- <strong id="rating">—</strong>
- <span data-en="Average Rating" data-ta="சராசரி மதிப்பீடு">Average Rating</span>
-</div>
-</div>
-
-<p class="note" data-en="Completed work count and ratings are calculated from work records. Work details are not displayed here." data-ta="முடித்த வேலைகளும் மதிப்பீடும் வேலைப் பதிவுகளிலிருந்து கணக்கிடப்படும். வேலை விவரங்கள் இங்கு காட்டப்படாது.">
- Completed work count and ratings are calculated from work records. Work details are not displayed here.
-</p>
-</div>
-  
- </div>
-
- <p class="note" data-en="Completed work count and ratings are calculated from work records. Work details are not displayed here." data-ta="முடித்த வேலைகளும் மதிப்பீடும் வேலைப் பதிவுகளிலிருந்து கணக்கிடப்படும். வேலை விவரங்கள் இங்கு காட்டப்படாது.">
- Completed work count and ratings are calculated from work records. Work details are not displayed here.
+ data-en="Performance details are calculated from verified work records."
+ data-ta="செயல்திறன் விவரங்கள் சரிபார்க்கப்பட்ட வேலைப் பதிவுகளிலிருந்து கணக்கிடப்படும்.">
+ Performance details are calculated from verified work records.
  </p>
 </div>
 
@@ -573,6 +549,7 @@ body.dark .photo-edit{
 </div>
 
 <script type="module">
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
@@ -619,17 +596,17 @@ const params = new URLSearchParams(location.search);
 const from = params.get("from");
 const isOwner = from === "owner";
 
-// Owner: Completed Works மட்டும்
-// Worker: Completed Works + Average Rating
-if (isOwner) {
+// Owner sees completed works only.
+// Worker sees completed works and average rating.
+
+if(isOwner){
  $("ratingStat").style.display = "none";
  $("statsContainer").style.gridTemplateColumns = "1fr";
-} else {
+}else{
  $("ratingStat").style.display = "";
  $("statsContainer").style.gridTemplateColumns = "1fr 1fr";
 }
- 
- 
+
 if(language !== "en" && language !== "ta"){
  language = "en";
 }
@@ -653,9 +630,7 @@ const translations = {
   photoUploaded:"Profile photo uploaded successfully!",
   photoError:"Photo upload failed: ",
   invalidPhoto:"Choose JPG, PNG or WebP image under 2 MB.",
-  login:"Please login again.",
-  uploadFailed:"Cloudflare upload failed",
-  firestoreFailed:"Firestore photo save failed"
+  login:"Please login again."
  },
  ta:{
   saved:"சுயவிவரம் வெற்றிகரமாக சேமிக்கப்பட்டது!",
@@ -668,9 +643,7 @@ const translations = {
   photoUploaded:"சுயவிவரப் புகைப்படம் வெற்றிகரமாக பதிவேற்றப்பட்டது!",
   photoError:"புகைப்படப் பதிவேற்றம் தோல்வியடைந்தது: ",
   invalidPhoto:"2 MB-க்கு குறைவான JPG, PNG அல்லது WebP புகைப்படத்தைத் தேர்ந்தெடுக்கவும்.",
-  login:"மீண்டும் Login செய்யவும்.",
-  uploadFailed:"Cloudflare பதிவேற்றம் தோல்வியடைந்தது",
-  firestoreFailed:"Firestore புகைப்பட சேமிப்பு தோல்வியடைந்தது"
+  login:"மீண்டும் Login செய்யவும்."
  }
 };
 
@@ -684,10 +657,12 @@ function setMessage(message,color="#52645D"){
 }
 
 window.changeLanguage = function(lang){
+
  if(lang!=="en" && lang!=="ta") return;
 
  language=lang;
  localStorage.setItem("sw26_language",lang);
+
  document.documentElement.lang=lang;
 
  document.querySelectorAll("[data-en]").forEach(el=>{
@@ -696,6 +671,7 @@ window.changeLanguage = function(lang){
 
  $("englishBtn").classList.toggle("active",lang==="en");
  $("tamilBtn").classList.toggle("active",lang==="ta");
+
  $("progressLabel").textContent=t("complete");
  $("saveBtn").textContent=t("save");
 
@@ -703,10 +679,12 @@ window.changeLanguage = function(lang){
 };
 
 function showPhoto(url){
+
  const avatar=$("avatar");
  avatar.innerHTML="";
 
  const img=document.createElement("img");
+
  img.src=url;
  img.alt="Profile Photo";
 
@@ -718,6 +696,7 @@ function showPhoto(url){
 }
 
 function updateHeader(){
+
  const name=$("name").value.trim()||"User";
 
  $("displayName").textContent=name;
@@ -731,23 +710,30 @@ function updateHeader(){
 }
 
 function updateProgress(){
+
  const filled=fields.filter(id=>$(id).value.trim()!=="").length;
+
  const percent=Math.round(filled/fields.length*100);
 
  $("progressBar").style.width=percent+"%";
+
  $("progressText").textContent=
   percent+(language==="ta"?"% நிறைவு":"% completed");
 }
 
 fields.forEach(id=>{
+
  $(id).addEventListener("input",()=>{
+
   if(id==="name"||id==="profession"){
    updateHeader();
   }
+
   updateProgress();
  });
 
  $(id).addEventListener("change",updateProgress);
+
 });
 
 // ---------------------------------
@@ -755,6 +741,7 @@ fields.forEach(id=>{
 // ---------------------------------
 
 $("photoEditBtn").addEventListener("click",()=>{
+
  if(!currentUser){
   setMessage(t("login"),"#A33D32");
   return;
@@ -764,24 +751,37 @@ $("photoEditBtn").addEventListener("click",()=>{
 });
 
 $("photoInput").addEventListener("change",async()=>{
+
  const file=$("photoInput").files[0];
+
  if(!file) return;
 
- const allowedTypes=["image/jpeg","image/png","image/webp"];
+ const allowedTypes=[
+  "image/jpeg",
+  "image/png",
+  "image/webp"
+ ];
 
  if(!allowedTypes.includes(file.type)||file.size>2*1024*1024){
+
   setMessage(t("invalidPhoto"),"#A33D32");
+
   $("photoInput").value="";
+
   return;
  }
 
  if(!currentUser){
+
   setMessage(t("login"),"#A33D32");
+
   $("photoInput").value="";
+
   return;
  }
 
  const photoBtn=$("photoEditBtn");
+
  photoBtn.disabled=true;
 
  let newKey="";
@@ -792,14 +792,17 @@ $("photoInput").addEventListener("change",async()=>{
  setMessage(t("photoUploading"));
 
  try{
-  // STEP 1: Get Firebase authentication token
+
+  // Get Firebase authentication token
+
   token=await currentUser.getIdToken();
 
   if(!token){
    throw new Error("Firebase authentication token unavailable");
   }
 
-  // STEP 2: Upload image to Cloudflare R2
+  // Upload image to Cloudflare R2
+
   const response=await fetch(
    MEDIA_API+"/upload?purpose=profile-photo",
    {
@@ -813,6 +816,7 @@ $("photoInput").addEventListener("change",async()=>{
   );
 
   const responseText=await response.text();
+
   let result={};
 
   try{
@@ -822,12 +826,14 @@ $("photoInput").addEventListener("change",async()=>{
   }
 
   if(!response.ok||!result.success){
+
    throw new Error(
     result.error||"Cloudflare upload failed (HTTP "+response.status+")"
    );
   }
 
   newKey=result.key;
+
   const newURL=result.publicUrl;
 
   if(!newKey||!newURL){
@@ -836,27 +842,22 @@ $("photoInput").addEventListener("change",async()=>{
 
   uploadedSuccessfully=true;
 
-  // STEP 3: Save new photo details in Firestore
-  try{
-   await setDoc(
-    doc(db,"users",currentUser.uid),
-    {
-     photoURL:newURL,
-     photoKey:newKey,
-     photoUpdatedAt:serverTimestamp()
-    },
-    {merge:true}
-   );
+  // Save photo details in Firestore
 
-   firestoreSaved=true;
+  await setDoc(
+   doc(db,"users",currentUser.uid),
+   {
+    photoURL:newURL,
+    photoKey:newKey,
+    photoUpdatedAt:serverTimestamp()
+   },
+   {merge:true}
+  );
 
-  }catch(firestoreError){
-   throw new Error(
-    "Firestore permission/save error: "+firestoreError.message
-   );
-  }
+  firestoreSaved=true;
 
-  // STEP 4: Update current profile photo
+  // Update current profile photo
+
   const oldKey=currentPhotoKey;
 
   currentPhotoKey=newKey;
@@ -866,9 +867,12 @@ $("photoInput").addEventListener("change",async()=>{
 
   setMessage(t("photoUploaded"),"#159B70");
 
-  // STEP 5: Delete old photo only after successful Firestore save
+  // Delete old photo after successful Firestore save
+
   if(oldKey && oldKey!==newKey){
+
    try{
+
     const deleteResponse=await fetch(
      MEDIA_API+"/file?key="+encodeURIComponent(oldKey),
      {
@@ -885,19 +889,26 @@ $("photoInput").addEventListener("change",async()=>{
       await deleteResponse.text()
      );
     }
+
    }catch(deleteError){
+
     console.warn("Old photo cleanup failed:",deleteError);
+
    }
   }
 
  }catch(error){
+
   console.error("Profile photo upload error:",error);
 
   setMessage(t("photoError")+error.message,"#A33D32");
 
-  // Delete new uploaded file only if Firestore did not save it.
+  // Clean up new upload if Firestore did not save it
+
   if(newKey && uploadedSuccessfully && !firestoreSaved && token){
+
    try{
+
     await fetch(
      MEDIA_API+"/file?key="+encodeURIComponent(newKey),
      {
@@ -907,113 +918,76 @@ $("photoInput").addEventListener("change",async()=>{
       }
      }
     );
+
    }catch(cleanupError){
+
     console.warn("New photo cleanup failed:",cleanupError);
+
    }
   }
 
  }finally{
+
   photoBtn.disabled=false;
   $("photoInput").value="";
+
  }
 });
 
 // ---------------------------------
-// LOAD PROFILE
-// ---------------------------------
-
-onAuthStateChanged(auth,async user=>{
- if(!user){
-  location.href="login.html";
-  return;
- }
-
- currentUser=user;
- $("email").value=user.email||"";
- setMessage(t("loading"));
-
- try{
-  const userRef=doc(db,"users",user.uid);
-  const userSnap=await getDoc(userRef);
-
-  if(userSnap.exists()){
-   const data=userSnap.data();
-
-   fields.forEach(id=>{
-    if(data[id]!==undefined && data[id]!==null){
-     $(id).value=String(data[id]);
-    }
-   });
-
-   currentPhotoKey=data.photoKey||"";
-   currentPhotoURL=data.photoURL||"";
-
-   if(currentPhotoURL){
-    showPhoto(currentPhotoURL);
-   }
-  }
-
-  // Completed work count
-//  const completedQuery=query(
-//   collection(db,"applications"),
-//   where("userId","==",user.uid),
-//   where("status","==","completed")
-//  );
-//$("completedWorks").textContent="—";
-//$("rating").textContent="—";
-//  const completedSnapshot=await getDocs(completedQuery);
-
-//  $("completedWorks").textContent=completedSnapshot.size;
-//  $("rating").textContent="—";
-
-  // Completed Works count based on profile role
-  // ---------------------------------
 // COMPLETED WORKS + AVERAGE RATING
 // ---------------------------------
 
-let completedQuery;
+async function loadPerformance(user){
 
-if (isOwner) {
+ let completedQuery;
 
- completedQuery = query(
-  collection(db, "works"),
-  where("ownerId", "==", user.uid),
-  where("status", "==", "completed")
- );
+ if(isOwner){
 
-} else {
+  completedQuery=query(
+   collection(db,"works"),
+   where("ownerId","==",user.uid),
+   where("status","==","completed")
+  );
 
- completedQuery = query(
-  collection(db, "applications"),
-  where("userId", "==", user.uid),
-  where("status", "==", "completed")
- );
+ }else{
 
-}
+  completedQuery=query(
+   collection(db,"applications"),
+   where("userId","==",user.uid),
+   where("status","==","completed")
+  );
 
-const completedSnapshot = await getDocs(completedQuery);
+ }
 
-$("completedWorks").textContent = completedSnapshot.size;
+ const completedSnapshot=await getDocs(completedQuery);
 
+ $("completedWorks").textContent=completedSnapshot.size;
 
-// OWNER: Rating not applicable
-if (isOwner) {
+ // Owner does not receive worker rating display.
 
- $("ratingStat").style.display = "none";
- $("statsContainer").style.gridTemplateColumns = "1fr";
+ if(isOwner){
 
-} else {
+  $("ratingStat").style.display="none";
 
- $("ratingStat").style.display = "";
- $("statsContainer").style.gridTemplateColumns = "1fr 1fr";
+  $("statsContainer").style.gridTemplateColumns="1fr";
 
- // Read ratings from completed applications
- const ratingResults = await Promise.all(
-  completedSnapshot.docs.map(async application => {
+  return;
+ }
 
-   try {
+ $("ratingStat").style.display="";
 
-    const ratingRef = doc(
+ $("statsContainer").style.gridTemplateColumns="1fr 1fr";
+
+ // Read ownerRating from each completed application.
+
+ const ratingResults=await Promise.all(
+
+  completedSnapshot.docs.map(async application=>{
+
+   try{
+
+    const ratingRef=doc(
      db,
      "applications",
      application.id,
@@ -1021,27 +995,36 @@ if (isOwner) {
      "ownerRating"
     );
 
-    const ratingSnap = await getDoc(ratingRef);
+    const ratingSnap=await getDoc(ratingRef);
 
-    if (!ratingSnap.exists()) return null;
+    if(!ratingSnap.exists()) return null;
 
-    const ratingData = ratingSnap.data();
-    const stars = Number(ratingData.stars);
+    const ratingData=ratingSnap.data();
 
-    if (
+    // Confirm this rating belongs to the logged-in worker.
+
+    if(ratingData.workerUid!==user.uid){
+     return null;
+    }
+
+    const stars=Number(ratingData.stars);
+
+    if(
      Number.isInteger(stars) &&
-     stars >= 1 &&
-     stars <= 5
-    ) {
+     stars>=1 &&
+     stars<=5
+    ){
+
      return stars;
+
     }
 
     return null;
 
-   } catch (error) {
+   }catch(error){
 
     console.warn(
-     "Unable to load rating:",
+     "Unable to load rating for application:",
      application.id,
      error
     );
@@ -1051,50 +1034,104 @@ if (isOwner) {
    }
 
   })
+
  );
 
- const validRatings = ratingResults.filter(
-  value => value !== null
+ const validRatings=ratingResults.filter(
+  value=>value!==null
  );
 
- if (validRatings.length > 0) {
+ if(validRatings.length>0){
 
-  const totalStars = validRatings.reduce(
-   (total, stars) => total + stars,
+  const totalStars=validRatings.reduce(
+   (total,stars)=>total+stars,
    0
   );
 
-  const average = totalStars / validRatings.length;
+  const average=totalStars/validRatings.length;
 
-  $("rating").textContent = average.toFixed(1) + " ⭐";
+  $("rating").textContent=average.toFixed(1)+" ⭐";
 
- } else {
+ }else{
 
-  $("rating").textContent = "—";
+  $("rating").textContent="—";
 
  }
-
 }
-  // Rating calculation will be connected after confirming
-  // the existing Firestore rating collection and field names.
-  if (!isOwner) {
-   $("rating").textContent = "—";
+
+// ---------------------------------
+// LOAD PROFILE
+// ---------------------------------
+
+onAuthStateChanged(auth,async user=>{
+
+ if(!user){
+
+  location.href="login.html";
+
+  return;
+ }
+
+ currentUser=user;
+
+ $("email").value=user.email||"";
+
+ setMessage(t("loading"));
+
+ try{
+
+  const userRef=doc(db,"users",user.uid);
+
+  const userSnap=await getDoc(userRef);
+
+  if(userSnap.exists()){
+
+   const data=userSnap.data();
+
+   fields.forEach(id=>{
+
+    if(data[id]!==undefined && data[id]!==null){
+
+     $(id).value=String(data[id]);
+
+    }
+
+   });
+
+   currentPhotoKey=data.photoKey||"";
+
+   currentPhotoURL=data.photoURL||"";
+
+   if(currentPhotoURL){
+    showPhoto(currentPhotoURL);
+   }
+
   }
-//complete work finished 
-  
-  
+
+  // Load completed works and average rating.
+
+  await loadPerformance(user);
+
   updateHeader();
+
   updateProgress();
 
   setMessage("");
 
  }catch(error){
+
   console.error("Profile loading error:",error);
+
   setMessage(t("error")+error.message,"#A33D32");
+
  }
+
 },error=>{
+
  console.error("Authentication error:",error);
+
  setMessage("Login error: "+error.message,"#A33D32");
+
 });
 
 // ---------------------------------
@@ -1102,29 +1139,38 @@ if (isOwner) {
 // ---------------------------------
 
 $("profileForm").addEventListener("submit",async event=>{
+
  event.preventDefault();
 
  if(!currentUser){
+
   setMessage(t("login"),"#A33D32");
+
   return;
  }
 
  const saveBtn=$("saveBtn");
 
  saveBtn.disabled=true;
+
  saveBtn.textContent=t("saving");
+
  setMessage("");
 
  const profileData={};
 
  fields.forEach(id=>{
+
   profileData[id]=$(id).value.trim();
+
  });
 
  profileData.email=currentUser.email||"";
+
  profileData.updatedAt=serverTimestamp();
 
  try{
+
   await setDoc(
    doc(db,"users",currentUser.uid),
    profileData,
@@ -1132,31 +1178,43 @@ $("profileForm").addEventListener("submit",async event=>{
   );
 
   setMessage(t("saved"),"#159B70");
+
   updateHeader();
 
  }catch(error){
+
   console.error("Profile save error:",error);
+
   setMessage(t("error")+error.message,"#A33D32");
 
  }finally{
+
   saveBtn.disabled=false;
+
   saveBtn.textContent=t("save");
+
  }
+
 });
 
 // ---------------------------------
 // BACK TO DASHBOARD
 // ---------------------------------
 
-
 $("backDashboard").onclick=()=>{
+
  location.href=from==="owner"
   ?"owner-dashboard.html"
   :"worker-dashboard.html";
+
 };
 
-changeLanguage(language);
-</script>
+// ---------------------------------
+// INITIAL LANGUAGE
+// ---------------------------------
 
+changeLanguage(language);
+
+</script>
 </body>
 </html>
