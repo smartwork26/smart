@@ -225,6 +225,39 @@ a{text-decoration:none;color:inherit}
 .no-files{color:var(--muted);font-size:13px}
 .file-loading{color:var(--muted);font-size:13px;padding:10px}
 
+/* COMPACT OWNER RATING */
+
+.owner-rating-box{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:10px 12px;
+ margin-top:12px;
+}
+.owner-rating-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ margin-bottom:5px;
+}
+.owner-rating-title{
+ font-size:12px;
+ font-weight:800;
+}
+.owner-rating-stars{
+ color:#e5a000;
+ font-size:15px;
+ letter-spacing:1px;
+ white-space:nowrap;
+}
+.owner-rating-comment{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+
 .drawer-overlay{
  position:fixed;
  inset:0;
@@ -487,7 +520,9 @@ const words={
   drawerTitle:"Work Details",
   fileLoading:"Loading private files...",
   fileError:"Unable to open file. Please try again.",
-  openPdf:"Open PDF"
+  openPdf:"Open PDF",
+  rating:"Owner Rating",
+  noComment:"No comment provided"
  },
 
  ta:{
@@ -524,7 +559,9 @@ const words={
   drawerTitle:"வேலை விவரங்கள்",
   fileLoading:"தனிப்பட்ட கோப்புகள் ஏற்றப்படுகின்றன...",
   fileError:"கோப்பைத் திறக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
-  openPdf:"PDF திறக்க"
+  openPdf:"PDF திறக்க",
+  rating:"Owner மதிப்பீடு",
+  noComment:"கருத்து எதுவும் வழங்கப்படவில்லை"
  }
 
 };
@@ -676,9 +713,61 @@ function clearObjectUrls(){
 }
 
 
+/* OWNER RATING DISPLAY */
+
+function renderOwnerRating(ratingData){
+
+ if(!ratingData) return null;
+
+ const stars=Number(ratingData.stars);
+
+ if(!Number.isInteger(stars)||stars<1||stars>5){
+  return null;
+ }
+
+ const t=words[lang];
+
+ const box=document.createElement("section");
+ box.className="owner-rating-box";
+
+ const head=document.createElement("div");
+ head.className="owner-rating-head";
+
+ const title=document.createElement("strong");
+ title.className="owner-rating-title";
+ title.textContent="⭐ "+t.rating;
+
+ const starText=document.createElement("span");
+ starText.className="owner-rating-stars";
+ starText.textContent=
+  "★".repeat(stars)+"☆".repeat(5-stars)+
+  " "+stars+"/5";
+
+ head.append(title,starText);
+ box.appendChild(head);
+
+ const commentText=
+  typeof ratingData.comment==="string"
+  ?ratingData.comment.trim()
+  :"";
+
+ if(commentText){
+
+  const comment=document.createElement("div");
+  comment.className="owner-rating-comment";
+  comment.textContent=commentText;
+
+  box.appendChild(comment);
+
+ }
+
+ return box;
+}
+
+
 /* DRAWER */
 
-window.openDetails=function(data){
+window.openDetails=async function(data){
 
  clearObjectUrls();
 
@@ -719,9 +808,51 @@ window.openDetails=function(data){
 
  content.appendChild(renderCompletion(data));
 
+ // Open drawer immediately
  document.getElementById("detailsDrawer").classList.add("open");
  document.getElementById("drawerOverlay").classList.add("open");
  document.body.classList.add("drawer-open");
+
+ // Load this particular work's Owner Rating
+ try{
+
+  const ratingSnap=await getDoc(
+   doc(
+    db,
+    "applications",
+    data.applicationDocId,
+    "ratings",
+    "ownerRating"
+   )
+  );
+
+  // Do not update a drawer that has already been closed or changed
+  if(!document.getElementById("detailsDrawer").classList.contains("open")){
+   return;
+  }
+
+  if(ratingSnap.exists()){
+
+   const ratingData=ratingSnap.data();
+
+   if(ratingData.workerUid===currentUser.uid){
+
+    const ratingBox=renderOwnerRating(ratingData);
+
+    if(ratingBox){
+     content.appendChild(ratingBox);
+    }
+
+   }
+
+  }
+
+ }catch(error){
+
+  console.error("Owner rating load error:",error);
+
+ }
+
 };
 
 window.closeDetails=function(){
