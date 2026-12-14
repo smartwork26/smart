@@ -1389,20 +1389,19 @@ async function startAuthentication(){
   await setPersistence(auth,browserLocalPersistence);
 
   onAuthStateChanged(auth,async user=>{
-
    if(!user){
 
-    currentUser=null;
+ if(!currentUser && completedWorks.length===0){
 
-    console.error("Firebase Auth: User not found.");
+  message.className="message error";
+  message.textContent=
+   "Login session not found. Please login again.";
 
-    message.className="message error";
-    message.textContent=
-     "Login session not found. Please login again.";
+ }
 
-    return;
-   }
-
+ return;
+}
+   
    currentUser=user;
 
    console.log("Owner authenticated:",user.uid);
