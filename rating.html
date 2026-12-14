@@ -1,1 +1,624 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worker Rating | SMARTWORK26</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Inter,Arial,sans-serif;
+ background:#f1f5fb;
+ color:#172033;
+}
+
+.container{
+ max-width:480px;
+ margin:35px auto;
+ padding:15px;
+}
+
+.rating-card{
+ background:white;
+ border-radius:18px;
+ padding:25px 20px;
+ box-shadow:0 8px 30px #00000012;
+ text-align:center;
+}
+
+.brand{
+ font-size:19px;
+ font-weight:800;
+ color:#2563eb;
+}
+
+.subtitle{
+ color:#64748b;
+ font-size:13px;
+ margin-top:5px;
+}
+
+.worker-icon{
+ width:75px;
+ height:75px;
+ margin:25px auto 12px;
+ border-radius:50%;
+ background:#e8efff;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:35px;
+}
+
+h2{
+ font-size:21px;
+ margin:10px 0;
+}
+
+.worker-info{
+ color:#64748b;
+ font-size:13px;
+ line-height:1.8;
+}
+
+.stars{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ margin:25px 0 10px;
+}
+
+.star{
+ border:0;
+ background:transparent;
+ color:#cbd5e1;
+ font-size:42px;
+ cursor:pointer;
+ padding:2px;
+ transition:.15s;
+}
+
+.star.active{
+ color:#f59e0b;
+}
+
+.rating-label{
+ font-size:14px;
+ font-weight:700;
+ color:#475569;
+ min-height:22px;
+}
+
+textarea{
+ width:100%;
+ min-height:110px;
+ padding:13px;
+ border:1px solid #cbd5e1;
+ border-radius:10px;
+ resize:vertical;
+ font:inherit;
+ margin-top:20px;
+ outline:none;
+}
+
+textarea:focus{
+ border-color:#2563eb;
+}
+
+button{
+ font:inherit;
+}
+
+.save-btn{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:10px;
+ background:#2563eb;
+ color:white;
+ font-weight:700;
+ margin-top:18px;
+ cursor:pointer;
+}
+
+.save-btn:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.close-btn{
+ width:100%;
+ padding:12px;
+ border:0;
+ background:#e2e8f0;
+ color:#172033;
+ border-radius:10px;
+ font-weight:600;
+ margin-top:9px;
+ cursor:pointer;
+}
+
+.message{
+ font-size:13px;
+ margin-top:14px;
+ min-height:20px;
+ color:#64748b;
+}
+
+.error{color:#dc2626}
+.success{color:#15803d}
+
+body.dark{
+ background:#0f172a;
+ color:#e2e8f0;
+}
+
+body.dark .rating-card{
+ background:#1e293b;
+}
+
+body.dark .worker-info,
+body.dark .subtitle{
+ color:#cbd5e1;
+}
+
+body.dark textarea{
+ background:#0f172a;
+ color:white;
+ border-color:#475569;
+}
+
+body.dark .close-btn{
+ background:#334155;
+ color:white;
+}
+
+@media(max-width:500px){
+ .container{margin:12px auto}
+ .rating-card{padding:22px 16px}
+ .star{font-size:38px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+ <div class="rating-card">
+
+  <div class="brand">SMARTWORK26</div>
+  <div class="subtitle">Work for Everyone</div>
+
+  <div class="worker-icon">👷</div>
+
+  <h2>Rate Your Worker</h2>
+
+  <div class="worker-info" id="workerInfo">
+   Loading worker details...
+  </div>
+
+  <div class="stars" id="stars">
+   <button class="star" data-value="1">★</button>
+   <button class="star" data-value="2">★</button>
+   <button class="star" data-value="3">★</button>
+   <button class="star" data-value="4">★</button>
+   <button class="star" data-value="5">★</button>
+  </div>
+
+  <div class="rating-label" id="ratingLabel">
+   Select your rating
+  </div>
+
+  <textarea
+   id="comment"
+   placeholder="Write your feedback (Optional)..."
+   maxlength="500"></textarea>
+
+  <button class="save-btn" id="saveBtn" disabled>
+   Submit Rating
+  </button>
+
+  <button class="close-btn" onclick="closeRating()">
+   Close
+  </button>
+
+  <div class="message" id="message"></div>
+
+ </div>
+</div>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc,
+ serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* FIREBASE CONFIG */
+
+const firebaseConfig={
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+
+/* VARIABLES */
+
+const params=new URLSearchParams(location.search);
+
+const applicationId=params.get("applicationId");
+const workDocId=params.get("workDocId");
+
+let currentUser=null;
+let selectedRating=0;
+let existingRating=false;
+let loading=true;
+let workerUid=null;
+
+const $=id=>document.getElementById(id);
+
+const labels=[
+ "",
+ "Poor",
+ "Below Average",
+ "Good",
+ "Very Good",
+ "Excellent"
+];
+
+
+/* CLOSE */
+
+function closeRating(){
+
+ if(window.parent && window.parent!==window){
+  window.parent.postMessage(
+   {type:"SMARTWORK26_CLOSE_RATING"},
+   location.origin
+  );
+ }else{
+  history.back();
+ }
+}
+
+window.closeRating=closeRating;
+
+
+/* STAR DISPLAY */
+
+function renderStars(){
+
+ document.querySelectorAll(".star").forEach(button=>{
+
+  const value=Number(button.dataset.value);
+
+  button.classList.toggle(
+   "active",
+   value<=selectedRating
+  );
+
+ });
+
+ $("ratingLabel").textContent=
+  selectedRating
+   ?labels[selectedRating]
+   :"Select your rating";
+
+ $("saveBtn").disabled=
+  loading || selectedRating===0;
+
+}
+
+
+/* STAR EVENTS */
+
+document.querySelectorAll(".star").forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  selectedRating=Number(button.dataset.value);
+
+  renderStars();
+
+ });
+
+});
+
+
+/* LOAD EXISTING RATING */
+
+async function loadRating(){
+
+ if(!applicationId || !workDocId){
+  throw new Error("Application ID or Work ID is missing.");
+ }
+
+ const appRef=doc(db,"applications",applicationId);
+ const workRef=doc(db,"works",workDocId);
+
+ const [appSnap,workSnap]=await Promise.all([
+  getDoc(appRef),
+  getDoc(workRef)
+ ]);
+
+ if(!appSnap.exists() || !workSnap.exists()){
+  throw new Error("Application or Work not found.");
+ }
+
+ const appData=appSnap.data();
+ const workData=workSnap.data();
+
+ /* OWNER VALIDATION */
+
+ if(appData.ownerId!==currentUser.uid){
+  throw new Error("Only the work owner can give this rating.");
+ }
+
+ /* COMPLETED VALIDATION */
+
+ if(
+  String(appData.status||"").toLowerCase()!=="completed" ||
+  String(workData.status||"").toLowerCase()!=="completed"
+ ){
+  throw new Error("Only completed works can be rated.");
+ }
+
+ workerUid=appData.userId || appData.workerUid;
+
+ if(!workerUid){
+  throw new Error("Worker information is missing.");
+ }
+
+ /* SELECTED WORKER VALIDATION */
+
+ if(
+  workData.completedWorkerUid &&
+  workData.completedWorkerUid!==workerUid
+ ){
+  throw new Error("Completed worker does not match.");
+ }
+
+ const workerName=
+  appData.applicantProfile?.name ||
+  appData.applicantProfile?.fullName ||
+  appData.workerName ||
+  "Worker";
+
+ $("workerInfo").innerHTML=
+  "Worker: <b>"+escapeHTML(workerName)+"</b><br>"+
+  "Work ID: "+escapeHTML(workData.workId || workDocId)+"<br>"+
+  "Application ID: "+escapeHTML(appData.applicationId || applicationId);
+
+ /* FIXED RATING DOCUMENT */
+
+ const ratingRef=doc(
+  db,
+  "applications",
+  applicationId,
+  "ratings",
+  "ownerRating"
+ );
+
+ const ratingSnap=await getDoc(ratingRef);
+
+ if(ratingSnap.exists()){
+
+  const ratingData=ratingSnap.data();
+
+  if(ratingData.ownerUid!==currentUser.uid){
+   throw new Error("Rating ownership validation failed.");
+  }
+
+  if(ratingData.workerUid!==workerUid){
+   throw new Error("Rating worker does not match.");
+  }
+
+  selectedRating=Number(ratingData.stars || 0);
+  $("comment").value=ratingData.comment || "";
+
+  existingRating=true;
+
+  $("saveBtn").textContent="Update Rating";
+
+ }else{
+
+  existingRating=false;
+  $("saveBtn").textContent="Submit Rating";
+
+ }
+
+ loading=false;
+ renderStars();
+
+}
+
+
+/* HTML ESCAPE */
+
+function escapeHTML(value){
+
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
+
+}
+
+
+/* SAVE / UPDATE */
+
+async function saveRating(){
+
+ if(loading || selectedRating<1 || selectedRating>5){
+  alert("Please select 1 to 5 stars.");
+  return;
+ }
+
+ const button=$("saveBtn");
+
+ button.disabled=true;
+ button.textContent="Saving...";
+
+ $("message").textContent="";
+ $("message").className="message";
+
+ try{
+
+  const appRef=doc(db,"applications",applicationId);
+  const workRef=doc(db,"works",workDocId);
+
+  const [appSnap,workSnap]=await Promise.all([
+   getDoc(appRef),
+   getDoc(workRef)
+  ]);
+
+  if(!appSnap.exists() || !workSnap.exists()){
+   throw new Error("Work or application not found.");
+  }
+
+  const appData=appSnap.data();
+  const workData=workSnap.data();
+
+  if(
+   appData.ownerId!==currentUser.uid ||
+   appData.status!=="completed" ||
+   workData.status!=="completed"
+  ){
+   throw new Error("You are not authorized to rate this work.");
+  }
+
+  if(
+   (appData.userId || appData.workerUid)!==workerUid
+  ){
+   throw new Error("Worker information has changed.");
+  }
+
+  const ratingRef=doc(
+   db,
+   "applications",
+   applicationId,
+   "ratings",
+   "ownerRating"
+  );
+
+  const ratingData={
+   stars:selectedRating,
+   comment:$("comment").value.trim(),
+
+   ownerUid:currentUser.uid,
+   workerUid:workerUid,
+   workDocId:workDocId,
+
+   updatedAt:serverTimestamp()
+  };
+
+  if(!existingRating){
+   ratingData.createdAt=serverTimestamp();
+  }
+
+  await setDoc(
+   ratingRef,
+   ratingData,
+   {merge:true}
+  );
+
+  existingRating=true;
+
+  $("message").textContent=
+   "Rating saved successfully!";
+
+  $("message").className="message success";
+
+  button.textContent="Update Rating";
+
+ }catch(error){
+
+  console.error(error);
+
+  $("message").textContent=
+   error.message || "Unable to save rating.";
+
+  $("message").className="message error";
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent=
+   existingRating?"Update Rating":"Submit Rating";
+
+ }
+
+}
+
+$("saveBtn").addEventListener("click",saveRating);
+
+
+/* AUTHENTICATION */
+
+onAuthStateChanged(auth,async user=>{
+
+ if(!user){
+  location.href="login.html";
+  return;
+ }
+
+ currentUser=user;
+
+ try{
+
+  await loadRating();
+
+ }catch(error){
+
+  console.error(error);
+
+  $("workerInfo").textContent=
+   error.message || "Unable to load rating details.";
+
+  $("message").textContent=error.message;
+  $("message").className="message error";
+
+  loading=true;
+  $("saveBtn").disabled=true;
+
+ }
+
+});
+
+</script>
+
+</body>
+</html>
