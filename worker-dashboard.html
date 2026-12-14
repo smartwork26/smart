@@ -1115,6 +1115,7 @@ async function loadDashboard(){
   });
 
 
+
 const completed = records.filter(r =>
  String(r.status || '').toLowerCase() === 'completed'
 );
@@ -1123,21 +1124,52 @@ const rejected = records.filter(r =>
  String(r.status || '').toLowerCase() === 'rejected'
 );
 
-// Average Rating: verified completed works only
-const verifiedCompleted = completed.filter(r =>
- r.verified === true
+// Load actual Owner Ratings from Firestore
+const ratingResults = await Promise.all(
+ completed.map(async r => {
+  try {
+   const ratingSnap = await db
+    .collection('applications')
+    .doc(r.id)
+    .collection('ratings')
+    .doc('ownerRating')
+    .get();
+
+   if (!ratingSnap.exists) return null;
+
+   const ratingData = ratingSnap.data();
+
+   // Only accept rating belonging to this worker
+   if (ratingData.workerUid !== currentUser.uid) {
+    return null;
+   }
+
+   const stars = Number(ratingData.stars);
+
+   if (!Number.isInteger(stars) || stars < 1 || stars > 5) {
+    return null;
+   }
+
+   return stars;
+
+  } catch(error) {
+   console.error('Rating load error:', r.id, error);
+   return null;
+  }
+ })
 );
 
-const verifiedRatings = verifiedCompleted
- .map(r => Number(r.rating))
- .filter(r => Number.isFinite(r) && r > 0);
+const validRatings = ratingResults.filter(
+ stars => stars !== null
+);
 
-const average = verifiedRatings.length
+const average = validRatings.length
  ? (
-    verifiedRatings.reduce((a,b) => a+b, 0) /
-    verifiedRatings.length
-   ).toFixed(1)
+    validRatings.reduce((a,b) => a+b, 0) /
+    validRatings.length
+   ).toFixed(1) + ' ⭐'
  : '—';
+
 
 
   document.getElementById('activeCount').textContent=
