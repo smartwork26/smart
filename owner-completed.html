@@ -37,7 +37,6 @@ body.dark{
 button,a{font:inherit}
 a{text-decoration:none;color:inherit}
 
-/* HEADER */
 .header{
  background:linear-gradient(110deg,#102b52,#2864df);
  color:white;
@@ -64,7 +63,6 @@ a{text-decoration:none;color:inherit}
  font-size:12px;
 }
 
-/* MAIN */
 .container{
  max-width:850px;
  margin:auto;
@@ -88,8 +86,6 @@ a{text-decoration:none;color:inherit}
  margin:7px 0 18px;
  line-height:1.5;
 }
-
-/* SUMMARY */
 .summary-card{
  background:var(--card);
  border:1px solid var(--line);
@@ -108,7 +104,6 @@ a{text-decoration:none;color:inherit}
  margin-top:7px;
 }
 
-/* COMPACT WORK CARD */
 .work-card{
  background:var(--card);
  border:1px solid var(--line);
@@ -161,7 +156,6 @@ a{text-decoration:none;color:inherit}
 }
 .view-btn:hover{background:#dce9fc}
 
-/* EMPTY */
 .empty{
  background:var(--card);
  border:1px solid var(--line);
@@ -182,7 +176,6 @@ a{text-decoration:none;color:inherit}
 }
 .error{color:#b42318}
 
-/* DETAIL SLIDE PANEL */
 .detail-overlay{
  position:fixed;
  inset:0;
@@ -250,9 +243,7 @@ a{text-decoration:none;color:inherit}
  white-space:pre-line;
  margin-bottom:15px;
 }
-.detail-section{
- margin:15px 0;
-}
+.detail-section{margin:15px 0}
 .section-heading{
  font-size:14px;
  font-weight:800;
@@ -332,7 +323,6 @@ a{text-decoration:none;color:inherit}
  margin-bottom:8px;
 }
 
-/* RATING BUTTON */
 .rating-section{
  margin-top:22px;
  padding-top:17px;
@@ -359,7 +349,6 @@ body.dark .rating-btn{
  color:#ffdc79;
 }
 
-/* IMAGE VIEWER */
 .image-viewer{
  position:fixed;
  inset:0;
@@ -391,7 +380,6 @@ body.dark .rating-btn{
  cursor:pointer;
 }
 
-/* RATING IFRAME MODAL */
 .rating-modal{
  position:fixed;
  inset:0;
@@ -402,9 +390,7 @@ body.dark .rating-btn{
  justify-content:center;
  padding:12px;
 }
-.rating-modal.show{
- display:flex;
-}
+.rating-modal.show{display:flex}
 .rating-modal-box{
  width:min(650px,100%);
  height:min(850px,94vh);
@@ -423,9 +409,7 @@ body.dark .rating-btn{
  border-bottom:1px solid var(--line);
  flex-shrink:0;
 }
-.rating-modal-header strong{
- font-size:15px;
-}
+.rating-modal-header strong{font-size:15px}
 .rating-modal-close{
  border:0;
  background:var(--bg);
@@ -443,7 +427,6 @@ body.dark .rating-btn{
  background:var(--bg);
 }
 
-/* DARK MODE */
 body.dark .status{
  background:#123f32;
  color:#56e4a2;
@@ -460,7 +443,6 @@ body.dark .pdf-link{
  border-color:var(--line);
 }
 
-/* MOBILE */
 @media(max-width:600px){
  .header{padding:15px 12px}
  .header-inner{align-items:flex-start}
@@ -538,12 +520,10 @@ body.dark .pdf-link{
  </section>
 
  <div id="message" class="message">Loading completed works...</div>
-
  <section id="workList"></section>
 
 </main>
 
-<!-- DETAIL SLIDE PANEL -->
 <div class="detail-overlay" id="detailOverlay" onclick="closeDetails()"></div>
 
 <aside class="detail-panel" id="detailPanel">
@@ -554,33 +534,23 @@ body.dark .pdf-link{
  <div class="detail-body" id="detailBody"></div>
 </aside>
 
-<!-- IMAGE VIEWER -->
 <div class="image-viewer" id="imageViewer" onclick="closeImage()">
  <button class="image-close" onclick="closeImage()">×</button>
  <img id="largeImage" src="" alt="Work photo">
 </div>
 
-<!-- RATING IFRAME MODAL -->
 <div class="rating-modal" id="ratingModal">
  <div class="rating-modal-box">
-
   <div class="rating-modal-header">
    <strong>⭐ Worker Rating</strong>
-
-   <button
-    class="rating-modal-close"
-    onclick="closeRatingModal()">
-    Close
-   </button>
+   <button class="rating-modal-close" onclick="closeRatingModal()">Close</button>
   </div>
-
   <iframe
    id="ratingFrame"
    class="rating-frame"
    src="about:blank"
    title="Worker Rating">
   </iframe>
-
  </div>
 </div>
 
@@ -589,12 +559,16 @@ body.dark .pdf-link{
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
+/* FIXED: AUTH IMPORTS */
 import {
  getAuth,
- onAuthStateChanged
+ onAuthStateChanged,
+ setPersistence,
+ browserLocalPersistence
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
+/* FIRESTORE IMPORTS */
 import {
  getFirestore,
  collection,
@@ -602,9 +576,7 @@ import {
  query,
  where,
  doc,
- getDoc,
- setPersistence,
-browserLocalPersistence
+ getDoc
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -739,7 +711,6 @@ function applyLanguage(){
 window.changeLanguage=function(value){
 
  lang=value;
-
  localStorage.setItem("smartwork26Language",value);
  localStorage.setItem("sw26_language",value);
 
@@ -751,15 +722,12 @@ window.changeLanguage=function(value){
 /* THEME */
 
 function applyTheme(){
-
  const theme=localStorage.getItem("sw26_theme")||"light";
  document.body.classList.toggle("dark",theme==="dark");
 }
 
 window.toggleTheme=function(){
-
  const dark=document.body.classList.toggle("dark");
-
  localStorage.setItem("sw26_theme",dark?"dark":"light");
 };
 
@@ -789,20 +757,16 @@ function safeText(value){
 function getDateValue(value){
 
  if(!value)return 0;
-
  if(value.toDate)return value.toDate().getTime();
-
  if(value instanceof Date)return value.getTime();
 
  const parsed=new Date(value).getTime();
-
  return Number.isNaN(parsed)?0:parsed;
 }
 
 function formatDate(value){
 
  const timestamp=getDateValue(value);
-
  if(!timestamp)return words[lang].noValue;
 
  return new Date(timestamp).toLocaleDateString(
@@ -887,6 +851,7 @@ async function loadCompletedWorks(user){
       if(workSnap.exists()){
        workData=workSnap.data();
       }
+
      }catch(error){
       console.warn("Work details unavailable:",error);
      }
@@ -897,10 +862,9 @@ async function loadCompletedWorks(user){
      ...workData,
      ...appData,
 
-     // Firestore application document ID
      applicationDocId:item.id,
 
-     // Firestore work document ID - NOT display Work ID
+     // Firestore document ID, not the display Work ID
      workDocId:appData.workDocId||null,
 
      workTitle:
@@ -952,12 +916,11 @@ async function loadCompletedWorks(user){
 }
 
 
-/* RENDER COMPACT CARDS */
+/* RENDER CARDS */
 
 function renderCards(){
 
  const t=words[lang];
-
  workList.innerHTML="";
 
  if(!completedWorks.length){
@@ -1012,6 +975,7 @@ function renderCards(){
   const view=document.createElement("button");
   view.className="view-btn";
   view.textContent=t.view;
+
   view.addEventListener("click",()=>{
    openDetails(index);
   });
@@ -1031,7 +995,6 @@ function renderCards(){
 function openDetails(index){
 
  const work=completedWorks[index];
-
  if(!work)return;
 
  const t=words[lang];
@@ -1150,17 +1113,8 @@ function openDetails(index){
   const completionGrid=document.createElement("div");
   completionGrid.className="detail-grid";
 
-  addDetail(
-   completionGrid,
-   t.completionDescription,
-   completion.description
-  );
-
-  addDetail(
-   completionGrid,
-   t.completedDate,
-   completion.completionDate
-  );
+  addDetail(completionGrid,t.completionDescription,completion.description);
+  addDetail(completionGrid,t.completedDate,completion.completionDate);
 
   completionSection.appendChild(completionGrid);
 
@@ -1174,8 +1128,7 @@ function openDetails(index){
 
   const notes=document.createElement("div");
   notes.className="description-box";
-  notes.textContent=
-   completion.additionalNotes||t.noNotes;
+  notes.textContent=completion.additionalNotes||t.noNotes;
 
   completionSection.append(notesHeading,notes);
 
@@ -1239,6 +1192,7 @@ function openDetails(index){
   pdfs.forEach((pdf,index)=>{
 
    const url=typeof pdf==="string"?pdf:pdf?.url;
+
    const name=
     typeof pdf==="object"&&pdf?.name
      ?pdf.name
@@ -1277,7 +1231,7 @@ function openDetails(index){
  body.appendChild(completionSection);
 
 
- /* RATING BUTTON - BOTTOM OF DETAILS */
+ /* RATING BUTTON */
 
  const ratingSection=document.createElement("div");
  ratingSection.className="rating-section";
@@ -1299,8 +1253,6 @@ function openDetails(index){
  body.appendChild(ratingSection);
 
 
- /* OPEN SLIDE */
-
  document.getElementById("detailOverlay").classList.add("show");
  document.getElementById("detailPanel").classList.add("show");
 
@@ -1308,9 +1260,9 @@ function openDetails(index){
 
 }
 
+
 window.closeDetails=function(){
 
- // Do not close the details panel while rating popup is open
  if(document.getElementById("ratingModal").classList.contains("show")){
   return;
  }
@@ -1329,9 +1281,7 @@ window.openRatingModal=function(applicationId,workDocId){
 
  if(!applicationId || !workDocId){
 
-  alert(
-   "Rating details unavailable. Application ID or Work Document ID is missing."
-  );
+  alert("Rating details unavailable. Application ID or Work Document ID is missing.");
 
   console.error("Rating parameters missing:",{
    applicationId,
@@ -1357,6 +1307,7 @@ window.openRatingModal=function(applicationId,workDocId){
 
 };
 
+
 window.closeRatingModal=function(){
 
  const modal=document.getElementById("ratingModal");
@@ -1365,7 +1316,6 @@ window.closeRatingModal=function(){
  modal.classList.remove("show");
  frame.src="about:blank";
 
- // Details panel remains open underneath
  document.body.style.overflow=
   document.getElementById("detailPanel").classList.contains("show")
    ?"hidden":"";
@@ -1373,7 +1323,7 @@ window.closeRatingModal=function(){
 };
 
 
-/* RECEIVE CLOSE MESSAGE FROM rating.html */
+/* RECEIVE MESSAGE FROM rating.html */
 
 window.addEventListener("message",function(event){
 
@@ -1427,22 +1377,52 @@ document.addEventListener("keydown",event=>{
 
 /* AUTHENTICATION */
 
-await setPersistence(auth, browserLocalPersistence);
+async function startAuthentication(){
 
-onAuthStateChanged(auth, async user => {
+ message.className="message";
+ message.textContent="Checking login session...";
 
- if(!user){
-  console.error("Firebase Auth: User not found");
-  message.textContent =
-   "Login session not found. Please login again.";
-  return;
+ try{
+
+  // Explicitly use browser local persistence
+  await setPersistence(auth,browserLocalPersistence);
+
+  onAuthStateChanged(auth,async user=>{
+
+   if(!user){
+
+    currentUser=null;
+
+    console.error("Firebase Auth: User not found.");
+
+    message.className="message error";
+    message.textContent=
+     "Login session not found. Please login again.";
+
+    return;
+   }
+
+   currentUser=user;
+
+   console.log("Owner authenticated:",user.uid);
+
+   await loadCompletedWorks(user);
+
+  });
+
+ }catch(error){
+
+  console.error("Authentication setup error:",error);
+
+  message.className="message error";
+  message.textContent=
+   "Authentication error: "+error.message;
+
  }
 
- currentUser = user;
+}
 
- await loadCompletedWorks(user);
-
-});
+startAuthentication();
 
 </script>
 
