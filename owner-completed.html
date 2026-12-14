@@ -602,7 +602,9 @@ import {
  query,
  where,
  doc,
- getDoc
+ getDoc,
+ setPersistence,
+browserLocalPersistence
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -1425,15 +1427,18 @@ document.addEventListener("keydown",event=>{
 
 /* AUTHENTICATION */
 
-onAuthStateChanged(auth,async user=>{
+await setPersistence(auth, browserLocalPersistence);
+
+onAuthStateChanged(auth, async user => {
 
  if(!user){
-  currentUser=null;
-  window.location.replace("login.html");
+  console.error("Firebase Auth: User not found");
+  message.textContent =
+   "Login session not found. Please login again.";
   return;
  }
 
- currentUser=user;
+ currentUser = user;
 
  await loadCompletedWorks(user);
 
