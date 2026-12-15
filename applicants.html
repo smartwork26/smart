@@ -78,6 +78,37 @@ header{
  .detail-grid{grid-template-columns:1fr}
  .app-card{padding:15px}
 }
+ .rating-summary{
+ background:#fff9e8;
+ border:1px solid #f2dfaa;
+ border-radius:10px;
+ padding:13px;
+ margin:12px 0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+.rating-summary small{
+ display:block;
+ color:#778399;
+ margin-bottom:5px;
+ font-size:12px;
+}
+.rating-value{
+ font-size:19px;
+ font-weight:bold;
+ color:#9a6810;
+}
+.rating-count{
+ font-size:12px;
+ color:#778399;
+ text-align:right;
+}
+.rating-new{
+ color:#4263eb;
+ font-weight:bold;
+}
 </style>
 </head>
 
@@ -203,7 +234,11 @@ const words={
   lockError:"Unable to update application lock: ",
   workerMissing:"Worker information is missing.",
   rejectReasonPrompt:"Enter rejection reason:",
-  reasonRequired:"Rejection reason is required."
+  reasonRequired:"Rejection reason is required.",
+  averageRating:"Average Rating",
+totalRatings:"Total Ratings",
+noRatings:"New",
+ratingLoading:"Loading rating..."
  },
 
  ta:{
@@ -254,7 +289,11 @@ const words={
   lockError:"Application Lock மாற்ற முடியவில்லை: ",
   workerMissing:"பணியாளர் விவரம் இல்லை.",
   rejectReasonPrompt:"நிராகரிப்பதற்கான காரணத்தை உள்ளிடவும்:",
-  reasonRequired:"நிராகரிப்பதற்கான காரணம் கட்டாயம்."
+  reasonRequired:"நிராகரிப்பதற்கான காரணம் கட்டாயம்.",
+  averageRating:"சராசரி மதிப்பீடு",
+totalRatings:"மொத்த மதிப்பீடுகள்",
+noRatings:"புதியவர்",
+ratingLoading:"Rating ஏற்றப்படுகிறது..."
  }
 
 };
@@ -325,6 +364,117 @@ function addInfoBox(container,label,value){
  container.appendChild(box);
 }
 
+ /* =================================
+   WORKER AVERAGE RATING
+================================= */
+
+const workerRatingCache = new Map();
+
+async function getWorkerAverageRating(workerUid){
+
+ if(!workerUid){
+  return {average:null,count:0};
+ }
+
+ // Avoid loading the same worker's rating repeatedly
+ if(workerRatingCache.has(workerUid)){
+  return workerRatingCache.get(workerUid);
+ }
+
+ const ratingPromise = (async()=>{
+
+  try{
+
+   // Get only completed applications of this worker
+   const completedQuery = query(
+    collection(db,"applications"),
+    where("userId","==",workerUid),
+    where("status","==","completed")
+   );
+
+   const completedSnapshot = await getDocs(completedQuery);
+
+   if(completedSnapshot.empty){
+    return {average:null,count:0};
+   }
+
+   // Read each completed application's ownerRating
+   const ratingResults = await Promise.all(
+    completedSnapshot.docs.map(async applicationDoc=>{
+
+     try{
+
+      const ratingRef = doc(
+       db,
+       "applications",
+       applicationDoc.id,
+       "ratings",
+       "ownerRating"
+      );
+
+      const ratingSnap = await getDoc(ratingRef);
+
+      if(!ratingSnap.exists())return null;
+
+      const ratingData = ratingSnap.data();
+
+      // Confirm this rating belongs to this worker
+      if(ratingData.workerUid !== workerUid)return null;
+
+      const stars = Number(ratingData.stars);
+
+      if(!Number.isInteger(stars) || stars<1 || stars>5){
+       return null;
+      }
+
+      return stars;
+
+     }catch(error){
+
+      console.error(
+       "Individual rating read error:",
+       applicationDoc.id,
+       error
+      );
+
+      return null;
+     }
+
+    })
+   );
+
+   const validRatings = ratingResults.filter(
+    rating=>rating!==null
+   );
+
+   if(validRatings.length===0){
+    return {average:null,count:0};
+   }
+
+   const total = validRatings.reduce(
+    (sum,stars)=>sum+stars,
+    0
+   );
+
+   return {
+    average:Number((total/validRatings.length).toFixed(1)),
+    count:validRatings.length
+   };
+
+  }catch(error){
+
+   console.error("Worker average rating error:",error);
+
+   return {average:null,count:0,error:true};
+
+  }
+
+ })();
+
+ workerRatingCache.set(workerUid,ratingPromise);
+
+ return ratingPromise;
+}
 
 /* =================================
    AUTHENTICATION
@@ -694,6 +844,52 @@ function showApplication(applicationId,data){
 
  const email=document.createElement("p");
  email.textContent=x.applicant+": "+safeValue(data.userEmail);
+ // WORKER AVERAGE RATING
+const ratingBox=document.createElement("div");
+ratingBox.className="rating-summary";
+
+const ratingLeft=document.createElement("div");
+
+const ratingLabel=document.createElement("small");
+ratingLabel.textContent=x.averageRating;
+
+const ratingValue=document.createElement("div");
+ratingValue.className="rating-value";
+ratingValue.textContent=x.ratingLoading;
+
+ratingLeft.append(ratingLabel,ratingValue);
+
+const ratingRight=document.createElement("div");
+ratingRight.className="rating-count";
+ratingRight.textContent="";
+
+ratingBox.append(ratingLeft,ratingRight);
+
+// Load this worker's average rating
+getWorkerAverageRating(data.userId).then(result=>{
+
+ const currentWords=t();
+
+ if(result.error){
+  ratingValue.textContent="—";
+  ratingRight.textContent="";
+  return;
+ }
+
+ if(result.count===0){
+  ratingValue.textContent=currentWords.noRatings;
+  ratingValue.className="rating-value rating-new";
+  ratingRight.textContent="0 "+currentWords.totalRatings;
+  return;
+ }
+
+ ratingValue.textContent=
+  "⭐ "+result.average+" / 5";
+
+ ratingRight.textContent=
+  result.count+" "+currentWords.totalRatings;
+
+});
 
  // TENDER DETAILS
  const tender=document.createElement("div");
@@ -856,15 +1052,16 @@ async function handleAction(newStatus){
  createButton(x.reject,"reject","rejected");
 
  card.append(
-  title,
-  ids,
-  email,
-  tender,
-  profileButton,
-  details,
-  status,
-  actions
- );
+ title,
+ ids,
+ email,
+ ratingBox,
+ tender,
+ profileButton,
+ details,
+ status,
+ actions
+);
 
  applicationList.appendChild(card);
 }
