@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -205,11 +204,11 @@ body.dark .close-btn{
   </div>
 
   <div class="stars" id="stars">
-   <button class="star" data-value="1">★</button>
-   <button class="star" data-value="2">★</button>
-   <button class="star" data-value="3">★</button>
-   <button class="star" data-value="4">★</button>
-   <button class="star" data-value="5">★</button>
+   <button class="star" type="button" data-value="1">★</button>
+   <button class="star" type="button" data-value="2">★</button>
+   <button class="star" type="button" data-value="3">★</button>
+   <button class="star" type="button" data-value="4">★</button>
+   <button class="star" type="button" data-value="5">★</button>
   </div>
 
   <div class="rating-label" id="ratingLabel">
@@ -225,7 +224,7 @@ body.dark .close-btn{
    Submit Rating
   </button>
 
-  <button class="close-btn" onclick="closeRating()">
+  <button class="close-btn" type="button" onclick="closeRating()">
    Close
   </button>
 
@@ -236,58 +235,63 @@ body.dark .close-btn{
 
 <script type="module">
 
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+ initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
  getAuth,
  onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
  getFirestore,
  doc,
- getDoc,
- setDoc,
- serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+ getDoc
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
 /* FIREBASE CONFIG */
 
-const firebaseConfig={
- apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
- authDomain:"smartwork26.firebaseapp.com",
- projectId:"smartwork26",
- storageBucket:"smartwork26.firebasestorage.app",
- messagingSenderId:"616191630483",
- appId:"1:616191630483:web:6a6e4d58719c21fc744166",
- measurementId:"G-C6E06WXKSY"
+const firebaseConfig = {
+ apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain: "smartwork26.firebaseapp.com",
+ projectId: "smartwork26",
+ storageBucket: "smartwork26.firebasestorage.app",
+ messagingSenderId: "616191630483",
+ appId: "1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId: "G-C6E06WXKSY"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+
+/* CLOUDFLARE RATING API */
+
+const RATING_API =
+ "https://smartwork26-rating-api.babuv1358.workers.dev/";
+
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
 
 /* VARIABLES */
 
-const params=new URLSearchParams(location.search);
+const params = new URLSearchParams(location.search);
 
-const applicationId=params.get("applicationId");
-const workDocId=params.get("workDocId");
+const applicationId = params.get("applicationId");
+const workDocId = params.get("workDocId");
 
-let currentUser=null;
-let selectedRating=0;
-let existingRating=false;
-let loading=true;
-let workerUid=null;
+let currentUser = null;
+let selectedRating = 0;
+let existingRating = false;
+let loading = true;
+let saving = false;
+let workerUid = null;
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const labels=[
+const labels = [
  "",
  "Poor",
  "Below Average",
@@ -301,17 +305,22 @@ const labels=[
 
 function closeRating(){
 
- if(window.parent && window.parent!==window){
+ if(window.parent && window.parent !== window){
+
   window.parent.postMessage(
    {type:"SMARTWORK26_CLOSE_RATING"},
    location.origin
   );
+
  }else{
+
   history.back();
+
  }
+
 }
 
-window.closeRating=closeRating;
+window.closeRating = closeRating;
 
 
 /* STAR DISPLAY */
@@ -320,22 +329,22 @@ function renderStars(){
 
  document.querySelectorAll(".star").forEach(button=>{
 
-  const value=Number(button.dataset.value);
+  const value = Number(button.dataset.value);
 
   button.classList.toggle(
    "active",
-   value<=selectedRating
+   value <= selectedRating
   );
 
  });
 
- $("ratingLabel").textContent=
+ $("ratingLabel").textContent =
   selectedRating
-   ?labels[selectedRating]
-   :"Select your rating";
+   ? labels[selectedRating]
+   : "Select your rating";
 
- $("saveBtn").disabled=
-  loading || selectedRating===0;
+ $("saveBtn").disabled =
+  loading || saving || selectedRating === 0;
 
 }
 
@@ -346,121 +355,15 @@ document.querySelectorAll(".star").forEach(button=>{
 
  button.addEventListener("click",()=>{
 
-  selectedRating=Number(button.dataset.value);
+  if(loading || saving) return;
+
+  selectedRating = Number(button.dataset.value);
 
   renderStars();
 
  });
 
 });
-
-
-/* LOAD EXISTING RATING */
-
-async function loadRating(){
-
- if(!applicationId || !workDocId){
-  throw new Error("Application ID or Work ID is missing.");
- }
-
- const appRef=doc(db,"applications",applicationId);
- const workRef=doc(db,"works",workDocId);
-
- const [appSnap,workSnap]=await Promise.all([
-  getDoc(appRef),
-  getDoc(workRef)
- ]);
-
- if(!appSnap.exists() || !workSnap.exists()){
-  throw new Error("Application or Work not found.");
- }
-
- const appData=appSnap.data();
- const workData=workSnap.data();
-
- /* OWNER VALIDATION */
-
- if(appData.ownerId!==currentUser.uid){
-  throw new Error("Only the work owner can give this rating.");
- }
-
- /* COMPLETED VALIDATION */
-
- if(
-  String(appData.status||"").toLowerCase()!=="completed" ||
-  String(workData.status||"").toLowerCase()!=="completed"
- ){
-  throw new Error("Only completed works can be rated.");
- }
-
- workerUid=appData.userId || appData.workerUid;
-
- if(!workerUid){
-  throw new Error("Worker information is missing.");
- }
-
- /* SELECTED WORKER VALIDATION */
-
- if(
-  workData.completedWorkerUid &&
-  workData.completedWorkerUid!==workerUid
- ){
-  throw new Error("Completed worker does not match.");
- }
-
- const workerName=
-  appData.applicantProfile?.name ||
-  appData.applicantProfile?.fullName ||
-  appData.workerName ||
-  "Worker";
-
- $("workerInfo").innerHTML=
-  "Worker: <b>"+escapeHTML(workerName)+"</b><br>"+
-  "Work ID: "+escapeHTML(workData.workId || workDocId)+"<br>"+
-  "Application ID: "+escapeHTML(appData.applicationId || applicationId);
-
- /* FIXED RATING DOCUMENT */
-
- const ratingRef=doc(
-  db,
-  "applications",
-  applicationId,
-  "ratings",
-  "ownerRating"
- );
-
- const ratingSnap=await getDoc(ratingRef);
-
- if(ratingSnap.exists()){
-
-  const ratingData=ratingSnap.data();
-
-  if(ratingData.ownerUid!==currentUser.uid){
-   throw new Error("Rating ownership validation failed.");
-  }
-
-  if(ratingData.workerUid!==workerUid){
-   throw new Error("Rating worker does not match.");
-  }
-
-  selectedRating=Number(ratingData.stars || 0);
-  $("comment").value=ratingData.comment || "";
-
-  existingRating=true;
-
-  $("saveBtn").textContent="Update Rating";
-
- }else{
-
-  existingRating=false;
-  $("saveBtn").textContent="Submit Rating";
-
- }
-
- loading=false;
- renderStars();
-
-}
 
 
 /* HTML ESCAPE */
@@ -478,112 +381,324 @@ function escapeHTML(value){
 }
 
 
-/* SAVE / UPDATE */
+/* LOAD EXISTING RATING */
+
+async function loadRating(){
+
+ if(!applicationId || !workDocId){
+
+  throw new Error(
+   "Application ID or Work ID is missing."
+  );
+
+ }
+
+ const appRef = doc(
+  db,
+  "applications",
+  applicationId
+ );
+
+ const workRef = doc(
+  db,
+  "works",
+  workDocId
+ );
+
+ const [appSnap,workSnap] = await Promise.all([
+  getDoc(appRef),
+  getDoc(workRef)
+ ]);
+
+ if(!appSnap.exists() || !workSnap.exists()){
+
+  throw new Error(
+   "Application or Work not found."
+  );
+
+ }
+
+ const appData = appSnap.data();
+ const workData = workSnap.data();
+
+
+ /* OWNER VALIDATION */
+
+ if(appData.ownerId !== currentUser.uid){
+
+  throw new Error(
+   "Only the work owner can give this rating."
+  );
+
+ }
+
+
+ /* COMPLETED VALIDATION */
+
+ if(
+  String(appData.status || "").toLowerCase() !== "completed" ||
+  String(workData.status || "").toLowerCase() !== "completed"
+ ){
+
+  throw new Error(
+   "Only completed works can be rated."
+  );
+
+ }
+
+
+ /* WORKER VALIDATION */
+
+ workerUid =
+  appData.userId || appData.workerUid;
+
+ if(!workerUid){
+
+  throw new Error(
+   "Worker information is missing."
+  );
+
+ }
+
+
+ /* SELECTED WORKER VALIDATION */
+
+ if(
+  workData.completedWorkerUid &&
+  workData.completedWorkerUid !== workerUid
+ ){
+
+  throw new Error(
+   "Completed worker does not match."
+  );
+
+ }
+
+
+ /* WORKER DETAILS */
+
+ const workerName =
+  appData.applicantProfile?.name ||
+  appData.applicantProfile?.fullName ||
+  appData.workerName ||
+  "Worker";
+
+ $("workerInfo").innerHTML =
+  "Worker: <b>" +
+  escapeHTML(workerName) +
+  "</b><br>" +
+  "Work ID: " +
+  escapeHTML(workData.workId || workDocId) +
+  "<br>" +
+  "Application ID: " +
+  escapeHTML(appData.applicationId || applicationId);
+
+
+ /* LOAD EXISTING RATING */
+
+ const ratingRef = doc(
+  db,
+  "applications",
+  applicationId,
+  "ratings",
+  "ownerRating"
+ );
+
+ const ratingSnap = await getDoc(ratingRef);
+
+ if(ratingSnap.exists()){
+
+  const ratingData = ratingSnap.data();
+
+  if(ratingData.ownerUid !== currentUser.uid){
+
+   throw new Error(
+    "Rating ownership validation failed."
+   );
+
+  }
+
+  if(ratingData.workerUid !== workerUid){
+
+   throw new Error(
+    "Rating worker does not match."
+   );
+
+  }
+
+  selectedRating = Number(
+   ratingData.stars || 0
+  );
+
+  $("comment").value =
+   ratingData.comment || "";
+
+  existingRating = true;
+
+  $("saveBtn").textContent =
+   "Update Rating";
+
+ }else{
+
+  existingRating = false;
+
+  $("saveBtn").textContent =
+   "Submit Rating";
+
+ }
+
+
+ loading = false;
+
+ renderStars();
+
+}
+
+
+/* SAVE / UPDATE THROUGH CLOUDFLARE */
 
 async function saveRating(){
 
- if(loading || selectedRating<1 || selectedRating>5){
+ if(loading || saving) return;
+
+ if(!selectedRating ||
+    selectedRating < 1 ||
+    selectedRating > 5){
+
   alert("Please select 1 to 5 stars.");
+
   return;
+
  }
 
- const button=$("saveBtn");
+ const button = $("saveBtn");
 
- button.disabled=true;
- button.textContent="Saving...";
+ saving = true;
 
- $("message").textContent="";
- $("message").className="message";
+ button.disabled = true;
+ button.textContent = "Saving...";
+
+ $("message").textContent = "";
+ $("message").className = "message";
 
  try{
 
-  const appRef=doc(db,"applications",applicationId);
-  const workRef=doc(db,"works",workDocId);
+  /* CHECK LOGIN */
 
-  const [appSnap,workSnap]=await Promise.all([
-   getDoc(appRef),
-   getDoc(workRef)
-  ]);
+  if(!currentUser){
 
-  if(!appSnap.exists() || !workSnap.exists()){
-   throw new Error("Work or application not found.");
+   throw new Error(
+    "Please login again."
+   );
+
   }
 
-  const appData=appSnap.data();
-  const workData=workSnap.data();
 
-  if(
-   appData.ownerId!==currentUser.uid ||
-   appData.status!=="completed" ||
-   workData.status!=="completed"
-  ){
-   throw new Error("You are not authorized to rate this work.");
-  }
+  /* GET FRESH FIREBASE TOKEN */
 
-  if(
-   (appData.userId || appData.workerUid)!==workerUid
-  ){
-   throw new Error("Worker information has changed.");
-  }
+  const idToken = await currentUser.getIdToken(true);
 
-  const ratingRef=doc(
-   db,
-   "applications",
-   applicationId,
-   "ratings",
-   "ownerRating"
+
+  /* SEND RATING TO CLOUDFLARE */
+
+  const response = await fetch(
+   RATING_API,
+   {
+    method: "POST",
+
+    headers: {
+     "Content-Type": "application/json",
+     "Authorization": "Bearer " + idToken
+    },
+
+    body: JSON.stringify({
+     applicationId: applicationId,
+     stars: selectedRating,
+     comment: $("comment").value.trim()
+    })
+   }
   );
 
-  const ratingData={
-   stars:selectedRating,
-   comment:$("comment").value.trim(),
 
-   ownerUid:currentUser.uid,
-   workerUid:workerUid,
-   workDocId:workDocId,
+  /* READ API RESPONSE */
 
-   updatedAt:serverTimestamp()
-  };
+  let result;
 
-  if(!existingRating){
-   ratingData.createdAt=serverTimestamp();
+  try{
+
+   result = await response.json();
+
+  }catch{
+
+   throw new Error(
+    "Invalid response from Rating API."
+   );
+
   }
 
-  await setDoc(
-   ratingRef,
-   ratingData,
-   {merge:true}
-  );
 
-  existingRating=true;
+  if(!response.ok || !result.success){
 
-  $("message").textContent=
+   throw new Error(
+    result.error || "Unable to save rating."
+   );
+
+  }
+
+
+  /* SUCCESS */
+
+  existingRating = true;
+
+  $("message").textContent =
    "Rating saved successfully!";
 
-  $("message").className="message success";
+  $("message").className =
+   "message success";
 
-  button.textContent="Update Rating";
+  button.textContent =
+   "Update Rating";
+
+
+  console.log(
+   "Rating API result:",
+   result
+  );
+
 
  }catch(error){
 
-  console.error(error);
+  console.error("Rating save error:",error);
 
-  $("message").textContent=
+  $("message").textContent =
    error.message || "Unable to save rating.";
 
-  $("message").className="message error";
+  $("message").className =
+   "message error";
+
 
  }finally{
 
-  button.disabled=false;
-  button.textContent=
-   existingRating?"Update Rating":"Submit Rating";
+  saving = false;
+
+  button.textContent =
+   existingRating
+    ? "Update Rating"
+    : "Submit Rating";
+
+  renderStars();
 
  }
 
 }
 
-$("saveBtn").addEventListener("click",saveRating);
+
+/* SAVE BUTTON */
+
+$("saveBtn").addEventListener(
+ "click",
+ saveRating
+);
 
 
 /* AUTHENTICATION */
@@ -591,11 +706,14 @@ $("saveBtn").addEventListener("click",saveRating);
 onAuthStateChanged(auth,async user=>{
 
  if(!user){
-  location.href="login.html";
+
+  location.href = "login.html";
+
   return;
+
  }
 
- currentUser=user;
+ currentUser = user;
 
  try{
 
@@ -605,14 +723,19 @@ onAuthStateChanged(auth,async user=>{
 
   console.error(error);
 
-  $("workerInfo").textContent=
-   error.message || "Unable to load rating details.";
+  $("workerInfo").textContent =
+   error.message ||
+   "Unable to load rating details.";
 
-  $("message").textContent=error.message;
-  $("message").className="message error";
+  $("message").textContent =
+   error.message;
 
-  loading=true;
-  $("saveBtn").disabled=true;
+  $("message").className =
+   "message error";
+
+  loading = true;
+
+  $("saveBtn").disabled = true;
 
  }
 
