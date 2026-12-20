@@ -114,8 +114,6 @@ a{text-decoration:none;color:inherit}
 .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
 .panel-head h2{font-size:18px;margin:0}
 .view-all{color:#174fae;font-weight:700;font-size:13px}
-
-/* NORMAL ACTIVE WORK CARD */
 .active-card{
  width:100%;max-width:none;display:block;
  border:1px solid var(--line);border-radius:19px;
@@ -150,59 +148,24 @@ a{text-decoration:none;color:inherit}
 .active-btn:hover{background:#dce9fc}
 .chat-btn{background:#e4f7ef;color:#07834e}
 .chat-btn:hover{background:#d5f1e5}
-
-/* COMPACT WAITING FOR APPROVAL CARD */
 .waiting-card{
- width:100%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- padding:12px 15px;
- margin-top:10px;
- border:1px solid #f2d28a;
- border-radius:13px;
- background:#fffdf6;
+ width:100%;display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:12px 15px;margin-top:10px;
+ border:1px solid #f2d28a;border-radius:13px;background:#fffdf6;
 }
 .waiting-left{min-width:0}
-.waiting-id{
- font-size:14px;
- font-weight:700;
- margin-bottom:5px;
-}
-.waiting-title{
- font-size:13px;
- color:#59677d;
- overflow-wrap:anywhere;
-}
-.waiting-right{
- display:flex;
- align-items:center;
- gap:10px;
- flex-shrink:0;
-}
+.waiting-id{font-size:14px;font-weight:700;margin-bottom:5px}
+.waiting-title{font-size:13px;color:#59677d;overflow-wrap:anywhere}
+.waiting-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .waiting-badge{
- background:#fff0c2;
- color:#956000;
- padding:5px 10px;
- border-radius:20px;
- font-size:11px;
- font-weight:700;
- white-space:nowrap;
+ background:#fff0c2;color:#956000;padding:5px 10px;
+ border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;
 }
 .waiting-view-btn{
- border:0;
- border-radius:8px;
- padding:8px 12px;
- background:#2864df;
- color:white;
- font-size:12px;
- font-weight:700;
- cursor:pointer;
- white-space:nowrap;
+ border:0;border-radius:8px;padding:8px 12px;background:#2864df;
+ color:white;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
 }
 .waiting-view-btn:hover{background:#174db8}
-
 .empty{padding:25px 15px;text-align:center;color:var(--muted);font-size:14px}
 .error{color:#b42318}
 .lower-grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.5fr);gap:20px}
@@ -216,7 +179,6 @@ a{text-decoration:none;color:inherit}
 .update strong{font-size:14px}
 .update p{margin:5px 0 0;color:var(--muted);font-size:12px}
 .update time{font-size:11px;color:var(--muted);white-space:nowrap}
-
 body.dark{
  --bg:#111d30;--text:#e8f0fc;--muted:#a9bad2;--card:#172944;
  --line:#29415f;--shadow:0 5px 18px rgba(0,0,0,.2);
@@ -233,7 +195,6 @@ body.dark .waiting-card{background:#293044;border-color:#725b2b}
 body.dark .waiting-title{color:#c0cce0}
 body.dark .waiting-badge{background:#55451e;color:#ffdc82}
 body.dark .info-row,body.dark .update{border-color:var(--line)}
-
 .mobile-overlay{display:none}
 @media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
@@ -266,21 +227,17 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
  .active-buttons{gap:9px}
  .active-btn{min-height:58px;padding:8px;font-size:14px}
  .lower-grid{grid-template-columns:1fr}
-
  .user{
   display:flex;align-items:center;justify-content:flex-end;
   gap:12px;padding-left:22px;text-align:right;
  }
- .user-details{
-  display:flex;flex-direction:column;align-items:flex-end;gap:4px;
- }
+ .user-details{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
  .user strong{display:block;font-size:14px;font-weight:700}
  .user small{display:block;color:var(--muted);font-size:12px}
  .profile-avatar{
   width:52px;height:52px;border-radius:50%;object-fit:cover;
   border:2px solid #dce8fa;background:#edf3fc;flex-shrink:0;
  }
-
  .waiting-card{padding:11px;gap:8px}
  .waiting-right{gap:6px}
  .waiting-badge{font-size:9px;padding:5px 7px}
@@ -325,7 +282,15 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
   <a href="applicants.html"><span class="ico">♙</span>My Work Applicants</a>
   <a href="my-posted-works.html"><span class="ico">▤</span>My Posted Works</a>
   <a href="profile.html?from=owner">My Profile</a>
-  <button type="button" onclick="logout()"><span class="ico">↪</span>Logout</button>
+
+  <!-- SWITCH ROLE -->
+  <button type="button" onclick="switchRole()">
+   <span class="ico">⇄</span>Switch Role
+  </button>
+
+  <button type="button" onclick="logout()">
+   <span class="ico">↪</span>Logout
+  </button>
  </nav>
 
  <div class="side-divider"></div>
@@ -457,6 +422,18 @@ function toggleHistory(){
  el.hidden=!el.hidden;
 }
 
+/* =====================================
+   SWITCH ROLE
+===================================== */
+
+function switchRole(){
+ location.href='welcome.html?switch=1';
+}
+
+/* =====================================
+   LOGOUT
+===================================== */
+
 async function logout(){
  if(!confirm('Do you want to logout?'))return;
  try{
@@ -548,7 +525,6 @@ function renderActive(){
 
   const currentStatus=String(work.status||'').toLowerCase();
 
-  /* WAITING FOR APPROVAL - COMPACT CARD */
   if(currentStatus==='completion_requested'){
 
    const card=document.createElement('div');
@@ -588,7 +564,6 @@ function renderActive(){
    return;
   }
 
-  /* NORMAL ACTIVE WORK CARD */
   const card=document.createElement('div');
   card.className='active-card';
 
@@ -754,7 +729,6 @@ async function loadDashboard(){
 
  try{
 
-  // LOAD OWNER POSTED WORKS
   const worksSnap=await db.collection('works')
    .where('createdBy','==',currentUser.uid)
    .get();
@@ -768,7 +742,6 @@ async function loadDashboard(){
    });
   });
 
-  // LOAD APPLICATIONS RECEIVED BY OWNER
   const applicationsSnap=await db.collection('applications')
    .where('ownerId','==',currentUser.uid)
    .get();
@@ -782,14 +755,12 @@ async function loadDashboard(){
    });
   });
 
-  // INCLUDE COMPLETION REQUESTED APPLICATIONS
   const activeApplications=records.filter(app=>
    ['accepted','in_progress','completion_requested'].includes(
     String(app.status||'').toLowerCase()
    )
   );
 
-  // LOAD ACTUAL WORK DOCUMENTS
   const activeResults=await Promise.all(
 
    activeApplications.map(async app=>{
@@ -808,22 +779,18 @@ async function loadDashboard(){
 
      ...work,
 
-     // APPLICATION INFORMATION
      applicationId:app.applicationId,
      applicationDocId:app.id,
      workerUid:app.userId,
      workerEmail:app.userEmail,
      applicantProfile:app.applicantProfile,
 
-     // WORK INFORMATION
      workDocId:app.workDocId,
      workId:app.workId||work.workId,
      workTitle:app.workTitle||work.title,
 
-     // APPLICATION STATUS
      status:app.status,
 
-     // BID INFORMATION
      expectedRate:app.expectedRate,
      duration:app.duration,
      requiredTools:app.requiredTools,
@@ -837,17 +804,14 @@ async function loadDashboard(){
 
   activeWorks=activeResults.filter(Boolean);
 
-  // COMPLETED APPLICATIONS
   const completedWorks=records.filter(app=>
    String(app.status||'').toLowerCase()==='completed'
   );
 
-  // REJECTED APPLICATIONS
   const rejectedApplications=records.filter(app=>
    String(app.status||'').toLowerCase()==='rejected'
   );
 
-  // VERIFIED RATINGS
   const verifiedRatings=completedWorks
    .filter(app=>app.verified===true)
    .map(app=>Number(app.rating))
@@ -860,7 +824,6 @@ async function loadDashboard(){
     ).toFixed(1)
    :'—';
 
-  // UPDATE STATISTICS
   document.getElementById('activeCount').textContent=
    activeWorks.length;
 
@@ -870,7 +833,6 @@ async function loadDashboard(){
   document.getElementById('mainRecordCount').textContent=
    postedWorks.length;
 
-  // PENDING APPLICATIONS ONLY
   const pendingApplications=records.filter(app=>
    String(app.status||'').toLowerCase()==='pending'
   );
@@ -890,7 +852,6 @@ async function loadDashboard(){
   document.getElementById('ratingValue').textContent=
    average;
 
-  // RENDER
   renderActive();
   renderUpdates();
 
@@ -936,7 +897,7 @@ function updateProfileDisplay(profile,user){
 }
 
 /* =====================================
-   AUTHENTICATION
+   AUTHENTICATION + ROLE VERIFICATION
 ===================================== */
 
 let profileUnsubscribe=null;
@@ -950,26 +911,72 @@ auth.onAuthStateChanged(async user=>{
 
  currentUser=user;
 
- if(profileUnsubscribe){
-  profileUnsubscribe();
-  profileUnsubscribe=null;
+ try{
+
+  // READ FIRESTORE USER ROLE
+  const userSnap=await db.collection('users')
+   .doc(user.uid)
+   .get();
+
+  if(!userSnap.exists){
+   alert('User profile not found.');
+   await auth.signOut();
+   location.replace('login.html');
+   return;
+  }
+
+  const role=String(userSnap.data().role||'')
+   .trim()
+   .toLowerCase();
+
+  // WORKER ROLE: REDIRECT TO WORKER DASHBOARD
+  if(role==='worker'){
+   location.replace('worker-dashboard.html');
+   return;
+  }
+
+  // EMPTY ROLE: REDIRECT TO ROLE SELECTION
+  if(role===''||role==='null'){
+   location.replace('welcome.html');
+   return;
+  }
+
+  // INVALID ROLE
+  if(role!=='owner'){
+   alert('Invalid user role.');
+   return;
+  }
+
+  // OWNER ROLE VERIFIED
+  if(profileUnsubscribe){
+   profileUnsubscribe();
+   profileUnsubscribe=null;
+  }
+
+  document.getElementById('userName').textContent='Loading...';
+  document.getElementById('userId').textContent='Loading...';
+
+  // LOAD PROFILE
+  profileUnsubscribe=db.collection('users')
+   .doc(user.uid)
+   .onSnapshot(snapshot=>{
+
+    const profile=snapshot.exists?snapshot.data():{};
+    updateProfileDisplay(profile,user);
+
+   },error=>{
+    console.error('Profile listener error:',error);
+   });
+
+  // LOAD OWNER DASHBOARD DATA
+  await loadDashboard();
+
+ }catch(error){
+
+  console.error('Role verification error:',error);
+  alert('Unable to verify your account. Please try again.');
+
  }
-
- document.getElementById('userName').textContent='Loading...';
- document.getElementById('userId').textContent='Loading...';
-
- profileUnsubscribe=db.collection('users')
-  .doc(user.uid)
-  .onSnapshot(snapshot=>{
-
-   const profile=snapshot.exists?snapshot.data():{};
-   updateProfileDisplay(profile,user);
-
-  },error=>{
-   console.error('Profile listener error:',error);
-  });
-
- await loadDashboard();
 
 });
 </script>
