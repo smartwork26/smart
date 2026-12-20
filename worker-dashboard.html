@@ -19,21 +19,16 @@
  --line:#e7edf6;
  --shadow:0 7px 24px rgba(24,55,99,.09);
 }
-
 *{box-sizing:border-box}
-
 body{
  margin:0;
  font-family:'Kalam','Inter',sans-serif;
  background:var(--bg);
  color:var(--text);
 }
-
 button,a{font:inherit}
 a{text-decoration:none;color:inherit}
-
 .layout{min-height:100vh;display:flex}
-
 .sidebar{
  width:258px;
  background:linear-gradient(180deg,#071a36,#0b2345);
@@ -43,14 +38,12 @@ a{text-decoration:none;color:inherit}
  flex-direction:column;
  flex-shrink:0;
 }
-
 .brand{
  display:flex;
  align-items:center;
  gap:11px;
  padding:5px 8px 32px;
 }
-
 .brand-mark{
  width:48px;height:48px;
  border-radius:15px;
@@ -58,12 +51,9 @@ a{text-decoration:none;color:inherit}
  display:grid;place-items:center;
  font-size:26px;font-weight:900;
 }
-
 .brand-name{font-size:19px;font-weight:800}
 .brand-tag{font-size:12px;color:#c7d6ee}
-
 .nav{display:grid;gap:7px}
-
 .nav a,.nav button{
  display:flex;align-items:center;gap:13px;
  padding:13px 14px;
@@ -72,36 +62,28 @@ a{text-decoration:none;color:inherit}
  text-align:left;font-size:15px;
  cursor:pointer;width:100%;
 }
-
 .nav a.active{
  background:linear-gradient(100deg,#2868e8,#315bd1);
  font-weight:700;
 }
-
 .nav a:hover,.nav button:hover{background:#ffffff17}
-
 .ico{width:22px;text-align:center;font-size:19px}
-
 .subnav{
  margin:0 0 7px 38px;
  padding-left:12px;
  border-left:2px solid #294466;
  display:grid;gap:3px;
 }
-
 .subnav[hidden]{display:none}
 .subnav a{font-size:13px;padding:8px 9px}
-
 .side-divider{
  height:1px;background:#ffffff36;
  margin:22px 12px;
 }
-
 .side-setting{
  padding:8px 12px;
  color:#d7e4f7;font-size:13px;
 }
-
 .side-setting select{
  display:block;width:100%;
  margin-top:9px;
@@ -109,37 +91,29 @@ a{text-decoration:none;color:inherit}
  border:0;border-radius:25px;
  padding:11px 14px;outline:none;
 }
-
 .sidebar-bottom{
  margin-top:auto;padding:18px 8px 4px;
  color:#a9c5e9;font-size:12px;line-height:1.5;
 }
-
 .main{min-width:0;flex:1}
-
 .topbar{
  height:78px;background:#fff;
  border-bottom:1px solid var(--line);
  display:flex;align-items:center;
  justify-content:space-between;padding:0 28px;
 }
-
 .top-left{display:flex;align-items:center;gap:18px}
-
 .menu-btn{
  border:0;background:none;font-size:25px;
  cursor:pointer;color:#172b49;
 }
-
 .top-actions{display:flex;align-items:center;gap:25px}
 .bell{font-size:22px;position:relative}
-
 .bell:after{
  content:"";position:absolute;
  width:8px;height:8px;background:#ef4444;
  border-radius:50%;right:-2px;top:0;
 }
-
 .user{
  display:flex;
  align-items:center;
@@ -148,26 +122,22 @@ a{text-decoration:none;color:inherit}
  text-align:right;
  padding-left:22px;
 }
-
 .user-details{
  display:flex;
  flex-direction:column;
  align-items:flex-end;
  gap:4px;
 }
-
 .user strong{
  display:block;
  font-size:14px;
  font-weight:700;
 }
-
 .user small{
  display:block;
  color:var(--muted);
  font-size:12px;
 }
-
 .profile-avatar{
  width:52px;
  height:52px;
@@ -177,50 +147,36 @@ a{text-decoration:none;color:inherit}
  background:#edf3fc;
  flex-shrink:0;
 }
-body.dark .user strong{
- color:var(--text);
-}
-
-/* WELCOME */
-
-
+body.dark .user strong{color:var(--text)}
 
 /* WELCOME COLLAGE */
-.hero {
-  width: 100%;
-  aspect-ratio: 1.88 / 1;
-  border-radius: 22px;
-  overflow: hidden;
-  padding: 0;
-  margin-bottom: 20px;
+.hero{
+ width:100%;
+ aspect-ratio:1.88 / 1;
+ border-radius:22px;
+ overflow:hidden;
+ padding:0;
+ margin-bottom:20px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+.hero img{
+ width:110%;
+ height:110%;
+ display:block;
+ object-fit:cover;
+ border-radius:inherit;
+ margin:auto;
 }
 
-.hero img {
-  width: 110%;
-  height: 110%;
-  display: block;
-  object-fit: cover;
-  border-radius: inherit;
-}
- .hero {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero img {
-  margin: auto;
-}
-
-/* TWO QUICK ACTION CARDS */
-
+/* QUICK ACTION CARDS */
 .quick-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:16px;
  margin:20px 0;
 }
-
 .quick{
  min-height:148px;
  border-radius:19px;
@@ -230,17 +186,13 @@ body.dark .user strong{
  box-shadow:var(--shadow);
  transition:transform .18s;
 }
-
 .quick:hover{transform:translateY(-3px)}
-
 .qico{font-size:29px;margin-bottom:8px}
 .quick h3{font-size:16px;margin:0 0 7px}
-
 .quick p{
  font-size:12px;line-height:1.45;
  margin:0;max-width:155px;color:#f4f7ff;
 }
-
 .arrow{
  position:absolute;right:16px;bottom:14px;
  width:32px;height:32px;border-radius:50%;
@@ -248,18 +200,15 @@ body.dark .user strong{
  background:#ffffffbd;color:#1d4d9b;
  font-size:19px;
 }
-
 .blue{background:linear-gradient(135deg,#2872ed,#2454c8)}
 .green{background:linear-gradient(135deg,#16ad79,#07865e)}
 
 /* STATISTICS */
-
 .stats{
  display:grid;
  grid-template-columns:repeat(4,minmax(0,1fr));
  gap:13px;margin-bottom:20px;
 }
-
 .stat{
  background:var(--card);
  border:1px solid var(--line);
@@ -267,14 +216,12 @@ body.dark .user strong{
  display:flex;align-items:center;gap:13px;
  box-shadow:var(--shadow);
 }
-
 .stat-icon{
  width:48px;height:48px;
  border-radius:14px;background:#e9f1ff;
  color:#2864df;display:grid;
  place-items:center;font-size:22px;
 }
-
 .stat strong{display:block;font-size:20px}
 .stat small{
  display:block;color:var(--muted);
@@ -282,7 +229,6 @@ body.dark .user strong{
 }
 
 /* PANELS */
-
 .panel{
  width:100%;
  min-width:0;
@@ -293,21 +239,17 @@ body.dark .user strong{
  padding:20px;
  margin-bottom:20px;
 }
-
 .panel-head{
  display:flex;align-items:center;
  justify-content:space-between;
  margin-bottom:15px;
 }
-
 .panel-head h2{font-size:18px;margin:0}
-
 .view-all{
  color:#174fae;font-weight:700;font-size:13px;
 }
 
-/* FULL WIDTH ACTIVE WORK CARD */
-
+/* ACTIVE WORK */
 .active-card{
  width:100%;
  max-width:none;
@@ -318,7 +260,6 @@ body.dark .user strong{
  margin-top:12px;
  background:var(--card);
 }
-
 .active-top{
  display:flex;
  align-items:center;
@@ -326,12 +267,7 @@ body.dark .user strong{
  gap:10px;
  margin-bottom:22px;
 }
-
-.active-heading{
- font-size:21px;
- font-weight:700;
-}
-
+.active-heading{font-size:21px;font-weight:700}
 .active-label{
  background:#d9f7e9;
  color:#07834e;
@@ -340,19 +276,16 @@ body.dark .user strong{
  font-size:13px;
  font-weight:700;
 }
-
 .active-title{
  font-size:23px;
  font-weight:700;
  margin-bottom:10px;
 }
-
 .active-id{
  font-size:15px;
  color:var(--muted);
  margin-bottom:16px;
 }
-
 .active-middle{
  display:flex;
  justify-content:space-between;
@@ -360,7 +293,6 @@ body.dark .user strong{
  gap:12px;
  margin-bottom:18px;
 }
-
 .status{
  display:inline-block;
  padding:9px 17px;
@@ -370,18 +302,12 @@ body.dark .user strong{
  font-size:13px;
  font-weight:700;
 }
-
-.owner-info{
- font-size:15px;
- color:#53637c;
-}
-
+.owner-info{font-size:15px;color:#53637c}
 .active-buttons{
  display:grid;
  grid-template-columns:1fr 1fr;
  gap:14px;
 }
-
 .active-btn{
  min-height:65px;
  border:0;
@@ -393,44 +319,32 @@ body.dark .user strong{
  cursor:pointer;
  transition:.2s;
 }
-
 .active-btn:hover{background:#dce9fc}
-
-.chat-btn{
- background:#e4f7ef;
- color:#07834e;
-}
-
+.chat-btn{background:#e4f7ef;color:#07834e}
 .chat-btn:hover{background:#d5f1e5}
-
 .empty{
  padding:25px 15px;
  text-align:center;
  color:var(--muted);
  font-size:14px;
 }
-
 .error{color:#b42318}
 
 /* LOWER SECTION */
-
 .lower-grid{
  display:grid;
  grid-template-columns:minmax(260px,.85fr) minmax(0,1.5fr);
  gap:20px;
 }
-
 .info-row{
  display:flex;justify-content:space-between;
  align-items:center;padding:12px 2px;
  border-bottom:1px solid #edf1f7;
  font-size:14px;
 }
-
 .info-row:last-child{border:0}
 .info-label{display:flex;align-items:center;gap:10px}
 .info-row strong{font-size:14px}
-
 .update{
  display:grid;
  grid-template-columns:34px 1fr auto;
@@ -438,21 +352,17 @@ body.dark .user strong{
  border-bottom:1px solid #edf1f7;
  align-items:start;
 }
-
 .update:last-child{border:0}
-
 .update-icon{
  width:32px;height:32px;border-radius:50%;
  display:grid;place-items:center;
  background:#e6f7ef;font-size:17px;
 }
-
 .update strong{font-size:14px}
 .update p{margin:5px 0 0;color:var(--muted);font-size:12px}
 .update time{font-size:11px;color:var(--muted);white-space:nowrap}
 
 /* DARK THEME */
-
 body.dark{
  --bg:#111d30;
  --text:#e8f0fc;
@@ -461,12 +371,7 @@ body.dark{
  --line:#29415f;
  --shadow:0 5px 18px rgba(0,0,0,.2);
 }
-
 body.dark .topbar{background:#172944}
-body.dark .hero{
- background:linear-gradient(105deg,#193c68,#244d80);
-}
-body.dark .hero h1,body.dark .hero p{color:#f0f6ff}
 body.dark .stat-icon{background:#203e68;color:#a9ccff}
 body.dark .active-label{background:#123f32;color:#56e4a2}
 body.dark .status{background:#123f32;color:#56e4a2}
@@ -475,15 +380,11 @@ body.dark .chat-btn{background:#123f32;color:#56e4a2}
 body.dark .info-row,body.dark .update{border-color:var(--line)}
 
 /* MOBILE */
-
 .mobile-overlay{display:none}
-
 @media(max-width:1100px){
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
 @media(max-width:760px){
-
  .sidebar{
   position:fixed;
   z-index:10;
@@ -492,9 +393,7 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
   bottom:0;
   transition:left .2s;
  }
-
  .sidebar.open{left:0}
-
  .mobile-overlay.show{
   display:block;
   position:fixed;
@@ -502,39 +401,22 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
   background:#071a3677;
   z-index:9;
  }
-
  .topbar{height:66px;padding:0 15px}
  .content{padding:15px}
-
- .hero{
-  padding:23px 20px;
-  min-height:145px;
- }
-
- .hero h1{font-size:21px}
- .hero p{font-size:13px;max-width:75%}
- .hero-art{font-size:43px;right:3%}
-
- /* TWO QUICK CARDS SIDE BY SIDE ON MOBILE */
-
  .quick-grid{
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
  }
-
  .quick{padding:15px;min-height:135px}
  .quick h3{font-size:14px}
  .quick p{font-size:11px}
-
  .stats{gap:9px}
  .stat{padding:11px;gap:9px}
  .stat-icon{width:39px;height:39px}
  .stat strong{font-size:17px}
  .stat small{font-size:10px}
-
  .panel{padding:15px}
  .panel-head h2{font-size:16px}
-
  .active-card{padding:15px}
  .active-heading{font-size:18px}
  .active-title{font-size:20px}
@@ -542,38 +424,20 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
  .active-middle{align-items:flex-start}
  .owner-info{font-size:13px}
  .active-buttons{gap:9px}
-
  .active-btn{
   min-height:58px;
   padding:8px;
   font-size:14px;
  }
-
  .lower-grid{grid-template-columns:1fr}
-
-.user{
- padding-left:8px;
- gap:8px;
+ .user{padding-left:8px;gap:8px}
+ .user strong{font-size:12px}
+ .user small{font-size:10px}
+ .profile-avatar{width:42px;height:42px}
 }
-
-.user strong{
- font-size:12px;
-}
-
-.user small{
- font-size:10px;
-}
-
-.profile-avatar{
- width:42px;
- height:42px;
-}
-}
-
 @media(max-width:360px){
  .active-buttons{grid-template-columns:1fr}
 }
-
 </style>
 </head>
 
@@ -599,10 +463,9 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
    <span class="ico">⌂</span>Home
   </a>
 
-  
-<a href="worker-active-work.html">
- <span class="ico">ϟ</span>Active Work
-</a>
+  <a href="worker-active-work.html">
+   <span class="ico">ϟ</span>Active Work
+  </a>
 
   <button type="button" onclick="toggleHistory()">
    <span class="ico">◷</span>History
@@ -622,9 +485,13 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
    <span class="ico">▤</span>My Applications
   </a>
 
-  
-<a href="profile.html?from=worker">My Profile</a>
-  
+  <a href="profile.html?from=worker">My Profile</a>
+
+  <!-- SWITCH ROLE -->
+  <button type="button" onclick="switchRole()">
+   <span class="ico">⇄</span>Switch Role
+  </button>
+
   <button type="button" onclick="logout()">
    <span class="ico">↪</span>Logout
   </button>
@@ -663,37 +530,19 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
   <button class="menu-btn" onclick="toggleSidebar()" aria-label="Open menu">☰</button>
  </div>
 
-
-<div class="top-actions">
-<div class="user">
- <div class="user-details">
-  <strong id="userId">Loading...</strong>
-  <small id="userName">Loading...</small>
- </div>
-
- <img
-  id="profileAvatar"
-  class="profile-avatar"
-  src="profile.png"
-  alt="Profile"
- >
-</div>
-  
+ <div class="top-actions">
+  <div class="user">
+   <div class="user-details">
+    <strong id="userId">Loading...</strong>
+    <small id="userName">Loading...</small>
+   </div>
+   <img id="profileAvatar" class="profile-avatar" src="profile.png" alt="Profile">
   </div>
-
+ </div>
 
 </header>
 
 <div class="content">
-
-<!-- WELCOME -->
-
-
-
-<!-- WELCOME COLLAGE -->
-
-
-<!-- WELCOME CARD -->
 
 <section class="hero">
   <img
@@ -701,7 +550,6 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
     alt="SMARTWORK26 Work for Everyone"
   >
 </section>
-<!-- TWO QUICK ACTIONS -->
 
 <section class="quick-grid">
 
@@ -721,24 +569,18 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 
 </section>
 
-<!-- FULL WIDTH ACTIVE WORK -->
-
 <section class="panel">
 
  <div class="panel-head">
   <h2>⚡ My Active Work</h2>
   <a class="view-all" href="worker-active-work.html">View All →</a>
  </div>
-<a href="worker-active-work.html">
-  Active Work
-</a>
+
  <div id="activeWorkList">
   <div class="empty">Loading active work...</div>
  </div>
 
 </section>
-
-<!-- STATISTICS (MOVED BELOW ACTIVE WORK) -->
 
 <section class="stats">
 
@@ -775,8 +617,6 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
  </div>
 
 </section>
-
-<!-- QUICK INFO + RECENT UPDATES -->
 
 <section class="lower-grid">
 
@@ -864,6 +704,14 @@ function toggleHistory(){
  const el=document.getElementById('historyNav');
  el.hidden=!el.hidden;
 }
+
+/* SWITCH ROLE */
+
+function switchRole(){
+ location.href='welcome.html?switch=1';
+}
+
+/* LOGOUT */
 
 async function logout(){
 
@@ -1114,63 +962,59 @@ async function loadDashboard(){
 
   });
 
+  const completed=records.filter(r=>
+   String(r.status||'').toLowerCase()==='completed'
+  );
 
+  const rejected=records.filter(r=>
+   String(r.status||'').toLowerCase()==='rejected'
+  );
 
-const completed = records.filter(r =>
- String(r.status || '').toLowerCase() === 'completed'
-);
+  // LOAD ACTUAL OWNER RATINGS FROM FIRESTORE
+  const ratingResults=await Promise.all(
+   completed.map(async r=>{
+    try{
 
-const rejected = records.filter(r =>
- String(r.status || '').toLowerCase() === 'rejected'
-);
+     const ratingSnap=await db
+      .collection('applications')
+      .doc(r.id)
+      .collection('ratings')
+      .doc('ownerRating')
+      .get();
 
-// Load actual Owner Ratings from Firestore
-const ratingResults = await Promise.all(
- completed.map(async r => {
-  try {
-   const ratingSnap = await db
-    .collection('applications')
-    .doc(r.id)
-    .collection('ratings')
-    .doc('ownerRating')
-    .get();
+     if(!ratingSnap.exists)return null;
 
-   if (!ratingSnap.exists) return null;
+     const ratingData=ratingSnap.data();
 
-   const ratingData = ratingSnap.data();
+     if(ratingData.workerUid!==currentUser.uid){
+      return null;
+     }
 
-   // Only accept rating belonging to this worker
-   if (ratingData.workerUid !== currentUser.uid) {
-    return null;
-   }
+     const stars=Number(ratingData.stars);
 
-   const stars = Number(ratingData.stars);
+     if(!Number.isInteger(stars)||stars<1||stars>5){
+      return null;
+     }
 
-   if (!Number.isInteger(stars) || stars < 1 || stars > 5) {
-    return null;
-   }
+     return stars;
 
-   return stars;
+    }catch(error){
+     console.error('Rating load error:',r.id,error);
+     return null;
+    }
+   })
+  );
 
-  } catch(error) {
-   console.error('Rating load error:', r.id, error);
-   return null;
-  }
- })
-);
+  const validRatings=ratingResults.filter(
+   stars=>stars!==null
+  );
 
-const validRatings = ratingResults.filter(
- stars => stars !== null
-);
-
-const average = validRatings.length
- ? (
-    validRatings.reduce((a,b) => a+b, 0) /
-    validRatings.length
-   ).toFixed(1) + ' ⭐'
- : '—';
-
-
+  const average=validRatings.length
+   ?(
+     validRatings.reduce((a,b)=>a+b,0)/
+     validRatings.length
+    ).toFixed(1)+' ⭐'
+   :'—';
 
   document.getElementById('activeCount').textContent=
    activeWorks.length;
@@ -1211,23 +1055,21 @@ const average = validRatings.length
  }
 }
 
-
-const DEFAULT_PROFILE_IMAGE = "profile.png";
+const DEFAULT_PROFILE_IMAGE="profile.png";
 
 function updateProfileDisplay(profile,user){
 
- const name =
-  profile.fullName ||
-  profile.name ||
-  user.displayName ||
-  user.email?.split('@')[0] ||
+ const name=
+  profile.fullName||
+  profile.name||
+  user.displayName||
+  user.email?.split('@')[0]||
   'SMARTWORK26 User';
 
- const uid = profile.userId || 'User ID';
+ const uid=profile.userId||'User ID';
 
  document.getElementById('userName').textContent=name;
  document.getElementById('userId').textContent=uid;
-
  document.getElementById('statUserId').textContent=uid;
 
  const avatar=document.getElementById('profileAvatar');
@@ -1237,13 +1079,14 @@ function updateProfileDisplay(profile,user){
   this.src=DEFAULT_PROFILE_IMAGE;
  };
 
- avatar.src=profile.photoURL || DEFAULT_PROFILE_IMAGE;
-} 
-/* AUTHENTICATION */
+ avatar.src=profile.photoURL||DEFAULT_PROFILE_IMAGE;
+}
 
-/* AUTHENTICATION */
+/* =====================================
+   AUTHENTICATION + ROLE VERIFICATION
+===================================== */
 
-let profileUnsubscribe = null;
+let profileUnsubscribe=null;
 
 auth.onAuthStateChanged(async user=>{
 
@@ -1254,29 +1097,75 @@ auth.onAuthStateChanged(async user=>{
 
  currentUser=user;
 
- if(profileUnsubscribe){
-  profileUnsubscribe();
-  profileUnsubscribe=null;
+ try{
+
+  // VERIFY USER PROFILE AND ROLE
+  const userSnap=await db.collection('users')
+   .doc(user.uid)
+   .get();
+
+  if(!userSnap.exists){
+   alert('User profile not found.');
+   await auth.signOut();
+   location.replace('login.html');
+   return;
+  }
+
+  const role=String(userSnap.data().role||'')
+   .trim()
+   .toLowerCase();
+
+  // OWNER ROLE: REDIRECT TO OWNER DASHBOARD
+  if(role==='owner'){
+   location.replace('owner-dashboard.html');
+   return;
+  }
+
+  // EMPTY ROLE: REDIRECT TO ROLE SELECTION
+  if(role===''||role==='null'){
+   location.replace('welcome.html');
+   return;
+  }
+
+  // INVALID ROLE
+  if(role!=='worker'){
+   alert('Invalid user role.');
+   return;
+  }
+
+  // WORKER ROLE VERIFIED
+  if(profileUnsubscribe){
+   profileUnsubscribe();
+   profileUnsubscribe=null;
+  }
+
+  document.getElementById('userName').textContent='Loading...';
+  document.getElementById('userId').textContent='Loading...';
+
+  // LOAD PROFILE
+  profileUnsubscribe=db.collection('users')
+   .doc(user.uid)
+   .onSnapshot(snapshot=>{
+
+    const profile=snapshot.exists
+     ?snapshot.data()
+     :{};
+
+    updateProfileDisplay(profile,user);
+
+   },error=>{
+    console.error('Profile listener error:',error);
+   });
+
+  // LOAD WORKER DASHBOARD DATA
+  await loadDashboard();
+
+ }catch(error){
+
+  console.error('Role verification error:',error);
+  alert('Unable to verify your account. Please try again.');
+
  }
-
- document.getElementById('userName').textContent='Loading...';
- document.getElementById('userId').textContent='Loading...';
-
- profileUnsubscribe=db.collection('users')
-  .doc(user.uid)
-  .onSnapshot(snapshot=>{
-
-   const profile=snapshot.exists
-    ?snapshot.data()
-    :{};
-
-   updateProfileDisplay(profile,user);
-
-  },error=>{
-   console.error('Profile listener error:',error);
-  });
-
- await loadDashboard();
 
 });
 
