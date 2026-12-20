@@ -525,12 +525,24 @@ body.dark .photo-edit{
    <strong id="completedWorks">—</strong>
    <span data-en="Completed Works" data-ta="முடித்த வேலைகள்">Completed Works</span>
   </div>
+  
+  <div class="stat" id="ratingStat"
+     onclick="openRatingHistory()"
+     style="cursor:pointer">
 
-  <div class="stat" id="ratingStat">
-   <strong id="rating">—</strong>
-   <span data-en="Average Rating" data-ta="சராசரி மதிப்பீடு">Average Rating</span>
-  </div>
+ <strong id="rating">—</strong>
 
+ <span data-en="Average Rating ⭐"
+       data-ta="சராசரி மதிப்பீடு ⭐">
+ Average Rating ⭐
+ </span>
+
+ <small style="display:block;color:#2864df;margin-top:7px">
+  View Rating History →
+ </small>
+
+</div>
+  
  </div>
 
  <p class="note" id="performanceNote"
@@ -1208,7 +1220,15 @@ $("backDashboard").onclick=()=>{
   :"worker-dashboard.html";
 
 };
+ 
+window.openRatingHistory = function(){
 
+ if(isOwner) return;
+
+ location.href = "rating-history.html";
+
+};
+ 
 // ---------------------------------
 // INITIAL LANGUAGE
 // ---------------------------------
