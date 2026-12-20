@@ -742,21 +742,19 @@ async function loadRatingHistory(user){
 
 }
 
+
 // ----------------------------------
 // AUTHENTICATION
 // ----------------------------------
 
-onAuthStateChanged(auth,async user=>{
+onAuthStateChanged(auth, async user => {
 
  if(!user){
-
-  location.href="login.html";
-
+  location.href = "login.html";
   return;
  }
 
  try{
-  // Verify Worker Role
 
   const userSnap = await getDoc(
    doc(db, "users", user.uid)
@@ -777,15 +775,16 @@ onAuthStateChanged(auth,async user=>{
    return;
   }
 
-  // Load rating history only for Worker
-
   await loadRatingHistory(user);
 
  }catch(error){
 
- console.error("Authentication error:",error);
+  console.error("Authentication error:", error);
 
- $("message").textContent="Login error: "+error.message;
+  $("message").textContent =
+   "Login error: " + error.message;
+
+ }
 
 });
 
@@ -793,10 +792,10 @@ onAuthStateChanged(auth,async user=>{
 // BACK TO DASHBOARD
 // ----------------------------------
 
-$("backBtn").onclick=()=>{
+$("backBtn").onclick = () => {
 
  location.href =
-  from==="owner"
+  from === "owner"
    ? "owner-dashboard.html"
    : "worker-dashboard.html";
 
@@ -807,7 +806,7 @@ $("backBtn").onclick=()=>{
 // ----------------------------------
 
 changeLanguage(language);
-
+ 
 </script>
 </body>
 </html>
