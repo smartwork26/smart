@@ -465,12 +465,18 @@ function addInfoBox(container,label,value){
 }
 
 
-/* WORKER RATING + COMPLETED WORKS */
+/* WORKER RATING + COMPLETED WORKS
+   Reads aggregate stats from workerRatingStats.
+*/
 
 async function getWorkerAverageRating(workerUid){
 
  if(!workerUid){
-  return {average:null,count:0,completedCount:0};
+  return {
+   average:null,
+   count:0,
+   completedCount:0
+  };
  }
 
  if(workerRatingCache.has(workerUid)){
@@ -481,95 +487,53 @@ async function getWorkerAverageRating(workerUid){
 
   try{
 
-   const snap=await getDocs(
-    query(
-     collection(db,"applications"),
-     where("userId","==",workerUid)
-    )
+   const statsRef=doc(
+    db,
+    "workerRatingStats",
+    workerUid
    );
 
-   const completed=[];
+   const statsSnap=await getDoc(statsRef);
 
-   snap.forEach(item=>{
-    const data=item.data();
-
-    if(
-     String(data.status||"").toLowerCase()==="completed"
-    ){
-     completed.push({
-      id:item.id,
-      data:data
-     });
-    }
-   });
-
-   const results=await Promise.all(
-
-    completed.map(async r=>{
-
-     try{
-
-      const ratingSnap=await getDoc(
-       doc(
-        db,
-        "applications",
-        r.id,
-        "ratings",
-        "ownerRating"
-       )
-      );
-
-      if(!ratingSnap.exists())return null;
-
-      const ratingData=ratingSnap.data();
-
-      if(ratingData.workerUid!==workerUid)return null;
-
-      const stars=Number(ratingData.stars);
-
-      if(
-       !Number.isInteger(stars)||
-       stars<1||
-       stars>5
-      )return null;
-
-      return stars;
-
-     }catch(error){
-      console.error("Rating load error:",r.id,error);
-      return null;
-     }
-
-    })
-
-   );
-
-   const validRatings=results.filter(
-    stars=>stars!==null
-   );
-
-   if(validRatings.length===0){
+   if(!statsSnap.exists()){
     return {
      average:null,
      count:0,
-     completedCount:completed.length
+     completedCount:0
     };
    }
 
-   const average=(
-    validRatings.reduce((a,b)=>a+b,0)/
-    validRatings.length
+   const stats=statsSnap.data();
+
+   const ratingCount=Number(
+    stats.ratingCount||0
+   );
+
+   const completedCount=Number(
+    stats.completedWorks||0
+   );
+
+   const ratingAverage=Number(
+    stats.ratingAverage||0
    );
 
    return {
-    average:Number(average.toFixed(1)),
-    count:validRatings.length,
-    completedCount:completed.length
+    average:ratingCount>0
+     ? Number(ratingAverage.toFixed(1))
+     : null,
+
+    count:ratingCount,
+
+    completedCount:completedCount
    };
 
   }catch(error){
 
-   console.error("Worker rating error:",error);
+   console.error(
+    "Worker stats load error:",
+    workerUid,
+    error
+   );
 
    return {
     average:null,
@@ -582,7 +546,10 @@ async function getWorkerAverageRating(workerUid){
 
  })();
 
- workerRatingCache.set(workerUid,ratingPromise);
+ workerRatingCache.set(
+  workerUid,
+  ratingPromise
+ );
 
  return ratingPromise;
 }
@@ -852,7 +819,9 @@ async function rejectOtherPendingApplications(
    const lockId=workDocId+"_"+data.userId;
 
    const lockRef=doc(
-    db,"applicationLocks",lockId
+    db,
+    "applicationLocks",
+    lockId
    );
 
    const lockSnap=await getDoc(lockRef);
@@ -985,7 +954,7 @@ function showApplication(applicationId,data){
   safeValue(data.userEmail);
 
 
-/* RATING */
+/* RATING + COMPLETED WORKS */
 
  const ratingBox=document.createElement("div");
  ratingBox.className="applicant-rating";
@@ -1010,10 +979,15 @@ function showApplication(applicationId,data){
   }
 
   if(result.count===0){
+
    ratingValue.textContent=t().newWorker;
+
    ratingValue.className="rating-new";
+
    ratingInfo.textContent=
-    " · "+t().completed+": "+result.completedCount;
+    " · "+t().completed+": "+
+    result.completedCount;
+
    return;
   }
 
@@ -1022,7 +996,8 @@ function showApplication(applicationId,data){
 
   ratingInfo.textContent=
    " · "+result.count+" "+t().reviews+
-   " · "+t().completed+": "+result.completedCount;
+   " · "+t().completed+": "+
+   result.completedCount;
 
  });
 
