@@ -20,7 +20,7 @@
 
 body{
  margin:0;
- padding:12px;
+ padding:9px;
  font-family:Arial,sans-serif;
  background:var(--bg);
  color:var(--text);
@@ -32,82 +32,65 @@ header{
  background:#17233d;
  color:white;
  text-align:center;
- padding:15px;
- border-radius:12px;
+ padding:13px;
+ border-radius:10px;
 }
 
-header h1{
- margin:0 0 5px;
- font-size:21px;
-}
+header h1{margin:0 0 5px;font-size:19px}
+header p{margin:5px 0 8px;font-size:12px}
 
-header p{
- margin:5px 0 10px;
- font-size:13px;
-}
+.container{max-width:760px;margin:12px auto}
 
-.container{
- max-width:760px;
- margin:15px auto;
-}
-
-#subheading{
- font-size:18px;
- margin:12px 2px;
-}
+#subheading{font-size:17px;margin:12px 2px}
 
 .app-card{
  background:var(--card);
- padding:11px;
- margin-bottom:10px;
- border-radius:10px;
+ padding:9px;
+ margin-bottom:8px;
+ border-radius:9px;
  border:1px solid var(--border);
- box-shadow:0 2px 7px #17233d08;
+ box-shadow:0 2px 6px #17233d08;
 }
 
-.app-card h3{
- margin:0 0 5px;
- font-size:16px;
-}
+.app-card h3{margin:0 0 4px;font-size:14px}
 
 .app-card p{
- margin:5px 0;
+ margin:3px 0;
  overflow-wrap:anywhere;
- line-height:1.4;
- font-size:12px;
+ line-height:1.3;
+ font-size:11px;
 }
 
+.id-text{font-size:10px!important;color:var(--muted)}
+
 .status{
- padding:7px;
- border-radius:7px;
+ padding:6px;
+ border-radius:6px;
  font-weight:bold;
  text-align:center;
  background:#fff0d9;
  color:#80521f;
- margin-top:8px;
- font-size:11px;
+ margin-top:7px;
+ font-size:10px;
 }
 
-.pending{
- background:#fff0d9;
- color:#80521f;
-}
+.pending{background:#fff0d9;color:#80521f}
 
 .actions{
  display:flex;
- gap:7px;
- margin-top:8px;
+ gap:6px;
+ margin-top:6px;
  flex-wrap:wrap;
 }
 
 .actions button{
  flex:1;
- min-width:85px;
- padding:9px;
+ min-width:75px;
+ padding:7px;
  border:0;
- border-radius:7px;
+ border-radius:6px;
  color:white;
- font-size:12px;
+ font-size:11px;
  font-weight:bold;
  cursor:pointer;
 }
@@ -115,20 +98,17 @@ header p{
 .accept{background:#23764b}
 .reject{background:#a33d32}
 
-.actions button:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
+.actions button:disabled{opacity:.5;cursor:not-allowed}
 
 .profile-btn{
  width:100%;
- padding:9px;
- margin-top:8px;
+ padding:7px;
+ margin-top:6px;
  background:#183b36;
  color:white;
  border:0;
- border-radius:7px;
- font-size:12px;
+ border-radius:6px;
+ font-size:11px;
  font-weight:bold;
  cursor:pointer;
 }
@@ -136,24 +116,21 @@ header p{
 .profile-details{
  display:none;
  background:#f4f6fb;
- padding:10px;
- border-radius:8px;
- margin-top:8px;
+ padding:9px;
+ border-radius:7px;
+ margin-top:6px;
 }
 
-.profile-details p{
- margin:6px 0;
- font-size:12px;
-}
+.profile-details p{margin:5px 0;font-size:11px}
 
 .lang{
- padding:7px 12px;
+ padding:6px 10px;
  border:1px solid white;
  border-radius:7px;
  background:transparent;
  color:white;
  font-weight:bold;
- font-size:12px;
+ font-size:11px;
  margin:3px;
  cursor:pointer;
 }
@@ -161,9 +138,9 @@ header p{
 .back{
  display:block;
  text-align:center;
- margin:20px;
+ margin:17px;
  color:#4263eb;
- font-size:14px;
+ font-size:13px;
  font-weight:bold;
  text-decoration:none;
 }
@@ -171,66 +148,59 @@ header p{
 #message{
  text-align:center;
  font-weight:bold;
- margin:15px;
+ margin:12px;
  overflow-wrap:anywhere;
  color:var(--muted);
- font-size:13px;
+ font-size:12px;
 }
 
 .detail-grid{
  display:grid;
- grid-template-columns:1fr 1fr;
- gap:6px;
- margin-top:8px;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:5px;
+ margin-top:6px;
 }
 
 .detail-box{
  background:#f4f6fb;
- padding:8px;
- border-radius:7px;
- font-size:11px;
+ padding:6px;
+ border-radius:6px;
+ font-size:10px;
  overflow-wrap:anywhere;
+ min-width:0;
 }
 
 .detail-box small{
  display:block;
  color:#778399;
- margin-bottom:3px;
- font-size:10px;
+ margin-bottom:2px;
+ font-size:9px;
 }
 
-.detail-box strong{
- font-size:12px;
-}
+.detail-box strong{font-size:11px}
 
-/* COMPACT AVERAGE RATING */
-
-.applicant-meta{
+.applicant-rating{
  display:flex;
- justify-content:space-between;
  align-items:center;
- gap:8px;
  flex-wrap:wrap;
+ gap:5px;
+ margin:5px 0 7px;
+ font-size:11px;
 }
 
-.id-text{
- font-size:10px !important;
- color:var(--muted);
-}
-
-.rating-inline{
- display:flex;
- align-items:center;
- justify-content:flex-end;
- margin:4px 0 7px auto;
- font-size:12px;
+.rating-average{
+ color:#a36c00;
  font-weight:bold;
- color:#9a6810;
- white-space:nowrap;
+}
+
+.rating-info{
+ color:var(--muted);
+ font-size:10px;
 }
 
 .rating-new{
  color:#4263eb;
+ font-weight:bold;
 }
 
 .empty{
@@ -245,32 +215,17 @@ header p{
 .error{color:#b42318}
 
 @media(max-width:500px){
-
- body{padding:9px}
-
- header{padding:14px}
-
- .container{margin:12px auto}
-
- .app-card{padding:10px}
-
- .detail-grid{
-  grid-template-columns:1fr 1fr;
-  gap:5px;
- }
-
- .detail-box{padding:7px}
-
- .app-card h3{font-size:15px}
-
- .rating-inline{font-size:11px}
-
- .actions button{
-  padding:9px 5px;
-  min-width:75px;
- }
-
+ body{padding:8px}
+ header{padding:12px}
+ .container{margin:10px auto}
+ .app-card{padding:8px}
+ .detail-grid{gap:4px}
+ .detail-box{padding:5px}
+ .detail-box strong{font-size:10px}
+ .app-card h3{font-size:14px}
+ .actions button{padding:7px 4px;min-width:65px}
 }
+
 </style>
 </head>
 
@@ -279,19 +234,14 @@ header p{
 <header>
  <h1>SMARTWORK26</h1>
  <p id="heading">Manage Your Applicants</p>
-
  <button class="lang" onclick="changeLanguage('en')">English</button>
  <button class="lang" onclick="changeLanguage('ta')">தமிழ்</button>
 </header>
 
 <div class="container">
-
  <h2 id="subheading">Pending Applications</h2>
-
  <div id="message">Loading applications...</div>
-
  <div id="applicationList"></div>
-
 </div>
 
 <a class="back" href="owner-dashboard.html" id="back">
@@ -304,10 +254,8 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
- getAuth,
- onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+ getAuth,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
  getFirestore,
@@ -320,13 +268,8 @@ import {
  runTransaction,
  serverTimestamp,
  writeBatch
-}
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-
-/* =================================
-   FIREBASE CONFIGURATION
-================================= */
 
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
@@ -342,11 +285,6 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-
-/* =================================
-   PAGE ELEMENTS
-================================= */
-
 const message=document.getElementById("message");
 const applicationList=document.getElementById("applicationList");
 
@@ -354,189 +292,165 @@ let lang=localStorage.getItem("sw26_language")||"en";
 let currentUser=null;
 let isLoading=false;
 
-// Cache each worker's rating during this page session
 const workerRatingCache=new Map();
 
 
-/* =================================
-   LANGUAGE
-================================= */
+/* LANGUAGE */
 
 const words={
 
- en:{
-  heading:"Manage Your Applicants",
-  subheading:"Pending Applications",
-  loading:"Loading pending applications...",
-  login:"Please login first.",
-  empty:"No pending applications found.",
-  applicant:"Applicant Email",
-  profile:"View Full Profile",
-  hide:"Hide Profile",
-  name:"Name",
-  mobile:"Mobile",
-  email:"Email",
-  city:"City / District",
-  profession:"Profession",
-  category:"Work Category",
-  education:"Education",
-  course:"Course",
-  skills:"Skills",
-  experience:"Experience",
-  about:"About",
-  notProvided:"Not provided",
-  noProfile:"Profile snapshot is not available.",
-  pending:"PENDING",
-  accept:"Accept",
-  reject:"Reject",
-  updating:"Updating...",
-  updateFailed:"Update failed: ",
-  error:"Unable to load applications: ",
-  count:" pending application(s) received.",
-  applicationId:"Application ID",
-  workId:"Work ID",
-  expectedRate:"Expected Rate",
-  duration:"Estimated Duration",
-  resources:"Required Resources",
-  back:"← Back to Owner Dashboard",
-  acceptConfirm:"Accept this application?",
-  rejectConfirm:"Reject this application?",
-  acceptedSuccess:"Application accepted successfully.",
-  rejectedSuccess:"Application rejected successfully.",
-  autoRejected:"Other pending applications were automatically rejected.",
-  applicationMissing:"Application not found.",
-  alreadyUpdated:"This application has already been updated.",
-  workMissing:"Work document not found.",
-  workNotOpen:"This work is no longer open.",
-  permissionError:"Permission denied. Check Firestore Rules.",
-  lockError:"Unable to update application lock: ",
-  workerMissing:"Worker information is missing.",
-  rejectReasonPrompt:"Enter rejection reason:",
-  reasonRequired:"Rejection reason is required.",
-  averageRating:"Average Rating",
-  newWorker:"New",
-  ratingLoading:"Loading..."
- },
+en:{
+ heading:"Manage Your Applicants",
+ subheading:"Pending Applications",
+ loading:"Loading pending applications...",
+ login:"Please login first.",
+ empty:"No pending applications found.",
+ applicant:"Applicant Email",
+ profile:"View Full Profile",
+ hide:"Hide Profile",
+ name:"Name",
+ mobile:"Mobile",
+ email:"Email",
+ city:"City / District",
+ profession:"Profession",
+ category:"Work Category",
+ education:"Education",
+ course:"Course",
+ skills:"Skills",
+ experience:"Experience",
+ about:"About",
+ notProvided:"Not provided",
+ noProfile:"Profile snapshot is not available.",
+ pending:"PENDING",
+ accept:"Accept",
+ reject:"Reject",
+ updating:"Updating...",
+ updateFailed:"Update failed: ",
+ error:"Unable to load applications: ",
+ count:" pending application(s) received.",
+ applicationId:"Application ID",
+ workId:"Work ID",
+ expectedRate:"Expected Rate",
+ duration:"Estimated Duration",
+ resources:"Required Resources",
+ back:"← Back to Owner Dashboard",
+ acceptConfirm:"Accept this application?",
+ rejectConfirm:"Reject this application?",
+ acceptedSuccess:"Application accepted successfully.",
+ rejectedSuccess:"Application rejected successfully.",
+ autoRejected:"Other pending applications were automatically rejected.",
+ applicationMissing:"Application not found.",
+ alreadyUpdated:"This application has already been updated.",
+ workMissing:"Work document not found.",
+ workNotOpen:"This work is no longer open.",
+ permissionError:"Permission denied. Check Firestore Rules.",
+ workerMissing:"Worker information is missing.",
+ rejectReasonPrompt:"Enter rejection reason:",
+ reasonRequired:"Rejection reason is required.",
+ averageRating:"Average Rating",
+ newWorker:"New Worker",
+ ratingLoading:"Loading rating...",
+ reviews:"Reviews",
+ completed:"Completed Works"
+},
 
- ta:{
-  heading:"விண்ணப்பதாரர்களை நிர்வகிக்கவும்",
-  subheading:"நிலுவையில் உள்ள விண்ணப்பங்கள்",
-  loading:"விண்ணப்பங்கள் ஏற்றப்படுகிறது...",
-  login:"முதலில் Login செய்யவும்.",
-  empty:"நிலுவையில் உள்ள விண்ணப்பங்கள் இல்லை.",
-  applicant:"விண்ணப்பதாரர் Email",
-  profile:"முழு Profile பார்க்க",
-  hide:"Profile மறைக்க",
-  name:"பெயர்",
-  mobile:"மொபைல்",
-  email:"Email",
-  city:"நகரம் / மாவட்டம்",
-  profession:"தொழில்",
-  category:"வேலை வகை",
-  education:"கல்வி",
-  course:"படிப்பு",
-  skills:"திறமைகள்",
-  experience:"அனுபவம்",
-  about:"உங்களைப் பற்றி",
-  notProvided:"வழங்கப்படவில்லை",
-  noProfile:"Profile விவரங்கள் இல்லை.",
-  pending:"நிலுவையில் உள்ளது",
-  accept:"ஏற்றுக்கொள்",
-  reject:"நிராகரி",
-  updating:"மாற்றப்படுகிறது...",
-  updateFailed:"மாற்ற முடியவில்லை: ",
-  error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை: ",
-  count:" நிலுவை விண்ணப்பங்கள் வந்துள்ளன.",
-  applicationId:"விண்ணப்ப எண்",
-  workId:"வேலை எண்",
-  expectedRate:"எதிர்பார்க்கும் தொகை",
-  duration:"தேவையான காலம்",
-  resources:"தேவையான பொருட்கள்",
-  back:"← Owner Dashboard செல்லவும்",
-  acceptConfirm:"இந்த விண்ணப்பத்தை ஏற்க வேண்டுமா?",
-  rejectConfirm:"இந்த விண்ணப்பத்தை நிராகரிக்க வேண்டுமா?",
-  acceptedSuccess:"விண்ணப்பம் வெற்றிகரமாக ஏற்கப்பட்டது.",
-  rejectedSuccess:"விண்ணப்பம் நிராகரிக்கப்பட்டது.",
-  autoRejected:"மற்ற நிலுவை விண்ணப்பங்களும் தானாக நிராகரிக்கப்பட்டன.",
-  applicationMissing:"விண்ணப்பம் கிடைக்கவில்லை.",
-  alreadyUpdated:"இந்த விண்ணப்பம் ஏற்கனவே மாற்றப்பட்டுள்ளது.",
-  workMissing:"வேலை விவரம் கிடைக்கவில்லை.",
-  workNotOpen:"இந்த வேலை இனி திறந்த நிலையில் இல்லை.",
-  permissionError:"Permission denied. Firestore Rules சரிபார்க்கவும்.",
-  lockError:"Application Lock மாற்ற முடியவில்லை: ",
-  workerMissing:"பணியாளர் விவரம் இல்லை.",
-  rejectReasonPrompt:"நிராகரிப்பதற்கான காரணத்தை உள்ளிடவும்:",
-  reasonRequired:"நிராகரிப்பதற்கான காரணம் கட்டாயம்.",
-  averageRating:"சராசரி Rating",
-  newWorker:"புதியவர்",
-  ratingLoading:"ஏற்றப்படுகிறது..."
- }
+ta:{
+ heading:"விண்ணப்பதாரர்களை நிர்வகிக்கவும்",
+ subheading:"நிலுவையில் உள்ள விண்ணப்பங்கள்",
+ loading:"விண்ணப்பங்கள் ஏற்றப்படுகிறது...",
+ login:"முதலில் Login செய்யவும்.",
+ empty:"நிலுவையில் உள்ள விண்ணப்பங்கள் இல்லை.",
+ applicant:"விண்ணப்பதாரர் Email",
+ profile:"முழு Profile பார்க்க",
+ hide:"Profile மறைக்க",
+ name:"பெயர்",
+ mobile:"மொபைல்",
+ email:"Email",
+ city:"நகரம் / மாவட்டம்",
+ profession:"தொழில்",
+ category:"வேலை வகை",
+ education:"கல்வி",
+ course:"படிப்பு",
+ skills:"திறமைகள்",
+ experience:"அனுபவம்",
+ about:"உங்களைப் பற்றி",
+ notProvided:"வழங்கப்படவில்லை",
+ noProfile:"Profile விவரங்கள் இல்லை.",
+ pending:"நிலுவையில் உள்ளது",
+ accept:"ஏற்றுக்கொள்",
+ reject:"நிராகரி",
+ updating:"மாற்றப்படுகிறது...",
+ updateFailed:"மாற்ற முடியவில்லை: ",
+ error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை: ",
+ count:" நிலுவை விண்ணப்பங்கள் வந்துள்ளன.",
+ applicationId:"விண்ணப்ப எண்",
+ workId:"வேலை எண்",
+ expectedRate:"எதிர்பார்க்கும் தொகை",
+ duration:"தேவையான காலம்",
+ resources:"தேவையான பொருட்கள்",
+ back:"← Owner Dashboard செல்லவும்",
+ acceptConfirm:"இந்த விண்ணப்பத்தை ஏற்க வேண்டுமா?",
+ rejectConfirm:"இந்த விண்ணப்பத்தை நிராகரிக்க வேண்டுமா?",
+ acceptedSuccess:"விண்ணப்பம் வெற்றிகரமாக ஏற்கப்பட்டது.",
+ rejectedSuccess:"விண்ணப்பம் நிராகரிக்கப்பட்டது.",
+ autoRejected:"மற்ற நிலுவை விண்ணப்பங்களும் தானாக நிராகரிக்கப்பட்டன.",
+ applicationMissing:"விண்ணப்பம் கிடைக்கவில்லை.",
+ alreadyUpdated:"இந்த விண்ணப்பம் ஏற்கனவே மாற்றப்பட்டுள்ளது.",
+ workMissing:"வேலை விவரம் கிடைக்கவில்லை.",
+ workNotOpen:"இந்த வேலை இனி திறந்த நிலையில் இல்லை.",
+ permissionError:"Permission denied. Firestore Rules சரிபார்க்கவும்.",
+ workerMissing:"பணியாளர் விவரம் இல்லை.",
+ rejectReasonPrompt:"நிராகரிப்பதற்கான காரணத்தை உள்ளிடவும்:",
+ reasonRequired:"நிராகரிப்பதற்கான காரணம் கட்டாயம்.",
+ averageRating:"சராசரி Rating",
+ newWorker:"புதிய Worker",
+ ratingLoading:"Rating ஏற்றப்படுகிறது...",
+ reviews:"மதிப்பீடுகள்",
+ completed:"முடித்த வேலைகள்"
+}
 
 };
 
-function t(){
- return words[lang]||words.en;
-}
+function t(){return words[lang]||words.en;}
 
 function updatePageLanguage(){
-
  const x=t();
-
  document.documentElement.lang=lang==="ta"?"ta":"en";
-
  document.getElementById("heading").textContent=x.heading;
  document.getElementById("subheading").textContent=x.subheading;
  document.getElementById("back").textContent=x.back;
 }
 
 window.changeLanguage=function(value){
-
  lang=value;
-
  localStorage.setItem("sw26_language",lang);
-
  updatePageLanguage();
-
- if(currentUser){
-  loadApplications(currentUser);
- }
+ if(currentUser)loadApplications(currentUser);
 };
 
 
-/* =================================
-   VALUE FORMAT
-================================= */
+/* VALUE FORMAT */
 
 function safeValue(value){
-
  if(value===undefined||value===null||value===""){
   return t().notProvided;
  }
-
- if(Array.isArray(value)){
-  return value.join(", ");
- }
-
+ if(Array.isArray(value))return value.join(", ");
  if(typeof value==="object"){
   return Object.entries(value)
    .map(([key,val])=>key+": "+val)
    .join(", ");
  }
-
  return String(value);
 }
 
 function addDetail(container,label,value){
-
  const p=document.createElement("p");
-
  p.textContent=label+": "+safeValue(value);
-
  container.appendChild(p);
 }
 
 function addInfoBox(container,label,value){
-
  const box=document.createElement("div");
  box.className="detail-box";
 
@@ -547,20 +461,16 @@ function addInfoBox(container,label,value){
  strong.textContent=safeValue(value);
 
  box.append(small,strong);
-
  container.appendChild(box);
 }
 
 
-/* =================================
-   WORKER AVERAGE RATING
-   SAME LOGIC AS WORKER DASHBOARD
-================================= */
+/* WORKER RATING + COMPLETED WORKS */
 
 async function getWorkerAverageRating(workerUid){
 
  if(!workerUid){
-  return {average:null,count:0};
+  return {average:null,count:0,completedCount:0};
  }
 
  if(workerRatingCache.has(workerUid)){
@@ -571,7 +481,6 @@ async function getWorkerAverageRating(workerUid){
 
   try{
 
-   // Get all applications belonging to this worker
    const snap=await getDocs(
     query(
      collection(db,"applications"),
@@ -582,7 +491,6 @@ async function getWorkerAverageRating(workerUid){
    const completed=[];
 
    snap.forEach(item=>{
-
     const data=item.data();
 
     if(
@@ -593,10 +501,8 @@ async function getWorkerAverageRating(workerUid){
       data:data
      });
     }
-
    });
 
-   // Read actual Owner Ratings
    const results=await Promise.all(
 
     completed.map(async r=>{
@@ -617,10 +523,7 @@ async function getWorkerAverageRating(workerUid){
 
       const ratingData=ratingSnap.data();
 
-      // Verify the rating belongs to this worker
-      if(ratingData.workerUid!==workerUid){
-       return null;
-      }
+      if(ratingData.workerUid!==workerUid)return null;
 
       const stars=Number(ratingData.stars);
 
@@ -628,20 +531,12 @@ async function getWorkerAverageRating(workerUid){
        !Number.isInteger(stars)||
        stars<1||
        stars>5
-      ){
-       return null;
-      }
+      )return null;
 
       return stars;
 
      }catch(error){
-
-      console.error(
-       "Rating load error:",
-       r.id,
-       error
-      );
-
+      console.error("Rating load error:",r.id,error);
       return null;
      }
 
@@ -654,29 +549,32 @@ async function getWorkerAverageRating(workerUid){
    );
 
    if(validRatings.length===0){
-    return {average:null,count:0};
+    return {
+     average:null,
+     count:0,
+     completedCount:completed.length
+    };
    }
 
    const average=(
     validRatings.reduce((a,b)=>a+b,0)/
     validRatings.length
-   ).toFixed(1);
+   );
 
    return {
-    average:Number(average),
-    count:validRatings.length
+    average:Number(average.toFixed(1)),
+    count:validRatings.length,
+    completedCount:completed.length
    };
 
   }catch(error){
 
-   console.error(
-    "Worker average rating error:",
-    error
-   );
+   console.error("Worker rating error:",error);
 
    return {
     average:null,
     count:0,
+    completedCount:0,
     error:true
    };
 
@@ -690,19 +588,15 @@ async function getWorkerAverageRating(workerUid){
 }
 
 
-/* =================================
-   AUTHENTICATION
-================================= */
+/* AUTHENTICATION */
 
 onAuthStateChanged(auth,async user=>{
 
  currentUser=user;
 
  if(!user){
-
   message.textContent=t().login;
   applicationList.innerHTML="";
-
   return;
  }
 
@@ -711,9 +605,7 @@ onAuthStateChanged(auth,async user=>{
 });
 
 
-/* =================================
-   LOAD PENDING APPLICATIONS
-================================= */
+/* LOAD PENDING APPLICATIONS */
 
 async function loadApplications(user){
 
@@ -746,20 +638,16 @@ async function loadApplications(user){
    ).toLowerCase();
 
    if(status==="pending"){
-
     pendingApplications.push({
      id:item.id,
      data:data
     });
-
    }
 
   });
 
   if(pendingApplications.length===0){
-
    message.textContent=x.empty;
-
    return;
   }
 
@@ -767,28 +655,22 @@ async function loadApplications(user){
    pendingApplications.length+x.count;
 
   pendingApplications.forEach(item=>{
-
    showApplication(item.id,item.data);
-
   });
 
  }catch(error){
 
   console.error("Applicants load error:",error);
-
   message.textContent=x.error+error.message;
 
  }finally{
-
   isLoading=false;
-
  }
+
 }
 
 
-/* =================================
-   REJECT APPLICATION + RELEASE LOCK
-================================= */
+/* REJECT APPLICATION */
 
 async function rejectApplication(
  applicationId,
@@ -796,9 +678,7 @@ async function rejectApplication(
 ){
 
  const applicationRef=doc(
-  db,
-  "applications",
-  applicationId
+  db,"applications",applicationId
  );
 
  await runTransaction(db,async transaction=>{
@@ -833,11 +713,7 @@ async function rejectApplication(
 
   const lockId=workDocId+"_"+workerUid;
 
-  const lockRef=doc(
-   db,
-   "applicationLocks",
-   lockId
-  );
+  const lockRef=doc(db,"applicationLocks",lockId);
 
   const lockSnap=await transaction.get(lockRef);
 
@@ -874,16 +750,12 @@ async function rejectApplication(
 }
 
 
-/* =================================
-   ACCEPT APPLICATION
-================================= */
+/* ACCEPT APPLICATION */
 
 async function acceptApplication(applicationId){
 
  const applicationRef=doc(
-  db,
-  "applications",
-  applicationId
+  db,"applications",applicationId
  );
 
  await runTransaction(db,async transaction=>{
@@ -912,7 +784,6 @@ async function acceptApplication(applicationId){
   }
 
   const workRef=doc(db,"works",workDocId);
-
   const workSnap=await transaction.get(workRef);
 
   if(!workSnap.exists()){
@@ -930,27 +801,17 @@ async function acceptApplication(applicationId){
   }
 
   transaction.update(workRef,{
-
    status:"accepted",
-
    selectedWorkerUid:application.userId,
-
    selectedWorkerId:application.userId,
-
    selectedApplicationId:applicationId,
-
    acceptedAt:serverTimestamp(),
-
    updatedAt:serverTimestamp()
-
   });
 
   transaction.update(applicationRef,{
-
    status:"accepted",
-
    updatedAt:serverTimestamp()
-
   });
 
  });
@@ -958,10 +819,7 @@ async function acceptApplication(applicationId){
 }
 
 
-/* =================================
-   AUTOMATICALLY REJECT OTHER PENDING
-   APPLICATIONS AND RELEASE LOCKS
-================================= */
+/* AUTO REJECT OTHER APPLICATIONS */
 
 async function rejectOtherPendingApplications(
  applicationId,
@@ -994,9 +852,7 @@ async function rejectOtherPendingApplications(
    const lockId=workDocId+"_"+data.userId;
 
    const lockRef=doc(
-    db,
-    "applicationLocks",
-    lockId
+    db,"applicationLocks",lockId
    );
 
    const lockSnap=await getDoc(lockRef);
@@ -1013,7 +869,6 @@ async function rejectOtherPendingApplications(
  );
 
  const batch=writeBatch(db);
-
  let rejectedCount=0;
 
  lockResults.forEach(result=>{
@@ -1021,17 +876,13 @@ async function rejectOtherPendingApplications(
   if(!result)return;
 
   batch.update(result.application.ref,{
-
    status:"rejected",
-
    updatedAt:serverTimestamp()
-
   });
 
   if(result.lockSnap.exists()){
 
    const lock=result.lockSnap.data();
-
    const data=result.applicationData;
 
    if(
@@ -1043,11 +894,8 @@ async function rejectOtherPendingApplications(
    ){
 
     batch.update(result.lockRef,{
-
      status:"rejected",
-
      updatedAt:serverTimestamp()
-
     });
 
    }
@@ -1061,66 +909,51 @@ async function rejectOtherPendingApplications(
  await batch.commit();
 
  return rejectedCount;
+
 }
 
 
-/* =================================
-   ERROR MESSAGE
-================================= */
+/* ERROR MESSAGE */
 
 function readableError(error){
 
  const x=t();
 
  const errors={
-
   APPLICATION_NOT_FOUND:x.applicationMissing,
-
   APPLICATION_ALREADY_UPDATED:x.alreadyUpdated,
-
   WORK_NOT_FOUND:x.workMissing,
-
   WORK_NOT_OPEN:x.workNotOpen,
-
   WORKER_OR_WORK_ID_MISSING:x.workerMissing,
-
-  UNAUTHORIZED:
-   "You are not authorized to perform this action."
-
+  UNAUTHORIZED:"You are not authorized to perform this action."
  };
 
- if(errors[error.message]){
-  return errors[error.message];
- }
+ if(errors[error.message])return errors[error.message];
 
  if(error.code==="permission-denied"){
   return x.permissionError;
  }
 
  return x.updateFailed+(error.message||"Unknown error");
+
 }
 
 
-/* =================================
-   SHOW APPLICATION CARD
-================================= */
+/* SHOW APPLICATION CARD */
 
 function showApplication(applicationId,data){
 
  const x=t();
 
- if(
-  String(data.status||"").toLowerCase()!=="pending"
- ){
+ if(String(data.status||"").toLowerCase()!=="pending"){
   return;
  }
 
  const card=document.createElement("div");
-
  card.className="app-card";
 
 
-/* WORK TITLE */
+/* TITLE */
 
  const title=document.createElement("h3");
 
@@ -1130,10 +963,9 @@ function showApplication(applicationId,data){
   "Work Application";
 
 
-/* APPLICATION ID + WORK ID */
+/* IDS */
 
  const ids=document.createElement("p");
-
  ids.className="id-text";
 
  ids.textContent=
@@ -1144,7 +976,7 @@ function showApplication(applicationId,data){
   (data.workId||x.notProvided);
 
 
-/* APPLICANT EMAIL */
+/* EMAIL */
 
  const email=document.createElement("p");
 
@@ -1153,43 +985,44 @@ function showApplication(applicationId,data){
   safeValue(data.userEmail);
 
 
-/* COMPACT AVERAGE RATING */
+/* RATING */
 
  const ratingBox=document.createElement("div");
-
- ratingBox.className="rating-inline";
+ ratingBox.className="applicant-rating";
 
  const ratingValue=document.createElement("span");
-
+ ratingValue.className="rating-average";
  ratingValue.textContent=x.ratingLoading;
 
- ratingBox.appendChild(ratingValue);
+ const ratingInfo=document.createElement("span");
+ ratingInfo.className="rating-info";
 
+ ratingBox.append(ratingValue,ratingInfo);
 
-// Load worker average rating
  getWorkerAverageRating(data.userId).then(result=>{
 
   if(!card.isConnected)return;
 
   if(result.error){
-
    ratingValue.textContent="—";
-
+   ratingInfo.textContent="";
    return;
   }
 
   if(result.count===0){
-
    ratingValue.textContent=t().newWorker;
-
-   ratingValue.className=
-    "rating-inline rating-new";
-
+   ratingValue.className="rating-new";
+   ratingInfo.textContent=
+    " · "+t().completed+": "+result.completedCount;
    return;
   }
 
   ratingValue.textContent=
-   t().averageRating+" ⭐ "+result.average;
+   "⭐ "+result.average+"/5";
+
+  ratingInfo.textContent=
+   " · "+result.count+" "+t().reviews+
+   " · "+t().completed+": "+result.completedCount;
 
  });
 
@@ -1197,7 +1030,6 @@ function showApplication(applicationId,data){
 /* TENDER DETAILS */
 
  const tender=document.createElement("div");
-
  tender.className="detail-grid";
 
  addInfoBox(
@@ -1230,13 +1062,10 @@ function showApplication(applicationId,data){
 /* PROFILE */
 
  const profileButton=document.createElement("button");
-
  profileButton.className="profile-btn";
-
  profileButton.textContent=x.profile;
 
  const details=document.createElement("div");
-
  details.className="profile-details";
 
  const profile=data.applicantProfile||null;
@@ -1244,16 +1073,12 @@ function showApplication(applicationId,data){
  profileButton.addEventListener("click",()=>{
 
   if(details.style.display==="block"){
-
    details.style.display="none";
-
    profileButton.textContent=t().profile;
-
    return;
   }
 
   details.style.display="block";
-
   profileButton.textContent=t().hide;
 
   if(details.dataset.loaded==="yes")return;
@@ -1263,81 +1088,24 @@ function showApplication(applicationId,data){
   if(!profile){
 
    const p=document.createElement("p");
-
    p.textContent=currentWords.noProfile;
-
    details.appendChild(p);
-
    details.dataset.loaded="yes";
-
    return;
+
   }
 
-  addDetail(
-   details,
-   currentWords.name,
-   profile.name||profile.fullName
-  );
-
-  addDetail(
-   details,
-   currentWords.mobile,
-   profile.mobile
-  );
-
-  addDetail(
-   details,
-   currentWords.email,
-   data.userEmail
-  );
-
-  addDetail(
-   details,
-   currentWords.city,
-   profile.city||profile.district
-  );
-
-  addDetail(
-   details,
-   currentWords.profession,
-   profile.profession
-  );
-
-  addDetail(
-   details,
-   currentWords.category,
-   profile.workCategory
-  );
-
-  addDetail(
-   details,
-   currentWords.education,
-   profile.education
-  );
-
-  addDetail(
-   details,
-   currentWords.course,
-   profile.course
-  );
-
-  addDetail(
-   details,
-   currentWords.skills,
-   profile.skills
-  );
-
-  addDetail(
-   details,
-   currentWords.experience,
-   profile.experience
-  );
-
-  addDetail(
-   details,
-   currentWords.about,
-   profile.about
-  );
+  addDetail(details,currentWords.name,profile.name||profile.fullName);
+  addDetail(details,currentWords.mobile,profile.mobile);
+  addDetail(details,currentWords.email,data.userEmail);
+  addDetail(details,currentWords.city,profile.city||profile.district);
+  addDetail(details,currentWords.profession,profile.profession);
+  addDetail(details,currentWords.category,profile.workCategory);
+  addDetail(details,currentWords.education,profile.education);
+  addDetail(details,currentWords.course,profile.course);
+  addDetail(details,currentWords.skills,profile.skills);
+  addDetail(details,currentWords.experience,profile.experience);
+  addDetail(details,currentWords.about,profile.about);
 
   details.dataset.loaded="yes";
 
@@ -1347,67 +1115,45 @@ function showApplication(applicationId,data){
 /* STATUS */
 
  const status=document.createElement("div");
-
  status.className="status pending";
-
  status.textContent=x.pending;
 
 
 /* ACTIONS */
 
  const actions=document.createElement("div");
-
  actions.className="actions";
 
 
 async function handleAction(newStatus){
 
  const currentWords=t();
-
  let rejectionReason="";
 
-
- // ACCEPT CONFIRMATION
-
  if(newStatus==="accepted"){
-
-  if(!confirm(currentWords.acceptConfirm)){
-   return;
-  }
-
+  if(!confirm(currentWords.acceptConfirm))return;
  }
-
-
- // REJECTION REASON
 
  if(newStatus==="rejected"){
 
-  rejectionReason=prompt(
-   currentWords.rejectReasonPrompt
-  );
+  rejectionReason=prompt(currentWords.rejectReasonPrompt);
 
   if(rejectionReason===null)return;
 
   rejectionReason=rejectionReason.trim();
 
   if(!rejectionReason){
-
    alert(currentWords.reasonRequired);
-
    return;
   }
 
  }
 
-
  const buttons=actions.querySelectorAll("button");
 
- buttons.forEach(button=>{
-  button.disabled=true;
- });
+ buttons.forEach(button=>button.disabled=true);
 
  status.textContent=currentWords.updating;
-
 
  try{
 
@@ -1441,79 +1187,58 @@ async function handleAction(newStatus){
 
  }catch(error){
 
-  console.error(
-   "Application update error:",
-   error
-  );
+  console.error("Application update error:",error);
 
   status.textContent=readableError(error);
 
-  buttons.forEach(button=>{
-   button.disabled=false;
-  });
+  buttons.forEach(button=>button.disabled=false);
 
  }
 
 }
 
 
-/* ACTION BUTTON CREATION */
+/* BUTTONS */
 
- function createButton(label,className,newStatus){
+function createButton(label,className,newStatus){
 
-  const button=document.createElement("button");
+ const button=document.createElement("button");
 
-  button.textContent=label;
+ button.textContent=label;
+ button.className=className;
 
-  button.className=className;
+ button.addEventListener("click",()=>{
+  handleAction(newStatus);
+ });
 
-  button.addEventListener("click",()=>{
+ actions.appendChild(button);
 
-   handleAction(newStatus);
+}
 
-  });
-
-  actions.appendChild(button);
-
- }
-
- createButton(x.accept,"accept","accepted");
-
- createButton(x.reject,"reject","rejected");
+createButton(x.accept,"accept","accepted");
+createButton(x.reject,"reject","rejected");
 
 
 /* FINAL CARD */
 
- card.append(
+card.append(
+ title,
+ ids,
+ email,
+ ratingBox,
+ tender,
+ profileButton,
+ details,
+ status,
+ actions
+);
 
-  title,
-
-  ids,
-
-  email,
-
-  ratingBox,
-
-  tender,
-
-  profileButton,
-
-  details,
-
-  status,
-
-  actions
-
- );
-
- applicationList.appendChild(card);
+applicationList.appendChild(card);
 
 }
 
 
-/* =================================
-   INITIAL PAGE LANGUAGE
-================================= */
+/* INITIAL LANGUAGE */
 
 updatePageLanguage();
 
