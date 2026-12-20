@@ -756,18 +756,32 @@ onAuthStateChanged(auth,async user=>{
  }
 
  try{
+  // Verify Worker Role
+
+  const userSnap = await getDoc(
+   doc(db, "users", user.uid)
+  );
+
+  if(
+   !userSnap.exists() ||
+   userSnap.data().role !== "worker"
+  ){
+
+   $("ratingList").innerHTML =
+    "<p>Worker access only.</p>";
+
+   $("averageRating").textContent = "—";
+   $("totalRatings").textContent = "—";
+   $("completedWorks").textContent = "—";
+
+   return;
+  }
+
+  // Load rating history only for Worker
 
   await loadRatingHistory(user);
 
  }catch(error){
-
-  console.error(error);
-
-  $("message").textContent=t("error")+error.message;
-
- }
-
-},error=>{
 
  console.error("Authentication error:",error);
 
