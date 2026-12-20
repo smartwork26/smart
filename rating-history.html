@@ -1,1 +1,800 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rating History - SMARTWORK26</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#f1f6fd;
+ --card:#fff;
+ --text:#10213d;
+ --muted:#718099;
+ --line:#e7edf6;
+ --blue:#2864df;
+ --green:#07865e;
+ --shadow:0 7px 24px rgba(24,55,99,.09);
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:16px;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'Inter','Noto Sans Tamil',sans-serif;
+}
+
+.container{
+ max-width:650px;
+ margin:20px auto;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ padding:19px;
+ margin-bottom:18px;
+ color:white;
+ background:linear-gradient(110deg,#102b52,#2864df);
+ border-radius:14px;
+ box-shadow:var(--shadow);
+}
+
+.logo{font-size:19px;font-weight:800}
+
+.language{
+ display:flex;
+ gap:4px;
+ background:#ffffff20;
+ padding:4px;
+ border-radius:25px;
+}
+
+.language button{
+ border:0;
+ padding:8px 11px;
+ border-radius:20px;
+ color:white;
+ background:transparent;
+ cursor:pointer;
+}
+
+.language button.active{
+ background:white;
+ color:#164b9d;
+ font-weight:800;
+}
+
+.back-btn{
+ background:transparent;
+ border:1px solid var(--blue);
+ color:var(--blue);
+ padding:10px 14px;
+ border-radius:8px;
+ font-weight:600;
+ margin-bottom:16px;
+}
+
+.card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:21px;
+ margin-bottom:15px;
+ box-shadow:var(--shadow);
+}
+
+h1{font-size:23px;margin:0 0 8px}
+h2{font-size:17px;margin:0 0 16px}
+p{color:var(--muted);line-height:1.6}
+
+.summary{
+ text-align:center;
+ padding:27px 18px;
+ background:linear-gradient(145deg,#fff,#edf4ff);
+}
+
+.average{
+ font-size:43px;
+ font-weight:800;
+ color:#e69b00;
+ margin:12px 0 4px;
+}
+
+.stars{
+ color:#f3a000;
+ letter-spacing:2px;
+ font-size:21px;
+}
+
+.summary-stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:22px;
+}
+
+.summary-stat{
+ background:white;
+ padding:15px;
+ border:1px solid var(--line);
+ border-radius:11px;
+}
+
+.summary-stat strong{
+ display:block;
+ font-size:22px;
+ color:var(--blue);
+ margin-bottom:5px;
+}
+
+.summary-stat span{
+ font-size:12px;
+ color:var(--muted);
+}
+
+.rating-card{
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:17px;
+ margin-bottom:13px;
+ background:var(--card);
+}
+
+.rating-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+
+.work-id{
+ font-weight:800;
+ color:var(--blue);
+ font-size:16px;
+}
+
+.rating-score{
+ font-weight:700;
+ color:#e69b00;
+}
+
+.rating-meta{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:12px 0;
+}
+
+.tag{
+ background:#eef4ff;
+ color:#315b9c;
+ border-radius:7px;
+ padding:6px 9px;
+ font-size:11px;
+}
+
+.feedback{
+ background:#f5f8fc;
+ border-radius:9px;
+ padding:13px;
+ margin-top:12px;
+ font-size:13px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+
+.feedback-label{
+ font-weight:700;
+ margin-bottom:5px;
+}
+
+.date{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:12px;
+}
+
+.empty{
+ text-align:center;
+ padding:35px 15px;
+ color:var(--muted);
+}
+
+.empty-icon{font-size:38px}
+
+#message{
+ text-align:center;
+ font-size:13px;
+ padding:12px;
+ overflow-wrap:anywhere;
+}
+
+.loading{
+ text-align:center;
+ padding:35px;
+ color:var(--muted);
+}
+
+@media(max-width:480px){
+ body{padding:12px}
+ .container{margin:9px auto}
+ header{padding:15px}
+ .card{padding:17px}
+ .logo{font-size:16px}
+ .average{font-size:37px}
+}
+
+body.dark{
+ --bg:#111d30;
+ --card:#172944;
+ --text:#e8f0fc;
+ --muted:#a9bad2;
+ --line:#29415f;
+ --shadow:0 5px 18px rgba(0,0,0,.2);
+}
+
+body.dark .summary{
+ background:linear-gradient(145deg,#172944,#203958);
+}
+
+body.dark .summary-stat,
+body.dark .feedback{
+ background:#20334f;
+ border-color:var(--line);
+}
+
+body.dark .tag{
+ background:#263d60;
+ color:#bcd3ff;
+}
+
+body.dark .back-btn{
+ color:#8db7ff;
+ border-color:#8db7ff;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">SMARTWORK26</div>
+
+ <div class="language">
+  <button id="englishBtn" onclick="changeLanguage('en')">EN</button>
+  <button id="tamilBtn" onclick="changeLanguage('ta')">தமிழ்</button>
+ </div>
+</header>
+
+<button class="back-btn" id="backBtn">
+ ← <span data-en="Back to Dashboard" data-ta="டாஷ்போர்டுக்குத் திரும்பு">Back to Dashboard</span>
+</button>
+
+<div class="card summary">
+
+ <h1 data-en="My Rating History" data-ta="எனது மதிப்பீட்டு வரலாறு">My Rating History</h1>
+
+ <p data-en="Your performance based on completed works"
+    data-ta="நீங்கள் முடித்த வேலைகளின் அடிப்படையிலான செயல்திறன்">
+ Your performance based on completed works
+ </p>
+
+ <div class="average" id="averageRating">—</div>
+
+ <div class="stars" id="averageStars">☆☆☆☆☆</div>
+
+ <p id="ratingCountText">Loading ratings...</p>
+
+ <div class="summary-stats">
+
+  <div class="summary-stat">
+   <strong id="totalRatings">—</strong>
+   <span data-en="Total Reviews" data-ta="மொத்த மதிப்பீடுகள்">Total Reviews</span>
+  </div>
+
+  <div class="summary-stat">
+   <strong id="completedWorks">—</strong>
+   <span data-en="Completed Works" data-ta="முடித்த வேலைகள்">Completed Works</span>
+  </div>
+
+ </div>
+</div>
+
+<div class="card">
+
+ <h2 data-en="All Reviews" data-ta="அனைத்து மதிப்பீடுகள்">All Reviews</h2>
+
+ <div id="ratingList">
+  <div class="loading">Loading rating history...</div>
+ </div>
+
+ <div id="message"></div>
+
+</div>
+
+</div>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ collection,
+ query,
+ where,
+ getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain: "smartwork26.firebaseapp.com",
+ projectId: "smartwork26",
+ storageBucket: "smartwork26.firebasestorage.app",
+ messagingSenderId: "616191630483",
+ appId: "1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId: "G-C6E06WXKSY"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let language =
+ localStorage.getItem("sw26_language") || "en";
+
+if(language !== "en" && language !== "ta"){
+ language = "en";
+}
+
+const params = new URLSearchParams(location.search);
+const from = params.get("from");
+
+const translations = {
+
+ en:{
+  loading:"Loading rating history...",
+  noRatings:"No ratings received yet.",
+  noCompleted:"No completed works found.",
+  error:"Unable to load rating history: ",
+  login:"Please login again.",
+  count:"ratings received",
+  reviews:"Owner Feedback",
+  noComment:"No feedback provided.",
+  work:"Work ID",
+  application:"Application ID",
+  owner:"Owner ID",
+  date:"Rated on",
+  untitled:"Completed Work",
+  unknown:"Not available"
+ },
+
+ ta:{
+  loading:"மதிப்பீட்டு வரலாறு ஏற்றப்படுகிறது...",
+  noRatings:"இதுவரை மதிப்பீடுகள் இல்லை.",
+  noCompleted:"முடிக்கப்பட்ட வேலைகள் இல்லை.",
+  error:"மதிப்பீட்டு வரலாற்றை ஏற்ற முடியவில்லை: ",
+  login:"மீண்டும் Login செய்யவும்.",
+  count:"மதிப்பீடுகள் பெறப்பட்டுள்ளன",
+  reviews:"உரிமையாளரின் கருத்து",
+  noComment:"கருத்து வழங்கப்படவில்லை.",
+  work:"வேலை எண்",
+  application:"விண்ணப்ப எண்",
+  owner:"உரிமையாளர் ID",
+  date:"மதிப்பீடு செய்யப்பட்ட தேதி",
+  untitled:"முடிக்கப்பட்ட வேலை",
+  unknown:"கிடைக்கவில்லை"
+ }
+
+};
+
+function t(key){
+ return translations[language][key];
+}
+
+window.changeLanguage = function(lang){
+
+ if(lang !== "en" && lang !== "ta") return;
+
+ language = lang;
+
+ localStorage.setItem("sw26_language",lang);
+
+ document.documentElement.lang = lang;
+
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent = el.getAttribute("data-"+lang);
+ });
+
+ $("englishBtn").classList.toggle("active",lang==="en");
+ $("tamilBtn").classList.toggle("active",lang==="ta");
+
+ if(window.ratingHistoryData){
+  renderRatings(window.ratingHistoryData);
+ }
+
+};
+
+function escapeHTML(value){
+
+ return String(value ?? "").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
+
+}
+
+function formatDate(timestamp){
+
+ if(!timestamp) return t("unknown");
+
+ try{
+
+  const date = timestamp.toDate
+   ? timestamp.toDate()
+   : new Date(timestamp);
+
+  if(Number.isNaN(date.getTime())) return t("unknown");
+
+  return date.toLocaleDateString(
+   language==="ta" ? "ta-IN" : "en-IN",
+   {
+    day:"2-digit",
+    month:"short",
+    year:"numeric"
+   }
+  );
+
+ }catch{
+  return t("unknown");
+ }
+
+}
+
+function renderRatings(data){
+
+ const {ratings,average,ratingCount,completedCount} = data;
+
+ $("averageRating").textContent =
+  ratings.length || ratingCount
+   ? Number(average).toFixed(1)+" ⭐"
+   : "—";
+
+ const rounded = Math.round(Number(average)||0);
+
+ $("averageStars").textContent =
+  "★".repeat(rounded)+"☆".repeat(5-rounded);
+
+ $("totalRatings").textContent = ratingCount;
+ $("completedWorks").textContent = completedCount;
+
+ $("ratingCountText").textContent =
+  ratingCount+" "+t("count");
+
+ const list = $("ratingList");
+
+ if(ratings.length===0){
+
+  list.innerHTML = `
+   <div class="empty">
+    <div class="empty-icon">⭐</div>
+    <p>${escapeHTML(t("noRatings"))}</p>
+   </div>
+  `;
+
+  return;
+ }
+
+ list.innerHTML = ratings.map(item=>{
+
+  const stars = Number(item.stars)||0;
+
+  return `
+   <div class="rating-card">
+
+    <div class="rating-top">
+
+     <div class="work-id">
+      ${escapeHTML(item.workId)}
+     </div>
+
+     <div class="rating-score">
+      ${"★".repeat(stars)}${"☆".repeat(5-stars)}
+      ${stars}/5
+     </div>
+
+    </div>
+
+    <div class="rating-meta">
+
+     <span class="tag">
+      ${escapeHTML(t("application"))}:
+      ${escapeHTML(item.applicationId)}
+     </span>
+
+     <span class="tag">
+      ${escapeHTML(t("owner"))}:
+      ${escapeHTML(item.ownerId || t("unknown"))}
+     </span>
+
+    </div>
+
+    <div class="feedback">
+
+     <div class="feedback-label">
+      ${escapeHTML(t("reviews"))}
+     </div>
+
+     ${escapeHTML(item.comment || t("noComment"))}
+
+    </div>
+
+    <div class="date">
+     ${escapeHTML(t("date"))}:
+     ${escapeHTML(formatDate(item.createdAt))}
+    </div>
+
+   </div>
+  `;
+
+ }).join("");
+
+}
+
+// ----------------------------------
+// LOAD RATING HISTORY
+// ----------------------------------
+
+async function loadRatingHistory(user){
+
+ $("ratingList").innerHTML =
+  `<div class="loading">${escapeHTML(t("loading"))}</div>`;
+
+ try{
+
+  // Get all completed applications belonging to this worker.
+
+  const applicationsQuery = query(
+   collection(db,"applications"),
+   where("userId","==",user.uid),
+   where("status","==","completed")
+  );
+
+  const applicationsSnapshot =
+   await getDocs(applicationsQuery);
+
+  const completedCount = applicationsSnapshot.size;
+
+  // Read each application's individual rating.
+
+  const results = await Promise.all(
+
+   applicationsSnapshot.docs.map(async application=>{
+
+    try{
+
+     const ratingRef = doc(
+      db,
+      "applications",
+      application.id,
+      "ratings",
+      "ownerRating"
+     );
+
+     const ratingSnapshot = await getDoc(ratingRef);
+
+     if(!ratingSnapshot.exists()) return null;
+
+     const rating = ratingSnapshot.data();
+     const applicationData = application.data();
+
+     // Verify rating belongs to the logged-in worker.
+
+     if(rating.workerUid !== user.uid){
+      return null;
+     }
+
+     const stars = Number(rating.stars);
+
+     if(
+      !Number.isInteger(stars) ||
+      stars<1 ||
+      stars>5
+     ){
+      return null;
+     }
+
+     return {
+
+      stars,
+
+      comment:rating.comment || "",
+
+      ownerId:rating.ownerId || "",
+
+      workId:
+       applicationData.workId ||
+       rating.workId ||
+       rating.workDocId ||
+       rating.workDocId ||
+       t("unknown"),
+
+      applicationId:
+       applicationData.applicationId ||
+       application.id,
+
+      createdAt:rating.createdAt || null
+
+     };
+
+    }catch(error){
+
+     console.warn(
+      "Rating read failed:",
+      application.id,
+      error
+     );
+
+     return null;
+
+    }
+
+   })
+
+  );
+
+  const ratings = results.filter(Boolean);
+
+  // Sort newest ratings first.
+
+  ratings.sort((a,b)=>{
+
+   const dateA = a.createdAt?.toDate
+    ? a.createdAt.toDate().getTime()
+    : new Date(a.createdAt||0).getTime();
+
+   const dateB = b.createdAt?.toDate
+    ? b.createdAt.toDate().getTime()
+    : new Date(b.createdAt||0).getTime();
+
+   return dateB-dateA;
+
+  });
+
+  // Read central rating statistics.
+
+  const statsRef = doc(
+   db,
+   "workerRatingStats",
+   user.uid
+  );
+
+  const statsSnapshot = await getDoc(statsRef);
+
+  let average = 0;
+  let ratingCount = ratings.length;
+
+  if(statsSnapshot.exists()){
+
+   const stats = statsSnapshot.data();
+
+   average = Number(stats.ratingAverage)||0;
+
+   ratingCount = Number(stats.ratingCount)||0;
+
+  }else if(ratings.length){
+
+   const total = ratings.reduce(
+    (sum,item)=>sum+item.stars,
+    0
+   );
+
+   average = total/ratings.length;
+
+  }
+
+  const historyData = {
+   ratings,
+   average,
+   ratingCount,
+   completedCount
+  };
+
+  window.ratingHistoryData = historyData;
+
+  renderRatings(historyData);
+
+ }catch(error){
+
+  console.error("Rating history error:",error);
+
+  $("ratingList").innerHTML = `
+   <div class="empty">
+    ${escapeHTML(t("error")+error.message)}
+   </div>
+  `;
+
+ }
+
+}
+
+// ----------------------------------
+// AUTHENTICATION
+// ----------------------------------
+
+onAuthStateChanged(auth,async user=>{
+
+ if(!user){
+
+  location.href="login.html";
+
+  return;
+ }
+
+ try{
+
+  await loadRatingHistory(user);
+
+ }catch(error){
+
+  console.error(error);
+
+  $("message").textContent=t("error")+error.message;
+
+ }
+
+},error=>{
+
+ console.error("Authentication error:",error);
+
+ $("message").textContent="Login error: "+error.message;
+
+});
+
+// ----------------------------------
+// BACK TO DASHBOARD
+// ----------------------------------
+
+$("backBtn").onclick=()=>{
+
+ location.href =
+  from==="owner"
+   ? "owner-dashboard.html"
+   : "worker-dashboard.html";
+
+};
+
+// ----------------------------------
+// INITIAL LANGUAGE
+// ----------------------------------
+
+changeLanguage(language);
+
+</script>
+</body>
+</html>
+
