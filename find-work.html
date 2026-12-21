@@ -8,10 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-/* =====================================
-   COMMON SMARTWORK26 STYLE
-===================================== */
-
 :root{
  --bg:#f1f6fd;
  --card:#fff;
@@ -25,9 +21,7 @@
  --shadow:0 5px 18px rgba(24,55,99,.08);
 }
 
-*{
- box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
  margin:0;
@@ -37,27 +31,10 @@ body{
  font-size:14px;
 }
 
-button,input,textarea,select{
- font:inherit;
-}
+button,input,textarea,select{font:inherit}
+a{text-decoration:none;color:inherit}
 
-a{
- text-decoration:none;
- color:inherit;
-}
-
-/* =====================================
-   LAYOUT
-===================================== */
-
-.layout{
- display:flex;
- min-height:100vh;
-}
-
-/* =====================================
-   SIDEBAR
-===================================== */
+.layout{display:flex;min-height:100vh}
 
 .sidebar{
  width:258px;
@@ -79,9 +56,7 @@ a{
  letter-spacing:.2px;
 }
 
-.brand span{
- color:#70b5ff;
-}
+.brand span{color:#70b5ff}
 
 .nav-label{
  color:#9fb1c8;
@@ -99,14 +74,12 @@ a{
  margin:4px 0;
  border-radius:12px;
  color:#dce7f5;
- text-decoration:none;
  font-size:14px;
  font-weight:500;
  transition:.2s;
 }
 
-.nav-link:hover,
-.nav-link.active{
+.nav-link:hover,.nav-link.active{
  background:#ffffff17;
  color:#fff;
 }
@@ -122,43 +95,68 @@ a{
  padding-top:15px;
 }
 
-/* =====================================
-   MAIN CONTENT
-===================================== */
-
 .main{
  width:calc(100% - 258px);
  margin-left:258px;
  min-width:0;
 }
 
+/* BLUE GRADIENT HEADER */
+
 .topbar{
- height:76px;
- background:var(--card);
- border-bottom:1px solid var(--line);
+ min-height:76px;
+ background:linear-gradient(110deg,#102b52,#2864df);
  display:flex;
  align-items:center;
  justify-content:space-between;
- padding:0 30px;
+ gap:15px;
+ padding:12px 30px;
+ color:#fff;
+ box-shadow:0 4px 14px rgba(16,43,82,.16);
+}
+
+.topbar-left{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ min-width:0;
+}
+
+.header-brand{min-width:0}
+
+.header-brand-name{
+ font-size:19px;
+ font-weight:800;
+ letter-spacing:.3px;
+ color:#fff;
+ line-height:1.3;
+}
+
+.header-tagline{
+ font-size:11px;
+ font-weight:500;
+ color:#d6e5ff;
+ margin-top:3px;
 }
 
 .user-info{
  font-weight:700;
- font-size:14px;
- color:var(--text);
+ font-size:13px;
+ color:#fff;
+ overflow-wrap:anywhere;
 }
 
 .user-id{
- font-size:12px;
- color:var(--muted);
+ font-size:11px;
+ color:#d6e5ff;
  margin-top:4px;
 }
 
 .menu-btn{
  display:none;
- background:#102b52;
+ background:#ffffff20;
  color:#fff;
- border:0;
+ border:1px solid #ffffff35;
  border-radius:9px;
  padding:9px 12px;
  cursor:pointer;
@@ -170,9 +168,7 @@ a{
  margin:auto;
 }
 
-/* =====================================
-   PAGE HEADING
-===================================== */
+/* PAGE HEADING */
 
 .page-heading{
  display:flex;
@@ -201,9 +197,7 @@ a{
  font-size:13px;
 }
 
-/* =====================================
-   SEARCH PANEL
-===================================== */
+/* SEARCH */
 
 .search-panel{
  background:var(--card);
@@ -217,8 +211,7 @@ a{
  box-shadow:var(--shadow);
 }
 
-.search-panel input,
-.search-panel select{
+.search-panel input,.search-panel select{
  width:100%;
  padding:13px;
  border:1px solid var(--line);
@@ -236,9 +229,7 @@ a{
  border-color:var(--blue);
 }
 
-/* =====================================
-   CATEGORY FILTERS
-===================================== */
+/* FILTERS */
 
 .filter-row{
  display:flex;
@@ -270,9 +261,7 @@ a{
  color:#fff;
 }
 
-/* =====================================
-   RESULTS HEADING
-===================================== */
+/* RESULTS */
 
 .results-heading{
  display:flex;
@@ -292,9 +281,7 @@ a{
  color:var(--muted);
 }
 
-/* =====================================
-   WORK CARDS
-===================================== */
+/* WORK CARDS */
 
 .work-grid{
  display:grid;
@@ -332,8 +319,6 @@ a{
  overflow-wrap:anywhere;
 }
 
-/* Category Badge */
-
 .category-badge{
  display:inline-block;
  background:var(--blue-light);
@@ -343,8 +328,6 @@ a{
  font-size:11px;
  font-weight:700;
 }
-
-/* Status Badge */
 
 .status-badge{
  background:#d9f7e9;
@@ -356,8 +339,6 @@ a{
  white-space:nowrap;
 }
 
-/* Description */
-
 .work-description{
  color:var(--muted);
  font-size:13px;
@@ -365,8 +346,6 @@ a{
  margin:15px 0;
  overflow-wrap:anywhere;
 }
-
-/* Work Details */
 
 .work-meta{
  display:grid;
@@ -398,12 +377,9 @@ a{
  margin-top:13px;
 }
 
-/* =====================================
-   BUTTONS
-===================================== */
+/* BUTTONS */
 
-.apply-btn,
-.view-photo-btn{
+.apply-btn,.view-photo-btn{
  width:100%;
  border:0;
  border-radius:10px;
@@ -419,9 +395,7 @@ a{
  color:#fff;
 }
 
-.apply-btn:hover{
- background:#1959b3;
-}
+.apply-btn:hover{background:#1959b3}
 
 .apply-btn:disabled{
  opacity:.55;
@@ -435,13 +409,9 @@ a{
  margin-top:12px;
 }
 
-.view-photo-btn:hover{
- background:#dceaff;
-}
+.view-photo-btn:hover{background:#dceaff}
 
-/* =====================================
-   EMPTY STATE
-===================================== */
+/* EMPTY STATE */
 
 .empty-state{
  background:var(--card);
@@ -460,9 +430,7 @@ a{
  margin-bottom:8px;
 }
 
-/* =====================================
-   MESSAGE AND REAPPLY
-===================================== */
+/* MESSAGE */
 
 #message{
  margin:0 0 18px;
@@ -472,17 +440,9 @@ a{
  overflow-wrap:anywhere;
 }
 
-.success{
- color:var(--green);
-}
-
-.error{
- color:var(--red);
-}
-
-.hidden{
- display:none!important;
-}
+.success{color:var(--green)}
+.error{color:var(--red)}
+.hidden{display:none!important}
 
 .reapply-banner{
  background:var(--blue-light);
@@ -495,9 +455,7 @@ a{
  line-height:1.6;
 }
 
-/* =====================================
-   APPLICATION MODAL
-===================================== */
+/* APPLICATION MODAL */
 
 .modal{
  position:fixed;
@@ -510,9 +468,7 @@ a{
  z-index:50;
 }
 
-.modal.show{
- display:flex;
-}
+.modal.show{display:flex}
 
 .modal-box{
  background:var(--card);
@@ -559,9 +515,7 @@ a{
  line-height:1.5;
 }
 
-.form-group{
- margin:15px 0;
-}
+.form-group{margin:15px 0}
 
 .form-group label{
  display:block;
@@ -570,8 +524,7 @@ a{
  margin-bottom:7px;
 }
 
-.form-group input,
-.form-group textarea{
+.form-group input,.form-group textarea{
  width:100%;
  border:1px solid var(--line);
  border-radius:10px;
@@ -593,8 +546,7 @@ a{
  margin-top:20px;
 }
 
-.cancel-btn,
-.send-btn{
+.cancel-btn,.send-btn{
  flex:1;
  border:0;
  border-radius:10px;
@@ -618,9 +570,7 @@ a{
  cursor:not-allowed;
 }
 
-/* =====================================
-   DARK THEME
-===================================== */
+/* DARK THEME */
 
 body.dark{
  --bg:#111d30;
@@ -665,13 +615,9 @@ body.dark .form-group textarea{
  border-color:#29415f;
 }
 
-body.dark .empty-state{
- border-color:#29415f;
-}
+body.dark .empty-state{border-color:#29415f}
 
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
+/* RESPONSIVE */
 
 @media(max-width:850px){
 
@@ -680,61 +626,37 @@ body.dark .empty-state{
   transition:transform .25s;
  }
 
- .sidebar.open{
-  transform:translateX(0);
- }
+ .sidebar.open{transform:translateX(0)}
 
  .main{
   width:100%;
   margin-left:0;
  }
 
- .menu-btn{
-  display:block;
- }
+ .menu-btn{display:block}
 
- .topbar{
-  padding:0 17px;
- }
+ .topbar{padding:12px 17px}
 
- .content{
-  padding:23px 17px 35px;
- }
+ .content{padding:23px 17px 35px}
 }
 
 @media(max-width:600px){
 
- .work-grid{
-  grid-template-columns:1fr;
- }
+ .work-grid{grid-template-columns:1fr}
+ .search-panel{grid-template-columns:1fr}
 
- .search-panel{
-  grid-template-columns:1fr;
- }
+ .page-heading h1{font-size:22px}
+ .page-heading{align-items:flex-start}
 
- .page-heading h1{
-  font-size:22px;
- }
+ .work-card{padding:17px}
+ .topbar{min-height:68px}
 
- .page-heading{
-  align-items:flex-start;
- }
+ .header-brand-name{font-size:17px}
+ .header-tagline{font-size:10px}
+ .user-info{font-size:12px}
 
- .work-card{
-  padding:17px;
- }
-
- .topbar{
-  height:68px;
- }
-
- .modal-box{
-  padding:19px;
- }
-
- .results-heading h2{
-  font-size:16px;
- }
+ .modal-box{padding:19px}
+ .results-heading h2{font-size:16px}
 }
 
 @media(max-width:360px){
@@ -744,26 +666,18 @@ body.dark .empty-state{
   padding-right:12px;
  }
 
- .work-card{
-  padding:14px;
- }
-
- .card-top{
-  gap:6px;
- }
+ .work-card{padding:14px}
+ .card-top{gap:6px}
 
  .status-badge{
   font-size:9px;
   padding:5px 7px;
  }
 
- .modal-actions{
-  flex-direction:column;
- }
+ .modal-actions{flex-direction:column}
 }
 </style>
 </head>
-
 <body>
 
 <div class="layout">
@@ -810,17 +724,22 @@ body.dark .empty-state{
 
  <header class="topbar">
 
-  <div style="display:flex;align-items:center;gap:12px">
+  <div class="topbar-left">
 
    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">
     ☰
    </button>
 
-   <div>
-    <div class="user-info" id="userName">Loading...</div>
-    <div class="user-id" id="userId"></div>
+   <div class="header-brand">
+    <div class="header-brand-name">SMARTWORK26</div>
+    <div class="header-tagline">Work for Everyone</div>
    </div>
 
+  </div>
+
+  <div style="text-align:right;min-width:0">
+   <div class="user-info" id="userName">Loading...</div>
+   <div class="user-id" id="userId"></div>
   </div>
 
  </header>
@@ -899,9 +818,7 @@ body.dark .empty-state{
 </main>
 </div>
 
-<!-- =====================================
-     APPLICATION MODAL
-===================================== -->
+<!-- APPLICATION MODAL -->
 
 <div class="modal" id="applyModal">
 
@@ -994,10 +911,6 @@ body.dark .empty-state{
  </div>
 
 </div>
-
-<!-- =====================================
-     LANGUAGE TRANSLATIONS
-===================================== -->
 
 <script>
 
@@ -1172,9 +1085,7 @@ const requestedWorkId=
 
 const t=()=>translations[language]||translations.en;
 
-/* =====================================
-   THEME AND PREFERENCES
-===================================== */
+/* THEME AND PREFERENCES */
 
 function applyTheme(){
 
@@ -1197,9 +1108,7 @@ function syncPreferences(){
 
 }
 
-/* =====================================
-   MESSAGE
-===================================== */
+/* MESSAGE */
 
 function setMessage(message,type=""){
 
@@ -1210,9 +1119,7 @@ function setMessage(message,type=""){
 
 }
 
-/* =====================================
-   LANGUAGE APPLICATION
-===================================== */
+/* LANGUAGE */
 
 function changeLanguage(){
 
@@ -1289,9 +1196,7 @@ function changeLanguage(){
 
 }
 
-/* =====================================
-   PREFERENCE SYNC
-===================================== */
+/* PREFERENCE SYNC */
 
 window.addEventListener("storage",event=>{
 
@@ -1314,9 +1219,7 @@ document.addEventListener("visibilitychange",()=>{
 
 });
 
-/* =====================================
-   SIDEBAR
-===================================== */
+/* SIDEBAR */
 
 document.getElementById("menuBtn").addEventListener("click",()=>{
 
@@ -1342,9 +1245,7 @@ document.addEventListener("click",event=>{
 
 });
 
-/* =====================================
-   SEARCH AND FILTER
-===================================== */
+/* SEARCH AND FILTER */
 
 document.getElementById("searchInput").addEventListener(
  "input",
@@ -1387,9 +1288,7 @@ document.querySelectorAll(".filter-btn").forEach(button=>{
 
 });
 
-/* =====================================
-   HTML ESCAPE
-===================================== */
+/* HTML ESCAPE */
 
 function escapeHTML(value){
 
@@ -1405,9 +1304,10 @@ function escapeHTML(value){
 
 }
 
-/* =====================================
-   PHOTO VIEWER
-===================================== */
+</script>
+<script>
+
+/* PHOTO VIEWER */
 
 function openPhotoViewer(photoUrl,workTitle="Work Photo"){
 
@@ -1448,7 +1348,6 @@ function openPhotoViewer(photoUrl,workTitle="Work Photo"){
  }
 
  const safeTitle=escapeHTML(workTitle);
-
  const safePhotoUrl=escapeHTML(url.href);
 
  photoTab.document.open();
@@ -1462,9 +1361,7 @@ function openPhotoViewer(photoUrl,workTitle="Work Photo"){
 
 <style>
 
-*{
- box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
  margin:0;
@@ -1515,13 +1412,8 @@ button{
  cursor:pointer;
 }
 
-.download-btn{
- background:#246BCE;
-}
-
-.close-photo-btn{
- background:#64748B;
-}
+.download-btn{background:#246BCE}
+.close-photo-btn{background:#64748B}
 
 button:disabled{
  opacity:.6;
@@ -1574,13 +1466,11 @@ document.getElementById("closePhotoBtn").onclick=()=>window.close();
 document.getElementById("downloadBtn").onclick=async()=>{
 
  const b=document.getElementById("downloadBtn");
-
  const m=document.getElementById("message");
 
  try{
 
   b.disabled=true;
-
   b.textContent="Downloading...";
 
   const r=await fetch(photoUrl);
@@ -1593,26 +1483,17 @@ document.getElementById("downloadBtn").onclick=async()=>{
 
   let ext="jpg";
 
-  if(blob.type==="image/png"){
-   ext="png";
-  }
-
-  if(blob.type==="image/webp"){
-   ext="webp";
-  }
+  if(blob.type==="image/png")ext="png";
+  if(blob.type==="image/webp")ext="webp";
 
   const u=URL.createObjectURL(blob);
-
   const a=document.createElement("a");
 
   a.href=u;
-
   a.download="SMARTWORK26-Work-Photo."+ext;
 
   document.body.appendChild(a);
-
   a.click();
-
   a.remove();
 
   setTimeout(()=>URL.revokeObjectURL(u),1000);
@@ -1622,13 +1503,11 @@ document.getElementById("downloadBtn").onclick=async()=>{
  }catch(e){
 
   console.error(e);
-
   m.textContent="Download failed. Please try again.";
 
  }finally{
 
   b.disabled=false;
-
   b.textContent="Download Photo";
 
  }
@@ -1644,9 +1523,7 @@ document.getElementById("downloadBtn").onclick=async()=>{
 
 }
 
-/* =====================================
-   RENDER AVAILABLE WORK
-===================================== */
+/* RENDER AVAILABLE WORK */
 
 function renderWorks(){
 
@@ -1846,9 +1723,7 @@ function renderWorks(){
 
 }
 
-/* =====================================
-   APPLICATION MODAL
-===================================== */
+/* APPLICATION MODAL */
 
 function openApplyModal(item){
 
@@ -1892,15 +1767,13 @@ document.getElementById("applyModal").addEventListener("click",e=>{
 
 });
 
-/* Initial preferences */
+/* INITIAL PREFERENCES */
 
 syncPreferences();
 
 </script>
 
-<!-- =====================================
-     FIREBASE MODULE
-===================================== -->
+<!-- FIREBASE MODULE -->
 
 <script type="module">
 
@@ -1925,13 +1798,11 @@ import {
  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* =====================================
-   FIREBASE CONFIG
-===================================== */
+/* FIREBASE CONFIG */
 
 const firebaseConfig={
 
- apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9z",
 
  authDomain:"smartwork26.firebaseapp.com",
 
@@ -1961,9 +1832,7 @@ function currentText(){
 
 }
 
-/* =====================================
-   AUTHENTICATION
-===================================== */
+/* AUTHENTICATION */
 
 onAuthStateChanged(firebaseAuth,async user=>{
 
@@ -2034,9 +1903,7 @@ onAuthStateChanged(firebaseAuth,async user=>{
 
 });
 
-/* =====================================
-   LOAD OPEN WORKS
-===================================== */
+/* LOAD OPEN WORKS */
 
 async function loadWorks(){
 
@@ -2073,9 +1940,7 @@ async function loadWorks(){
 
 }
 
-/* =====================================
-   LOAD MY APPLICATIONS
-===================================== */
+/* LOAD MY APPLICATIONS */
 
 async function loadMyApplications(){
 
@@ -2120,9 +1985,7 @@ async function loadMyApplications(){
 
 }
 
-/* =====================================
-   PROFILE VALIDATION
-===================================== */
+/* PROFILE VALIDATION */
 
 function isProfileComplete(profile){
 
@@ -2137,9 +2000,7 @@ function isProfileComplete(profile){
 
 }
 
-/* =====================================
-   APPLICATION SUBMISSION
-===================================== */
+/* APPLICATION SUBMISSION */
 
 document.getElementById("applicationForm").addEventListener(
  "submit",
@@ -2242,7 +2103,7 @@ document.getElementById("applicationForm").addEventListener(
     collection(firestore,"applications")
    );
 
-   /* Check previous applications */
+   /* CHECK PREVIOUS APPLICATIONS */
 
    const previousQuery=query(
     collection(firestore,"applications"),
@@ -2265,9 +2126,7 @@ document.getElementById("applicationForm").addEventListener(
 
    }
 
-   /* =====================================
-      FIRESTORE TRANSACTION
-   ===================================== */
+   /* FIRESTORE TRANSACTION */
 
    const result=await runTransaction(
     firestore,
@@ -2451,9 +2310,7 @@ document.getElementById("applicationForm").addEventListener(
     }
    );
 
-   /* =====================================
-      SUCCESS
-   ===================================== */
+   /* SUCCESS */
 
    appliedWorkIds.add(workDocId);
 
