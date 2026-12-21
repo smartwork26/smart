@@ -1252,20 +1252,26 @@ document.getElementById("searchInput").addEventListener(
  renderWorks
 );
 
-document.getElementById("categoryFilter").addEventListener("change",()=>{
+const categorySelect = document.getElementById("categoryFilter");
 
- document.querySelectorAll(".filter-btn").forEach(b=>{
+function updateCategoryFilter(){
 
-  b.classList.toggle(
+ const selected = categorySelect.value;
+
+ console.log("Selected category:", selected);
+
+ document.querySelectorAll(".filter-btn").forEach(button=>{
+  button.classList.toggle(
    "active",
-   b.dataset.filter===document.getElementById("categoryFilter").value
+   button.dataset.filter === selected
   );
-
  });
 
  renderWorks();
+}
 
-});
+categorySelect.addEventListener("change", updateCategoryFilter);
+categorySelect.addEventListener("input", updateCategoryFilter);
 
 document.querySelectorAll(".filter-btn").forEach(button=>{
 
