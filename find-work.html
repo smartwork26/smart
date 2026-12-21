@@ -1801,6 +1801,13 @@ if(!firebase.apps.length){
 }
 
 const firebaseAuth=firebase.auth();
+ firebaseAuth.onAuthStateChanged(user=>{
+ alert(
+  user
+   ? "LOGIN FOUND: "+user.uid
+   : "LOGIN NOT FOUND"
+ );
+});
 const firestore=firebase.firestore();
 
 let currentProfile=null;
