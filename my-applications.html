@@ -6,52 +6,177 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Applications - SMARTWORK26</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}
 
 :root{
- --bg:#f4f6fb;
- --card:#fff;
- --text:#17233d;
- --muted:#778399;
- --primary:#4263eb;
- --border:#e5e9f1;
+ --bg:#f1f6fd;
+ --card:#ffffff;
+ --text:#10213d;
+ --muted:#718099;
+ --line:#e7edf6;
+ --blue:#2864df;
+ --green:#07865e;
+ --shadow:0 5px 18px rgba(24,55,99,.08);
+}
+
+body.dark{
+ --bg:#111d30;
+ --card:#172944;
+ --text:#e8f0fc;
+ --muted:#a9bad2;
+ --line:#29415f;
+ --shadow:0 5px 18px rgba(0,0,0,.2);
 }
 
 body{
- margin:0;padding:18px;
- font-family:Arial,sans-serif;
- background:var(--bg);color:var(--text)
+ margin:0;
+ padding:18px;
+ font-family:'Inter','Noto Sans Tamil',sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ transition:background .2s,color .2s;
 }
 
 header{
- max-width:760px;margin:auto;
- background:#17233d;color:white;
- text-align:center;padding:22px;
- border-radius:15px
+ max-width:850px;
+ margin:0 auto;
+ padding:19px 20px;
+ text-align:center;
+ color:#fff;
+ background:linear-gradient(135deg,#2458c8,#3479ed);
+ border-radius:16px;
+ box-shadow:0 6px 18px rgba(40,100,223,.18);
 }
 
-.container{max-width:760px;margin:22px auto}
+header h1{
+ margin:0;
+ font-size:21px;
+ font-weight:800;
+ letter-spacing:.5px;
+}
+
+header p{
+ margin:5px 0 0;
+ font-size:13px;
+ font-weight:500;
+ opacity:.95;
+}
+
+.container{
+ max-width:850px;
+ margin:18px auto;
+}
+
+.section-title{
+ font-size:17px;
+ font-weight:700;
+ margin:0 0 13px;
+}
+
+#message{
+ text-align:center;
+ font-size:13px;
+ font-weight:600;
+ margin:16px 0;
+ color:var(--muted);
+ overflow-wrap:anywhere;
+}
 
 .app-card{
  background:var(--card);
- padding:19px;margin-bottom:15px;
+ padding:14px;
+ margin-bottom:11px;
  border-radius:13px;
- border:1px solid var(--border);
- box-shadow:0 4px 12px #17233d0b
+ border:1px solid var(--line);
+ box-shadow:var(--shadow);
 }
 
-.app-card h3{margin-top:0}
+.app-card h3{
+ font-size:15px;
+ font-weight:700;
+ margin:0 0 7px;
+ line-height:1.4;
+}
 
-.app-card p{
+.id-text{
+ font-size:11px;
+ color:var(--muted);
+ margin:0 0 5px;
+ line-height:1.5;
  overflow-wrap:anywhere;
- line-height:1.5;font-size:14px
+}
+
+.date-text{
+ font-size:11px;
+ color:var(--muted);
+ margin:0 0 10px;
+}
+
+.owner-info{
+ background:var(--bg);
+ padding:9px 11px;
+ border-radius:9px;
+ margin-top:9px;
+}
+
+.owner-info p{
+ font-size:12px;
+ margin:4px 0;
+ line-height:1.45;
+ overflow-wrap:anywhere;
+}
+
+.detail-title{
+ font-size:12px;
+ font-weight:700;
+ margin:12px 0 7px;
+}
+
+.detail-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:7px;
+}
+
+.detail-box{
+ min-width:0;
+ background:var(--bg);
+ padding:9px 10px;
+ border-radius:8px;
+ border:1px solid var(--line);
+ overflow-wrap:anywhere;
+}
+
+.detail-box small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ font-weight:500;
+ margin-bottom:4px;
+}
+
+.detail-box strong{
+ display:block;
+ color:var(--text);
+ font-size:12px;
+ font-weight:600;
+ line-height:1.4;
 }
 
 .status{
- padding:11px;border-radius:7px;
- font-weight:bold;text-align:center;
- margin-top:14px;font-size:13px
+ display:inline-block;
+ padding:7px 12px;
+ border-radius:7px;
+ font-weight:700;
+ text-align:center;
+ margin-top:11px;
+ font-size:10px;
+ letter-spacing:.3px;
 }
 
 .pending{background:#fff0d9;color:#80521f}
@@ -61,75 +186,54 @@ header{
 .completion_requested{background:#f0e8ff;color:#7041a6}
 .completed{background:#d9f5ed;color:#08775d}
 
-.detail-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:8px;margin-top:12px
-}
+body.dark .pending{background:#493820;color:#ffd38b}
+body.dark .accepted{background:#193f35;color:#8ce2b6}
+body.dark .rejected{background:#4a292b;color:#ffaaa5}
+body.dark .in_progress{background:#20385e;color:#a9c5ff}
+body.dark .completion_requested{background:#3b2b55;color:#d2b2ff}
+body.dark .completed{background:#17483d;color:#8ce5cd}
 
-.detail-box{
- background:#f4f6fb;padding:11px;
- border-radius:8px;font-size:13px;
- overflow-wrap:anywhere
-}
-
-.detail-box small{
- display:block;color:#778399;margin-bottom:5px
-}
-
-.detail-box strong{font-size:14px}
-
-.id-text{
- font-size:12px;color:var(--muted)
-}
-
-.section-title{
- margin-top:20px;margin-bottom:12px
-}
-
-.lang{
- padding:8px 13px;border:1px solid white;
- border-radius:7px;background:transparent;
- color:white;font-weight:bold;margin:3px;
- cursor:pointer
+.empty{
+ text-align:center;
+ padding:25px 15px;
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:12px;
+ color:var(--muted);
+ font-size:13px;
+ box-shadow:var(--shadow);
 }
 
 .back{
- display:block;text-align:center;
- margin:25px;color:#4263eb;
- font-weight:bold;text-decoration:none
+ display:block;
+ max-width:850px;
+ text-align:center;
+ margin:20px auto;
+ padding:12px;
+ color:var(--blue);
+ font-size:13px;
+ font-weight:700;
+ text-decoration:none;
+ border:1px solid var(--line);
+ background:var(--card);
+ border-radius:10px;
 }
 
-#message{
- text-align:center;font-weight:bold;
- margin:20px;overflow-wrap:anywhere;
- color:var(--muted)
-}
-
-.empty{
- text-align:center;padding:30px 15px;
- background:white;border-radius:12px;
- color:#778399;font-size:14px
-}
-
-.date-text{
- color:var(--muted);
- font-size:12px
-}
-
-.owner-info{
- background:#f4f6fb;
- padding:12px;border-radius:9px;
- margin-top:12px
-}
-
-.owner-info p{margin:5px 0}
+.back:active{opacity:.7}
 
 @media(max-width:500px){
  body{padding:10px}
- header{padding:17px}
- .detail-grid{grid-template-columns:1fr}
- .app-card{padding:15px}
+ header{padding:16px;border-radius:13px}
+ header h1{font-size:19px}
+ .container{margin:15px auto}
+ .section-title{font-size:15px}
+ .app-card{padding:12px}
+ .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .detail-box{padding:8px}
+ .detail-box small{font-size:9px}
+ .detail-box strong{font-size:11px}
+ .owner-info p{font-size:11px}
+ .app-card h3{font-size:14px}
 }
 </style>
 </head>
@@ -139,9 +243,6 @@ header{
 <header>
  <h1>SMARTWORK26</h1>
  <p id="heading">My Applications</p>
-
- <button class="lang" onclick="changeLanguage('en')">English</button>
- <button class="lang" onclick="changeLanguage('ta')">தமிழ்</button>
 </header>
 
 <div class="container">
@@ -159,7 +260,6 @@ header{
 <a class="back" href="worker-dashboard.html" id="back">
  ← Back to Worker Dashboard
 </a>
-
 
 <script type="module">
 
@@ -182,9 +282,7 @@ import {
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-/* =================================
-   FIREBASE CONFIGURATION
-================================= */
+/* FIREBASE CONFIGURATION */
 
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
@@ -197,158 +295,126 @@ const firebaseConfig={
 };
 
 const app=initializeApp(firebaseConfig);
-
 const auth=getAuth(app);
 const db=getFirestore(app);
 
 
-/* =================================
-   PAGE ELEMENTS
-================================= */
+/* PAGE ELEMENTS */
 
 const message=document.getElementById("message");
+const applicationList=document.getElementById("applicationList");
 
-const applicationList=
- document.getElementById("applicationList");
-
-let lang=localStorage.getItem("sw26_language")||"en";
+let lang=localStorage.getItem("smartwork26Language")||"en";
 
 let currentUser=null;
 let unsubscribeApplications=null;
 let applicationRecords=[];
 
 
-/* =================================
-   LANGUAGE
-================================= */
+/* LANGUAGE DATA */
 
 const words={
 
  en:{
   heading:"My Applications",
   subheading:"All My Applications",
-
   loading:"Loading your applications...",
   login:"Please login first.",
   empty:"You haven't applied for any work yet.",
-
   applicationId:"Application ID",
   workId:"Work ID",
-
   workTitle:"Work Title",
   owner:"Work Owner",
   ownerEmail:"Owner Email",
   appliedOn:"Applied On",
-
   expectedRate:"Expected Rate",
   duration:"Estimated Duration",
   resources:"Required Resources",
-
-  payment:"Payment Rate",
-  budget:"Budget Amount",
-  workers:"Number of Workers",
-  workDuration:"Work Duration",
-
   pending:"PENDING",
   accepted:"ACCEPTED",
   rejected:"REJECTED",
   in_progress:"IN PROGRESS",
   completion_requested:"COMPLETION REQUESTED",
   completed:"COMPLETED",
-
   notProvided:"Not provided",
-
   count:" application(s) found.",
-
   back:"← Back to Worker Dashboard",
-
-  error:"Unable to load applications: "
+  error:"Unable to load applications: ",
+  details:"Application Details"
  },
 
  ta:{
   heading:"எனது விண்ணப்பங்கள்",
   subheading:"என்னுடைய அனைத்து விண்ணப்பங்கள்",
-
   loading:"உங்கள் விண்ணப்பங்கள் ஏற்றப்படுகிறது...",
   login:"முதலில் Login செய்யவும்.",
   empty:"நீங்கள் இன்னும் எந்த வேலைக்கும் விண்ணப்பிக்கவில்லை.",
-
   applicationId:"விண்ணப்ப எண்",
   workId:"வேலை எண்",
-
   workTitle:"வேலை தலைப்பு",
   owner:"வேலை வழங்குபவர்",
   ownerEmail:"Owner Email",
   appliedOn:"விண்ணப்பித்த தேதி",
-
   expectedRate:"எதிர்பார்க்கும் தொகை",
   duration:"தேவையான காலம்",
   resources:"தேவையான பொருட்கள்",
-
-  payment:"கட்டண முறை",
-  budget:"பட்ஜெட் தொகை",
-  workers:"தேவையான நபர்கள்",
-  workDuration:"வேலை காலம்",
-
   pending:"நிலுவையில் உள்ளது",
   accepted:"ஏற்றுக்கொள்ளப்பட்டது",
   rejected:"நிராகரிக்கப்பட்டது",
   in_progress:"வேலை நடைபெறுகிறது",
   completion_requested:"முடித்ததாக கோரிக்கை",
   completed:"முடிக்கப்பட்டது",
-
   notProvided:"வழங்கப்படவில்லை",
-
   count:" விண்ணப்பங்கள் கிடைத்துள்ளன.",
-
   back:"← Worker Dashboard செல்லவும்",
-
-  error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை: "
+  error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை: ",
+  details:"விண்ணப்ப விவரங்கள்"
  }
 
 };
 
 
-/* =================================
-   LANGUAGE UPDATE
-================================= */
+/* LANGUAGE UPDATE */
 
 function updatePageLanguage(){
 
  const t=words[lang];
 
- document.documentElement.lang=
-  lang==="ta"?"ta":"en";
+ document.documentElement.lang=lang==="ta"?"ta":"en";
 
- document.getElementById("heading").textContent=
-  t.heading;
-
- document.getElementById("subheading").textContent=
-  t.subheading;
-
- document.getElementById("back").textContent=
-  t.back;
+ document.getElementById("heading").textContent=t.heading;
+ document.getElementById("subheading").textContent=t.subheading;
+ document.getElementById("back").textContent=t.back;
 
 }
 
-window.changeLanguage=function(value){
+function syncLanguage(){
 
- lang=value;
+ const saved=localStorage.getItem("smartwork26Language")||"en";
 
- localStorage.setItem("sw26_language",lang);
-
- updatePageLanguage();
-
- if(currentUser){
-  renderApplications();
+ if(saved==="en"||saved==="ta"){
+  lang=saved;
  }
 
-};
+ updatePageLanguage();
+}
 
 
-/* =================================
-   SAFE VALUE FORMAT
-================================= */
+/* THEME UPDATE */
+
+function syncTheme(){
+
+ const savedTheme=localStorage.getItem("sw26_theme")||"light";
+
+ document.body.classList.toggle(
+  "dark",
+  savedTheme==="dark"
+ );
+
+}
+
+
+/* SAFE VALUE FORMAT */
 
 function safeValue(value){
 
@@ -373,17 +439,15 @@ function safeValue(value){
  }
 
  return String(value);
+
 }
 
 
-/* =================================
-   CREATE DETAIL BOX
-================================= */
+/* CREATE DETAIL BOX */
 
 function addInfoBox(container,label,value){
 
  const box=document.createElement("div");
-
  box.className="detail-box";
 
  const small=document.createElement("small");
@@ -393,15 +457,12 @@ function addInfoBox(container,label,value){
  strong.textContent=safeValue(value);
 
  box.append(small,strong);
-
  container.appendChild(box);
 
 }
 
 
-/* =================================
-   DATE FORMAT
-================================= */
+/* DATE FORMAT */
 
 function formatDate(value){
 
@@ -436,9 +497,24 @@ function formatDate(value){
 }
 
 
-/* =================================
-   STATUS FORMAT
-================================= */
+/* DATE SORT */
+
+function getDateSeconds(value){
+
+ if(!value)return 0;
+
+ if(value.seconds)return value.seconds;
+
+ if(value.toDate)return Math.floor(value.toDate().getTime()/1000);
+
+ const date=new Date(value);
+
+ return isNaN(date.getTime())?0:Math.floor(date.getTime()/1000);
+
+}
+
+
+/* STATUS FORMAT */
 
 function getStatus(status){
 
@@ -458,9 +534,7 @@ function getStatus(status){
 }
 
 
-/* =================================
-   AUTHENTICATION
-================================= */
+/* AUTHENTICATION */
 
 onAuthStateChanged(auth,user=>{
 
@@ -477,8 +551,8 @@ onAuthStateChanged(auth,user=>{
  if(!user){
 
   message.textContent=words[lang].login;
-
   return;
+
  }
 
  loadApplications(user);
@@ -486,18 +560,12 @@ onAuthStateChanged(auth,user=>{
 });
 
 
-/* =================================
-   LOAD MY APPLICATIONS
-================================= */
+/* LOAD MY APPLICATIONS */
 
 function loadApplications(user){
 
- const t=words[lang];
-
- message.textContent=t.loading;
-
+ message.textContent=words[lang].loading;
  applicationList.innerHTML="";
-
 
  try{
 
@@ -505,7 +573,6 @@ function loadApplications(user){
    collection(db,"applications"),
    where("userId","==",user.uid)
   );
-
 
   unsubscribeApplications=onSnapshot(
    q,
@@ -529,8 +596,13 @@ function loadApplications(user){
 
     applicationRecords.sort((a,b)=>{
 
-     const aDate=a.data.createdAt?.seconds||0;
-     const bDate=b.data.createdAt?.seconds||0;
+     const aDate=getDateSeconds(
+      a.data.appliedAt||a.data.createdAt
+     );
+
+     const bDate=getDateSeconds(
+      b.data.appliedAt||b.data.createdAt
+     );
 
      return bDate-aDate;
 
@@ -563,9 +635,7 @@ function loadApplications(user){
 }
 
 
-/* =================================
-   RENDER APPLICATIONS
-================================= */
+/* RENDER APPLICATIONS */
 
 function renderApplications(){
 
@@ -577,36 +647,35 @@ function renderApplications(){
 
   message.textContent=t.empty;
 
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent=t.empty;
+
+  applicationList.appendChild(empty);
+
   return;
  }
 
- message.textContent=
-  applicationRecords.length+t.count;
-
+ message.textContent=applicationRecords.length+t.count;
 
  applicationRecords.forEach(item=>{
-
   showApplication(item.id,item.data);
-
  });
 
 }
 
 
-/* =================================
-   SHOW APPLICATION CARD
-================================= */
+/* SHOW APPLICATION CARD */
 
 function showApplication(applicationId,data){
 
  const t=words[lang];
 
  const card=document.createElement("div");
-
  card.className="app-card";
 
 
- /* WORK TITLE */
+ // WORK TITLE
 
  const title=document.createElement("h3");
 
@@ -616,10 +685,9 @@ function showApplication(applicationId,data){
   "Work Application";
 
 
- /* APPLICATION ID */
+ // APPLICATION ID AND WORK ID
 
  const ids=document.createElement("p");
-
  ids.className="id-text";
 
  ids.textContent=
@@ -630,21 +698,19 @@ function showApplication(applicationId,data){
   (data.workId||t.notProvided);
 
 
- /* APPLIED DATE */
+ // APPLIED DATE
 
  const date=document.createElement("p");
-
  date.className="date-text";
 
  date.textContent=
   t.appliedOn+": "+
-  formatDate(data.createdAt);
+  formatDate(data.appliedAt||data.createdAt);
 
 
- /* WORK OWNER */
+ // WORK OWNER
 
  const ownerBox=document.createElement("div");
-
  ownerBox.className="owner-info";
 
  const owner=document.createElement("p");
@@ -662,55 +728,50 @@ function showApplication(applicationId,data){
  ownerBox.append(owner,ownerEmail);
 
 
- /* APPLICATION DETAILS */
+ // APPLICATION DETAILS
 
  const detailTitle=document.createElement("h4");
-
- detailTitle.textContent=
-  lang==="ta"?"விண்ணப்ப விவரங்கள்":"Application Details";
-
+ detailTitle.className="detail-title";
+ detailTitle.textContent=t.details;
 
  const tender=document.createElement("div");
-
  tender.className="detail-grid";
 
  addInfoBox(
   tender,
   t.expectedRate,
-  data.expectedRate ??
-  data.expectedRateAmount ??
+  data.expectedRate??
+  data.expectedRateAmount??
   data.proposedRate
  );
 
  addInfoBox(
   tender,
   t.duration,
-  data.estimatedDuration ??
-  data.estimatedTime ??
+  data.estimatedDuration??
+  data.estimatedTime??
   data.workDuration
  );
 
  addInfoBox(
   tender,
   t.resources,
-  data.requiredResources ??
-  data.resources ??
+  data.requiredResources??
+  data.resources??
   data.materials
  );
 
 
- /* STATUS */
+ // STATUS
 
  const statusValue=getStatus(data.status);
 
  const status=document.createElement("div");
-
  status.className="status "+statusValue;
-
  status.textContent=t[statusValue];
 
 
- /* FINAL CARD */
+ // FINAL CARD
 
  card.append(
   title,
@@ -727,11 +788,10 @@ function showApplication(applicationId,data){
 }
 
 
-/* =================================
-   INITIAL LANGUAGE
-================================= */
+/* INITIAL SETTINGS */
 
-updatePageLanguage();
+syncLanguage();
+syncTheme();
 
 </script>
 
