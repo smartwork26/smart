@@ -1785,7 +1785,7 @@ syncPreferences();
 /* FIREBASE CONFIG */
 
 const firebaseConfig={
- apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9z",
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
  authDomain:"smartwork26.firebaseapp.com",
  projectId:"smartwork26",
  storageBucket:"smartwork26.firebasestorage.app",
@@ -1794,6 +1794,7 @@ const firebaseConfig={
  measurementId:"G-C6E06WXKSY"
 };
 
+
 /* INITIALIZATION */
 
 if(!firebase.apps.length){
@@ -1801,13 +1802,6 @@ if(!firebase.apps.length){
 }
 
 const firebaseAuth=firebase.auth();
- firebaseAuth.onAuthStateChanged(user=>{
- alert(
-  user
-   ? "LOGIN FOUND: "+user.uid
-   : "LOGIN NOT FOUND"
- );
-});
 const firestore=firebase.firestore();
 
 let currentProfile=null;
