@@ -264,47 +264,47 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
   <div class="brand-mark">S</div>
   <div>
    <div class="brand-name">SMARTWORK26</div>
-   <div class="brand-tag">Work for Everyone</div>
+   <div class="brand-tag" data-i18n="tagline">Work for Everyone</div>
   </div>
  </div>
 
  <nav class="nav">
-  <a class="active" href="owner-dashboard.html"><span class="ico">⌂</span>Home</a>
-  <a href="active-work.html"><span class="ico">ϟ</span>Active Work</a>
-  <button type="button" onclick="toggleHistory()"><span class="ico">◷</span>History<span style="margin-left:auto">⌄</span></button>
+  <a class="active" href="owner-dashboard.html"><span class="ico">⌂</span><span data-i18n="home">Home</span></a>
+  <a href="active-work.html"><span class="ico">ϟ</span><span data-i18n="activeWork">Active Work</span></a>
+  <button type="button" onclick="toggleHistory()"><span class="ico">◷</span><span data-i18n="history">History</span><span style="margin-left:auto">⌄</span></button>
 
   <div class="subnav" id="historyNav" hidden>
-   <a href="owner-completed.html">🟢 Completed</a>
-   <a href="owner-rejected.html">🔴 Rejected</a>
+   <a href="owner-completed.html">🟢 <span data-i18n="completed">Completed</span></a>
+   <a href="owner-rejected.html">🔴 <span data-i18n="rejected">Rejected</span></a>
   </div>
 
-  <a href="give-work.html"><span class="ico">⊕</span>Give Work</a>
-  <a href="applicants.html"><span class="ico">♙</span>My Work Applicants</a>
-  <a href="my-posted-works.html"><span class="ico">▤</span>My Posted Works</a>
-  <a href="profile.html?from=owner">My Profile</a>
+  <a href="give-work.html"><span class="ico">⊕</span><span data-i18n="giveWork">Give Work</span></a>
+  <a href="applicants.html"><span class="ico">♙</span><span data-i18n="myApplicants">My Work Applicants</span></a>
+  <a href="my-posted-works.html"><span class="ico">▤</span><span data-i18n="myPostedWorks">My Posted Works</span></a>
+  <a href="profile.html?from=owner" data-i18n="myProfile">My Profile</a>
 
   <!-- SWITCH ROLE -->
   <button type="button" onclick="switchRole()">
-   <span class="ico">⇄</span>Switch Role
+   <span class="ico">⇄</span><span data-i18n="switchRole">Switch Role</span>
   </button>
 
   <button type="button" onclick="logout()">
-   <span class="ico">↪</span>Logout
+   <span class="ico">↪</span><span data-i18n="logout">Logout</span>
   </button>
  </nav>
 
  <div class="side-divider"></div>
 
  <div class="side-setting">
-  ◎ &nbsp; Language
+  ◎ &nbsp; <span data-i18n="language">Language</span>
   <select id="languageSelect" onchange="changeLanguage(this.value)">
    <option value="en">English</option>
-   <option value="ta">Tamil</option>
+   <option value="ta">தமிழ்</option>
   </select>
  </div>
 
  <div class="side-setting">
-  ◉ &nbsp; Theme
+  ◉ &nbsp; <span data-i18n="theme">Theme</span>
   <select id="themeSelect" onchange="setTheme(this.value)">
    <option value="light">Light</option>
    <option value="dark">Dark</option>
@@ -334,8 +334,8 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 
 <section class="hero">
  <div>
-  <h1 id="welcomeTitle">Welcome Back! 👋</h1>
-  <p>Find work, give work and<br>grow together with<br>SMARTWORK26.</p>
+  <h1 id="welcomeTitle" data-i18n="welcome">Welcome Back! 👋</h1>
+  <p data-i18n-html="heroText">Find work, give work and<br>grow together with<br>SMARTWORK26.</p>
  </div>
  <div class="hero-art">👷🏻‍♂️🤝👨🏻‍💼</div>
 </section>
@@ -343,46 +343,46 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 <section class="quick-grid">
  <a class="quick blue" href="give-work.html">
   <div class="qico">⊕</div>
-  <h3>Give Work</h3>
-  <p>Post new work opportunities</p>
+  <h3 data-i18n="giveWork">Give Work</h3>
+  <p data-i18n="postWorkDesc">Post new work opportunities</p>
   <span class="arrow">➜</span>
  </a>
  <a class="quick green" href="applicants.html">
   <div class="qico">▤</div>
-  <h3>My Work Applicants</h3>
-  <p>Review and manage applicants</p>
+  <h3 data-i18n="myApplicants">My Work Applicants</h3>
+  <p data-i18n="reviewApplicants">Review and manage applicants</p>
   <span class="arrow">➜</span>
  </a>
 </section>
 
 <section class="panel">
  <div class="panel-head">
-  <h2>⚡ My Active Work</h2>
-  <a class="view-all" href="active-work.html">View All →</a>
+  <h2>⚡ <span data-i18n="myActiveWork">My Active Work</span></h2>
+  <a class="view-all" href="active-work.html"><span data-i18n="viewAll">View All</span> →</a>
  </div>
- <div id="activeWorkList"><div class="empty">Loading active work...</div></div>
+ <div id="activeWorkList"><div class="empty" data-i18n="loadingActive">Loading active work...</div></div>
 </section>
 
 <section class="stats">
- <div class="stat"><div class="stat-icon">♟</div><div><strong id="statUserId">—</strong><small>Your User ID</small></div></div>
- <div class="stat"><div class="stat-icon">▣</div><div><strong id="activeCount">0</strong><small>Active Work</small></div></div>
- <div class="stat"><div class="stat-icon">✓</div><div><strong id="completedCount">0</strong><small>Completed Work</small></div></div>
- <div class="stat"><div class="stat-icon">★</div><div><strong id="ratingValue">—</strong><small>Average Rating</small></div></div>
+ <div class="stat"><div class="stat-icon">♟</div><div><strong id="statUserId">—</strong><small data-i18n="yourUserId">Your User ID</small></div></div>
+ <div class="stat"><div class="stat-icon">▣</div><div><strong id="activeCount">0</strong><small data-i18n="activeWork">Active Work</small></div></div>
+ <div class="stat"><div class="stat-icon">✓</div><div><strong id="completedCount">0</strong><small data-i18n="completedWork">Completed Work</small></div></div>
+ <div class="stat"><div class="stat-icon">★</div><div><strong id="ratingValue">—</strong><small data-i18n="averageRating">Average Rating</small></div></div>
 </section>
 
 <section class="lower-grid">
  <div class="panel">
-  <div class="panel-head"><h2>▥ Quick Info</h2></div>
-  <div class="info-row"><span class="info-label">▤ Posted Work</span><strong id="mainRecordCount">0</strong></div>
-  <div class="info-row"><span class="info-label">♙ My Applicants</span><strong id="secondaryRecordCount">0</strong></div>
-  <div class="info-row"><span class="info-label">⚡ Active Work</span><strong id="quickActiveCount">0</strong></div>
-  <div class="info-row"><span class="info-label">✓ Completed Work</span><strong id="quickCompletedCount">0</strong></div>
-  <div class="info-row"><span class="info-label">✕ Rejected</span><strong id="rejectedCount">0</strong></div>
+  <div class="panel-head"><h2>▥ <span data-i18n="quickInfo">Quick Info</span></h2></div>
+  <div class="info-row"><span class="info-label">▤ <span data-i18n="postedWork">Posted Work</span></span><strong id="mainRecordCount">0</strong></div>
+  <div class="info-row"><span class="info-label">♙ <span data-i18n="myApplicantsShort">My Applicants</span></span><strong id="secondaryRecordCount">0</strong></div>
+  <div class="info-row"><span class="info-label">⚡ <span data-i18n="activeWork">Active Work</span></span><strong id="quickActiveCount">0</strong></div>
+  <div class="info-row"><span class="info-label">✓ <span data-i18n="completedWork">Completed Work</span></span><strong id="quickCompletedCount">0</strong></div>
+  <div class="info-row"><span class="info-label">✕ <span data-i18n="rejected">Rejected</span></span><strong id="rejectedCount">0</strong></div>
  </div>
 
  <div class="panel">
-  <div class="panel-head"><h2>♧ Recent Updates</h2></div>
-  <div id="recentUpdates"><div class="empty">Your latest updates will appear here.</div></div>
+  <div class="panel-head"><h2>♧ <span data-i18n="recentUpdates">Recent Updates</span></h2></div>
+  <div id="recentUpdates"><div class="empty" data-i18n="latestUpdates">Your latest updates will appear here.</div></div>
  </div>
 </section>
 
@@ -442,7 +442,7 @@ async function logout(){
   location.href='login.html';
  }catch(e){
   console.error(e);
-  alert('Logout failed. Please try again.');
+  alert(t('logoutFailed'));
  }
 }
 
@@ -462,9 +462,21 @@ function applyTheme(){
  setTheme(value);
 }
 
+const translations={
+ en:{tagline:'Work for Everyone',home:'Home',activeWork:'Active Work',history:'History',completed:'Completed',rejected:'Rejected',giveWork:'Give Work',myApplicants:'My Work Applicants',myPostedWorks:'My Posted Works',myProfile:'My Profile',switchRole:'Switch Role',logout:'Logout',language:'Language',theme:'Theme',welcome:'Welcome Back! 👋',heroText:'Find work, give work and<br>grow together with<br>SMARTWORK26.',postWorkDesc:'Post new work opportunities',reviewApplicants:'Review and manage applicants',myActiveWork:'My Active Work',viewAll:'View All',yourUserId:'Your User ID',completedWork:'Completed Work',averageRating:'Average Rating',quickInfo:'Quick Info',postedWork:'Posted Work',myApplicantsShort:'My Applicants',recentUpdates:'Recent Updates',loadingActive:'Loading active work...',latestUpdates:'Your latest updates will appear here.',noActive:'No active work found.',waitingApproval:'WAITING FOR APPROVAL',viewDetails:'View Details',active:'ACTIVE',approved:'Approved',inProgress:'In Progress',worker:'Worker',chatWorker:'Chat with Worker',noRecent:'No recent updates found.',applicationStatus:'Application Status',applicationMissing:'Application or Work document ID is missing.',workerUnavailable:'Worker details are not available.',applicationIdMissing:'Application ID is missing.',unableActive:'Unable to load active work: ',unableUpdates:'Unable to load updates.',userNotFound:'User profile not found.',invalidRole:'Invalid user role.',verifyError:'Unable to verify your account. Please try again.',logoutConfirm:'Do you want to logout?',logoutFailed:'Logout failed. Please try again.'},
+ ta:{tagline:'அனைவருக்கும் வேலை',home:'முகப்பு',activeWork:'செயலில் உள்ள வேலைகள்',history:'வரலாறு',completed:'முடிக்கப்பட்டவை',rejected:'நிராகரிக்கப்பட்டவை',giveWork:'வேலை வழங்கு',myApplicants:'விண்ணப்பதாரர்கள்',myPostedWorks:'நான் பதிவிட்ட வேலைகள்',myProfile:'எனது சுயவிவரம்',switchRole:'பங்கை மாற்று',logout:'வெளியேறு',language:'மொழி',theme:'தீம்',welcome:'மீண்டும் வரவேற்கிறோம்! 👋',heroText:'வேலை தேடுங்கள், வேலை வழங்குங்கள்<br>SMARTWORK26 உடன்<br>ஒன்றாக வளருங்கள்.',postWorkDesc:'புதிய வேலை வாய்ப்புகளைப் பதிவிடுங்கள்',reviewApplicants:'விண்ணப்பதாரர்களைப் பார்வையிட்டு நிர்வகிக்கவும்',myActiveWork:'எனது செயலில் உள்ள வேலைகள்',viewAll:'அனைத்தையும் பார்',yourUserId:'உங்கள் பயனர் ID',completedWork:'முடிக்கப்பட்ட வேலைகள்',averageRating:'சராசரி மதிப்பீடு',quickInfo:'விரைவு விவரங்கள்',postedWork:'பதிவிட்ட வேலைகள்',myApplicantsShort:'எனது விண்ணப்பதாரர்கள்',recentUpdates:'சமீபத்திய புதுப்பிப்புகள்',loadingActive:'செயலில் உள்ள வேலைகள் ஏற்றப்படுகிறது...',latestUpdates:'உங்கள் சமீபத்திய புதுப்பிப்புகள் இங்கே தோன்றும்.',noActive:'செயலில் உள்ள வேலைகள் இல்லை.',waitingApproval:'ஒப்புதலுக்காக காத்திருக்கிறது',viewDetails:'விவரங்களைப் பார்',active:'செயலில் உள்ளது',approved:'ஒப்புதல் அளிக்கப்பட்டது',inProgress:'நடைபெறுகிறது',worker:'பணியாளர்',chatWorker:'பணியாளருடன் உரையாடு',noRecent:'சமீபத்திய புதுப்பிப்புகள் இல்லை.',applicationStatus:'விண்ணப்ப நிலை',applicationMissing:'விண்ணப்பம் அல்லது வேலை ஆவண ID இல்லை.',workerUnavailable:'பணியாளர் விவரங்கள் கிடைக்கவில்லை.',applicationIdMissing:'விண்ணப்ப ID இல்லை.',unableActive:'செயலில் உள்ள வேலைகளை ஏற்ற முடியவில்லை: ',unableUpdates:'புதுப்பிப்புகளை ஏற்ற முடியவில்லை.',userNotFound:'பயனர் சுயவிவரம் கிடைக்கவில்லை.',invalidRole:'தவறான பயனர் பங்கு.',verifyError:'உங்கள் கணக்கைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.',logoutConfirm:'வெளியேற விரும்புகிறீர்களா?',logoutFailed:'வெளியேற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.'}
+};
+
+function t(key){
+ const lang=localStorage.getItem('smartwork26Language')==='ta'?'ta':'en';
+ return (translations[lang]&&translations[lang][key])||translations.en[key]||key;
+}
+
 function changeLanguage(value){
- localStorage.setItem('smartwork26Language',value);
+ localStorage.setItem('smartwork26Language',value==='ta'?'ta':'en');
  applyLanguage(value);
+ renderActive();
+ renderUpdates();
 }
 
 function applyLanguage(value){
@@ -472,6 +484,14 @@ function applyLanguage(value){
  document.documentElement.lang=language;
  const selector=document.getElementById('languageSelect');
  if(selector) selector.value=language;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{
+  const key=el.getAttribute('data-i18n');
+  el.textContent=t(key);
+ });
+ document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+  const key=el.getAttribute('data-i18n-html');
+  el.innerHTML=t(key);
+ });
 }
 
 applyTheme();
@@ -496,7 +516,7 @@ function getDateValue(value){
 function openCompletionDetails(work){
 
  if(!work.applicationDocId || !work.workDocId){
-  alert('Application or Work document ID is missing.');
+  alert(t('applicationMissing'));
   return;
  }
 
@@ -519,7 +539,7 @@ function renderActive(){
  list.innerHTML='';
 
  if(!activeWorks.length){
-  list.innerHTML='<div class="empty">No active work found.</div>';
+  list.innerHTML='<div class="empty">'+t('noActive')+'</div>';
   return;
  }
 
@@ -550,12 +570,12 @@ function renderActive(){
 
    const badge=document.createElement('span');
    badge.className='waiting-badge';
-   badge.textContent='WAITING FOR APPROVAL';
+   badge.textContent=t('waitingApproval');
 
    const view=document.createElement('button');
    view.type='button';
    view.className='waiting-view-btn';
-   view.textContent='View Details';
+   view.textContent=t('viewDetails');
 
    view.onclick=()=>openCompletionDetails(work);
 
@@ -574,11 +594,11 @@ function renderActive(){
 
   const heading=document.createElement('div');
   heading.className='active-heading';
-  heading.textContent='⚡ My Active Jobs';
+  heading.textContent='⚡ '+t('myActiveWork');
 
   const activeLabel=document.createElement('span');
   activeLabel.className='active-label';
-  activeLabel.textContent='ACTIVE';
+  activeLabel.textContent=t('active');
 
   top.append(heading,activeLabel);
 
@@ -595,7 +615,7 @@ function renderActive(){
 
   const status=document.createElement('span');
   status.className='status';
-  status.textContent=currentStatus==='accepted'?'Approved':'In Progress';
+  status.textContent=currentStatus==='accepted'?t('approved'):t('inProgress');
 
   const worker=document.createElement('span');
   worker.className='worker-info';
@@ -606,7 +626,7 @@ function renderActive(){
    work.workerEmail||
    'Worker';
 
-  worker.textContent='Worker: '+safeText(applicantName);
+  worker.textContent=t('worker')+': '+safeText(applicantName);
 
   middle.append(status,worker);
 
@@ -615,7 +635,7 @@ function renderActive(){
 
   const details=document.createElement('button');
   details.className='active-btn';
-  details.textContent='View Details';
+  details.textContent=t('viewDetails');
 
   details.onclick=()=>{
 
@@ -642,17 +662,17 @@ function renderActive(){
 
   const chat=document.createElement('button');
   chat.className='active-btn chat-btn';
-  chat.textContent='Chat with Worker';
+  chat.textContent=t('chatWorker');
 
   chat.onclick=()=>{
 
    if(!work.workerUid){
-    alert('Worker details are not available.');
+    alert(t('workerUnavailable'));
     return;
    }
 
    if(!work.applicationDocId){
-    alert('Application ID is missing.');
+    alert(t('applicationIdMissing'));
     return;
    }
 
@@ -687,7 +707,7 @@ function renderUpdates(){
   .slice(0,4);
 
  if(!recent.length){
-  box.innerHTML='<div class="empty">No recent updates found.</div>';
+  box.innerHTML='<div class="empty">'+t('noRecent')+'</div>';
   return;
  }
 
@@ -706,7 +726,7 @@ function renderUpdates(){
   strong.textContent=safeText(r.workTitle||r.title||'Work application');
 
   const p=document.createElement('p');
-  p.textContent='Application Status: '+safeText(r.status);
+  p.textContent=t('applicationStatus')+': '+safeText(r.status);
 
   body.append(strong,p);
 
@@ -862,11 +882,11 @@ async function loadDashboard(){
   console.error('Dashboard load error:',error);
 
   document.getElementById('activeWorkList').innerHTML=
-   '<div class="empty error">Unable to load active work: '+
+   '<div class="empty error">'+t('unableActive')+
    safeText(error.message)+'</div>';
 
   document.getElementById('recentUpdates').innerHTML=
-   '<div class="empty error">Unable to load updates.</div>';
+   '<div class="empty error">'+t('unableUpdates')+'</div>';
 
  }
 }
@@ -921,7 +941,7 @@ auth.onAuthStateChanged(async user=>{
    .get();
 
   if(!userSnap.exists){
-   alert('User profile not found.');
+   alert(t('userNotFound'));
    await auth.signOut();
    location.replace('login.html');
    return;
@@ -945,7 +965,7 @@ auth.onAuthStateChanged(async user=>{
 
   // INVALID ROLE
   if(role!=='owner'){
-   alert('Invalid user role.');
+   alert(t('invalidRole'));
    return;
   }
 
@@ -976,7 +996,7 @@ auth.onAuthStateChanged(async user=>{
  }catch(error){
 
   console.error('Role verification error:',error);
-  alert('Unable to verify your account. Please try again.');
+  alert(t('verifyError'));
 
  }
 
