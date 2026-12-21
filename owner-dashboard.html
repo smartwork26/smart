@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMARTWORK26 | Owner Dashboard</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -17,239 +16,755 @@
  --muted:#718099;
  --card:#fff;
  --line:#e7edf6;
- --shadow:0 7px 24px rgba(24,55,99,.09);
+ --shadow:0 5px 18px rgba(24,55,99,.08);
 }
+
 *{box-sizing:border-box}
+
 body{
  margin:0;
- font-family:'Kalam','Inter',sans-serif;
+ font-family:'Inter','Noto Sans Tamil',sans-serif;
  background:var(--bg);
  color:var(--text);
+ font-size:13px;
 }
+
 button,a{font:inherit}
 a{text-decoration:none;color:inherit}
+
 .layout{min-height:100vh;display:flex}
+
 .sidebar{
- width:258px;background:linear-gradient(180deg,#071a36,#0b2345);
- color:#fff;padding:22px 14px;display:flex;
- flex-direction:column;flex-shrink:0;
+ width:258px;
+ background:linear-gradient(180deg,#071a36,#0b2345);
+ color:#fff;
+ padding:22px 14px;
+ display:flex;
+ flex-direction:column;
+ flex-shrink:0;
 }
-.brand{display:flex;align-items:center;gap:11px;padding:5px 8px 32px}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ padding:5px 8px 32px;
+}
+
 .brand-mark{
- width:48px;height:48px;border-radius:15px;
+ width:48px;
+ height:48px;
+ border-radius:15px;
  background:linear-gradient(135deg,#42a5ff,#3156d9);
- display:grid;place-items:center;font-size:26px;font-weight:900;
+ display:grid;
+ place-items:center;
+ font-size:24px;
+ font-weight:800;
 }
+
 .brand-name{font-size:19px;font-weight:800}
-.brand-tag{font-size:12px;color:#c7d6ee}
+.brand-tag{font-size:11px;color:#c7d6ee;margin-top:3px}
+
 .nav{display:grid;gap:7px}
+
 .nav a,.nav button{
- display:flex;align-items:center;gap:13px;padding:13px 14px;
- border:0;border-radius:13px;background:transparent;color:#edf4ff;
- text-align:left;font-size:15px;cursor:pointer;width:100%;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:13px 14px;
+ border:0;
+ border-radius:13px;
+ background:transparent;
+ color:#edf4ff;
+ text-align:left;
+ font-size:13px;
+ font-weight:500;
+ cursor:pointer;
+ width:100%;
 }
-.nav a.active{background:linear-gradient(100deg,#2868e8,#315bd1);font-weight:700}
+
+.nav a.active{
+ background:linear-gradient(100deg,#2868e8,#315bd1);
+ font-weight:700;
+}
+
 .nav a:hover,.nav button:hover{background:#ffffff17}
-.ico{width:22px;text-align:center;font-size:19px}
-.subnav{margin:0 0 7px 38px;padding-left:12px;border-left:2px solid #294466;display:grid;gap:3px}
+
+.ico{width:22px;text-align:center;font-size:18px}
+
+.subnav{
+ margin:0 0 7px 38px;
+ padding-left:12px;
+ border-left:2px solid #294466;
+ display:grid;
+ gap:3px;
+}
+
 .subnav[hidden]{display:none}
-.subnav a{font-size:13px;padding:8px 9px}
-.side-divider{height:1px;background:#ffffff36;margin:22px 12px}
-.side-setting{padding:8px 12px;color:#d7e4f7;font-size:13px}
+
+.subnav a{font-size:12px;padding:8px 9px}
+
+.side-divider{
+ height:1px;
+ background:#ffffff36;
+ margin:22px 12px;
+}
+
+.side-setting{
+ padding:8px 12px;
+ color:#d7e4f7;
+ font-size:12px;
+}
+
 .side-setting select{
- display:block;width:100%;margin-top:9px;background:#263e60;color:#fff;
- border:0;border-radius:25px;padding:11px 14px;outline:none;
+ display:block;
+ width:100%;
+ margin-top:9px;
+ background:#263e60;
+ color:#fff;
+ border:0;
+ border-radius:25px;
+ padding:11px 14px;
+ outline:none;
+ font-family:inherit;
+ font-size:12px;
 }
-.sidebar-bottom{margin-top:auto;padding:18px 8px 4px;color:#a9c5e9;font-size:12px;line-height:1.5}
+
+.sidebar-bottom{
+ margin-top:auto;
+ padding:18px 8px 4px;
+ color:#a9c5e9;
+ font-size:11px;
+ line-height:1.5;
+}
+
 .main{min-width:0;flex:1}
+
 .topbar{
- height:78px;background:#fff;border-bottom:1px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;padding:0 28px;
+ height:78px;
+ background:#fff;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 28px;
 }
+
 .top-left{display:flex;align-items:center;gap:18px}
-.menu-btn{border:0;background:none;font-size:25px;cursor:pointer;color:#172b49}
+
+.menu-btn{
+ border:0;
+ background:none;
+ font-size:23px;
+ cursor:pointer;
+ color:#172b49;
+}
+
 .top-actions{display:flex;align-items:center;gap:25px}
-.user{display:flex;align-items:center;justify-content:flex-end;text-align:right;padding-left:22px}
-.user strong{display:block;font-size:15px;font-weight:700}
-.user small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
-.content{padding:24px;max-width:1600px;margin:auto}
+
+.user{
+ display:flex;
+ align-items:center;
+ justify-content:flex-end;
+ text-align:right;
+ padding-left:22px;
+}
+
+.user strong{
+ display:block;
+ font-size:13px;
+ font-weight:700;
+}
+
+.user small{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-top:4px;
+}
+
+.content{
+ padding:24px;
+ max-width:1600px;
+ margin:auto;
+}
+
 .hero{
- min-height:166px;border-radius:22px;background:linear-gradient(105deg,#d9eaff,#b8d5fa);
- overflow:hidden;display:flex;align-items:center;padding:28px 32px;position:relative;
+ min-height:166px;
+ border-radius:22px;
+ background:linear-gradient(105deg,#d9eaff,#b8d5fa);
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ padding:28px 32px;
+ position:relative;
 }
-.hero h1{font-size:25px;margin:0 0 10px;font-weight:800}
-.hero p{font-size:15px;line-height:1.5;margin:0;color:#203b60}
-.hero-art{position:absolute;right:5%;bottom:0;font-size:70px}
-.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+
+.hero h1{
+ font-size:22px;
+ margin:0 0 10px;
+ font-weight:800;
+}
+
+.hero p{
+ font-size:13px;
+ line-height:1.6;
+ margin:0;
+ color:#203b60;
+}
+
+.hero-art{
+ position:absolute;
+ right:5%;
+ bottom:0;
+ font-size:70px;
+}
+
+.quick-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px;
+ margin:20px 0;
+}
+
 .quick{
- min-height:148px;border-radius:19px;color:#fff;padding:19px 21px;
- position:relative;box-shadow:var(--shadow);transition:transform .18s;
+ min-height:148px;
+ border-radius:19px;
+ color:#fff;
+ padding:19px 21px;
+ position:relative;
+ box-shadow:var(--shadow);
+ transition:transform .18s;
 }
+
 .quick:hover{transform:translateY(-3px)}
-.qico{font-size:29px;margin-bottom:8px}
-.quick h3{font-size:16px;margin:0 0 7px}
-.quick p{font-size:12px;line-height:1.45;margin:0;max-width:155px;color:#f4f7ff}
-.arrow{
- position:absolute;right:16px;bottom:14px;width:32px;height:32px;
- border-radius:50%;display:grid;place-items:center;
- background:#ffffffbd;color:#1d4d9b;font-size:19px;
+
+.qico{font-size:27px;margin-bottom:8px}
+
+.quick h3{
+ font-size:14px;
+ margin:0 0 7px;
+ font-weight:700;
 }
+
+.quick p{
+ font-size:11px;
+ line-height:1.5;
+ margin:0;
+ max-width:155px;
+ color:#f4f7ff;
+}
+
+.arrow{
+ position:absolute;
+ right:16px;
+ bottom:14px;
+ width:32px;
+ height:32px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:#ffffffbd;
+ color:#1d4d9b;
+ font-size:18px;
+}
+
 .blue{background:linear-gradient(135deg,#2872ed,#2454c8)}
 .green{background:linear-gradient(135deg,#16ad79,#07865e)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:13px;
+ margin-bottom:20px;
+}
+
 .stat{
- background:var(--card);border:1px solid var(--line);border-radius:17px;
- padding:15px;display:flex;align-items:center;gap:13px;box-shadow:var(--shadow);
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:17px;
+ padding:15px;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ box-shadow:var(--shadow);
 }
+
 .stat-icon{
- width:48px;height:48px;border-radius:14px;background:#e9f1ff;color:#2864df;
- display:grid;place-items:center;font-size:22px;
+ width:48px;
+ height:48px;
+ border-radius:14px;
+ background:#e9f1ff;
+ color:#2864df;
+ display:grid;
+ place-items:center;
+ font-size:21px;
+ flex-shrink:0;
 }
-.stat strong{display:block;font-size:20px}
-.stat small{display:block;color:var(--muted);margin-top:3px;font-size:12px}
+
+.stat strong{display:block;font-size:18px;font-weight:800}
+
+.stat small{
+ display:block;
+ color:var(--muted);
+ margin-top:3px;
+ font-size:11px;
+}
+
 .panel{
- width:100%;min-width:0;background:var(--card);border:1px solid var(--line);
- border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-bottom:20px;
+ width:100%;
+ min-width:0;
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:20px;
+ box-shadow:var(--shadow);
+ padding:20px;
+ margin-bottom:20px;
 }
-.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
-.panel-head h2{font-size:18px;margin:0}
-.view-all{color:#174fae;font-weight:700;font-size:13px}
+
+.panel-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:15px;
+}
+
+.panel-head h2{
+ font-size:16px;
+ font-weight:800;
+ margin:0;
+}
+
+.view-all{
+ color:#174fae;
+ font-weight:700;
+ font-size:12px;
+}
+
 .active-card{
- width:100%;max-width:none;display:block;
- border:1px solid var(--line);border-radius:19px;
- padding:20px;margin-top:12px;background:var(--card);
+ width:100%;
+ max-width:none;
+ display:block;
+ border:1px solid var(--line);
+ border-radius:19px;
+ padding:20px;
+ margin-top:12px;
+ background:var(--card);
 }
+
 .active-top{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;margin-bottom:22px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:22px;
 }
-.active-heading{font-size:21px;font-weight:700}
+
+.active-heading{font-size:18px;font-weight:700}
+
 .active-label{
- background:#d9f7e9;color:#07834e;
- border-radius:30px;padding:7px 18px;font-size:13px;font-weight:700;
+ background:#d9f7e9;
+ color:#07834e;
+ border-radius:30px;
+ padding:7px 14px;
+ font-size:11px;
+ font-weight:700;
 }
-.active-title{font-size:23px;font-weight:700;margin-bottom:10px}
-.active-id{font-size:15px;color:var(--muted);margin-bottom:16px}
+
+.active-title{
+ font-size:20px;
+ font-weight:700;
+ margin-bottom:10px;
+ overflow-wrap:anywhere;
+}
+
+.active-id{
+ font-size:12px;
+ color:var(--muted);
+ margin-bottom:16px;
+ overflow-wrap:anywhere;
+}
+
 .active-middle{
- display:flex;justify-content:space-between;
- align-items:center;gap:12px;margin-bottom:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-bottom:18px;
 }
+
 .status{
- display:inline-block;padding:9px 17px;border-radius:25px;
- background:#d9f7e9;color:#087b4d;font-size:13px;font-weight:700;
+ display:inline-block;
+ padding:7px 12px;
+ border-radius:25px;
+ background:#d9f7e9;
+ color:#087b4d;
+ font-size:11px;
+ font-weight:700;
 }
-.worker-info{font-size:15px;color:#53637c}
-.active-buttons{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+.worker-info{font-size:12px;color:#53637c}
+
+.active-buttons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+
 .active-btn{
- min-height:65px;border:0;border-radius:19px;
- background:#eaf1fc;color:#164b9d;
- font-size:18px;font-weight:700;cursor:pointer;transition:.2s;
+ min-height:65px;
+ border:0;
+ border-radius:19px;
+ background:#eaf1fc;
+ color:#164b9d;
+ font-size:14px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
 }
+
 .active-btn:hover{background:#dce9fc}
+
 .chat-btn{background:#e4f7ef;color:#07834e}
 .chat-btn:hover{background:#d5f1e5}
+
 .waiting-card{
- width:100%;display:flex;align-items:center;justify-content:space-between;
- gap:12px;padding:12px 15px;margin-top:10px;
- border:1px solid #f2d28a;border-radius:13px;background:#fffdf6;
+ width:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:12px 15px;
+ margin-top:10px;
+ border:1px solid #f2d28a;
+ border-radius:13px;
+ background:#fffdf6;
 }
+
 .waiting-left{min-width:0}
-.waiting-id{font-size:14px;font-weight:700;margin-bottom:5px}
-.waiting-title{font-size:13px;color:#59677d;overflow-wrap:anywhere}
-.waiting-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+
+.waiting-id{
+ font-size:12px;
+ font-weight:700;
+ margin-bottom:5px;
+}
+
+.waiting-title{
+ font-size:11px;
+ color:#59677d;
+ overflow-wrap:anywhere;
+}
+
+.waiting-right{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-shrink:0;
+}
+
 .waiting-badge{
- background:#fff0c2;color:#956000;padding:5px 10px;
- border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;
+ background:#fff0c2;
+ color:#956000;
+ padding:5px 10px;
+ border-radius:20px;
+ font-size:10px;
+ font-weight:700;
+ white-space:nowrap;
 }
+
 .waiting-view-btn{
- border:0;border-radius:8px;padding:8px 12px;background:#2864df;
- color:white;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+ border:0;
+ border-radius:8px;
+ padding:8px 12px;
+ background:#2864df;
+ color:white;
+ font-size:11px;
+ font-weight:700;
+ cursor:pointer;
+ white-space:nowrap;
 }
+
 .waiting-view-btn:hover{background:#174db8}
-.empty{padding:25px 15px;text-align:center;color:var(--muted);font-size:14px}
+
+.empty{
+ padding:25px 15px;
+ text-align:center;
+ color:var(--muted);
+ font-size:13px;
+}
+
 .error{color:#b42318}
-.lower-grid{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.5fr);gap:20px}
-.info-row{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid #edf1f7;font-size:14px}
+
+.lower-grid{
+ display:grid;
+ grid-template-columns:minmax(260px,.85fr) minmax(0,1.5fr);
+ gap:20px;
+}
+
+.info-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:12px 2px;
+ border-bottom:1px solid #edf1f7;
+ font-size:12px;
+}
+
 .info-row:last-child{border:0}
+
 .info-label{display:flex;align-items:center;gap:10px}
-.info-row strong{font-size:14px}
-.update{display:grid;grid-template-columns:34px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid #edf1f7;align-items:start}
+
+.info-row strong{font-size:13px}
+
+.update{
+ display:grid;
+ grid-template-columns:34px 1fr auto;
+ gap:12px;
+ padding:12px 0;
+ border-bottom:1px solid #edf1f7;
+ align-items:start;
+}
+
 .update:last-child{border:0}
-.update-icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e6f7ef;font-size:17px}
-.update strong{font-size:14px}
-.update p{margin:5px 0 0;color:var(--muted);font-size:12px}
-.update time{font-size:11px;color:var(--muted);white-space:nowrap}
+
+.update-icon{
+ width:32px;
+ height:32px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:#e6f7ef;
+ font-size:16px;
+}
+
+.update strong{font-size:12px}
+
+.update p{
+ margin:5px 0 0;
+ color:var(--muted);
+ font-size:11px;
+}
+
+.update time{
+ font-size:10px;
+ color:var(--muted);
+ white-space:nowrap;
+}
+
+/* DARK THEME - SAME AS REFERENCE PAGE */
+
 body.dark{
- --bg:#111d30;--text:#e8f0fc;--muted:#a9bad2;--card:#172944;
- --line:#29415f;--shadow:0 5px 18px rgba(0,0,0,.2);
+ --bg:#111d30;
+ --text:#e8f0fc;
+ --muted:#a9bad2;
+ --card:#172944;
+ --line:#29415f;
+ --shadow:0 5px 18px rgba(0,0,0,.2);
 }
+
 body.dark .topbar{background:#172944}
-body.dark .hero{background:linear-gradient(105deg,#193c68,#244d80)}
-body.dark .hero h1,body.dark .hero p{color:#f0f6ff}
-body.dark .stat-icon{background:#203e68;color:#a9ccff}
-body.dark .active-label{background:#123f32;color:#56e4a2}
-body.dark .status{background:#123f32;color:#56e4a2}
-body.dark .active-btn{background:#203e68;color:#c5dcff}
-body.dark .chat-btn{background:#123f32;color:#56e4a2}
-body.dark .waiting-card{background:#293044;border-color:#725b2b}
+
+body.dark .menu-btn{color:#e8f0fc}
+
+body.dark .hero{
+ background:linear-gradient(105deg,#193c68,#244d80);
+}
+
+body.dark .hero h1,
+body.dark .hero p{color:#f0f6ff}
+
+body.dark .stat-icon{
+ background:#203e68;
+ color:#a9ccff;
+}
+
+body.dark .active-label,
+body.dark .status{
+ background:#123f32;
+ color:#56e4a2;
+}
+
+body.dark .active-btn{
+ background:#203e68;
+ color:#c5dcff;
+}
+
+body.dark .chat-btn{
+ background:#123f32;
+ color:#56e4a2;
+}
+
+body.dark .waiting-card{
+ background:#293044;
+ border-color:#725b2b;
+}
+
 body.dark .waiting-title{color:#c0cce0}
-body.dark .waiting-badge{background:#55451e;color:#ffdc82}
-body.dark .info-row,body.dark .update{border-color:var(--line)}
+
+body.dark .waiting-badge{
+ background:#55451e;
+ color:#ffdc82;
+}
+
+body.dark .info-row,
+body.dark .update{border-color:var(--line)}
+
+body.dark .worker-info{color:#a9bad2}
+
 .mobile-overlay{display:none}
-@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* TABLET */
+
+@media(max-width:1100px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* MOBILE */
+
 @media(max-width:760px){
- .sidebar{position:fixed;z-index:10;left:-270px;top:0;bottom:0;transition:left .2s}
+
+ .sidebar{
+  position:fixed;
+  z-index:10;
+  left:-270px;
+  top:0;
+  bottom:0;
+  transition:left .2s;
+ }
+
  .sidebar.open{left:0}
- .mobile-overlay.show{display:block;position:fixed;inset:0;background:#071a3677;z-index:9}
+
+ .mobile-overlay.show{
+  display:block;
+  position:fixed;
+  inset:0;
+  background:#071a3677;
+  z-index:9;
+ }
+
  .topbar{height:66px;padding:0 15px}
+
  .content{padding:15px}
- .hero{padding:23px 20px;min-height:145px}
- .hero h1{font-size:21px}
- .hero p{font-size:13px;max-width:75%}
+
+ .hero{
+  padding:23px 20px;
+  min-height:145px;
+ }
+
+ .hero h1{font-size:19px}
+
+ .hero p{
+  font-size:12px;
+  max-width:75%;
+ }
+
  .hero-art{font-size:43px;right:3%}
- .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+ .quick-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+ }
+
  .quick{padding:15px;min-height:135px}
- .quick h3{font-size:14px}
- .quick p{font-size:11px}
+
+ .quick h3{font-size:13px}
+ .quick p{font-size:10px}
+
  .stats{gap:9px}
+
  .stat{padding:11px;gap:9px}
- .stat-icon{width:39px;height:39px}
- .stat strong{font-size:17px}
+
+ .stat-icon{
+  width:39px;
+  height:39px;
+  font-size:18px;
+ }
+
+ .stat strong{font-size:16px}
  .stat small{font-size:10px}
+
  .panel{padding:15px}
- .panel-head h2{font-size:16px}
+
+ .panel-head h2{font-size:14px}
+
  .active-card{padding:15px}
- .active-heading{font-size:18px}
- .active-title{font-size:20px}
- .active-id{font-size:13px}
+
+ .active-heading{font-size:16px}
+ .active-title{font-size:18px}
+ .active-id{font-size:11px}
+
  .active-middle{align-items:flex-start}
- .worker-info{font-size:13px}
+
+ .worker-info{font-size:11px}
+
  .active-buttons{gap:9px}
- .active-btn{min-height:58px;padding:8px;font-size:14px}
+
+ .active-btn{
+  min-height:58px;
+  padding:8px;
+  font-size:12px;
+ }
+
  .lower-grid{grid-template-columns:1fr}
+
  .user{
-  display:flex;align-items:center;justify-content:flex-end;
-  gap:12px;padding-left:22px;text-align:right;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:12px;
+  padding-left:22px;
+  text-align:right;
  }
- .user-details{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
- .user strong{display:block;font-size:14px;font-weight:700}
- .user small{display:block;color:var(--muted);font-size:12px}
+
+ .user-details{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:4px;
+ }
+
+ .user strong{font-size:12px;font-weight:700}
+
+ .user small{font-size:11px}
+
  .profile-avatar{
-  width:52px;height:52px;border-radius:50%;object-fit:cover;
-  border:2px solid #dce8fa;background:#edf3fc;flex-shrink:0;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #dce8fa;
+  background:#edf3fc;
+  flex-shrink:0;
  }
+
  .waiting-card{padding:11px;gap:8px}
+
  .waiting-right{gap:6px}
+
  .waiting-badge{font-size:9px;padding:5px 7px}
- .waiting-view-btn{font-size:11px;padding:8px 9px}
- .waiting-id{font-size:12px}
- .waiting-title{font-size:11px}
+
+ .waiting-view-btn{font-size:10px;padding:8px 9px}
+
+ .waiting-id{font-size:11px}
+ .waiting-title{font-size:10px}
 }
+
 @media(max-width:420px){
- .waiting-card{align-items:flex-start;flex-direction:column}
- .waiting-right{width:100%;justify-content:space-between}
+
+ .waiting-card{
+  align-items:flex-start;
+  flex-direction:column;
+ }
+
+ .waiting-right{
+  width:100%;
+  justify-content:space-between;
+ }
 }
-@media(max-width:360px){.active-buttons{grid-template-columns:1fr}}
+
+@media(max-width:360px){
+ .active-buttons{grid-template-columns:1fr}
+}
 </style>
 </head>
 
@@ -258,6 +773,7 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 <div class="mobile-overlay" id="overlay" onclick="toggleSidebar()"></div>
 
 <div class="layout">
+
 <aside class="sidebar" id="sidebar">
 
  <div class="brand">
@@ -269,21 +785,41 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
  </div>
 
  <nav class="nav">
-  <a class="active" href="owner-dashboard.html"><span class="ico">⌂</span>Home</a>
-  <a href="active-work.html"><span class="ico">ϟ</span>Active Work</a>
-  <button type="button" onclick="toggleHistory()"><span class="ico">◷</span>History<span style="margin-left:auto">⌄</span></button>
+
+  <a class="active" href="owner-dashboard.html">
+   <span class="ico">⌂</span>Home
+  </a>
+
+  <a href="active-work.html">
+   <span class="ico">ϟ</span>Active Work
+  </a>
+
+  <button type="button" onclick="toggleHistory()">
+   <span class="ico">◷</span>History
+   <span style="margin-left:auto">⌄</span>
+  </button>
 
   <div class="subnav" id="historyNav" hidden>
    <a href="owner-completed.html">🟢 Completed</a>
    <a href="owner-rejected.html">🔴 Rejected</a>
   </div>
 
-  <a href="give-work.html"><span class="ico">⊕</span>Give Work</a>
-  <a href="applicants.html"><span class="ico">♙</span>My Work Applicants</a>
-  <a href="my-posted-works.html"><span class="ico">▤</span>My Posted Works</a>
-  <a href="profile.html?from=owner">My Profile</a>
+  <a href="give-work.html">
+   <span class="ico">⊕</span>Give Work
+  </a>
 
-  <!-- SWITCH ROLE -->
+  <a href="applicants.html">
+   <span class="ico">♙</span>My Work Applicants
+  </a>
+
+  <a href="my-posted-works.html">
+   <span class="ico">▤</span>My Posted Works
+  </a>
+
+  <a href="profile.html?from=owner">
+   My Profile
+  </a>
+
   <button type="button" onclick="switchRole()">
    <span class="ico">⇄</span>Switch Role
   </button>
@@ -291,99 +827,186 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
   <button type="button" onclick="logout()">
    <span class="ico">↪</span>Logout
   </button>
+
  </nav>
 
  <div class="side-divider"></div>
 
- <div class="side-setting">
-  ◎ &nbsp; Language
-  <select id="languageSelect" onchange="changeLanguage(this.value)">
-   <option value="en">English</option>
-   <option value="ta">Tamil</option>
-  </select>
- </div>
+ <!-- THEME ONLY: LANGUAGE CONTROL REMOVED -->
 
  <div class="side-setting">
   ◉ &nbsp; Theme
+
   <select id="themeSelect" onchange="setTheme(this.value)">
    <option value="light">Light</option>
    <option value="dark">Dark</option>
   </select>
  </div>
 
- <div class="sidebar-bottom">SMARTWORK26<br>Work for Everyone</div>
+ <div class="sidebar-bottom">
+  SMARTWORK26<br>
+  Work for Everyone
+ </div>
+
 </aside>
 
 <main class="main">
+
 <header class="topbar">
+
  <div class="top-left">
   <button class="menu-btn" onclick="toggleSidebar()" aria-label="Open menu">☰</button>
  </div>
+
  <div class="top-actions">
+
   <div class="user">
+
    <div class="user-details">
     <strong id="userId">Loading...</strong>
     <small id="userName">Loading...</small>
    </div>
+
    <img id="profileAvatar" class="profile-avatar" src="profile.png" alt="Profile">
+
   </div>
+
  </div>
+
 </header>
 
 <div class="content">
 
 <section class="hero">
+
  <div>
   <h1 id="welcomeTitle">Welcome Back! 👋</h1>
-  <p>Find work, give work and<br>grow together with<br>SMARTWORK26.</p>
+
+  <p>
+   Find work, give work and<br>
+   grow together with<br>
+   SMARTWORK26.
+  </p>
  </div>
+
  <div class="hero-art">👷🏻‍♂️🤝👨🏻‍💼</div>
+
 </section>
 
 <section class="quick-grid">
+
  <a class="quick blue" href="give-work.html">
   <div class="qico">⊕</div>
   <h3>Give Work</h3>
   <p>Post new work opportunities</p>
   <span class="arrow">➜</span>
  </a>
+
  <a class="quick green" href="applicants.html">
   <div class="qico">▤</div>
   <h3>My Work Applicants</h3>
   <p>Review and manage applicants</p>
   <span class="arrow">➜</span>
  </a>
+
 </section>
 
 <section class="panel">
+
  <div class="panel-head">
   <h2>⚡ My Active Work</h2>
   <a class="view-all" href="active-work.html">View All →</a>
  </div>
- <div id="activeWorkList"><div class="empty">Loading active work...</div></div>
+
+ <div id="activeWorkList">
+  <div class="empty">Loading active work...</div>
+ </div>
+
 </section>
 
 <section class="stats">
- <div class="stat"><div class="stat-icon">♟</div><div><strong id="statUserId">—</strong><small>Your User ID</small></div></div>
- <div class="stat"><div class="stat-icon">▣</div><div><strong id="activeCount">0</strong><small>Active Work</small></div></div>
- <div class="stat"><div class="stat-icon">✓</div><div><strong id="completedCount">0</strong><small>Completed Work</small></div></div>
- <div class="stat"><div class="stat-icon">★</div><div><strong id="ratingValue">—</strong><small>Average Rating</small></div></div>
+
+ <div class="stat">
+  <div class="stat-icon">♟</div>
+  <div>
+   <strong id="statUserId">—</strong>
+   <small>Your User ID</small>
+  </div>
+ </div>
+
+ <div class="stat">
+  <div class="stat-icon">▣</div>
+  <div>
+   <strong id="activeCount">0</strong>
+   <small>Active Work</small>
+  </div>
+ </div>
+
+ <div class="stat">
+  <div class="stat-icon">✓</div>
+  <div>
+   <strong id="completedCount">0</strong>
+   <small>Completed Work</small>
+  </div>
+ </div>
+
+ <div class="stat">
+  <div class="stat-icon">★</div>
+  <div>
+   <strong id="ratingValue">—</strong>
+   <small>Average Rating</small>
+  </div>
+ </div>
+
 </section>
 
 <section class="lower-grid">
+
  <div class="panel">
-  <div class="panel-head"><h2>▥ Quick Info</h2></div>
-  <div class="info-row"><span class="info-label">▤ Posted Work</span><strong id="mainRecordCount">0</strong></div>
-  <div class="info-row"><span class="info-label">♙ My Applicants</span><strong id="secondaryRecordCount">0</strong></div>
-  <div class="info-row"><span class="info-label">⚡ Active Work</span><strong id="quickActiveCount">0</strong></div>
-  <div class="info-row"><span class="info-label">✓ Completed Work</span><strong id="quickCompletedCount">0</strong></div>
-  <div class="info-row"><span class="info-label">✕ Rejected</span><strong id="rejectedCount">0</strong></div>
+
+  <div class="panel-head">
+   <h2>▥ Quick Info</h2>
+  </div>
+
+  <div class="info-row">
+   <span class="info-label">▤ Posted Work</span>
+   <strong id="mainRecordCount">0</strong>
+  </div>
+
+  <div class="info-row">
+   <span class="info-label">♙ My Applicants</span>
+   <strong id="secondaryRecordCount">0</strong>
+  </div>
+
+  <div class="info-row">
+   <span class="info-label">⚡ Active Work</span>
+   <strong id="quickActiveCount">0</strong>
+  </div>
+
+  <div class="info-row">
+   <span class="info-label">✓ Completed Work</span>
+   <strong id="quickCompletedCount">0</strong>
+  </div>
+
+  <div class="info-row">
+   <span class="info-label">✕ Rejected</span>
+   <strong id="rejectedCount">0</strong>
+  </div>
+
  </div>
 
  <div class="panel">
-  <div class="panel-head"><h2>♧ Recent Updates</h2></div>
-  <div id="recentUpdates"><div class="empty">Your latest updates will appear here.</div></div>
+
+  <div class="panel-head">
+   <h2>♧ Recent Updates</h2>
+  </div>
+
+  <div id="recentUpdates">
+   <div class="empty">Your latest updates will appear here.</div>
+  </div>
+
  </div>
+
 </section>
 
 </div>
@@ -395,6 +1018,7 @@ body.dark .info-row,body.dark .update{border-color:var(--line)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
+
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
  authDomain:"smartwork26.firebaseapp.com",
@@ -422,20 +1046,18 @@ function toggleHistory(){
  el.hidden=!el.hidden;
 }
 
-/* =====================================
-   SWITCH ROLE
-===================================== */
+/* SWITCH ROLE */
 
 function switchRole(){
  location.href='welcome.html?switch=1';
 }
 
-/* =====================================
-   LOGOUT
-===================================== */
+/* LOGOUT */
 
 async function logout(){
+
  if(!confirm('Do you want to logout?'))return;
+
  try{
   await auth.signOut();
   localStorage.removeItem('sw26_role');
@@ -444,52 +1066,59 @@ async function logout(){
   console.error(e);
   alert('Logout failed. Please try again.');
  }
+
 }
+
+/* SIDEBAR */
 
 function toggleSidebar(){
  document.getElementById('sidebar').classList.toggle('open');
  document.getElementById('overlay').classList.toggle('show');
 }
 
+/* THEME */
+
 function setTheme(value){
+
  document.body.classList.toggle('dark',value==='dark');
+
  localStorage.setItem('sw26_theme',value);
+
 }
 
 function applyTheme(){
+
  const value=localStorage.getItem('sw26_theme')||'light';
+
  document.getElementById('themeSelect').value=value;
+
  setTheme(value);
-}
 
-function changeLanguage(value){
- localStorage.setItem('smartwork26Language',value);
- applyLanguage(value);
-}
-
-function applyLanguage(value){
- document.documentElement.lang=value==='ta'?'ta':'en';
- document.getElementById('languageSelect').value=value;
 }
 
 applyTheme();
-applyLanguage(localStorage.getItem('smartwork26Language')||'en');
+
+/* HELPERS */
 
 function safeText(value){
  return value===undefined||value===null||value===''?'—':String(value);
 }
 
 function getDateValue(value){
+
  if(!value)return 0;
+
  if(value.toDate)return value.toDate().getTime();
+
  if(value instanceof Date)return value.getTime();
+
  const parsed=new Date(value).getTime();
+
  return Number.isNaN(parsed)?0:parsed;
+
 }
 
-/* =====================================
-   OPEN EXISTING COMPLETION DETAILS
-===================================== */
+/* OPEN EXISTING COMPLETION DETAILS */
 
 function openCompletionDetails(work){
 
@@ -505,20 +1134,23 @@ function openCompletionDetails(work){
  url.searchParams.set('openCompletion','1');
 
  window.location.href=url.toString();
+
 }
 
-/* =====================================
-   OWNER ACTIVE WORK RENDER
-===================================== */
+/* OWNER ACTIVE WORK RENDER */
 
 function renderActive(){
 
  const list=document.getElementById('activeWorkList');
+
  list.innerHTML='';
 
  if(!activeWorks.length){
+
   list.innerHTML='<div class="empty">No active work found.</div>';
+
   return;
+
  }
 
  activeWorks.forEach(work=>{
@@ -558,10 +1190,13 @@ function renderActive(){
    view.onclick=()=>openCompletionDetails(work);
 
    right.append(badge,view);
+
    card.append(left,right);
+
    list.appendChild(card);
 
    return;
+
   }
 
   const card=document.createElement('div');
@@ -593,6 +1228,7 @@ function renderActive(){
 
   const status=document.createElement('span');
   status.className='status';
+
   status.textContent=currentStatus==='accepted'?'Approved':'In Progress';
 
   const worker=document.createElement('span');
@@ -636,6 +1272,7 @@ function renderActive(){
      .map(x=>x[0]+': '+x[1])
      .join('\n')
    );
+
   };
 
   const chat=document.createElement('button');
@@ -659,22 +1296,25 @@ function renderActive(){
    });
 
    location.href='chat.html?'+params.toString();
+
   };
 
   buttons.append(details,chat);
+
   card.append(top,title,id,middle,buttons);
+
   list.appendChild(card);
 
  });
+
 }
 
-/* =====================================
-   RECENT UPDATES
-===================================== */
+/* RECENT UPDATES */
 
 function renderUpdates(){
 
  const box=document.getElementById('recentUpdates');
+
  box.innerHTML='';
 
  const recent=[...records]
@@ -685,8 +1325,11 @@ function renderUpdates(){
   .slice(0,4);
 
  if(!recent.length){
+
   box.innerHTML='<div class="empty">No recent updates found.</div>';
+
   return;
+
  }
 
  recent.forEach(r=>{
@@ -709,19 +1352,20 @@ function renderUpdates(){
   body.append(strong,p);
 
   const time=document.createElement('time');
+
   const date=getDateValue(r.appliedAt||r.updatedAt||r.createdAt);
 
   time.textContent=date?new Date(date).toLocaleDateString():'';
 
   row.append(icon,body,time);
+
   box.appendChild(row);
 
  });
+
 }
 
-/* =====================================
-   OWNER DASHBOARD DATA
-===================================== */
+/* OWNER DASHBOARD DATA */
 
 async function loadDashboard(){
 
@@ -867,6 +1511,7 @@ async function loadDashboard(){
    '<div class="empty error">Unable to load updates.</div>';
 
  }
+
 }
 
 const DEFAULT_PROFILE_IMAGE="profile.png";
@@ -894,11 +1539,10 @@ function updateProfileDisplay(profile,user){
  };
 
  avatar.src=profile.photoURL||DEFAULT_PROFILE_IMAGE;
+
 }
 
-/* =====================================
-   AUTHENTICATION + ROLE VERIFICATION
-===================================== */
+/* AUTHENTICATION + ROLE VERIFICATION */
 
 let profileUnsubscribe=null;
 
@@ -913,41 +1557,41 @@ auth.onAuthStateChanged(async user=>{
 
  try{
 
-  // READ FIRESTORE USER ROLE
   const userSnap=await db.collection('users')
    .doc(user.uid)
    .get();
 
   if(!userSnap.exists){
+
    alert('User profile not found.');
+
    await auth.signOut();
+
    location.replace('login.html');
+
    return;
+
   }
 
   const role=String(userSnap.data().role||'')
    .trim()
    .toLowerCase();
 
-  // WORKER ROLE: REDIRECT TO WORKER DASHBOARD
   if(role==='worker'){
    location.replace('worker-dashboard.html');
    return;
   }
 
-  // EMPTY ROLE: REDIRECT TO ROLE SELECTION
   if(role===''||role==='null'){
    location.replace('welcome.html');
    return;
   }
 
-  // INVALID ROLE
   if(role!=='owner'){
    alert('Invalid user role.');
    return;
   }
 
-  // OWNER ROLE VERIFIED
   if(profileUnsubscribe){
    profileUnsubscribe();
    profileUnsubscribe=null;
@@ -956,29 +1600,30 @@ auth.onAuthStateChanged(async user=>{
   document.getElementById('userName').textContent='Loading...';
   document.getElementById('userId').textContent='Loading...';
 
-  // LOAD PROFILE
   profileUnsubscribe=db.collection('users')
    .doc(user.uid)
    .onSnapshot(snapshot=>{
 
     const profile=snapshot.exists?snapshot.data():{};
+
     updateProfileDisplay(profile,user);
 
    },error=>{
     console.error('Profile listener error:',error);
    });
 
-  // LOAD OWNER DASHBOARD DATA
   await loadDashboard();
 
  }catch(error){
 
   console.error('Role verification error:',error);
+
   alert('Unable to verify your account. Please try again.');
 
  }
 
 });
+
 </script>
 
 </body>
