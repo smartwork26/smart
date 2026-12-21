@@ -120,6 +120,69 @@ a{text-decoration:none;color:inherit}
  margin-top:5px;
 }
 
+ 
+.filter-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:9px;
+ margin-bottom:17px;
+}
+
+.filter-card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:12px;
+ text-align:left;
+ cursor:pointer;
+ box-shadow:var(--shadow);
+ transition:.2s;
+}
+
+.filter-card small{
+ display:block;
+ font-size:11px;
+ font-weight:700;
+ margin-bottom:6px;
+}
+
+.filter-card strong{
+ display:block;
+ font-size:21px;
+ color:var(--text);
+}
+
+.filter-card.active-filter{
+ border-left:4px solid #2864df;
+}
+
+.filter-card.completed-filter{
+ border-left:4px solid #07865e;
+}
+
+.filter-card.rejected-filter{
+ border-left:4px solid #d64545;
+}
+
+.filter-card.pending-filter{
+ border-left:4px solid #d99a27;
+}
+
+.filter-card.selected{
+ outline:2px solid var(--blue);
+ background:var(--bg);
+}
+
+#filterLabel{
+ font-size:12px;
+ font-weight:700;
+ color:var(--muted);
+ margin:0 0 10px;
+}
+
+@media(max-width:350px){
+ .filter-card{padding:10px}
+}
 /* MESSAGE */
 
 .message{
@@ -350,7 +413,31 @@ body.dark .completed{background:#17483d;color:#8ce5cd}
   <small id="totalLabel">Total Applications</small>
   <strong id="totalCount">0</strong>
  </section>
+  <section class="filter-grid">
 
+ <button class="filter-card completed-filter" data-filter="completed">
+  <small>✓ Completed</small>
+  <strong id="completedCount">0</strong>
+ </button>
+
+ <button class="filter-card active-filter" data-filter="active">
+  <small>● Active</small>
+  <strong id="activeCount">0</strong>
+ </button>
+
+ <button class="filter-card rejected-filter" data-filter="rejected">
+  <small>✕ Rejected</small>
+  <strong id="rejectedCount">0</strong>
+ </button>
+
+ <button class="filter-card pending-filter" data-filter="pending">
+  <small>◷ Pending</small>
+  <strong id="pendingCount">0</strong>
+ </button>
+
+</section>
+
+<div id="filterLabel"></div>
  <div id="message" class="message">
   Loading applications...
  </div>
@@ -731,6 +818,60 @@ function loadApplications(user){
 
 
 /* RENDER APPLICATIONS */
+let selectedFilter="all";
+
+function updateFilterCounts(){
+
+ const counts={
+  completed:0,
+  active:0,
+  rejected:0,
+  pending:0
+ };
+
+ applicationRecords.forEach(item=>{
+
+  const status=getStatus(item.data.status);
+
+  if(status==="completed"){
+   counts.completed++;
+  }
+  else if(
+   ["accepted","in_progress","completion_requested"].includes(status)
+  ){
+   counts.active++;
+  }
+  else if(status==="rejected"){
+   counts.rejected++;
+  }
+  else{
+   counts.pending++;
+  }
+
+ });
+
+ document.getElementById("completedCount").textContent=counts.completed;
+ document.getElementById("activeCount").textContent=counts.active;
+ document.getElementById("rejectedCount").textContent=counts.rejected;
+ document.getElementById("pendingCount").textContent=counts.pending;
+
+}
+
+document.querySelectorAll(".filter-card").forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  const filter=button.dataset.filter;
+
+  selectedFilter=
+   selectedFilter===filter?"all":filter;
+
+  renderApplications();
+
+ });
+
+});
+ 
 
 function renderApplications(){
 
@@ -738,30 +879,77 @@ function renderApplications(){
 
  applicationList.innerHTML="";
 
- document.getElementById("totalCount").textContent=
-  applicationRecords.length;
+ updateFilterCounts();
 
- if(applicationRecords.length===0){
+ document.querySelectorAll(".filter-card").forEach(button=>{
+  button.classList.toggle(
+   "selected",
+   button.dataset.filter===selectedFilter
+  );
+ });
 
-  message.textContent="";
+ let filteredRecords=applicationRecords;
+
+ if(selectedFilter!=="all"){
+
+  filteredRecords=applicationRecords.filter(item=>{
+
+   const status=getStatus(item.data.status);
+
+   if(selectedFilter==="completed"){
+    return status==="completed";
+   }
+
+   if(selectedFilter==="active"){
+    return [
+     "accepted",
+     "in_progress",
+     "completion_requested"
+    ].includes(status);
+   }
+
+   return status===selectedFilter;
+
+  });
+
+ }
+
+ const filterLabels={
+  completed:lang==="ta"?"முடிக்கப்பட்ட வேலைகள்":"Completed Applications",
+  active:lang==="ta"?"செயலில் உள்ள வேலைகள்":"Active Applications",
+  rejected:lang==="ta"?"நிராகரிக்கப்பட்டவை":"Rejected Applications",
+  pending:lang==="ta"?"நிலுவையில் உள்ளவை":"Pending Applications"
+ };
+
+ document.getElementById("filterLabel").textContent=
+  selectedFilter==="all"
+   ?(lang==="ta"?"அனைத்து விண்ணப்பங்கள்":"All Applications")
+   :filterLabels[selectedFilter];
+
+ if(filteredRecords.length===0){
+
+  message.textContent=
+   lang==="ta"
+    ?"இந்த பிரிவில் விண்ணப்பங்கள் இல்லை."
+    :"No applications found in this category.";
 
   const empty=document.createElement("div");
   empty.className="empty";
-  empty.textContent=t.empty;
+  empty.textContent=message.textContent;
 
   applicationList.appendChild(empty);
 
   return;
  }
 
- message.textContent=applicationRecords.length+t.count;
+ message.textContent=
+  filteredRecords.length+t.count;
 
- applicationRecords.forEach(item=>{
+ filteredRecords.forEach(item=>{
   showApplication(item.id,item.data);
  });
 
 }
-
 
 /* SHOW APPLICATION CARD */
 
