@@ -1774,74 +1774,50 @@ syncPreferences();
 </script>
 
 <!-- FIREBASE MODULE -->
+<!-- FIREBASE COMPAT SDK - SAME AS WORKER DASHBOARD -->
 
-<script type="module">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-import {
- initializeApp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-import {
- getAuth,
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-import {
- getFirestore,
- collection,
- doc,
- getDoc,
- getDocs,
- query,
- where,
- runTransaction,
- serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<script>
 
 /* FIREBASE CONFIG */
 
 const firebaseConfig={
-
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9z",
-
  authDomain:"smartwork26.firebaseapp.com",
-
  projectId:"smartwork26",
-
  storageBucket:"smartwork26.firebasestorage.app",
-
  messagingSenderId:"616191630483",
-
  appId:"1:616191630483:web:6a6e4d58719c21fc744166",
-
  measurementId:"G-C6E06WXKSY"
-
 };
 
-const app=initializeApp(firebaseConfig);
+/* INITIALIZATION */
 
-const firebaseAuth=getAuth(app);
+if(!firebase.apps.length){
+ firebase.initializeApp(firebaseConfig);
+}
 
-const firestore=getFirestore(app);
+const firebaseAuth=firebase.auth();
+const firestore=firebase.firestore();
 
 let currentProfile=null;
 
 function currentText(){
-
  return translations[language]||translations.en;
-
 }
 
 /* AUTHENTICATION */
 
-onAuthStateChanged(firebaseAuth,async user=>{
+firebaseAuth.onAuthStateChanged(async user=>{
 
  currentUser=user;
 
  if(!user){
 
   document.getElementById("userName").textContent="Guest";
-
   document.getElementById("userId").textContent="";
 
   setMessage(currentText().login,"error");
@@ -1853,17 +1829,17 @@ onAuthStateChanged(firebaseAuth,async user=>{
   `;
 
   return;
-
  }
 
  try{
 
-  const profileSnap=await getDoc(
-   doc(firestore,"users",user.uid)
-  );
+  const profileSnap=await firestore
+   .collection("users")
+   .doc(user.uid)
+   .get();
 
   currentProfile=
-   profileSnap.exists()
+   profileSnap.exists
     ?profileSnap.data()
     :{};
 
@@ -1890,7 +1866,6 @@ onAuthStateChanged(firebaseAuth,async user=>{
   }
 
   await loadMyApplications();
-
   await loadWorks();
 
  }catch(error){
@@ -1907,12 +1882,10 @@ onAuthStateChanged(firebaseAuth,async user=>{
 
 async function loadWorks(){
 
- const worksQuery=query(
-  collection(firestore,"works"),
-  where("status","==","open")
- );
-
- const snapshot=await getDocs(worksQuery);
+ const snapshot=await firestore
+  .collection("works")
+  .where("status","==","open")
+  .get();
 
  allWorks=snapshot.docs
   .map(d=>({
@@ -1929,9 +1902,7 @@ async function loadWorks(){
   );
 
   if(!allWorks.length){
-
    setMessage(currentText().unavailable,"error");
-
   }
 
  }
@@ -1944,41 +1915,31 @@ async function loadWorks(){
 
 async function loadMyApplications(){
 
- const applicationsQuery=query(
-  collection(firestore,"applications"),
-  where("userId","==",currentUser.uid)
- );
-
- const snapshot=await getDocs(applicationsQuery);
+ const snapshot=await firestore
+  .collection("applications")
+  .where("userId","==",currentUser.uid)
+  .get();
 
  appliedWorkIds=new Set();
-
  applicationStatusByWork=new Map();
 
  snapshot.docs.forEach(d=>{
 
   const data=d.data();
-
   const workDocId=data.workDocId;
 
-  if(!workDocId){
-   return;
-  }
+  if(!workDocId)return;
 
   const status=String(data.status||"").toLowerCase();
 
   if(!applicationStatusByWork.has(workDocId)){
-
    applicationStatusByWork.set(workDocId,[]);
-
   }
 
   applicationStatusByWork.get(workDocId).push(status);
 
   if(status!=="rejected"){
-
    appliedWorkIds.add(workDocId);
-
   }
 
  });
@@ -1990,7 +1951,6 @@ async function loadMyApplications(){
 function isProfileComplete(profile){
 
  const name=profile.fullName||profile.name||"";
-
  const mobile=profile.mobile||profile.mobileNumber||"";
 
  return(
@@ -2009,37 +1969,29 @@ document.getElementById("applicationForm").addEventListener(
   event.preventDefault();
 
   const button=document.getElementById("submitApplication");
-
   const x=currentText();
 
   if(!currentUser){
-
    setMessage(x.login,"error");
-
    closeApplyModal();
-
-   return;
-
-  }
-
-  if(!selectedWork){
    return;
   }
+
+  if(!selectedWork)return;
 
   const selectedItem=selectedWork;
 
   try{
 
-   const profileSnap=await getDoc(
-    doc(firestore,"users",currentUser.uid)
-   );
+   const profileSnap=await firestore
+    .collection("users")
+    .doc(currentUser.uid)
+    .get();
 
-   if(!profileSnap.exists()){
+   if(!profileSnap.exists){
 
     setMessage(x.profileIncomplete,"error");
-
     closeApplyModal();
-
     return;
 
    }
@@ -2049,9 +2001,7 @@ document.getElementById("applicationForm").addEventListener(
    if(!isProfileComplete(profile)){
 
     setMessage(x.profileIncomplete,"error");
-
     closeApplyModal();
-
     return;
 
    }
@@ -2068,50 +2018,38 @@ document.getElementById("applicationForm").addEventListener(
    const additionalDetails=
     document.getElementById("additionalDetails").value.trim();
 
-   if(!expectedRate||!duration){
-    return;
-   }
+   if(!expectedRate||!duration)return;
 
    button.disabled=true;
-
    button.textContent=x.submitting;
 
    const workDocId=selectedItem.id;
 
-   const workRef=doc(
-    firestore,
-    "works",
-    workDocId
-   );
+   const workRef=firestore
+    .collection("works")
+    .doc(workDocId);
 
-   const counterRef=doc(
-    firestore,
-    "counters",
-    "applicationIdCounter"
-   );
+   const counterRef=firestore
+    .collection("counters")
+    .doc("applicationIdCounter");
 
-   const lockId=
-    workDocId+"_"+currentUser.uid;
+   const lockId=workDocId+"_"+currentUser.uid;
 
-   const lockRef=doc(
-    firestore,
-    "applicationLocks",
-    lockId
-   );
+   const lockRef=firestore
+    .collection("applicationLocks")
+    .doc(lockId);
 
-   const applicationRef=doc(
-    collection(firestore,"applications")
-   );
+   const applicationRef=firestore
+    .collection("applications")
+    .doc();
 
    /* CHECK PREVIOUS APPLICATIONS */
 
-   const previousQuery=query(
-    collection(firestore,"applications"),
-    where("userId","==",currentUser.uid),
-    where("workDocId","==",workDocId)
-   );
-
-   const previousSnapshot=await getDocs(previousQuery);
+   const previousSnapshot=await firestore
+    .collection("applications")
+    .where("userId","==",currentUser.uid)
+    .where("workDocId","==",workDocId)
+    .get();
 
    const hasNonRejectedApplication=
     previousSnapshot.docs.some(d=>
@@ -2121,53 +2059,40 @@ document.getElementById("applicationForm").addEventListener(
    if(hasNonRejectedApplication){
 
     setMessage(x.already,"error");
-
     return;
 
    }
 
    /* FIRESTORE TRANSACTION */
 
-   const result=await runTransaction(
-    firestore,
+   const result=await firestore.runTransaction(
     async transaction=>{
 
      const workSnapshot=await transaction.get(workRef);
-
      const counterSnapshot=await transaction.get(counterRef);
-
      const lockSnapshot=await transaction.get(lockRef);
-
      const newApplicationSnapshot=
       await transaction.get(applicationRef);
 
-     if(newApplicationSnapshot.exists()){
-
+     if(newApplicationSnapshot.exists){
       throw new Error("APPLICATION_ID_COLLISION");
-
      }
 
-     if(!workSnapshot.exists()){
-
+     if(!workSnapshot.exists){
       throw new Error("WORK_NOT_FOUND");
-
      }
 
      const latestWork=workSnapshot.data();
 
      if(latestWork.status!=="open"){
-
       throw new Error("WORK_NOT_OPEN");
-
      }
 
      if(latestWork.createdBy===currentUser.uid){
-
       throw new Error("CANNOT_APPLY_OWN_WORK");
-
      }
 
-     if(lockSnapshot.exists()){
+     if(lockSnapshot.exists){
 
       const lockData=lockSnapshot.data();
 
@@ -2175,9 +2100,7 @@ document.getElementById("applicationForm").addEventListener(
        String(lockData.status||"").toLowerCase();
 
       if(lockStatus!=="rejected"){
-
        throw new Error("APPLICATION_ALREADY_ACTIVE");
-
       }
 
       if(
@@ -2185,15 +2108,13 @@ document.getElementById("applicationForm").addEventListener(
        lockData.workDocId!==workDocId||
        lockData.ownerId!==latestWork.createdBy
       ){
-
        throw new Error("LOCK_DATA_MISMATCH");
-
       }
 
      }
 
      const lastNumber=
-      counterSnapshot.exists()
+      counterSnapshot.exists
        ?Number(counterSnapshot.data().lastNumber||0)
        :0;
 
@@ -2205,23 +2126,14 @@ document.getElementById("applicationForm").addEventListener(
      const applicantProfile={
 
       name:profile.fullName||profile.name||"",
-
       mobile:profile.mobile||profile.mobileNumber||"",
-
       city:profile.city||"",
-
       profession:profile.profession||"",
-
       workCategory:profile.workCategory||"",
-
       skills:profile.skills||"",
-
       experience:profile.experience||"",
-
       about:profile.about||"",
-
       education:profile.education||"",
-
       course:profile.course||""
 
      };
@@ -2229,83 +2141,53 @@ document.getElementById("applicationForm").addEventListener(
      const newApplication={
 
       applicationId,
-
       workId:latestWork.workId||"",
-
       workDocId,
-
       workTitle:latestWork.title||"",
-
       userId:currentUser.uid,
-
       userEmail:currentUser.email||"",
-
       ownerId:latestWork.createdBy||"",
-
       applicantProfile,
-
       expectedRate,
-
       duration,
-
       requiredTools,
-
       additionalDetails,
-
       status:"pending",
-
-      appliedAt:serverTimestamp()
+      appliedAt:firebase.firestore.FieldValue.serverTimestamp()
 
      };
 
      const newLock={
 
       userId:currentUser.uid,
-
       ownerId:latestWork.createdBy,
-
       workDocId,
-
       applicationDocId:applicationRef.id,
-
       status:"pending",
-
-      updatedAt:serverTimestamp()
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp()
 
      };
 
      transaction.set(counterRef,{
 
       lastNumber:nextNumber,
-
-      updatedAt:serverTimestamp()
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp()
 
      });
 
-     transaction.set(
-      applicationRef,
-      newApplication
-     );
+     transaction.set(applicationRef,newApplication);
 
-     if(lockSnapshot.exists()){
+     if(lockSnapshot.exists){
 
-      transaction.update(
-       lockRef,
-       newLock
-      );
+      transaction.update(lockRef,newLock);
 
      }else{
 
-      transaction.set(
-       lockRef,
-       newLock
-      );
+      transaction.set(lockRef,newLock);
 
      }
 
-     return{
-      applicationId
-     };
+     return{applicationId};
 
     }
    );
@@ -2327,7 +2209,6 @@ document.getElementById("applicationForm").addEventListener(
    );
 
    closeApplyModal();
-
    renderWorks();
 
   }catch(error){
@@ -2357,16 +2238,12 @@ document.getElementById("applicationForm").addEventListener(
     error.message==="LOCK_DATA_MISMATCH"
    ){
 
-    setMessage(
-     x.error+" Lock data mismatch.",
-     "error"
-    );
+    setMessage(x.error+" Lock data mismatch.","error");
 
    }else{
 
     setMessage(
-     x.error+" "+
-     (error.code||error.message||""),
+     x.error+" "+(error.code||error.message||""),
      "error"
     );
 
@@ -2375,16 +2252,16 @@ document.getElementById("applicationForm").addEventListener(
   }finally{
 
    button.disabled=false;
-
    button.textContent=currentText().submit;
 
   }
 
  }
-
 );
 
 </script>
+
+
 
 </body>
 </html>
