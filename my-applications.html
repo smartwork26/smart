@@ -4,24 +4,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Applications - SMARTWORK26</title>
+<title>My Applications | SMARTWORK26</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
-
 :root{
  --bg:#f1f6fd;
- --card:#ffffff;
+ --card:#fff;
  --text:#10213d;
  --muted:#718099;
  --line:#e7edf6;
  --blue:#2864df;
  --green:#07865e;
  --shadow:0 5px 18px rgba(24,55,99,.08);
+}
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:'Inter','Noto Sans Tamil',sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ transition:background .2s,color .2s;
 }
 
 body.dark{
@@ -33,122 +41,167 @@ body.dark{
  --shadow:0 5px 18px rgba(0,0,0,.2);
 }
 
-body{
- margin:0;
- padding:18px;
- font-family:'Inter','Noto Sans Tamil',sans-serif;
- background:var(--bg);
- color:var(--text);
- transition:background .2s,color .2s;
+a{text-decoration:none;color:inherit}
+
+/* HEADER - OWNER COMPLETED WORKS STYLE */
+
+.header{
+ background:linear-gradient(110deg,#102b52,#2864df);
+ color:white;
+ padding:18px 15px;
 }
 
-header{
- max-width:850px;
- margin:0 auto;
- padding:19px 20px;
- text-align:center;
- color:#fff;
- background:linear-gradient(135deg,#2458c8,#3479ed);
- border-radius:16px;
- box-shadow:0 6px 18px rgba(40,100,223,.18);
+.header-inner{
+ max-width:1050px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
 }
 
-header h1{
- margin:0;
- font-size:21px;
+.brand{
+ font-size:19px;
  font-weight:800;
- letter-spacing:.5px;
 }
 
-header p{
- margin:5px 0 0;
- font-size:13px;
- font-weight:500;
- opacity:.95;
+.tagline{
+ font-size:11px;
+ opacity:.8;
+ margin-top:4px;
 }
 
 .container{
  max-width:850px;
- margin:18px auto;
+ margin:auto;
+ padding:20px 15px;
 }
 
-.section-title{
- font-size:17px;
+.back{
+ display:inline-block;
+ color:var(--blue);
  font-weight:700;
- margin:0 0 13px;
+ margin-bottom:17px;
+ font-size:13px;
 }
 
-#message{
- text-align:center;
- font-size:13px;
- font-weight:600;
- margin:16px 0;
+.page-title{
+ margin:0;
+ font-size:22px;
+ font-weight:800;
+}
+
+.subtitle{
  color:var(--muted);
+ font-size:13px;
+ margin:7px 0 18px;
+ line-height:1.5;
+}
+
+/* SUMMARY */
+
+.summary-card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:14px 17px;
+ margin-bottom:17px;
+ box-shadow:var(--shadow);
+}
+
+.summary-card small{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.summary-card strong{
+ display:block;
+ font-size:23px;
+ margin-top:5px;
+}
+
+/* MESSAGE */
+
+.message{
+ text-align:center;
+ padding:12px;
+ color:var(--muted);
+ font-size:13px;
  overflow-wrap:anywhere;
 }
 
+.error{color:#b42318}
+
+/* APPLICATION CARD */
+
 .app-card{
  background:var(--card);
- padding:14px;
- margin-bottom:11px;
- border-radius:13px;
  border:1px solid var(--line);
+ border-radius:16px;
+ padding:13px;
+ margin-bottom:11px;
  box-shadow:var(--shadow);
 }
 
 .app-card h3{
  font-size:15px;
- font-weight:700;
- margin:0 0 7px;
+ font-weight:800;
+ margin:0 0 6px;
  line-height:1.4;
-}
-
-.id-text{
- font-size:11px;
- color:var(--muted);
- margin:0 0 5px;
- line-height:1.5;
  overflow-wrap:anywhere;
 }
 
-.date-text{
- font-size:11px;
+.id-text{
  color:var(--muted);
- margin:0 0 10px;
+ font-size:11px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+ margin:0;
 }
+
+.date-text{
+ color:var(--muted);
+ font-size:11px;
+ margin:5px 0 9px;
+}
+
+/* OWNER DETAILS */
 
 .owner-info{
  background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:10px;
  padding:9px 11px;
- border-radius:9px;
  margin-top:9px;
 }
 
 .owner-info p{
  font-size:12px;
- margin:4px 0;
- line-height:1.45;
+ line-height:1.5;
+ margin:3px 0;
  overflow-wrap:anywhere;
 }
 
+/* APPLICATION DETAILS */
+
 .detail-title{
- font-size:12px;
- font-weight:700;
- margin:12px 0 7px;
+ font-size:13px;
+ font-weight:800;
+ margin:12px 0 8px;
 }
 
 .detail-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
- gap:7px;
+ gap:8px;
 }
 
 .detail-box{
  min-width:0;
  background:var(--bg);
- padding:9px 10px;
- border-radius:8px;
  border:1px solid var(--line);
+ border-radius:10px;
+ padding:9px 10px;
  overflow-wrap:anywhere;
 }
 
@@ -156,31 +209,31 @@ header p{
  display:block;
  color:var(--muted);
  font-size:10px;
- font-weight:500;
- margin-bottom:4px;
+ margin-bottom:5px;
 }
 
 .detail-box strong{
  display:block;
- color:var(--text);
  font-size:12px;
+ line-height:1.5;
  font-weight:600;
- line-height:1.4;
+ white-space:pre-wrap;
 }
+
+/* STATUS */
 
 .status{
  display:inline-block;
  padding:7px 12px;
- border-radius:7px;
- font-weight:700;
- text-align:center;
+ border-radius:25px;
  margin-top:11px;
  font-size:10px;
+ font-weight:800;
  letter-spacing:.3px;
 }
 
 .pending{background:#fff0d9;color:#80521f}
-.accepted{background:#e0f4e8;color:#23764b}
+.accepted{background:#d9f7e9;color:#087b4d}
 .rejected{background:#fde8e7;color:#a33d32}
 .in_progress{background:#e5edff;color:#3156bd}
 .completion_requested{background:#f0e8ff;color:#7041a6}
@@ -193,73 +246,118 @@ body.dark .in_progress{background:#20385e;color:#a9c5ff}
 body.dark .completion_requested{background:#3b2b55;color:#d2b2ff}
 body.dark .completed{background:#17483d;color:#8ce5cd}
 
+/* EMPTY */
+
 .empty{
- text-align:center;
- padding:25px 15px;
  background:var(--card);
  border:1px solid var(--line);
- border-radius:12px;
+ border-radius:15px;
+ padding:30px 18px;
+ text-align:center;
  color:var(--muted);
+ line-height:1.7;
  font-size:13px;
  box-shadow:var(--shadow);
 }
 
-.back{
+/* BACK BUTTON */
+
+.back-bottom{
  display:block;
- max-width:850px;
  text-align:center;
  margin:20px auto;
  padding:12px;
  color:var(--blue);
  font-size:13px;
  font-weight:700;
- text-decoration:none;
  border:1px solid var(--line);
  background:var(--card);
  border-radius:10px;
 }
 
-.back:active{opacity:.7}
+.back-bottom:active{opacity:.7}
 
-@media(max-width:500px){
- body{padding:10px}
- header{padding:16px;border-radius:13px}
- header h1{font-size:19px}
- .container{margin:15px auto}
- .section-title{font-size:15px}
- .app-card{padding:12px}
- .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .detail-box{padding:8px}
- .detail-box small{font-size:9px}
- .detail-box strong{font-size:11px}
- .owner-info p{font-size:11px}
+/* MOBILE */
+
+@media(max-width:600px){
+
+ .header{padding:15px 12px}
+
+ .brand{font-size:16px}
+
+ .container{padding:17px 12px}
+
+ .page-title{font-size:19px}
+
+ .subtitle{font-size:12px}
+
+ .summary-card{padding:13px}
+
+ .summary-card strong{font-size:21px}
+
+ .app-card{
+  padding:12px;
+  border-radius:14px;
+ }
+
  .app-card h3{font-size:14px}
+
+ .detail-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+ }
+
+ .detail-box{padding:8px}
+
+ .detail-box small{font-size:9px}
+
+ .detail-box strong{font-size:11px}
+
+ .owner-info p{font-size:11px}
+
+}
+
+@media(max-width:350px){
+ .detail-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
-<header>
- <h1>SMARTWORK26</h1>
- <p id="heading">My Applications</p>
+<header class="header">
+ <div class="header-inner">
+  <div>
+   <div class="brand">SMARTWORK26</div>
+   <div class="tagline">Work for Everyone</div>
+  </div>
+ </div>
 </header>
 
-<div class="container">
+<main class="container">
 
- <h2 class="section-title" id="subheading">
-  All My Applications
- </h2>
+ <a class="back" href="worker-dashboard.html" id="back">
+  ← Back to Worker Dashboard
+ </a>
 
- <div id="message">Loading applications...</div>
+ <h1 class="page-title" id="pageTitle">My Applications</h1>
 
- <div id="applicationList"></div>
+ <p class="subtitle" id="subtitle">
+  View and track all your submitted work applications.
+ </p>
 
-</div>
+ <section class="summary-card">
+  <small id="totalLabel">Total Applications</small>
+  <strong id="totalCount">0</strong>
+ </section>
 
-<a class="back" href="worker-dashboard.html" id="back">
- ← Back to Worker Dashboard
-</a>
+ <div id="message" class="message">
+  Loading applications...
+ </div>
+
+ <section id="applicationList"></section>
+
+</main>
 
 <script type="module">
 
@@ -282,7 +380,7 @@ import {
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 
-/* FIREBASE CONFIGURATION */
+/* FIREBASE */
 
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
@@ -299,31 +397,30 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 
 
-/* PAGE ELEMENTS */
+/* VARIABLES */
 
 const message=document.getElementById("message");
 const applicationList=document.getElementById("applicationList");
 
-let lang=localStorage.getItem("smartwork26Language")||"en";
-
+let lang="en";
 let currentUser=null;
 let unsubscribeApplications=null;
 let applicationRecords=[];
 
 
-/* LANGUAGE DATA */
+/* TRANSLATIONS */
 
 const words={
 
  en:{
-  heading:"My Applications",
-  subheading:"All My Applications",
-  loading:"Loading your applications...",
+  title:"My Applications",
+  subtitle:"View and track all your submitted work applications.",
+  total:"Total Applications",
+  loading:"Loading applications...",
   login:"Please login first.",
   empty:"You haven't applied for any work yet.",
   applicationId:"Application ID",
   workId:"Work ID",
-  workTitle:"Work Title",
   owner:"Work Owner",
   ownerEmail:"Owner Email",
   appliedOn:"Applied On",
@@ -344,14 +441,14 @@ const words={
  },
 
  ta:{
-  heading:"எனது விண்ணப்பங்கள்",
-  subheading:"என்னுடைய அனைத்து விண்ணப்பங்கள்",
-  loading:"உங்கள் விண்ணப்பங்கள் ஏற்றப்படுகிறது...",
+  title:"எனது விண்ணப்பங்கள்",
+  subtitle:"நீங்கள் சமர்ப்பித்த வேலை விண்ணப்பங்களைப் பார்க்கவும்.",
+  total:"மொத்த விண்ணப்பங்கள்",
+  loading:"விண்ணப்பங்கள் ஏற்றப்படுகின்றன...",
   login:"முதலில் Login செய்யவும்.",
   empty:"நீங்கள் இன்னும் எந்த வேலைக்கும் விண்ணப்பிக்கவில்லை.",
   applicationId:"விண்ணப்ப எண்",
   workId:"வேலை எண்",
-  workTitle:"வேலை தலைப்பு",
   owner:"வேலை வழங்குபவர்",
   ownerEmail:"Owner Email",
   appliedOn:"விண்ணப்பித்த தேதி",
@@ -374,33 +471,30 @@ const words={
 };
 
 
-/* LANGUAGE UPDATE */
+/* LANGUAGE SYNC */
 
-function updatePageLanguage(){
+function syncLanguage(){
+
+ const saved=
+  localStorage.getItem("smartwork26Language")||
+  localStorage.getItem("sw26_language")||
+  "en";
+
+ lang=(saved==="ta")?"ta":"en";
 
  const t=words[lang];
 
- document.documentElement.lang=lang==="ta"?"ta":"en";
+ document.documentElement.lang=lang;
 
- document.getElementById("heading").textContent=t.heading;
- document.getElementById("subheading").textContent=t.subheading;
+ document.getElementById("pageTitle").textContent=t.title;
+ document.getElementById("subtitle").textContent=t.subtitle;
+ document.getElementById("totalLabel").textContent=t.total;
  document.getElementById("back").textContent=t.back;
 
 }
 
-function syncLanguage(){
 
- const saved=localStorage.getItem("smartwork26Language")||"en";
-
- if(saved==="en"||saved==="ta"){
-  lang=saved;
- }
-
- updatePageLanguage();
-}
-
-
-/* THEME UPDATE */
+/* THEME SYNC */
 
 function syncTheme(){
 
@@ -414,7 +508,7 @@ function syncTheme(){
 }
 
 
-/* SAFE VALUE FORMAT */
+/* SAFE VALUE */
 
 function safeValue(value){
 
@@ -426,7 +520,7 @@ function safeValue(value){
   return value.join(", ");
  }
 
- if(typeof value==="object" && value.toDate){
+ if(typeof value==="object"&&value.toDate){
   return value.toDate().toLocaleDateString(
    lang==="ta"?"ta-IN":"en-IN"
   );
@@ -443,7 +537,7 @@ function safeValue(value){
 }
 
 
-/* CREATE DETAIL BOX */
+/* DETAIL BOX */
 
 function addInfoBox(container,label,value){
 
@@ -485,7 +579,8 @@ function formatDate(value){
   }
 
   return date.toLocaleDateString(
-   lang==="ta"?"ta-IN":"en-IN"
+   lang==="ta"?"ta-IN":"en-IN",
+   {day:"2-digit",month:"short",year:"numeric"}
   );
 
  }catch(error){
@@ -505,7 +600,9 @@ function getDateSeconds(value){
 
  if(value.seconds)return value.seconds;
 
- if(value.toDate)return Math.floor(value.toDate().getTime()/1000);
+ if(value.toDate){
+  return Math.floor(value.toDate().getTime()/1000);
+ }
 
  const date=new Date(value);
 
@@ -514,7 +611,7 @@ function getDateSeconds(value){
 }
 
 
-/* STATUS FORMAT */
+/* STATUS */
 
 function getStatus(status){
 
@@ -547,6 +644,7 @@ onAuthStateChanged(auth,user=>{
  applicationRecords=[];
 
  applicationList.innerHTML="";
+ document.getElementById("totalCount").textContent="0";
 
  if(!user){
 
@@ -560,10 +658,11 @@ onAuthStateChanged(auth,user=>{
 });
 
 
-/* LOAD MY APPLICATIONS */
+/* LOAD APPLICATIONS */
 
 function loadApplications(user){
 
+ message.className="message";
  message.textContent=words[lang].loading;
  applicationList.innerHTML="";
 
@@ -583,16 +682,12 @@ function loadApplications(user){
 
     snapshot.forEach(item=>{
 
-     const data=item.data();
-
      applicationRecords.push({
       id:item.id,
-      data:data
+      data:item.data()
      });
 
     });
-
-    // Latest applications first.
 
     applicationRecords.sort((a,b)=>{
 
@@ -616,8 +711,8 @@ function loadApplications(user){
 
     console.error("My Applications error:",error);
 
-    message.textContent=
-     words[lang].error+error.message;
+    message.className="message error";
+    message.textContent=words[lang].error+error.message;
 
    }
 
@@ -627,8 +722,8 @@ function loadApplications(user){
 
   console.error(error);
 
-  message.textContent=
-   words[lang].error+error.message;
+  message.className="message error";
+  message.textContent=words[lang].error+error.message;
 
  }
 
@@ -643,9 +738,12 @@ function renderApplications(){
 
  applicationList.innerHTML="";
 
+ document.getElementById("totalCount").textContent=
+  applicationRecords.length;
+
  if(applicationRecords.length===0){
 
-  message.textContent=t.empty;
+  message.textContent="";
 
   const empty=document.createElement("div");
   empty.className="empty";
@@ -671,11 +769,11 @@ function showApplication(applicationId,data){
 
  const t=words[lang];
 
- const card=document.createElement("div");
+ const card=document.createElement("article");
  card.className="app-card";
 
 
- // WORK TITLE
+ /* WORK TITLE */
 
  const title=document.createElement("h3");
 
@@ -685,7 +783,7 @@ function showApplication(applicationId,data){
   "Work Application";
 
 
- // APPLICATION ID AND WORK ID
+ /* IDS */
 
  const ids=document.createElement("p");
  ids.className="id-text";
@@ -698,7 +796,7 @@ function showApplication(applicationId,data){
   (data.workId||t.notProvided);
 
 
- // APPLIED DATE
+ /* DATE */
 
  const date=document.createElement("p");
  date.className="date-text";
@@ -708,7 +806,7 @@ function showApplication(applicationId,data){
   formatDate(data.appliedAt||data.createdAt);
 
 
- // WORK OWNER
+ /* OWNER DETAILS */
 
  const ownerBox=document.createElement("div");
  ownerBox.className="owner-info";
@@ -716,19 +814,17 @@ function showApplication(applicationId,data){
  const owner=document.createElement("p");
 
  owner.textContent=
-  t.owner+": "+
-  safeValue(data.ownerName);
+  t.owner+": "+safeValue(data.ownerName);
 
  const ownerEmail=document.createElement("p");
 
  ownerEmail.textContent=
-  t.ownerEmail+": "+
-  safeValue(data.ownerEmail);
+  t.ownerEmail+": "+safeValue(data.ownerEmail);
 
  ownerBox.append(owner,ownerEmail);
 
 
- // APPLICATION DETAILS
+ /* APPLICATION DETAILS */
 
  const detailTitle=document.createElement("h4");
  detailTitle.className="detail-title";
@@ -762,7 +858,7 @@ function showApplication(applicationId,data){
  );
 
 
- // STATUS
+ /* STATUS */
 
  const statusValue=getStatus(data.status);
 
@@ -771,7 +867,7 @@ function showApplication(applicationId,data){
  status.textContent=t[statusValue];
 
 
- // FINAL CARD
+ /* APPEND */
 
  card.append(
   title,
