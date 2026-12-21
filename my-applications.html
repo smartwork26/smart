@@ -821,7 +821,9 @@ function loadApplications(user){
 let selectedFilter="all";
 
 function updateFilterCounts(){
-
+document.getElementById("totalCount").textContent =
+ applicationRecords.length;
+ 
  const counts={
   completed:0,
   active:0,
