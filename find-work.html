@@ -1541,15 +1541,30 @@ function renderWorks(){
 
   const w=item.data;
 
-  const title=String(w.title||"").toLowerCase();
+//  const title=String(w.title||"").toLowerCase();
 
-  const desc=String(w.description||"").toLowerCase();
+//  const desc=String(w.description||"").toLowerCase();
 
-  return(
-   (title.includes(search)||desc.includes(search))&&
-   (category==="all"||w.category===category)
-  );
+//  return(
+//   (title.includes(search)||desc.includes(search))&&
+//   (category==="all"||w.category===category)
+//  );
+const title=String(w.title||w.workTitle||"").toLowerCase();
 
+const desc=String(w.description||"").toLowerCase();
+
+const workCategory=String(w.category||"").trim().toLowerCase();
+
+const selectedCategory=String(category||"all").trim().toLowerCase();
+
+return(
+ (title.includes(search)||desc.includes(search))&&
+ (
+  selectedCategory==="all" ||
+  workCategory===selectedCategory
+ )
+);
+  
  });
 
  document.getElementById("resultsCount").textContent=
