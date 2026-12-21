@@ -1,1 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Work - SMARTWORK26</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --navy:#102b52;--blue:#2864df;--blue-light:#eaf1ff;
+ --bg:#f1f6fd;--card:#fff;--text:#10213d;--muted:#718099;
+ --line:#e7edf6;--green:#07865e;--red:#b42318;
+ --shadow:0 5px 18px rgba(24,55,99,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter','Noto Sans Tamil',sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+button,input,textarea,select{font:inherit}a{text-decoration:none;color:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:258px;background:linear-gradient(180deg,#071a36,#0b2345);color:#fff;padding:22px 14px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20;display:flex;flex-direction:column}
+.brand{font-size:19px;font-weight:800;padding:8px 8px 30px;letter-spacing:.2px}.brand span{color:#70b5ff}
+.nav-label{color:#9fb1c8;font-size:11px;font-weight:700;letter-spacing:1px;padding:12px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:4px 0;border-radius:12px;color:#dce7f5;text-decoration:none;font-size:14px;font-weight:500}
+.nav-link:hover,.nav-link.active{background:#ffffff17;color:#fff}.nav-link.active{background:linear-gradient(100deg,#2868e8,#315bd1);font-weight:700}
+.sidebar-bottom{border-top:1px solid #ffffff36;margin-top:auto;padding-top:15px}
+.main{width:calc(100% - 258px);margin-left:258px;min-width:0}
+.topbar{height:76px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+.user-info{font-weight:700;font-size:14px}.user-id{font-size:12px;color:var(--muted);margin-top:4px}
+.menu-btn{display:none;background:#102b52;color:#fff;border:0;border-radius:9px;padding:9px 12px;cursor:pointer}
+.content{padding:28px 30px 45px;max-width:1240px;margin:auto}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.page-heading h1{font-size:25px;font-weight:700;margin:0 0 7px}.page-heading p{color:var(--muted);margin:0;font-size:13px}
+.back-link{color:var(--blue);font-weight:700;font-size:13px}
+.search-panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:18px;display:grid;grid-template-columns:1fr 220px;gap:12px;box-shadow:var(--shadow)}
+.search-panel input,.search-panel select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;outline:none;background:var(--card);color:var(--text)}
+.search-panel input:focus,.search-panel select:focus,.form-group input:focus,.form-group textarea:focus{border-color:var(--blue)}
+.filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.filter-btn{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:9px 16px;border-radius:22px;cursor:pointer;font-size:12px;font-weight:600}
+.filter-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.results-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.results-heading h2{font-size:17px;font-weight:700;margin:0}.results-count{font-size:12px;color:var(--muted)}
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.work-card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.work-card h3{font-size:17px;font-weight:700;margin:0 0 10px;line-height:1.45}
+.category-badge{display:inline-block;background:var(--blue-light);color:#245daA;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.status-badge{background:#d9f7e9;color:#07834e;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
+.work-description{color:var(--muted);font-size:13px;line-height:1.6;margin:15px 0;overflow-wrap:anywhere}
+.work-meta{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta-item{font-size:11px;color:var(--muted)}.meta-item strong{display:block;color:var(--text);font-size:13px;font-weight:600;margin-top:5px;overflow-wrap:anywhere}
+.work-id{color:var(--muted);font-size:11px;margin-top:13px}
+.apply-btn,.view-photo-btn{width:100%;border:0;border-radius:10px;padding:12px;font-weight:700;margin-top:14px;cursor:pointer}
+.apply-btn{background:var(--blue);color:#fff}.apply-btn:hover{background:#1959b3}.apply-btn:disabled{opacity:.55;cursor:not-allowed}
+.view-photo-btn{background:var(--blue-light);color:#245daa;border:1px solid #c9dbf8;margin-top:12px}.view-photo-btn:hover{background:#dceaff}
+.empty-state{background:var(--card);border:1px dashed #c9d5e5;border-radius:16px;padding:40px 20px;text-align:center;color:var(--muted);grid-column:1/-1}.empty-state strong{display:block;color:var(--text);margin-bottom:8px}
+#message{margin:0 0 18px;font-size:13px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}.success{color:var(--green)}.error{color:var(--red)}.hidden{display:none!important}
+.reapply-banner{background:var(--blue-light);border:1px solid #c9dbf8;color:#214e89;border-radius:12px;padding:13px 15px;margin-bottom:18px;font-size:13px;line-height:1.6}
+.modal{position:fixed;inset:0;background:rgba(10,25,45,.62);display:none;align-items:center;justify-content:center;padding:15px;z-index:50}.modal.show{display:flex}
+.modal-box{background:var(--card);color:var(--text);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;border-radius:18px;padding:24px;border:1px solid var(--line)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.modal-header h2{font-size:19px;margin:0}.close-btn{background:#edf2f8;color:#25364d;border:0;border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:20px}
+.modal-subtitle{font-size:13px;color:var(--muted);margin:0 0 18px}.form-group{margin:15px 0}.form-group label{display:block;font-weight:700;font-size:12px;margin-bottom:7px}
+.form-group input,.form-group textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;outline:none;background:var(--card);color:var(--text)}.form-group textarea{min-height:85px;resize:vertical}
+.modal-actions{display:flex;gap:10px;margin-top:20px}.cancel-btn,.send-btn{flex:1;border:0;border-radius:10px;padding:13px;cursor:pointer;font-weight:700}.cancel-btn{background:#edf1f6;color:#43546a}.send-btn{background:var(--blue);color:#fff}.send-btn:disabled{opacity:.6;cursor:not-allowed}
+/* Shared theme preference is read from the dashboard setting; this page has no theme or language controls. */
+body.dark{--bg:#111d30;--card:#172944;--text:#e8f0fc;--muted:#a9bad2;--line:#29415f;--blue-light:#203e68;--shadow:0 5px 18px rgba(0,0,0,.2)}
+body.dark .category-badge,body.dark .view-photo-btn{background:#203e68;color:#c5dcff;border-color:#294f7e}
+body.dark .status-badge{background:#123f32;color:#56e4a2}body.dark .reapply-banner{background:#203e68;color:#c5dcff;border-color:#294f7e}
+body.dark .close-btn,body.dark .cancel-btn{background:#263d5b;color:#dce8f8}
+@media(max-width:850px){.sidebar{transform:translateX(-100%);transition:transform .25s}.sidebar.open{transform:translateX(0)}.main{width:100%;margin-left:0}.menu-btn{display:block}.topbar{padding:0 17px}.content{padding:23px 17px 35px}}
+@media(max-width:600px){.work-grid{grid-template-columns:1fr}.search-panel{grid-template-columns:1fr}.page-heading h1{font-size:22px}.page-heading{align-items:flex-start}.work-card{padding:17px}.topbar{height:68px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="brand">SMARTWORK<span>26</span></div>
+ <div class="nav-label" id="mainMenuLabel">MAIN MENU</div>
+ <a class="nav-link" href="worker-dashboard.html">⌂ <span id="navHome">Home</span></a>
+ <a class="nav-link active" href="find-work.html">⌕ <span id="navFind">Find Work</span></a>
+ <a class="nav-link" href="my-applications.html">▤ <span id="navApplications">My Applications</span></a>
+ <a class="nav-link" href="worker-active-work.html">▣ <span id="navActive">Active Work</span></a>
+ <div class="nav-label" id="accountLabel">ACCOUNT</div>
+ <a class="nav-link" href="profile.html?from=worker">♙ <span id="navProfile">My Profile</span></a>
+ <div class="sidebar-bottom"><a class="nav-link" href="login.html" id="navLogout">⇥ Logout</a></div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+   <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+   <div><div class="user-info" id="userName">Loading...</div><div class="user-id" id="userId"></div></div>
+  </div>
+ </header>
+ <section class="content">
+  <div class="page-heading"><div><h1 id="pageTitle">Find Work</h1><p id="pageSubtitle">Discover available work opportunities.</p></div><a class="back-link" href="worker-dashboard.html" id="backLink">← Dashboard</a></div>
+  <div id="reapplyBanner" class="reapply-banner hidden"></div><div id="message"></div>
+  <div class="search-panel" id="searchPanel">
+   <input id="searchInput" type="search" placeholder="Search by work title or description">
+   <select id="categoryFilter"><option value="all">All Categories</option><option value="Field Work">Field Work</option><option value="Remote Work">Remote Work</option></select>
+  </div>
+  <div class="filter-row" id="filterRow">
+   <button class="filter-btn active" data-filter="all" id="filterAll">All Work</button>
+   <button class="filter-btn" data-filter="Field Work" id="filterField">Field Work</button>
+   <button class="filter-btn" data-filter="Remote Work" id="filterRemote">Remote Work</button>
+  </div>
+  <div class="results-heading"><h2 id="availableTitle">Available Work</h2><span class="results-count" id="resultsCount">0 works</span></div>
+  <div class="work-grid" id="workGrid"><div class="empty-state">Loading available work...</div></div>
+ </section>
+</main>
+</div>
+<div class="modal" id="applyModal"><div class="modal-box">
+ <div class="modal-header"><h2 id="modalTitle">Apply for Work</h2><button class="close-btn" id="closeModal" type="button">×</button></div>
+ <p class="modal-subtitle" id="selectedWorkTitle"></p>
+ <form id="applicationForm">
+  <div class="form-group"><label for="expectedRate" id="rateLabel">Expected Rate *</label><input id="expectedRate" type="text" required placeholder="Enter your expected rate"></div>
+  <div class="form-group"><label for="duration" id="durationLabel">Estimated Time to Complete *</label><input id="duration" type="text" required placeholder="Example: 2 days"></div>
+  <div class="form-group"><label for="requiredTools" id="toolsLabel">Required Resources / Materials</label><textarea id="requiredTools" placeholder="Mention tools or materials required"></textarea></div>
+  <div class="form-group"><label for="additionalDetails" id="detailsLabel">Additional Details</label><textarea id="additionalDetails" placeholder="Write any additional information"></textarea></div>
+  <div class="modal-actions"><button class="cancel-btn" type="button" id="cancelApply">Cancel</button><button class="send-btn" type="submit" id="submitApplication">Submit Application</button></div>
+ </form>
+</div></div>
+<script>
+const translations={
+en:{mainMenu:"MAIN MENU",account:"ACCOUNT",navHome:"Home",navFind:"Find Work",navApplications:"My Applications",navActive:"Active Work",navProfile:"My Profile",navLogout:"Logout",pageTitle:"Find Work",pageSubtitle:"Discover available work opportunities.",back:"← Dashboard",search:"Search by work title or description",allCategories:"All Categories",allWork:"All Work",field:"Field Work",remote:"Remote Work",available:"Available Work",works:"works",work:"work",apply:"Apply Now",applied:"Already Applied",viewPhoto:"View Photo",open:"OPEN",location:"Location",budget:"Budget",negotiable:"Negotiable",workers:"Workers",duration:"Duration",notSpecified:"Not specified",noWorks:"No work available",noWorksText:"There are no open work opportunities right now.",noMatch:"No matching work found",noMatchText:"Try another search or category.",loadingWorks:"Loading available work...",modalTitle:"Apply for Work",rate:"Expected Rate *",ratePlaceholder:"Enter your expected rate",durationLabel:"Estimated Time to Complete *",durationPlaceholder:"Example: 2 days",tools:"Required Resources / Materials",toolsPlaceholder:"Mention tools or materials required",details:"Additional Details",detailsPlaceholder:"Write any additional information",cancel:"Cancel",submit:"Submit Application",submitting:"Submitting...",login:"Please login first.",profileIncomplete:"Please complete your profile before applying.",success:"Application submitted successfully!",already:"You already have an active application for this work.",error:"Unable to submit application. Please try again.",loadError:"Unable to load work. Please refresh the page.",id:"Work ID",reapplyTitle:"Re-Apply for Work",reapplySubtitle:"You are applying again for this previously rejected work.",reapplyBanner:"Re-applying for Work ID:",unavailable:"This work is no longer available.",oldActive:"You already have an application that is not rejected for this work.",reapplySuccess:"Your new application was submitted successfully!",profileCheckError:"Unable to verify your profile. Please try again.",invalidPhoto:"Invalid photo URL.",popupBlocked:"Please allow pop-ups to view the photo."},
+ta:{mainMenu:"முக்கிய மெனு",account:"கணக்கு",navHome:"முகப்பு",navFind:"வேலை தேடுங்கள்",navApplications:"எனது விண்ணப்பங்கள்",navActive:"செயலில் உள்ள வேலை",navProfile:"எனது சுயவிவரம்",navLogout:"வெளியேறு",pageTitle:"வேலை தேடுங்கள்",pageSubtitle:"கிடைக்கும் வேலை வாய்ப்புகளைப் பாருங்கள்.",back:"← டாஷ்போர்டு",search:"வேலைப் பெயர் அல்லது விவரத்தைத் தேடுங்கள்",allCategories:"அனைத்து வகைகள்",allWork:"அனைத்து வேலைகள்",field:"நேரடி வேலை",remote:"தொலைதூர வேலை",available:"கிடைக்கும் வேலைகள்",works:"வேலைகள்",work:"வேலை",apply:"விண்ணப்பிக்கவும்",applied:"ஏற்கனவே விண்ணப்பித்துள்ளீர்கள்",viewPhoto:"புகைப்படத்தைப் பார்க்க",open:"திறந்துள்ளது",location:"இடம்",budget:"தொகை",negotiable:"பேசித் தீர்மானிக்கலாம்",workers:"பணியாளர்கள்",duration:"கால அளவு",notSpecified:"குறிப்பிடப்படவில்லை",noWorks:"வேலைகள் இல்லை",noWorksText:"தற்போது திறந்த வேலை வாய்ப்புகள் இல்லை.",noMatch:"பொருத்தமான வேலை இல்லை",noMatchText:"வேறு தேடல் அல்லது வகையை முயற்சி செய்யுங்கள்.",loadingWorks:"கிடைக்கும் வேலைகள் ஏற்றப்படுகின்றன...",modalTitle:"வேலைக்கு விண்ணப்பிக்கவும்",rate:"எதிர்பார்க்கும் தொகை *",ratePlaceholder:"எதிர்பார்க்கும் தொகையை உள்ளிடுங்கள்",durationLabel:"வேலையை முடிக்கத் தேவையான காலம் *",durationPlaceholder:"உதாரணம்: 2 நாட்கள்",tools:"தேவையான பொருட்கள் / கருவிகள்",toolsPlaceholder:"தேவையான பொருட்கள் அல்லது கருவிகளை எழுதுங்கள்",details:"கூடுதல் விவரங்கள்",detailsPlaceholder:"கூடுதல் தகவல்களை எழுதுங்கள்",cancel:"ரத்து செய்",submit:"விண்ணப்பத்தைச் சமர்ப்பி",submitting:"சமர்ப்பிக்கப்படுகிறது...",login:"முதலில் உள்நுழையவும்.",profileIncomplete:"விண்ணப்பிக்க உங்கள் சுயவிவரத்தை முழுமையாக நிரப்பவும்.",success:"விண்ணப்பம் வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது!",already:"இந்த வேலைக்கு ஏற்கனவே செயலிலுள்ள விண்ணப்பம் உள்ளது.",error:"விண்ணப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",loadError:"வேலைகளை ஏற்ற முடியவில்லை. பக்கத்தைப் புதுப்பிக்கவும்.",id:"வேலை ID",reapplyTitle:"மீண்டும் விண்ணப்பிக்கவும்",reapplySubtitle:"முன்பு நிராகரிக்கப்பட்ட இந்த வேலைக்கு மீண்டும் விண்ணப்பிக்கிறீர்கள்.",reapplyBanner:"மீண்டும் விண்ணப்பிக்கும் வேலை ID:",unavailable:"இந்த வேலை தற்போது கிடைக்கவில்லை.",oldActive:"இந்த வேலைக்கு நிராகரிக்கப்படாத விண்ணப்பம் ஏற்கனவே உள்ளது.",reapplySuccess:"உங்கள் புதிய விண்ணப்பம் வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது!",profileCheckError:"சுயவிவரத்தைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",invalidPhoto:"புகைப்பட URL தவறானது.",popupBlocked:"புகைப்படத்தைப் பார்க்க Pop-up அனுமதிக்கவும்."}
+};
+let language=localStorage.getItem("smartwork26Language")==="ta"?"ta":"en";
+let currentUser=null,allWorks=[],selectedWork=null,appliedWorkIds=new Set(),applicationStatusByWork=new Map();
+const requestedWorkId=new URLSearchParams(location.search).get("workId")?.trim()||"";
+const t=()=>translations[language]||translations.en;
+function applyTheme(){document.body.classList.toggle("dark",localStorage.getItem("sw26_theme")==="dark");}
+function syncPreferences(){language=localStorage.getItem("smartwork26Language")==="ta"?"ta":"en";applyTheme();changeLanguage();}
+function setMessage(message,type=""){const el=document.getElementById("message");el.textContent=message;el.className=type;}
+function changeLanguage(){const x=t();document.documentElement.lang=language;
+ const map={mainMenuLabel:x.mainMenu,accountLabel:x.account,navHome:x.navHome,navFind:x.navFind,navApplications:x.navApplications,navActive:x.navActive,navProfile:x.navProfile,navLogout:"⇥ "+x.navLogout,pageTitle:x.pageTitle,pageSubtitle:x.pageSubtitle,backLink:x.back,availableTitle:x.available,filterAll:x.allWork,filterField:x.field,filterRemote:x.remote,modalTitle:x.modalTitle,rateLabel:x.rate,durationLabel:x.durationLabel,toolsLabel:x.tools,detailsLabel:x.details,cancelApply:x.cancel,submitApplication:x.submit};
+ Object.entries(map).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value;});
+ document.getElementById("searchInput").placeholder=x.search;document.getElementById("categoryFilter").options[0].textContent=x.allCategories;document.getElementById("categoryFilter").options[1].textContent=x.field;document.getElementById("categoryFilter").options[2].textContent=x.remote;
+ document.getElementById("expectedRate").placeholder=x.ratePlaceholder;document.getElementById("duration").placeholder=x.durationPlaceholder;document.getElementById("requiredTools").placeholder=x.toolsPlaceholder;document.getElementById("additionalDetails").placeholder=x.detailsPlaceholder;
+ if(requestedWorkId){document.getElementById("pageTitle").textContent=x.reapplyTitle;document.getElementById("pageSubtitle").textContent=x.reapplySubtitle;document.getElementById("reapplyBanner").textContent=x.reapplyBanner+" "+requestedWorkId;}
+ renderWorks();
+}
+window.addEventListener("storage",event=>{if(event.key==="smartwork26Language"||event.key==="sw26_theme")syncPreferences();});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncPreferences();});
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+document.addEventListener("click",event=>{const sidebar=document.getElementById("sidebar"),menu=document.getElementById("menuBtn");if(innerWidth<=850&&!sidebar.contains(event.target)&&!menu.contains(event.target))sidebar.classList.remove("open");});
+document.getElementById("searchInput").addEventListener("input",renderWorks);
+document.getElementById("categoryFilter").addEventListener("change",()=>{document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b.dataset.filter===document.getElementById("categoryFilter").value));renderWorks();});
+document.querySelectorAll(".filter-btn").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));button.classList.add("active");document.getElementById("categoryFilter").value=button.dataset.filter;renderWorks();}));
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));}
+function openPhotoViewer(photoUrl,workTitle="Work Photo"){
+ let url;try{url=new URL(photoUrl);}catch(e){alert(t().invalidPhoto);return;}
+ const allowedOrigin="https://smartwork26-media-api.babuv1358.workers.dev";
+ if(url.origin!==allowedOrigin||url.pathname!=="/public-file"||!url.searchParams.get("key")){alert(t().invalidPhoto);return;}
+ const photoTab=window.open("","_blank");if(!photoTab){alert(t().popupBlocked);return;}
+ const safeTitle=escapeHTML(workTitle),safePhotoUrl=escapeHTML(url.href);
+ photoTab.document.open();photoTab.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${safeTitle} - SMARTWORK26</title><style>*{box-sizing:border-box}body{margin:0;padding:20px;min-height:100vh;background:#111827;color:white;font-family:Arial,sans-serif;text-align:center}h2{font-size:20px;margin:10px 0 22px;overflow-wrap:anywhere}.photo-container{display:flex;justify-content:center;align-items:center;min-height:200px}img{display:block;max-width:100%;max-height:75vh;object-fit:contain;border-radius:10px}.photo-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}button{padding:13px 25px;border:0;border-radius:9px;color:white;font-size:15px;font-weight:bold;cursor:pointer}.download-btn{background:#246BCE}.close-photo-btn{background:#64748B}button:disabled{opacity:.6;cursor:not-allowed}#message{margin-top:15px;font-size:13px;color:#FCA5A5}</style></head><body><h2>${safeTitle}</h2><div class="photo-container"><img id="workPhoto" src="${safePhotoUrl}" alt="Work Photo"></div><div class="photo-actions"><button class="download-btn" id="downloadBtn">Download Photo</button><button class="close-photo-btn" id="closePhotoBtn">Close</button></div><p id="message"></p><script>const photoUrl=${JSON.stringify(url.href)};document.getElementById("closePhotoBtn").onclick=()=>window.close();document.getElementById("downloadBtn").onclick=async()=>{const b=document.getElementById("downloadBtn"),m=document.getElementById("message");try{b.disabled=true;b.textContent="Downloading...";const r=await fetch(photoUrl);if(!r.ok)throw new Error("Download failed");const blob=await r.blob();let ext="jpg";if(blob.type==="image/png")ext="png";if(blob.type==="image/webp")ext="webp";const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="SMARTWORK26-Work-Photo."+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);m.textContent="Download started.";}catch(e){console.error(e);m.textContent="Download failed. Please try again.";}finally{b.disabled=false;b.textContent="Download Photo";}};<\/script></body></html>`);photoTab.document.close();
+}
+function renderWorks(){const grid=document.getElementById("workGrid"),search=document.getElementById("searchInput").value.trim().toLowerCase(),category=document.getElementById("categoryFilter").value,x=t();
+ const filtered=allWorks.filter(item=>{const w=item.data,title=String(w.title||"").toLowerCase(),desc=String(w.description||"").toLowerCase();return(title.includes(search)||desc.includes(search))&&(category==="all"||w.category===category);});
+ document.getElementById("resultsCount").textContent=filtered.length+" "+(filtered.length===1?x.work:x.works);
+ if(!filtered.length){const none=allWorks.length===0;grid.innerHTML=`<div class="empty-state"><strong>${none?x.noWorks:x.noMatch}</strong>${none?x.noWorksText:x.noMatchText}</div>`;return;}
+ grid.innerHTML=filtered.map(item=>{const w=item.data,id=escapeHTML(w.workId||item.id),payment=w.budgetAmount??w.payment,budget=payment===null||payment===undefined||payment===""?x.negotiable:"₹"+escapeHTML(payment),isApplied=appliedWorkIds.has(item.id),hasPhoto=typeof w.photoUrl==="string"&&w.photoUrl.trim()!=="";
+ return `<article class="work-card"><div class="card-top"><div><h3>${escapeHTML(w.title||"Untitled Work")}</h3><span class="category-badge">${w.category==="Field Work"?x.field:(w.category==="Remote Work"?x.remote:escapeHTML(w.category||""))}</span></div><span class="status-badge">${x.open}</span></div><p class="work-description">${escapeHTML(w.description||"")}</p><div class="work-meta"><div class="meta-item">${x.location}<strong>${escapeHTML(w.location||x.notSpecified)}</strong></div><div class="meta-item">${x.budget}<strong>${budget}</strong></div><div class="meta-item">${x.workers}<strong>${escapeHTML(w.numberOfWorkers||x.notSpecified)}</strong></div><div class="meta-item">${x.duration}<strong>${escapeHTML(w.workDuration||x.notSpecified)}</strong></div></div><div class="work-id">${x.id}: ${id}</div>${hasPhoto?`<button class="view-photo-btn" type="button" data-photo="${escapeHTML(w.photoUrl)}" data-title="${escapeHTML(w.title||"Work Photo")}">${x.viewPhoto}</button>`:""}<button class="apply-btn" data-work="${escapeHTML(item.id)}" ${isApplied?"disabled":""}>${isApplied?x.applied:x.apply}</button></article>`;}).join("");
+ grid.querySelectorAll(".view-photo-btn").forEach(b=>b.addEventListener("click",()=>openPhotoViewer(b.dataset.photo,b.dataset.title)));
+ grid.querySelectorAll(".apply-btn:not(:disabled)").forEach(b=>b.addEventListener("click",()=>{const item=allWorks.find(w=>w.id===b.dataset.work);if(item)openApplyModal(item);}));
+}
+function openApplyModal(item){selectedWork=item;document.getElementById("selectedWorkTitle").textContent=(item.data.title||"")+" ("+(item.data.workId||item.id)+")";document.getElementById("applicationForm").reset();document.getElementById("applyModal").classList.add("show");}
+function closeApplyModal(){document.getElementById("applyModal").classList.remove("show");selectedWork=null;}
+document.getElementById("closeModal").addEventListener("click",closeApplyModal);document.getElementById("cancelApply").addEventListener("click",closeApplyModal);document.getElementById("applyModal").addEventListener("click",e=>{if(e.target.id==="applyModal")closeApplyModal();});
+syncPreferences();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,getDocs,query,where,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",authDomain:"smartwork26.firebaseapp.com",projectId:"smartwork26",storageBucket:"smartwork26.firebasestorage.app",messagingSenderId:"616191630483",appId:"1:616191630483:web:6a6e4d58719c21fc744166",measurementId:"G-C6E06WXKSY"};
+const app=initializeApp(firebaseConfig),firebaseAuth=getAuth(app),firestore=getFirestore(app);let currentProfile=null;
+function currentText(){return translations[language]||translations.en;}
+onAuthStateChanged(firebaseAuth,async user=>{currentUser=user;if(!user){document.getElementById("userName").textContent="Guest";document.getElementById("userId").textContent="";setMessage(currentText().login,"error");document.getElementById("workGrid").innerHTML=`<div class="empty-state">${currentText().login}</div>`;return;}
+ try{const profileSnap=await getDoc(doc(firestore,"users",user.uid));currentProfile=profileSnap.exists()?profileSnap.data():{};document.getElementById("userName").textContent=currentProfile.fullName||currentProfile.name||user.displayName||"User";document.getElementById("userId").textContent=currentProfile.userId||"";
+ if(requestedWorkId){document.getElementById("reapplyBanner").classList.remove("hidden");document.getElementById("searchPanel").classList.add("hidden");document.getElementById("filterRow").classList.add("hidden");document.getElementById("reapplyBanner").textContent=currentText().reapplyBanner+" "+requestedWorkId;}
+ await loadMyApplications();await loadWorks();
+ }catch(error){console.error("Find Work initialization:",error);setMessage(currentText().loadError,"error");}
+});
+async function loadWorks(){const worksQuery=query(collection(firestore,"works"),where("status","==","open"));const snapshot=await getDocs(worksQuery);allWorks=snapshot.docs.map(d=>({id:d.id,data:d.data()})).filter(item=>item.data.createdBy!==currentUser.uid);
+ if(requestedWorkId){allWorks=allWorks.filter(item=>String(item.data.workId||"").toLowerCase()===requestedWorkId.toLowerCase());if(!allWorks.length)setMessage(currentText().unavailable,"error");}renderWorks();}
+async function loadMyApplications(){const applicationsQuery=query(collection(firestore,"applications"),where("userId","==",currentUser.uid));const snapshot=await getDocs(applicationsQuery);appliedWorkIds=new Set();applicationStatusByWork=new Map();snapshot.docs.forEach(d=>{const data=d.data(),workDocId=data.workDocId;if(!workDocId)return;const status=String(data.status||"").toLowerCase();if(!applicationStatusByWork.has(workDocId))applicationStatusByWork.set(workDocId,[]);applicationStatusByWork.get(workDocId).push(status);if(status!=="rejected")appliedWorkIds.add(workDocId);});}
+function isProfileComplete(profile){const name=profile.fullName||profile.name||"",mobile=profile.mobile||profile.mobileNumber||"";return String(name).trim().length>0&&/^[6-9][0-9]{9}$/.test(String(mobile).trim());}
+document.getElementById("applicationForm").addEventListener("submit",async event=>{event.preventDefault();const button=document.getElementById("submitApplication"),x=currentText();if(!currentUser){setMessage(x.login,"error");closeApplyModal();return;}if(!selectedWork)return;const selectedItem=selectedWork;
+ try{const profileSnap=await getDoc(doc(firestore,"users",currentUser.uid));if(!profileSnap.exists()){setMessage(x.profileIncomplete,"error");closeApplyModal();return;}const profile=profileSnap.data();if(!isProfileComplete(profile)){setMessage(x.profileIncomplete,"error");closeApplyModal();return;}
+ const expectedRate=document.getElementById("expectedRate").value.trim(),duration=document.getElementById("duration").value.trim(),requiredTools=document.getElementById("requiredTools").value.trim(),additionalDetails=document.getElementById("additionalDetails").value.trim();if(!expectedRate||!duration)return;
+ button.disabled=true;button.textContent=x.submitting;const workDocId=selectedItem.id,workRef=doc(firestore,"works",workDocId),counterRef=doc(firestore,"counters","applicationIdCounter"),lockId=workDocId+"_"+currentUser.uid,lockRef=doc(firestore,"applicationLocks",lockId),applicationRef=doc(collection(firestore,"applications"));
+ const previousQuery=query(collection(firestore,"applications"),where("userId","==",currentUser.uid),where("workDocId","==",workDocId)),previousSnapshot=await getDocs(previousQuery);const hasNonRejectedApplication=previousSnapshot.docs.some(d=>String(d.data().status||"").toLowerCase()!=="rejected");if(hasNonRejectedApplication){setMessage(x.already,"error");return;}
+ const result=await runTransaction(firestore,async transaction=>{const workSnapshot=await transaction.get(workRef),counterSnapshot=await transaction.get(counterRef),lockSnapshot=await transaction.get(lockRef),newApplicationSnapshot=await transaction.get(applicationRef);if(newApplicationSnapshot.exists())throw new Error("APPLICATION_ID_COLLISION");if(!workSnapshot.exists())throw new Error("WORK_NOT_FOUND");const latestWork=workSnapshot.data();if(latestWork.status!=="open")throw new Error("WORK_NOT_OPEN");if(latestWork.createdBy===currentUser.uid)throw new Error("CANNOT_APPLY_OWN_WORK");if(lockSnapshot.exists()){const lockData=lockSnapshot.data(),lockStatus=String(lockData.status||"").toLowerCase();if(lockStatus!=="rejected")throw new Error("APPLICATION_ALREADY_ACTIVE");if(lockData.userId!==currentUser.uid||lockData.workDocId!==workDocId||lockData.ownerId!==latestWork.createdBy)throw new Error("LOCK_DATA_MISMATCH");}
+ const lastNumber=counterSnapshot.exists()?Number(counterSnapshot.data().lastNumber||0):0,nextNumber=lastNumber+1,applicationId="A"+String(nextNumber).padStart(4,"0");
+ const applicantProfile={name:profile.fullName||profile.name||"",mobile:profile.mobile||profile.mobileNumber||"",city:profile.city||"",profession:profile.profession||"",workCategory:profile.workCategory||"",skills:profile.skills||"",experience:profile.experience||"",about:profile.about||"",education:profile.education||"",course:profile.course||""};
+ const newApplication={applicationId,workId:latestWork.workId||"",workDocId,workTitle:latestWork.title||"",userId:currentUser.uid,userEmail:currentUser.email||"",ownerId:latestWork.createdBy||"",applicantProfile,expectedRate,duration,requiredTools,additionalDetails,status:"pending",appliedAt:serverTimestamp()};
+ const newLock={userId:currentUser.uid,ownerId:latestWork.createdBy,workDocId,applicationDocId:applicationRef.id,status:"pending",updatedAt:serverTimestamp()};
+ transaction.set(counterRef,{lastNumber:nextNumber,updatedAt:serverTimestamp()});transaction.set(applicationRef,newApplication);if(lockSnapshot.exists())transaction.update(lockRef,newLock);else transaction.set(lockRef,newLock);return{applicationId};});
+ appliedWorkIds.add(workDocId);applicationStatusByWork.set(workDocId,["pending"]);setMessage((requestedWorkId?x.reapplySuccess:x.success)+" Application ID: "+result.applicationId,"success");closeApplyModal();renderWorks();
+ }catch(error){console.error("Application error:",error);if(error.message==="WORK_NOT_FOUND"||error.message==="WORK_NOT_OPEN")setMessage(x.unavailable,"error");else if(error.message==="APPLICATION_ALREADY_ACTIVE")setMessage(x.already,"error");else if(error.message==="CANNOT_APPLY_OWN_WORK")setMessage(x.error,"error");else if(error.message==="LOCK_DATA_MISMATCH")setMessage(x.error+" Lock data mismatch.","error");else setMessage(x.error+" "+(error.code||error.message||""),"error");
+ }finally{button.disabled=false;button.textContent=currentText().submit;}
+});
+</script>
+</body>
+</html>
 
