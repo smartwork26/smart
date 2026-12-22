@@ -710,17 +710,17 @@ async function openWorkDetails(work){
   content.appendChild(description);
 
   /* ORIGINAL WORK PHOTO */
+  /* ORIGINAL WORK PHOTO */
 
   const photoHeading=document.createElement("div");
   photoHeading.className="section-heading";
   photoHeading.textContent=t.workPhoto;
-
   content.appendChild(photoHeading);
 
   const photoSection=document.createElement("div");
   photoSection.className="work-photo-section";
 
-  if(w.photoKey){
+  if(w.photoUrl){
 
    const photoMessage=document.createElement("div");
    photoMessage.className="photo-message";
@@ -729,51 +729,22 @@ async function openWorkDetails(work){
    photoSection.appendChild(photoMessage);
    content.appendChild(photoSection);
 
-   try{
+   const img=document.createElement("img");
+   img.className="work-photo-preview";
+   img.alt="Owner uploaded work photo";
 
-    const response=await fetch(
-     `${MEDIA_API_BASE}/file?key=${encodeURIComponent(w.photoKey)}`,
-     {
-      method:"GET",
-      headers:await mediaHeaders()
-     }
-    );
-
-    if(!response.ok){
-     throw new Error("Photo access failed: "+response.status);
-    }
-
-    const blob=await response.blob();
-
-    if(!blob.type.startsWith("image/")){
-     throw new Error("Invalid image response.");
-    }
-
-    const imageURL=URL.createObjectURL(blob);
-
-    const image=document.createElement("img");
-    image.className="work-photo-preview";
-    image.alt="Owner uploaded work photo";
-    image.src=imageURL;
-
-    image.addEventListener("error",()=>{
-     photoMessage.textContent=t.photoLoadError;
-     image.remove();
-     URL.revokeObjectURL(imageURL);
-    });
-
+   img.onload=()=>{
     photoMessage.remove();
-    photoSection.appendChild(image);
+   };
 
-    // Keep the object URL alive while the modal is open.
-    image.dataset.objectUrl=imageURL;
-
-   }catch(photoError){
-
-    console.error("Work photo loading error:",photoError);
+   img.onerror=()=>{
+    img.remove();
     photoMessage.textContent=t.photoLoadError;
+   };
 
-   }
+   img.src=w.photoUrl;
+
+   photoSection.appendChild(img);
 
   }else{
 
@@ -785,7 +756,7 @@ async function openWorkDetails(work){
    content.appendChild(photoSection);
 
   }
-
+  
   /* WORK TIMELINE */
 
   const events=[];
