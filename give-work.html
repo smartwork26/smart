@@ -657,9 +657,9 @@ function changeLanguage(language){
  const t=translations[language];
 
  document.documentElement.lang=language;
-
- const ids=[
-  "pageTitle","backLink","titleLabel","categoryLabel",
+ 
+const ids=[
+  "pageTitle","titleLabel","categoryLabel",
   "descriptionLabel","paymentSectionTitle","paymentTypeLabel",
   "negotiableNote","paymentLabel","workersLabel","durationLabel",
   "publicTitle","publicNote","areaLabel","cityLabel",
@@ -667,7 +667,10 @@ function changeLanguage(language){
   "districtLabel","pincodeLabel","photoTitle","photoLabel",
   "photoNote","contactTitle","contactNote","contactNameLabel",
   "mobileLabel"
- ];
+];
+
+document.getElementById("backLink").textContent=t.back;
+
 
  ids.forEach(id=>{
   document.getElementById(id).textContent=t[id];
