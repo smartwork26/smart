@@ -314,7 +314,10 @@ let selectedCompletionWork=null;
 
 const $=id=>document.getElementById(id);
 const activeStatuses=["accepted","in_progress","completion_requested"];
-
+ 
+const params = new URLSearchParams(location.search);
+const selectedApplicationId = params.get("applicationDocId");
+ 
 const words={
  en:{
   back:"← Back to Worker Dashboard",
@@ -496,14 +499,20 @@ async function loadActiveWork(user){
   const snapshot=await getDocs(query(
    collection(db,"applications"),where("userId","==",user.uid)
   ));
+const active=[];
 
-  const active=[];
-  snapshot.forEach(item=>{
-   const data=item.data();
-   if(activeStatuses.includes(String(data.status||"").toLowerCase())){
-    active.push({id:item.id,data});
-   }
-  });
+snapshot.forEach(item=>{
+ const data=item.data();
+
+ if(selectedApplicationId && item.id!==selectedApplicationId){
+  return;
+ }
+
+ if(activeStatuses.includes(String(data.status||"").toLowerCase())){
+  active.push({id:item.id,data});
+ }
+});
+
 
   const results=await Promise.all(active.map(async item=>{
    const a=item.data;
