@@ -6,47 +6,273 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Give Work - SMARTWORK26</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
+:root{
+ --bg:#f1f6fd;
+ --card:#fff;
+ --text:#10213d;
+ --muted:#718099;
+ --line:#e7edf6;
+ --blue:#2864df;
+ --green:#07865e;
+ --shadow:0 5px 18px rgba(24,55,99,.08);
+}
+
 *{box-sizing:border-box}
-body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#E8E1D5;color:#183B36}
-.topbar{max-width:650px;margin:0 auto 15px;display:flex;justify-content:flex-end;position:relative}
-.lang-button{background:#183B36;color:white;border:none;padding:10px 16px;border-radius:9px;font-size:20px;font-weight:bold;cursor:pointer}
-.lang-menu{display:none;position:absolute;right:0;top:48px;background:white;border-radius:10px;box-shadow:0 5px 18px rgba(0,0,0,.15);overflow:hidden;z-index:10;min-width:130px}
-.lang-menu button{display:block;width:100%;padding:12px;background:white;color:#183B36;border:none;text-align:left;cursor:pointer}
-header{max-width:650px;margin:auto;text-align:center;background:#183B36;color:white;padding:25px;border-radius:15px}
-header h1{margin:0;font-size:28px}
-.container{max-width:600px;margin:25px auto;background:white;padding:25px;border-radius:15px;border:1px solid #D8CDBD;box-shadow:0 6px 20px rgba(24,59,54,.08)}
-h2{text-align:center;margin-top:0}
-.section-title{margin-top:25px;padding-bottom:8px;border-bottom:1px solid #ddd;font-size:17px}
-label{display:block;margin:16px 0 7px;font-weight:bold}
-input,textarea,select{width:100%;padding:13px;border:1px solid #CFC8BC;border-radius:8px;font-size:15px;background:white;color:#183B36}
-textarea{min-height:110px;resize:vertical}
-.small-note{font-size:13px;color:#66736e;line-height:1.5;margin-top:6px}
-.photo-preview{display:none;width:100%;max-height:250px;object-fit:contain;margin-top:12px;border-radius:10px;background:#eee}
-.submit-button{width:100%;margin-top:22px;padding:14px;background:#183B36;color:white;border:none;border-radius:9px;font-size:16px;font-weight:bold;cursor:pointer}
-.submit-button:disabled{opacity:.6;cursor:not-allowed}
-.back{display:block;text-align:center;margin:25px auto;color:#183B36;font-weight:bold;text-decoration:none}
-#message{text-align:center;margin-top:15px;font-weight:bold;line-height:1.5;overflow-wrap:anywhere}
-.hidden{display:none}
+
+body{
+ margin:0;
+ padding:20px 15px;
+ font-family:'Inter','Noto Sans Tamil',sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ transition:background .2s,color .2s;
+}
+
+body.dark{
+ --bg:#111d30;
+ --card:#172944;
+ --text:#e8f0fc;
+ --muted:#a9bad2;
+ --line:#29415f;
+ --shadow:0 5px 18px rgba(0,0,0,.2);
+}
+
+button,input,textarea,select{font:inherit}
+a{text-decoration:none;color:inherit}
+
+/* HEADER */
+
+.header{
+ max-width:650px;
+ margin:0 auto;
+ background:linear-gradient(110deg,#102b52,#2864df);
+ color:white;
+ padding:22px 20px;
+ border-radius:15px;
+ text-align:center;
+}
+
+.brand{
+ font-size:23px;
+ font-weight:800;
+ letter-spacing:.3px;
+}
+
+.tagline{
+ font-size:12px;
+ opacity:.85;
+ margin-top:6px;
+}
+
+/* MAIN FORM CARD */
+
+.container{
+ max-width:600px;
+ margin:20px auto;
+ background:var(--card);
+ color:var(--text);
+ padding:24px;
+ border-radius:16px;
+ border:1px solid var(--line);
+ box-shadow:var(--shadow);
+}
+
+h2{
+ text-align:center;
+ margin:0 0 22px;
+ font-size:21px;
+ font-weight:800;
+}
+
+.section-title{
+ margin-top:25px;
+ padding-bottom:9px;
+ border-bottom:1px solid var(--line);
+ font-size:15px;
+ font-weight:800;
+}
+
+/* FORM */
+
+label{
+ display:block;
+ margin:16px 0 7px;
+ font-size:12px;
+ font-weight:700;
+ color:var(--text);
+}
+
+input,textarea,select{
+ width:100%;
+ padding:12px 13px;
+ border:1px solid var(--line);
+ border-radius:9px;
+ font-size:13px;
+ font-family:inherit;
+ background:var(--bg);
+ color:var(--text);
+ outline:none;
+ transition:border-color .2s,box-shadow .2s;
+}
+
+input:focus,textarea:focus,select:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 0 3px rgba(40,100,223,.10);
+}
+
+input::placeholder,textarea::placeholder{
+ color:var(--muted);
+ opacity:.8;
+}
+
+textarea{
+ min-height:110px;
+ resize:vertical;
+ line-height:1.6;
+}
+
+select{
+ cursor:pointer;
+}
+
+.small-note{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.6;
+ margin-top:7px;
+}
+
+.photo-preview{
+ display:none;
+ width:100%;
+ max-height:250px;
+ object-fit:contain;
+ margin-top:12px;
+ border-radius:10px;
+ background:var(--bg);
+ border:1px solid var(--line);
+}
+
+/* SUBMIT */
+
+.submit-button{
+ width:100%;
+ margin-top:23px;
+ padding:13px;
+ background:linear-gradient(110deg,#102b52,#2864df);
+ color:white;
+ border:none;
+ border-radius:10px;
+ font-size:13px;
+ font-weight:800;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.submit-button:hover{
+ opacity:.92;
+ transform:translateY(-1px);
+}
+
+.submit-button:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+ transform:none;
+}
+
+/* BACK */
+
+.back{
+ display:block;
+ text-align:center;
+ margin:20px auto;
+ color:var(--blue);
+ font-weight:700;
+ font-size:13px;
+}
+
+/* MESSAGE */
+
+#message{
+ text-align:center;
+ margin-top:15px;
+ font-size:12px;
+ font-weight:700;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+
+.hidden{display:none!important}
+
+/* DARK MODE */
+
+body.dark input,
+body.dark textarea,
+body.dark select{
+ background:#20334f;
+ border-color:var(--line);
+ color:var(--text);
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder{
+ color:#899bb5;
+}
+
+body.dark .photo-preview{
+ background:#20334f;
+}
+
+@media(max-width:600px){
+
+ body{padding:15px 12px}
+
+ .header{
+  padding:19px 14px;
+  border-radius:13px;
+ }
+
+ .brand{font-size:19px}
+ .tagline{font-size:11px}
+
+ .container{
+  padding:17px 14px;
+  margin:15px auto;
+  border-radius:13px;
+ }
+
+ h2{font-size:19px}
+
+ .section-title{font-size:14px}
+
+ label{font-size:11px}
+
+ input,textarea,select{
+  padding:11px;
+  font-size:13px;
+ }
+
+ .submit-button{padding:13px}
+
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="topbar">
-<button class="lang-button" id="langButton" type="button">த</button>
-<div class="lang-menu" id="langMenu">
-<button type="button" onclick="changeLanguage('en')">English</button>
-<button type="button" onclick="changeLanguage('ta')">தமிழ்</button>
-</div>
-</div>
-
-<header>
-<h1>SMARTWORK26</h1>
-<p id="tagline">Give Work. Create Opportunities.</p>
+<header class="header">
+ <div class="brand">SMARTWORK26</div>
+ <div class="tagline" id="tagline">Give Work. Create Opportunities.</div>
 </header>
 
 <div class="container">
+
 <h2 id="pageTitle">Post Your Work</h2>
 
 <form id="workForm" onsubmit="event.preventDefault()">
@@ -264,129 +490,163 @@ error:"பதிவு செய்ய முடியவில்லை. மீ
 };
 
 window.translations=translations;
-window.currentLanguage=localStorage.getItem("smartwork26Language")||"en";
+
+/* LANGUAGE SYNC */
+
+function getSavedLanguage(){
+ const saved=
+  localStorage.getItem("smartwork26Language")||
+  localStorage.getItem("sw26_language")||
+  "en";
+
+ return saved==="ta"?"ta":"en";
+}
+
+window.currentLanguage=getSavedLanguage();
 
 function changeLanguage(language){
-window.currentLanguage=language;
-localStorage.setItem("smartwork26Language",language);
 
-const t=translations[language];
-document.documentElement.lang=language;
+ window.currentLanguage=language;
 
-const ids=[
-"tagline","pageTitle","titleLabel","categoryLabel",
-"descriptionLabel","paymentSectionTitle","paymentTypeLabel",
-"negotiableNote","paymentLabel","workersLabel","durationLabel",
-"publicTitle","publicNote","areaLabel","cityLabel",
-"privateAddressTitle","privateAddressNote","streetLabel",
-"districtLabel","pincodeLabel","photoTitle","photoLabel",
-"photoNote","contactTitle","contactNote","contactNameLabel",
-"mobileLabel"
-];
+ localStorage.setItem("smartwork26Language",language);
+ localStorage.setItem("sw26_language",language);
 
-ids.forEach(id=>{
-document.getElementById(id).textContent=t[id];
-});
+ const t=translations[language];
 
-const placeholders={
-workTitle:"titlePlaceholder",
-description:"descriptionPlaceholder",
-payment:"paymentPlaceholder",
-numberOfWorkers:"workersPlaceholder",
-workDuration:"durationPlaceholder",
-area:"areaPlaceholder",
-city:"cityPlaceholder",
-street:"streetPlaceholder",
-district:"districtPlaceholder",
-pincode:"pincodePlaceholder",
-contactName:"contactNamePlaceholder",
-mobile:"mobilePlaceholder"
-};
+ document.documentElement.lang=language;
 
-Object.keys(placeholders).forEach(id=>{
-document.getElementById(id).placeholder=t[placeholders[id]];
-});
+ const ids=[
+  "tagline","pageTitle","titleLabel","categoryLabel",
+  "descriptionLabel","paymentSectionTitle","paymentTypeLabel",
+  "negotiableNote","paymentLabel","workersLabel","durationLabel",
+  "publicTitle","publicNote","areaLabel","cityLabel",
+  "privateAddressTitle","privateAddressNote","streetLabel",
+  "districtLabel","pincodeLabel","photoTitle","photoLabel",
+  "photoNote","contactTitle","contactNote","contactNameLabel",
+  "mobileLabel"
+ ];
 
-document.querySelector('#category option[value=""]').textContent=t.categoryDefault;
-document.querySelector('#category option[value="Field Work"]').textContent=t.field;
-document.querySelector('#category option[value="Remote Work"]').textContent=t.remote;
+ ids.forEach(id=>{
+  document.getElementById(id).textContent=t[id];
+ });
 
-document.getElementById("paymentType").options[0].textContent=t.negotiable;
-document.getElementById("submitButton").textContent=t.submit;
-document.getElementById("backLink").textContent=t.back;
-document.getElementById("langMenu").style.display="none";
+ const placeholders={
+  workTitle:"titlePlaceholder",
+  description:"descriptionPlaceholder",
+  payment:"paymentPlaceholder",
+  numberOfWorkers:"workersPlaceholder",
+  workDuration:"durationPlaceholder",
+  area:"areaPlaceholder",
+  city:"cityPlaceholder",
+  street:"streetPlaceholder",
+  district:"districtPlaceholder",
+  pincode:"pincodePlaceholder",
+  contactName:"contactNamePlaceholder",
+  mobile:"mobilePlaceholder"
+ };
+
+ Object.keys(placeholders).forEach(id=>{
+  document.getElementById(id).placeholder=t[placeholders[id]];
+ });
+
+ document.querySelector('#category option[value=""]').textContent=t.categoryDefault;
+ document.querySelector('#category option[value="Field Work"]').textContent=t.field;
+ document.querySelector('#category option[value="Remote Work"]').textContent=t.remote;
+
+ document.getElementById("paymentType").options[0].textContent=t.negotiable;
+ document.getElementById("submitButton").textContent=t.submit;
+ document.getElementById("backLink").textContent=t.back;
 }
 
-document.getElementById("langButton").addEventListener("click",()=>{
-const menu=document.getElementById("langMenu");
-menu.style.display=menu.style.display==="block"?"none":"block";
-});
+window.changeLanguage=changeLanguage;
+
+/* THEME SYNC */
+
+function applyTheme(){
+
+ const theme=localStorage.getItem("sw26_theme")||"light";
+
+ document.body.classList.toggle("dark",theme==="dark");
+}
+
+/* INITIAL LANGUAGE AND THEME */
+
+changeLanguage(window.currentLanguage);
+applyTheme();
+
+/* CATEGORY */
 
 document.getElementById("category").addEventListener("change",function(){
-const isField=this.value==="Field Work";
 
-document.getElementById("fieldGroup").classList.toggle("hidden",!isField);
+ const isField=this.value==="Field Work";
 
-["area","city","street","district","pincode"].forEach(id=>{
-document.getElementById(id).required=isField;
+ document.getElementById("fieldGroup").classList.toggle("hidden",!isField);
+
+ ["area","city","street","district","pincode"].forEach(id=>{
+  document.getElementById(id).required=isField;
+ });
+
+ if(!isField){
+
+  ["area","city","street","district","pincode"].forEach(id=>{
+   document.getElementById(id).value="";
+  });
+
+  document.getElementById("workPhoto").value="";
+  document.getElementById("photoPreview").style.display="none";
+ }
+
 });
 
-if(!isField){
-["area","city","street","district","pincode"].forEach(id=>{
-document.getElementById(id).value="";
-});
-
-document.getElementById("workPhoto").value="";
-document.getElementById("photoPreview").style.display="none";
-}
-});
+/* PHOTO PREVIEW */
 
 let photoPreviewURL=null;
 
 document.getElementById("workPhoto").addEventListener("change",function(){
-const file=this.files[0];
-const preview=document.getElementById("photoPreview");
 
-if(photoPreviewURL){
-URL.revokeObjectURL(photoPreviewURL);
-photoPreviewURL=null;
-}
+ const file=this.files[0];
+ const preview=document.getElementById("photoPreview");
 
-if(!file){
-preview.style.display="none";
-return;
-}
+ if(photoPreviewURL){
+  URL.revokeObjectURL(photoPreviewURL);
+  photoPreviewURL=null;
+ }
 
-const allowedTypes=[
-"image/jpeg",
-"image/png",
-"image/webp"
-];
+ if(!file){
+  preview.style.display="none";
+  return;
+ }
 
-if(!allowedTypes.includes(file.type)){
-this.value="";
-preview.style.display="none";
-alert(currentText().invalidPhoto);
-return;
-}
+ const allowedTypes=[
+  "image/jpeg",
+  "image/png",
+  "image/webp"
+ ];
 
-if(file.size>25*1024*1024){
-this.value="";
-preview.style.display="none";
-alert(currentText().photoTooLarge);
-return;
-}
+ if(!allowedTypes.includes(file.type)){
+  this.value="";
+  preview.style.display="none";
+  alert(currentText().invalidPhoto);
+  return;
+ }
 
-photoPreviewURL=URL.createObjectURL(file);
-preview.src=photoPreviewURL;
-preview.style.display="block";
+ if(file.size>25*1024*1024){
+  this.value="";
+  preview.style.display="none";
+  alert(currentText().photoTooLarge);
+  return;
+ }
+
+ photoPreviewURL=URL.createObjectURL(file);
+ preview.src=photoPreviewURL;
+ preview.style.display="block";
+
 });
 
 function currentText(){
-return window.translations[window.currentLanguage];
+ return window.translations[window.currentLanguage];
 }
 
-changeLanguage(window.currentLanguage);
 </script>
 
 <script type="module">
@@ -398,26 +658,26 @@ import {getAuth,onAuthStateChanged} from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
-getFirestore,
-collection,
-doc,
-runTransaction,
-serverTimestamp
+ getFirestore,
+ collection,
+ doc,
+ runTransaction,
+ serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
-authDomain:"smartwork26.firebaseapp.com",
-projectId:"smartwork26",
-storageBucket:"smartwork26.firebasestorage.app",
-messagingSenderId:"616191630483",
-appId:"1:616191630483:web:6a6e4d58719c21fc744166",
-measurementId:"G-C6E06WXKSY"
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
 };
 
 const MEDIA_API=
-"https://smartwork26-media-api.babuv1358.workers.dev";
+ "https://smartwork26-media-api.babuv1358.workers.dev";
 
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
@@ -426,290 +686,292 @@ const db=getFirestore(app);
 let currentUser=null;
 
 function currentText(){
-return window.translations[window.currentLanguage];
+ return window.translations[window.currentLanguage];
 }
 
 onAuthStateChanged(auth,user=>{
-currentUser=user;
 
-const button=document.getElementById("submitButton");
+ currentUser=user;
 
-if(!user){
-document.getElementById("message").textContent=currentText().login;
-button.disabled=true;
-}else{
-button.disabled=false;
-document.getElementById("message").textContent="";
-}
+ const button=document.getElementById("submitButton");
+
+ if(!user){
+  document.getElementById("message").textContent=currentText().login;
+  button.disabled=true;
+ }else{
+  button.disabled=false;
+  document.getElementById("message").textContent="";
+ }
+
 });
 
 async function uploadWorkPhoto(file,user){
 
-const token=await user.getIdToken();
+ const token=await user.getIdToken();
 
-const response=await fetch(
-MEDIA_API+"/upload?purpose=work-photo",
-{
-method:"POST",
-headers:{
-"Authorization":"Bearer "+token,
-"Content-Type":file.type
-},
-body:file
-}
-);
+ const response=await fetch(
+  MEDIA_API+"/upload?purpose=work-photo",
+  {
+   method:"POST",
+   headers:{
+    "Authorization":"Bearer "+token,
+    "Content-Type":file.type
+   },
+   body:file
+  }
+ );
 
-const result=await response.json();
+ const result=await response.json();
 
-if(!response.ok||!result.success||!result.key){
-throw new Error(
-result.error||"Photo upload failed"
-);
-}
+ if(!response.ok||!result.success||!result.key){
+  throw new Error(result.error||"Photo upload failed");
+ }
 
-return result.key;
+ return result.key;
 }
 
 async function deleteUploadedPhoto(key,user){
 
-if(!key||!user)return;
+ if(!key||!user)return;
 
-try{
+ try{
 
-const token=await user.getIdToken();
+  const token=await user.getIdToken();
 
-await fetch(
-MEDIA_API+"/file?key="+encodeURIComponent(key),
-{
-method:"DELETE",
-headers:{
-"Authorization":"Bearer "+token
-}
-}
-);
+  await fetch(
+   MEDIA_API+"/file?key="+encodeURIComponent(key),
+   {
+    method:"DELETE",
+    headers:{
+     "Authorization":"Bearer "+token
+    }
+   }
+  );
 
-}catch(error){
-console.error("Photo cleanup error:",error);
+ }catch(error){
+  console.error("Photo cleanup error:",error);
+ }
+
 }
-}
+
+/* POST WORK */
 
 document.getElementById("workForm").addEventListener("submit",async event=>{
 
-event.preventDefault();
+ event.preventDefault();
 
-const t=currentText();
-const message=document.getElementById("message");
-const button=document.getElementById("submitButton");
+ const t=currentText();
+ const message=document.getElementById("message");
+ const button=document.getElementById("submitButton");
 
-if(!currentUser){
-message.textContent=t.login;
-return;
-}
+ if(!currentUser){
+  message.textContent=t.login;
+  return;
+ }
 
-const title=document.getElementById("workTitle").value.trim();
-const category=document.getElementById("category").value;
-const description=document.getElementById("description").value.trim();
+ const title=document.getElementById("workTitle").value.trim();
+ const category=document.getElementById("category").value;
+ const description=document.getElementById("description").value.trim();
 
-const paymentText=document.getElementById("payment").value.trim();
-const budgetAmount=paymentText===""?null:Number(paymentText);
+ const paymentText=document.getElementById("payment").value.trim();
+ const budgetAmount=paymentText===""?null:Number(paymentText);
 
-const numberText=document.getElementById("numberOfWorkers").value.trim();
-const numberOfWorkers=numberText===""?null:Number(numberText);
+ const numberText=document.getElementById("numberOfWorkers").value.trim();
+ const numberOfWorkers=numberText===""?null:Number(numberText);
 
-const workDuration=document.getElementById("workDuration").value.trim();
+ const workDuration=document.getElementById("workDuration").value.trim();
 
-const area=document.getElementById("area").value.trim();
-const city=document.getElementById("city").value.trim();
-const street=document.getElementById("street").value.trim();
-const district=document.getElementById("district").value.trim();
-const pincode=document.getElementById("pincode").value.trim();
+ const area=document.getElementById("area").value.trim();
+ const city=document.getElementById("city").value.trim();
+ const street=document.getElementById("street").value.trim();
+ const district=document.getElementById("district").value.trim();
+ const pincode=document.getElementById("pincode").value.trim();
 
-const contactName=document.getElementById("contactName").value.trim();
-const mobile=document.getElementById("mobile").value.trim();
+ const contactName=document.getElementById("contactName").value.trim();
+ const mobile=document.getElementById("mobile").value.trim();
 
-const photoFile=document.getElementById("workPhoto").files[0];
+ const photoFile=document.getElementById("workPhoto").files[0];
 
-if(!/^[6-9][0-9]{9}$/.test(mobile)){
-message.textContent=t.invalidMobile;
-return;
-}
+ if(!/^[6-9][0-9]{9}$/.test(mobile)){
+  message.textContent=t.invalidMobile;
+  return;
+ }
 
-if(category==="Field Work"){
+ if(category==="Field Work"){
 
-if(!area||!city){
-message.textContent=t.locationRequired;
-return;
-}
+  if(!area||!city){
+   message.textContent=t.locationRequired;
+   return;
+  }
 
-if(!street||!district||!/^[0-9]{6}$/.test(pincode)){
-message.textContent=t.invalidPincode;
-return;
-}
+  if(!street||!district||!/^[0-9]{6}$/.test(pincode)){
+   message.textContent=t.invalidPincode;
+   return;
+  }
 
-}
+ }
 
-if(paymentText!==""&&(!Number.isFinite(budgetAmount)||budgetAmount<0)){
-message.textContent=t.error;
-return;
-}
+ if(paymentText!==""&&(!Number.isFinite(budgetAmount)||budgetAmount<0)){
+  message.textContent=t.error;
+  return;
+ }
 
-if(numberText!==""&&(!Number.isInteger(numberOfWorkers)||numberOfWorkers<1)){
-message.textContent=t.error;
-return;
-}
+ if(numberText!==""&&(!Number.isInteger(numberOfWorkers)||numberOfWorkers<1)){
+  message.textContent=t.error;
+  return;
+ }
 
-if(photoFile){
+ if(photoFile){
 
-if(!["image/jpeg","image/png","image/webp"].includes(photoFile.type)){
-message.textContent=t.invalidPhoto;
-return;
-}
+  if(!["image/jpeg","image/png","image/webp"].includes(photoFile.type)){
+   message.textContent=t.invalidPhoto;
+   return;
+  }
 
-if(photoFile.size>25*1024*1024){
-message.textContent=t.photoTooLarge;
-return;
-}
+  if(photoFile.size>25*1024*1024){
+   message.textContent=t.photoTooLarge;
+   return;
+  }
 
-}
+ }
 
-button.disabled=true;
-message.textContent="";
+ button.disabled=true;
+ message.textContent="";
 
-let uploadedPhotoKey=null;
+ let uploadedPhotoKey=null;
 
-try{
+ try{
 
-// Upload photo first, if selected.
-if(photoFile){
+  /* Upload photo first, if selected */
 
-button.textContent=t.uploading;
+  if(photoFile){
 
-uploadedPhotoKey=await uploadWorkPhoto(
-photoFile,
-currentUser
-);
+   button.textContent=t.uploading;
 
-}
+   uploadedPhotoKey=await uploadWorkPhoto(
+    photoFile,
+    currentUser
+   );
 
-button.textContent=t.posting;
+  }
 
-const workRef=doc(collection(db,"works"));
-const privateRef=doc(db,"workPrivate",workRef.id);
-const counterRef=doc(db,"counters","workIdCounter");
+  button.textContent=t.posting;
 
-const publicLocation=
-category==="Field Work"?`${area}, ${city}`:"";
+  const workRef=doc(collection(db,"works"));
+  const privateRef=doc(db,"workPrivate",workRef.id);
+  const counterRef=doc(db,"counters","workIdCounter");
 
-const photoUrl=uploadedPhotoKey
-?MEDIA_API+"/public-file?key="+encodeURIComponent(uploadedPhotoKey)
-:null;
+  const publicLocation=
+   category==="Field Work"?`${area}, ${city}`:"";
 
-const newWorkId=await runTransaction(db,async transaction=>{
+  const photoUrl=uploadedPhotoKey
+   ?MEDIA_API+"/public-file?key="+encodeURIComponent(uploadedPhotoKey)
+   :null;
 
-const counterSnapshot=await transaction.get(counterRef);
+  const newWorkId=await runTransaction(db,async transaction=>{
 
-const lastNumber=counterSnapshot.exists()
-?Number(counterSnapshot.data().lastNumber||0)
-:0;
+   const counterSnapshot=await transaction.get(counterRef);
 
-const nextNumber=lastNumber+1;
+   const lastNumber=counterSnapshot.exists()
+    ?Number(counterSnapshot.data().lastNumber||0)
+    :0;
 
-const generatedWorkId=
-"W"+String(nextNumber).padStart(4,"0");
+   const nextNumber=lastNumber+1;
 
-transaction.set(counterRef,{
-lastNumber:nextNumber,
-updatedAt:serverTimestamp()
-});
+   const generatedWorkId=
+    "W"+String(nextNumber).padStart(4,"0");
 
-transaction.set(workRef,{
+   transaction.set(counterRef,{
+    lastNumber:nextNumber,
+    updatedAt:serverTimestamp()
+   });
 
-workId:generatedWorkId,
+   transaction.set(workRef,{
 
-title,
-category,
-location:publicLocation,
-description,
+    workId:generatedWorkId,
 
-paymentType:"negotiable",
-payment:budgetAmount,
-budgetAmount:budgetAmount,
+    title,
+    category,
+    location:publicLocation,
+    description,
 
-workDuration:workDuration||null,
-numberOfWorkers:numberOfWorkers,
+    paymentType:"negotiable",
+    payment:budgetAmount,
+    budgetAmount:budgetAmount,
 
-createdBy:currentUser.uid,
-createdByEmail:currentUser.email||"",
-createdAt:serverTimestamp(),
+    workDuration:workDuration||null,
+    numberOfWorkers:numberOfWorkers,
 
-status:"open",
+    createdBy:currentUser.uid,
+    createdByEmail:currentUser.email||"",
+    createdAt:serverTimestamp(),
 
-photoKey:uploadedPhotoKey,
-photoUrl:photoUrl,
-photoStatus:uploadedPhotoKey?"uploaded":"no_photo"
+    status:"open",
 
-});
+    photoKey:uploadedPhotoKey,
+    photoUrl:photoUrl,
+    photoStatus:uploadedPhotoKey?"uploaded":"no_photo"
 
-transaction.set(privateRef,{
+   });
 
-createdBy:currentUser.uid,
-contactName,
-mobile,
+   transaction.set(privateRef,{
 
-fullAddress:category==="Field Work"?{
-street,
-area,
-city,
-district,
-pincode
-}:null,
+    createdBy:currentUser.uid,
+    contactName,
+    mobile,
 
-createdAt:serverTimestamp()
+    fullAddress:category==="Field Work"?{
+     street,
+     area,
+     city,
+     district,
+     pincode
+    }:null,
 
-});
+    createdAt:serverTimestamp()
 
-return generatedWorkId;
+   });
 
-});
+   return generatedWorkId;
 
-message.textContent=
-(photoFile?t.successPhoto:t.success)+
-" "+t.workId+": "+newWorkId;
+  });
 
-document.getElementById("workForm").reset();
+  message.textContent=
+   (photoFile?t.successPhoto:t.success)+
+   " "+t.workId+": "+newWorkId;
 
-document.getElementById("fieldGroup").classList.add("hidden");
+  document.getElementById("workForm").reset();
 
-document.getElementById("photoPreview").style.display="none";
+  document.getElementById("fieldGroup").classList.add("hidden");
 
-if(photoPreviewURL){
-URL.revokeObjectURL(photoPreviewURL);
-photoPreviewURL=null;
-}
+  document.getElementById("photoPreview").style.display="none";
 
-}catch(error){
+  if(photoPreviewURL){
+   URL.revokeObjectURL(photoPreviewURL);
+   photoPreviewURL=null;
+  }
 
-console.error("Work posting error:",error);
+ }catch(error){
 
-// If Firestore posting fails after photo upload,
-// attempt to remove the uploaded R2 object.
-if(uploadedPhotoKey){
-await deleteUploadedPhoto(
-uploadedPhotoKey,
-currentUser
-);
-}
+  console.error("Work posting error:",error);
 
-message.textContent=
-"ERROR: "+(error.code||"Unknown error")+
-" - "+error.message;
+  if(uploadedPhotoKey){
+   await deleteUploadedPhoto(
+    uploadedPhotoKey,
+    currentUser
+   );
+  }
 
-}finally{
+  message.textContent=
+   "ERROR: "+(error.code||"Unknown error")+
+   " - "+error.message;
 
-button.disabled=!currentUser;
-button.textContent=currentText().submit;
+ }finally{
 
-}
+  button.disabled=!currentUser;
+  button.textContent=currentText().submit;
+
+ }
 
 });
 
