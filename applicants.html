@@ -342,18 +342,37 @@ body.dark .detail-box{
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 <body>
 
-<header>
- <h1>SMARTWORK26</h1>
- <p id="heading">Manage Your Applicants</p>
- <button class="lang" onclick="changeLanguage('en')">English</button>
- <button class="lang" onclick="changeLanguage('ta')">தமிழ்</button>
+<header class="header">
+ <div class="header-inner">
+  <div>
+   <div class="brand">SMARTWORK26</div>
+   <div class="tagline">Work for Everyone</div>
+  </div>
+ </div>
 </header>
 
-<div class="container">
+<main class="container">
+
+ <a class="back" href="owner-dashboard.html" id="back">
+  ← Back to Owner Dashboard
+ </a>
+
+ <h1 class="page-heading" id="heading">
+  Manage Your Applicants
+ </h1>
+
+ <p class="page-description" id="pageDescription">
+  Review applications and select the right worker.
+ </p>
+
  <h2 id="subheading">Pending Applications</h2>
+
  <div id="message">Loading applications...</div>
+
  <div id="applicationList"></div>
-</div>
+
+</main>
+ 
 
 <a class="back" href="owner-dashboard.html" id="back">
  ← Back to Owner Dashboard
@@ -399,8 +418,15 @@ const db=getFirestore(app);
 const message=document.getElementById("message");
 const applicationList=document.getElementById("applicationList");
 
-let lang=localStorage.getItem("sw26_language")||"en";
-let currentUser=null;
+//let lang=localStorage.getItem("sw26_language")||"en";
+let lang=
+ localStorage.getItem("smartwork26Language")||
+ localStorage.getItem("sw26_language")||
+ "en";
+
+lang=lang==="ta"?"ta":"en";
+ 
+ let currentUser=null;
 let isLoading=false;
 
 const workerRatingCache=new Map();
@@ -525,12 +551,23 @@ ta:{
 function t(){return words[lang]||words.en;}
 
 function updatePageLanguage(){
+
  const x=t();
+
  document.documentElement.lang=lang==="ta"?"ta":"en";
+
  document.getElementById("heading").textContent=x.heading;
+
  document.getElementById("subheading").textContent=x.subheading;
+
  document.getElementById("back").textContent=x.back;
+
+ document.getElementById("pageDescription").textContent=
+  lang==="ta"
+  ?"விண்ணப்பங்களைப் பார்த்து சரியான பணியாளரைத் தேர்வு செய்யவும்."
+  :"Review applications and select the right worker.";
 }
+ 
 
 window.changeLanguage=function(value){
  lang=value;
