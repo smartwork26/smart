@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SMARTWORK26 | Worker Dashboard</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
@@ -19,26 +18,13 @@ body{margin:0;font-family:Inter,'Noto Sans Tamil',sans-serif;background:var(--bg
 button,a{font:inherit}
 a{text-decoration:none;color:inherit}
 .layout{min-height:100vh;display:flex}
-
-.sidebar{
- width:258px;background:linear-gradient(180deg,#071a36,#0b2345);
- color:#fff;padding:22px 14px;display:flex;
- flex-direction:column;flex-shrink:0
-}
+.sidebar{width:258px;background:linear-gradient(180deg,#071a36,#0b2345);color:#fff;padding:22px 14px;display:flex;flex-direction:column;flex-shrink:0}
 .brand{display:flex;align-items:center;gap:11px;padding:5px 8px 32px}
-.brand-mark{
- width:48px;height:48px;border-radius:15px;
- background:linear-gradient(135deg,#42a5ff,#3156d9);
- display:grid;place-items:center;font-size:26px;font-weight:900
-}
+.brand-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#42a5ff,#3156d9);display:grid;place-items:center;font-size:26px;font-weight:900}
 .brand-name{font-size:18px;font-weight:800}
 .brand-tag{font-size:12px;color:#c7d6ee}
 .nav{display:grid;gap:7px}
-.nav a,.nav button{
- display:flex;align-items:center;gap:13px;padding:13px 14px;
- border:0;border-radius:13px;background:transparent;color:#edf4ff;
- text-align:left;font-size:14px;font-weight:500;cursor:pointer;width:100%
-}
+.nav a,.nav button{display:flex;align-items:center;gap:13px;padding:13px 14px;border:0;border-radius:13px;background:transparent;color:#edf4ff;text-align:left;font-size:14px;font-weight:500;cursor:pointer;width:100%}
 .nav a.active{background:linear-gradient(100deg,#2868e8,#315bd1);font-weight:700}
 .nav a:hover,.nav button:hover{background:#ffffff17}
 .ico{width:22px;text-align:center;font-size:19px}
@@ -47,17 +33,11 @@ a{text-decoration:none;color:inherit}
 .subnav a{font-size:13px;padding:8px 9px}
 .side-divider{height:1px;background:#ffffff36;margin:22px 12px}
 .side-setting{padding:8px 12px;color:#d7e4f7;font-size:13px}
-.side-setting select{
- display:block;width:100%;margin-top:9px;background:#263e60;color:#fff;
- border:0;border-radius:25px;padding:11px 14px;outline:none
-}
+.side-setting select{display:block;width:100%;margin-top:9px;background:#263e60;color:#fff;border:0;border-radius:25px;padding:11px 14px;outline:none}
 .sidebar-bottom{margin-top:auto;padding:18px 8px 4px;color:#a9c5e9;font-size:12px;line-height:1.5}
 
 .main{min-width:0;flex:1}
-.topbar{
- height:78px;background:#fff;border-bottom:1px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;padding:0 28px
-}
+.topbar{height:78px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
 .top-left{display:flex;align-items:center;gap:18px}
 .menu-btn{border:0;background:none;font-size:25px;cursor:pointer;color:#172b49}
 .top-actions{display:flex;align-items:center;gap:25px}
@@ -92,11 +72,7 @@ a{text-decoration:none;color:inherit}
 .panel-head h2{font-size:17px;font-weight:700;margin:0}
 .view-all{color:#174fae;font-weight:700;font-size:13px;white-space:nowrap}
 
-/* Compact Active Work Card */
-.active-card{
- width:100%;border:1px solid var(--line);border-radius:16px;
- padding:14px;margin-top:10px;background:var(--card)
-}
+.active-card{width:100%;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;background:var(--card)}
 .active-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .active-heading{font-size:17px;font-weight:700}
 .active-label{background:#d9f7e9;color:#07834e;border-radius:30px;padding:6px 14px;font-size:11px;font-weight:700}
@@ -106,11 +82,7 @@ a{text-decoration:none;color:inherit}
 .status{display:inline-block;padding:7px 13px;border-radius:25px;background:#d9f7e9;color:#087b4d;font-size:12px;font-weight:700}
 .owner-info{font-size:12px;color:#53637c}
 .active-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.active-btn{
- min-height:42px;border:0;border-radius:11px;
- background:#eaf1fc;color:#164b9d;font-size:12px;
- font-weight:700;cursor:pointer;padding:8px
-}
+.active-btn{min-height:42px;border:0;border-radius:11px;background:#eaf1fc;color:#164b9d;font-size:12px;font-weight:700;cursor:pointer;padding:8px}
 .active-btn:hover{background:#dce9fc}
 .chat-btn{background:#e4f7ef;color:#07834e}
 .chat-btn:hover{background:#d5f1e5}
@@ -129,10 +101,7 @@ a{text-decoration:none;color:inherit}
 .update p{margin:5px 0 0;color:var(--muted);font-size:12px}
 .update time{font-size:11px;color:var(--muted);white-space:nowrap}
 
-body.dark{
- --bg:#111d30;--text:#e8f0fc;--muted:#a9bad2;
- --card:#172944;--line:#29415f;--shadow:0 5px 18px rgba(0,0,0,.2)
-}
+body.dark{--bg:#111d30;--text:#e8f0fc;--muted:#a9bad2;--card:#172944;--line:#29415f;--shadow:0 5px 18px rgba(0,0,0,.2)}
 body.dark .topbar{background:#172944}
 body.dark .stat-icon{background:#203e68;color:#a9ccff}
 body.dark .active-label,body.dark .status{background:#123f32;color:#56e4a2}
@@ -143,10 +112,7 @@ body.dark .owner-info{color:var(--muted)}
 body.dark .user strong{color:var(--text)}
 
 .mobile-overlay{display:none}
-
-@media(max-width:1100px){
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
  .sidebar{position:fixed;z-index:10;left:-270px;top:0;bottom:0;transition:left .2s;overflow-y:auto}
  .sidebar.open{left:0}
@@ -178,23 +144,18 @@ body.dark .user strong{color:var(--text)}
  .user small{font-size:10px}
  .profile-avatar{width:42px;height:42px}
 }
-@media(max-width:360px){
- .active-buttons{grid-template-columns:1fr}
-}
+@media(max-width:360px){.active-buttons{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
 <div class="mobile-overlay" id="overlay" onclick="toggleSidebar()"></div>
-
 <div class="layout">
+
 <aside class="sidebar" id="sidebar">
  <div class="brand">
   <div class="brand-mark">S</div>
-  <div>
-   <div class="brand-name">SMARTWORK26</div>
-   <div class="brand-tag">Work for Everyone</div>
-  </div>
+  <div><div class="brand-name">SMARTWORK26</div><div class="brand-tag">Work for Everyone</div></div>
  </div>
 
  <nav class="nav">
@@ -253,16 +214,12 @@ body.dark .user strong{color:var(--text)}
 
 <section class="quick-grid">
  <a class="quick blue" href="find-work.html">
-  <div class="qico">⌕</div>
-  <h3 data-i18n="findWork">Find Work</h3>
-  <p data-i18n="findWorkDesc">Explore and apply for work</p>
-  <span class="arrow">➜</span>
+  <div class="qico">⌕</div><h3 data-i18n="findWork">Find Work</h3>
+  <p data-i18n="findWorkDesc">Explore and apply for work</p><span class="arrow">➜</span>
  </a>
  <a class="quick green" href="my-applications.html">
-  <div class="qico">▤</div>
-  <h3 data-i18n="myApplications">My Applications</h3>
-  <p data-i18n="applicationsDesc">Track your applied work status</p>
-  <span class="arrow">➜</span>
+  <div class="qico">▤</div><h3 data-i18n="myApplications">My Applications</h3>
+  <p data-i18n="applicationsDesc">Track your applied work status</p><span class="arrow">➜</span>
  </a>
 </section>
 
@@ -271,9 +228,7 @@ body.dark .user strong{color:var(--text)}
   <h2 data-i18n="myActiveWork">⚡ My Active Work</h2>
   <a class="view-all" href="worker-active-work.html" data-i18n="viewAll">View All →</a>
  </div>
- <div id="activeWorkList">
-  <div class="empty" data-i18n="loadingActive">Loading active work...</div>
- </div>
+ <div id="activeWorkList"><div class="empty" data-i18n="loadingActive">Loading active work...</div></div>
 </section>
 
 <section class="stats">
@@ -292,7 +247,6 @@ body.dark .user strong{color:var(--text)}
   <div class="info-row"><span class="info-label" data-i18n="completedWork">✓ Completed Work</span><strong id="quickCompletedCount">0</strong></div>
   <div class="info-row"><span class="info-label" data-i18n="rejected">✕ Rejected</span><strong id="rejectedCount">0</strong></div>
  </div>
-
  <div class="panel">
   <div class="panel-head"><h2 data-i18n="recentUpdates">♧ Recent Updates</h2></div>
   <div id="recentUpdates"><div class="empty" data-i18n="latestUpdates">Your latest updates will appear here.</div></div>
@@ -321,7 +275,6 @@ if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 
 const auth=firebase.auth();
 const db=firebase.firestore();
-const PAGE_ROLE="worker";
 const ACTIVE_WORK_PAGE="worker-active-work.html";
 
 let currentUser=null;
@@ -345,6 +298,7 @@ const translations={
   latestUpdates:"Your latest updates will appear here.",
   noUpdates:"No recent updates found.",activeJobs:"⚡ My Active Jobs",
   active:"ACTIVE",approved:"Approved",inProgress:"In Progress",
+  completionRequested:"Completion Requested",
   ownerDetails:"Owner details",viewDetails:"View Details",
   chatOwner:"Chat with Owner",status:"Status",workId:"Work ID",
   title:"Title",owner:"Owner",
@@ -378,6 +332,7 @@ const translations={
   activeJobs:"⚡ எனது செயலில் உள்ள வேலைகள்",
   active:"செயலில் உள்ளது",approved:"அங்கீகரிக்கப்பட்டது",
   inProgress:"நடைபெற்றுக் கொண்டிருக்கிறது",
+  completionRequested:"Completion Request அனுப்பப்பட்டது",
   ownerDetails:"வேலை வழங்குநர் விவரம்",
   viewDetails:"விவரங்களைப் பார்க்கவும்",
   chatOwner:"வேலை வழங்குநருடன் உரையாடவும்",
@@ -427,12 +382,10 @@ function applyLanguage(value){
 }
 
 function changeLanguage(value){applyLanguage(value)}
-
 function toggleHistory(){
  const el=document.getElementById('historyNav');
  el.hidden=!el.hidden;
 }
-
 function switchRole(){location.href='welcome.html?switch=1'}
 
 async function logout(){
@@ -514,9 +467,15 @@ function renderActive(){
 
   const status=document.createElement('span');
   status.className='status';
-  status.textContent=
-   String(work.status||'').toLowerCase()==='accepted'
-   ?t('approved'):t('inProgress');
+  const currentStatus=String(work.status||'').toLowerCase();
+
+  if(currentStatus==='accepted'){
+   status.textContent=t('approved');
+  }else if(currentStatus==='completion_requested'){
+   status.textContent=t('completionRequested');
+  }else{
+   status.textContent=t('inProgress');
+  }
 
   const owner=document.createElement('span');
   owner.className='owner-info';
@@ -529,7 +488,7 @@ function renderActive(){
   const buttons=document.createElement('div');
   buttons.className='active-buttons';
 
-  /* View Details - open selected application */
+  /* View Details */
   const details=document.createElement('button');
   details.className='active-btn';
   details.textContent=t('viewDetails');
@@ -544,7 +503,7 @@ function renderActive(){
     encodeURIComponent(work.id);
   };
 
-  /* Chat - open the corresponding application chat */
+  /* Chat */
   const chat=document.createElement('button');
   chat.className='active-btn chat-btn';
   chat.textContent=t('chatOwner');
@@ -563,6 +522,8 @@ function renderActive(){
   buttons.append(details,chat);
   card.append(top,title,id,middle,buttons);
   list.appendChild(card);
+
+ }); // IMPORTANT: forEach closing
 }
 
 /* Recent Updates */
@@ -588,7 +549,6 @@ function renderUpdates(){
   icon.textContent='✓';
 
   const body=document.createElement('div');
-
   const strong=document.createElement('strong');
   strong.textContent=safeText(
    r.workTitle||r.title||
@@ -620,14 +580,14 @@ async function loadDashboard(){
   records=[];
   activeWorks=[];
 
-  snap.forEach(doc=>{
-   const data=doc.data();
-   const rec={...data,id:doc.id};
+  snap.forEach(item=>{
+   const data=item.data();
+   const rec={...data,id:item.id};
    records.push(rec);
 
    const status=String(data.status||'').toLowerCase();
 
-   if(['accepted','in_progress','active'].includes(status)){
+   if(['accepted','in_progress','active','completion_requested'].includes(status)){
     activeWorks.push(rec);
    }
   });
@@ -648,7 +608,6 @@ async function loadDashboard(){
     if(!ratingSnap.exists)return null;
 
     const ratingData=ratingSnap.data();
-
     if(ratingData.workerUid!==currentUser.uid)return null;
 
     const stars=Number(ratingData.stars);
