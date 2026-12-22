@@ -5,230 +5,341 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Applicants - SMARTWORK26</title>
-
 <style>
-*{box-sizing:border-box}
-
+ 
 :root{
- --bg:#f4f6fb;
+ --bg:#f1f6fd;
  --card:#fff;
- --text:#17233d;
- --muted:#778399;
- --primary:#4263eb;
- --border:#e5e9f1;
+ --text:#10213d;
+ --muted:#718099;
+ --blue:#2864df;
+ --green:#07865e;
+ --line:#e7edf6;
+ --shadow:0 5px 18px rgba(24,55,99,.08);
 }
+
+*{box-sizing:border-box}
 
 body{
  margin:0;
- padding:9px;
- font-family:Arial,sans-serif;
+ padding:0;
+ font-family:'Inter','Noto Sans Tamil',sans-serif;
  background:var(--bg);
  color:var(--text);
 }
 
-header{
- max-width:760px;
- margin:auto;
- background:#17233d;
- color:white;
- text-align:center;
- padding:13px;
- border-radius:10px;
+body.dark{
+ --bg:#111d30;
+ --card:#172944;
+ --text:#e8f0fc;
+ --muted:#a9bad2;
+ --line:#29415f;
+ --shadow:0 5px 18px rgba(0,0,0,.2);
 }
 
-header h1{margin:0 0 5px;font-size:19px}
-header p{margin:5px 0 8px;font-size:12px}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
 
-.container{max-width:760px;margin:12px auto}
+/* HEADER */
 
-#subheading{font-size:17px;margin:12px 2px}
+.header{
+ background:linear-gradient(110deg,#102b52,#2864df);
+ color:white;
+ padding:18px 15px;
+}
+
+.header-inner{
+ max-width:1050px;
+ margin:auto;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+}
+
+.brand{font-size:19px;font-weight:800}
+
+.tagline{
+ font-size:11px;
+ opacity:.8;
+ margin-top:4px;
+}
+
+/* MAIN */
+
+.container{
+ max-width:850px;
+ margin:auto;
+ padding:20px 15px;
+}
+
+.back{
+ display:inline-block;
+ color:var(--blue);
+ font-weight:700;
+ margin-bottom:17px;
+ font-size:13px;
+}
+
+.page-heading{
+ margin:0 0 7px;
+ font-size:22px;
+ font-weight:800;
+}
+
+.page-description{
+ color:var(--muted);
+ font-size:13px;
+ margin:0 0 22px;
+}
+
+/* SUBHEADING */
+
+#subheading{
+ font-size:16px;
+ font-weight:800;
+ margin:0 0 13px;
+}
+
+/* MESSAGE */
+
+#message{
+ text-align:center;
+ font-weight:600;
+ margin:12px 0;
+ overflow-wrap:anywhere;
+ color:var(--muted);
+ font-size:13px;
+}
+
+.error{color:#b42318}
+
+/* APPLICANT CARD */
 
 .app-card{
  background:var(--card);
- padding:9px;
- margin-bottom:8px;
- border-radius:9px;
- border:1px solid var(--border);
- box-shadow:0 2px 6px #17233d08;
+ padding:16px;
+ margin-bottom:13px;
+ border-radius:17px;
+ border:1px solid var(--line);
+ box-shadow:var(--shadow);
 }
 
-.app-card h3{margin:0 0 4px;font-size:14px}
+.app-card h3{
+ margin:0 0 7px;
+ font-size:16px;
+ font-weight:800;
+}
 
 .app-card p{
- margin:3px 0;
+ margin:5px 0;
  overflow-wrap:anywhere;
- line-height:1.3;
- font-size:11px;
+ line-height:1.5;
+ font-size:12px;
 }
 
-.id-text{font-size:10px!important;color:var(--muted)}
+.id-text{
+ font-size:11px!important;
+ color:var(--muted);
+}
+
+/* STATUS */
 
 .status{
- padding:6px;
- border-radius:6px;
- font-weight:bold;
+ padding:8px 12px;
+ border-radius:20px;
+ font-weight:800;
  text-align:center;
  background:#fff0d9;
  color:#80521f;
- margin-top:7px;
- font-size:10px;
+ margin-top:12px;
+ font-size:11px;
 }
 
 .pending{background:#fff0d9;color:#80521f}
 
+/* ACTIONS */
+
 .actions{
  display:flex;
- gap:6px;
- margin-top:6px;
+ gap:9px;
+ margin-top:12px;
  flex-wrap:wrap;
 }
 
 .actions button{
  flex:1;
- min-width:75px;
- padding:7px;
+ min-width:100px;
+ padding:11px;
  border:0;
- border-radius:6px;
+ border-radius:9px;
  color:white;
- font-size:11px;
- font-weight:bold;
+ font-size:12px;
+ font-weight:800;
  cursor:pointer;
 }
 
-.accept{background:#23764b}
-.reject{background:#a33d32}
+.accept{background:#07865e}
+.reject{background:#b42318}
 
-.actions button:disabled{opacity:.5;cursor:not-allowed}
+.actions button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+/* PROFILE BUTTON */
 
 .profile-btn{
  width:100%;
- padding:7px;
- margin-top:6px;
- background:#183b36;
- color:white;
- border:0;
- border-radius:6px;
- font-size:11px;
- font-weight:bold;
+ padding:11px;
+ margin-top:12px;
+ background:#eaf1ff;
+ color:#2454a6;
+ border:1px solid #dce7ff;
+ border-radius:9px;
+ font-size:12px;
+ font-weight:800;
  cursor:pointer;
 }
+
+/* PROFILE DETAILS */
 
 .profile-details{
  display:none;
- background:#f4f6fb;
- padding:9px;
- border-radius:7px;
- margin-top:6px;
+ background:var(--bg);
+ border:1px solid var(--line);
+ padding:12px;
+ border-radius:10px;
+ margin-top:10px;
 }
 
-.profile-details p{margin:5px 0;font-size:11px}
-
-.lang{
- padding:6px 10px;
- border:1px solid white;
- border-radius:7px;
- background:transparent;
- color:white;
- font-weight:bold;
- font-size:11px;
- margin:3px;
- cursor:pointer;
-}
-
-.back{
- display:block;
- text-align:center;
- margin:17px;
- color:#4263eb;
- font-size:13px;
- font-weight:bold;
- text-decoration:none;
-}
-
-#message{
- text-align:center;
- font-weight:bold;
- margin:12px;
- overflow-wrap:anywhere;
- color:var(--muted);
+.profile-details p{
+ margin:7px 0;
  font-size:12px;
 }
+
+/* TENDER DETAILS */
 
 .detail-grid{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
- gap:5px;
- margin-top:6px;
+ gap:8px;
+ margin-top:12px;
 }
 
 .detail-box{
- background:#f4f6fb;
- padding:6px;
- border-radius:6px;
- font-size:10px;
+ background:var(--bg);
+ border:1px solid var(--line);
+ padding:10px;
+ border-radius:9px;
+ font-size:11px;
  overflow-wrap:anywhere;
  min-width:0;
 }
 
 .detail-box small{
  display:block;
- color:#778399;
- margin-bottom:2px;
- font-size:9px;
+ color:var(--muted);
+ margin-bottom:5px;
+ font-size:10px;
 }
 
-.detail-box strong{font-size:11px}
+.detail-box strong{
+ font-size:12px;
+}
+
+/* RATING */
 
 .applicant-rating{
  display:flex;
  align-items:center;
  flex-wrap:wrap;
  gap:5px;
- margin:5px 0 7px;
- font-size:11px;
+ margin:9px 0;
+ font-size:12px;
 }
 
 .rating-average{
  color:#a36c00;
- font-weight:bold;
+ font-weight:800;
 }
 
 .rating-info{
  color:var(--muted);
- font-size:10px;
+ font-size:11px;
 }
 
 .rating-new{
- color:#4263eb;
- font-weight:bold;
+ color:var(--blue);
+ font-weight:800;
 }
+
+/* EMPTY */
 
 .empty{
  text-align:center;
  padding:25px 12px;
- background:white;
- border-radius:10px;
- color:#778399;
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:14px;
+ color:var(--muted);
  font-size:13px;
 }
 
-.error{color:#b42318}
+/* DARK MODE */
 
-@media(max-width:500px){
- body{padding:8px}
- header{padding:12px}
- .container{margin:10px auto}
- .app-card{padding:8px}
- .detail-grid{gap:4px}
- .detail-box{padding:5px}
- .detail-box strong{font-size:10px}
- .app-card h3{font-size:14px}
- .actions button{padding:7px 4px;min-width:65px}
+body.dark .profile-btn{
+ background:#203a60;
+ color:#c5d9ff;
+ border-color:#294b79;
+}
+
+body.dark .detail-box{
+ background:#20334f;
+}
+
+@media(max-width:600px){
+
+ .header{padding:15px 12px}
+
+ .brand{font-size:16px}
+
+ .container{padding:17px 12px}
+
+ .page-heading{font-size:19px}
+
+ #subheading{font-size:14px}
+
+ .app-card{
+  padding:14px;
+  border-radius:15px;
+ }
+
+ .app-card h3{font-size:15px}
+
+ .detail-grid{gap:6px}
+
+ .detail-box{padding:8px}
+
+ .detail-box strong{font-size:11px}
+
+ .actions button{
+  padding:10px 6px;
+  min-width:75px;
+  font-size:11px;
+ }
+
+ .profile-btn{font-size:11px}
+}
+
+@media(max-width:350px){
+ .detail-grid{grid-template-columns:1fr}
 }
 
 </style>
-</head>
 
+</head>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 <body>
 
 <header>
