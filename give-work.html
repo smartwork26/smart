@@ -6,8 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Give Work - SMARTWORK26</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -26,11 +24,9 @@
 
 body{
  margin:0;
- padding:0 15px 20px;
  font-family:'Inter','Noto Sans Tamil',sans-serif;
  background:var(--bg);
  color:var(--text);
- transition:background .2s,color .2s;
 }
 
 body.dark{
@@ -45,76 +41,111 @@ body.dark{
 button,input,textarea,select{font:inherit}
 a{text-decoration:none;color:inherit}
 
-/* HEADER */
+/* HEADER - SAME AS REFERENCE */
 
 .header{
- width:calc(100% + 30px);
- margin:0 -15px;
- padding:22px 25px;
- background:linear-gradient(110deg,#102b52,#0865df);
+ background:linear-gradient(110deg,#102b52,#2864df);
  color:white;
+ padding:18px 15px;
+}
+
+.header-inner{
+ max-width:1050px;
+ margin:auto;
  display:flex;
- align-items:center;
  justify-content:space-between;
- gap:15px;
+ align-items:center;
+ gap:12px;
 }
 
 .brand{
- font-size:24px;
+ font-size:19px;
  font-weight:800;
- letter-spacing:.3px;
 }
 
 .tagline{
- font-size:14px;
- opacity:.85;
- margin-top:5px;
+ font-size:11px;
+ opacity:.8;
+ margin-top:4px;
 }
 
-/* MAIN FORM CARD */
+.header-actions{
+ display:flex;
+ gap:7px;
+}
+
+.header-actions button{
+ padding:8px 10px;
+ border:1px solid #ffffff55;
+ border-radius:9px;
+ background:#ffffff18;
+ color:white;
+ cursor:pointer;
+ font-size:12px;
+}
+
+/* MAIN CONTAINER - SAME AS REFERENCE */
 
 .container{
  max-width:850px;
- margin:28px auto 20px;
+ margin:auto;
+ padding:20px 15px;
+}
+
+/* BACK */
+
+.back{
+ display:inline-block;
+ color:var(--blue);
+ font-weight:700;
+ margin-bottom:17px;
+ font-size:13px;
+}
+
+/* FORM CARD */
+
+.form-card{
  background:var(--card);
- color:var(--text);
- padding:28px;
- border-radius:22px;
  border:1px solid var(--line);
+ border-radius:18px;
+ padding:20px;
+ margin-bottom:15px;
  box-shadow:var(--shadow);
 }
 
-h2{
- text-align:center;
- margin:0 0 25px;
- font-size:25px;
+.page-title{
+ margin:0 0 20px;
+ font-size:22px;
  font-weight:800;
+ text-align:center;
 }
+
+/* SECTION TITLES */
 
 .section-title{
- margin-top:30px;
- padding-bottom:12px;
+ margin:24px 0 0;
+ padding-bottom:10px;
  border-bottom:1px solid var(--line);
- font-size:18px;
+ font-size:16px;
  font-weight:800;
 }
 
-/* FORM */
+/* FORM FIELDS */
 
 label{
  display:block;
- margin:19px 0 9px;
- font-size:14px;
+ margin:17px 0 7px;
+ font-size:13px;
  font-weight:700;
  color:var(--text);
 }
 
 input,textarea,select{
  width:100%;
- padding:15px 16px;
+ padding:12px 13px;
  border:1px solid var(--line);
- border-radius:13px;
- font-size:15px;
+ border-radius:10px;
+ font-size:13px;
  font-family:inherit;
  background:var(--bg);
  color:var(--text);
@@ -122,18 +153,21 @@ input,textarea,select{
  transition:border-color .2s,box-shadow .2s;
 }
 
-input:focus,textarea:focus,select:focus{
+input:focus,
+textarea:focus,
+select:focus{
  border-color:var(--blue);
  box-shadow:0 0 0 3px rgba(40,100,223,.10);
 }
 
-input::placeholder,textarea::placeholder{
+input::placeholder,
+textarea::placeholder{
  color:var(--muted);
  opacity:.8;
 }
 
 textarea{
- min-height:150px;
+ min-height:120px;
  resize:vertical;
  line-height:1.6;
 }
@@ -141,11 +175,13 @@ textarea{
 select{cursor:pointer}
 
 .small-note{
- font-size:13px;
  color:var(--muted);
- line-height:1.7;
- margin-top:9px;
+ font-size:12px;
+ line-height:1.6;
+ margin-top:7px;
 }
+
+/* PHOTO */
 
 .photo-preview{
  display:none;
@@ -153,22 +189,22 @@ select{cursor:pointer}
  max-height:250px;
  object-fit:contain;
  margin-top:12px;
- border-radius:12px;
+ border-radius:10px;
  background:var(--bg);
  border:1px solid var(--line);
 }
 
-/* SUBMIT */
+/* SUBMIT BUTTON */
 
 .submit-button{
  width:100%;
- margin-top:28px;
- padding:16px;
+ margin-top:22px;
+ padding:13px;
  background:linear-gradient(110deg,#102b52,#2864df);
  color:white;
- border:none;
- border-radius:13px;
- font-size:15px;
+ border:0;
+ border-radius:10px;
+ font-size:13px;
  font-weight:800;
  cursor:pointer;
  transition:.2s;
@@ -176,36 +212,26 @@ select{cursor:pointer}
 
 .submit-button:hover{
  opacity:.92;
- transform:translateY(-1px);
 }
 
 .submit-button:disabled{
  opacity:.6;
  cursor:not-allowed;
- transform:none;
-}
-
-/* BACK */
-
-.back{
- display:block;
- text-align:center;
- margin:22px auto;
- color:var(--blue);
- font-weight:700;
- font-size:14px;
 }
 
 /* MESSAGE */
 
-#message{
+.message{
  text-align:center;
- margin-top:15px;
+ padding:12px 5px;
+ color:var(--muted);
  font-size:13px;
  font-weight:700;
  line-height:1.7;
  overflow-wrap:anywhere;
 }
+
+.error{color:#b42318}
 
 .hidden{display:none!important}
 
@@ -228,59 +254,81 @@ body.dark .photo-preview{
  background:#20334f;
 }
 
-/* MOBILE */
+/* MOBILE - SAME AS REFERENCE */
 
 @media(max-width:600px){
 
- body{
-  padding:0 0 15px;
- }
-
  .header{
-  width:100%;
-  margin:0;
-  padding:22px 20px;
-  border-radius:0;
+  padding:15px 12px;
  }
 
- .brand{font-size:22px}
- .tagline{font-size:13px}
+ .header-inner{
+  align-items:flex-start;
+ }
+
+ .brand{
+  font-size:16px;
+ }
+
+ .header-actions{
+  flex-wrap:wrap;
+  justify-content:flex-end;
+ }
+
+ .header-actions button{
+  font-size:10px;
+  padding:7px 8px;
+ }
 
  .container{
-  width:calc(100% - 30px);
-  margin:22px auto 15px;
-  padding:22px 18px;
-  border-radius:20px;
+  padding:17px 12px;
  }
 
- h2{
-  font-size:23px;
-  margin-bottom:25px;
+ .form-card{
+  padding:15px;
+  border-radius:16px;
+ }
+
+ .page-title{
+  font-size:19px;
  }
 
  .section-title{
-  font-size:17px;
-  margin-top:28px;
+  font-size:14px;
  }
 
  label{
-  font-size:14px;
-  margin-top:19px;
+  font-size:12px;
  }
 
  input,textarea,select{
-  padding:14px;
-  font-size:15px;
-  border-radius:12px;
+  padding:12px;
+  font-size:13px;
  }
 
- textarea{min-height:145px}
+ textarea{
+  min-height:115px;
+ }
 
- .small-note{font-size:12px}
+ .small-note{
+  font-size:11px;
+ }
 
  .submit-button{
-  padding:15px;
-  font-size:15px;
+  font-size:12px;
+  padding:13px;
+ }
+
+}
+
+@media(max-width:350px){
+
+ .header-inner{
+  flex-direction:column;
+ }
+
+ .header-actions{
+  justify-content:flex-start;
  }
 
 }
@@ -289,18 +337,37 @@ body.dark .photo-preview{
 
 <body>
 
+<!-- HEADER -->
+
 <header class="header">
- <div>
-  <div class="brand">SMARTWORK26</div>
-  <div class="tagline" id="tagline">
-   Give Work. Create Opportunities.
+ <div class="header-inner">
+
+  <div>
+   <div class="brand">SMARTWORK26</div>
+   <div class="tagline">Work for Everyone</div>
   </div>
+
+  <div class="header-actions">
+   <button type="button" onclick="changeLanguage('en')">English</button>
+   <button type="button" onclick="changeLanguage('ta')">தமிழ்</button>
+   <button type="button" onclick="toggleTheme()">◐ Theme</button>
+  </div>
+
  </div>
 </header>
 
-<div class="container">
 
-<h2 id="pageTitle">Post Your Work</h2>
+<!-- MAIN -->
+
+<main class="container">
+
+<a class="back" id="backLink" href="owner-dashboard.html">
+ ← Back to Owner Dashboard
+</a>
+
+<div class="form-card">
+
+<h1 class="page-title" id="pageTitle">Post Your Work</h1>
 
 <form id="workForm" onsubmit="event.preventDefault()">
 
@@ -308,6 +375,7 @@ body.dark .photo-preview{
 <input id="workTitle" type="text" required placeholder="Example: Need a delivery person">
 
 <label id="categoryLabel" for="category">Work Category</label>
+
 <select id="category" required>
 <option value="">Select Category</option>
 <option value="Field Work">Field Work</option>
@@ -317,14 +385,18 @@ body.dark .photo-preview{
 <label id="descriptionLabel" for="description">Work Description</label>
 <textarea id="description" required placeholder="Explain the work details"></textarea>
 
+
 <h3 class="section-title" id="paymentSectionTitle">Payment Details</h3>
 
 <label id="paymentTypeLabel" for="paymentType">Payment Rate</label>
+
 <select id="paymentType" required>
 <option value="negotiable">Negotiable</option>
 </select>
 
-<p class="small-note" id="negotiableNote">Payment can be discussed and agreed between the owner and worker.</p>
+<p class="small-note" id="negotiableNote">
+ Payment can be discussed and agreed between the owner and worker.
+</p>
 
 <label id="paymentLabel" for="payment">Optional Budget Amount (₹)</label>
 <input id="payment" type="number" min="0" step="any" placeholder="Enter budget amount (optional)">
@@ -335,10 +407,16 @@ body.dark .photo-preview{
 <label id="durationLabel" for="workDuration">Work Duration (Optional)</label>
 <input id="workDuration" type="text" placeholder="Example: 3 days, 1 week">
 
+
+<!-- FIELD WORK DETAILS -->
+
 <div id="fieldGroup" class="hidden">
 
 <h3 class="section-title" id="publicTitle">Public Location</h3>
-<p class="small-note" id="publicNote">Only your area and city will be visible before someone applies.</p>
+
+<p class="small-note" id="publicNote">
+ Only your area and city will be visible before someone applies.
+</p>
 
 <label id="areaLabel" for="area">Area / Locality</label>
 <input id="area" type="text" placeholder="Example: Anna Nagar">
@@ -346,8 +424,12 @@ body.dark .photo-preview{
 <label id="cityLabel" for="city">City</label>
 <input id="city" type="text" placeholder="Enter city">
 
+
 <h3 class="section-title" id="privateAddressTitle">Private Full Address</h3>
-<p class="small-note" id="privateAddressNote">Only you can see this information for now. It will be shown to the selected applicant after confirmation.</p>
+
+<p class="small-note" id="privateAddressNote">
+ Only you can see this information for now. It will be shown to the selected applicant after confirmation.
+</p>
 
 <label id="streetLabel" for="street">Door No / Street</label>
 <input id="street" type="text" placeholder="Enter door number and street">
@@ -358,22 +440,30 @@ body.dark .photo-preview{
 <label id="pincodeLabel" for="pincode">Pincode</label>
 <input id="pincode" type="text" inputmode="numeric" maxlength="6" placeholder="6 digit pincode">
 
+
 <h3 class="section-title" id="photoTitle">Work Photo</h3>
 
 <label id="photoLabel" for="workPhoto">Choose Photo</label>
+
 <input id="workPhoto" type="file" accept="image/jpeg,image/png,image/webp">
 
 <p class="small-note" id="photoNote">
-Upload a JPG, PNG or WebP photo. Maximum size: 25 MB.
-Your work photo will be visible to everyone viewing this work.
+ Upload a JPG, PNG or WebP photo. Maximum size: 25 MB.
+ Your work photo will be visible to everyone viewing this work.
 </p>
 
 <img id="photoPreview" class="photo-preview" alt="Work photo preview">
 
 </div>
 
+
+<!-- PRIVATE CONTACT DETAILS -->
+
 <h3 class="section-title" id="contactTitle">Private Contact Details</h3>
-<p class="small-note" id="contactNote">Your contact information will not be shown publicly.</p>
+
+<p class="small-note" id="contactNote">
+ Your contact information will not be shown publicly.
+</p>
 
 <label id="contactNameLabel" for="contactName">Contact Person Name</label>
 <input id="contactName" type="text" required placeholder="Enter contact person name">
@@ -381,19 +471,29 @@ Your work photo will be visible to everyone viewing this work.
 <label id="mobileLabel" for="mobile">Mobile Number</label>
 <input id="mobile" type="tel" inputmode="numeric" maxlength="10" required placeholder="10 digit mobile number">
 
-<button class="submit-button" id="submitButton" type="submit">Post Work</button>
+
+<button class="submit-button" id="submitButton" type="submit">
+ Post Work
+</button>
 
 </form>
 
-<p id="message"></p>
+<div id="message" class="message"></div>
+
 </div>
 
-<a class="back" id="backLink" href="owner-dashboard.html">← Back to Dashboard</a>
+</main>
+
 
 <script>
+
+/* TRANSLATIONS */
+
 const translations = {
+
 en:{
-tagline:"Give Work. Create Opportunities.",
+tagline:"Work for Everyone",
+back:"← Back to Owner Dashboard",
 pageTitle:"Post Your Work",
 titleLabel:"Work Title",
 titlePlaceholder:"Example: Need a delivery person",
@@ -438,7 +538,6 @@ mobileLabel:"Mobile Number",
 mobilePlaceholder:"10 digit mobile number",
 submit:"Post Work",
 posting:"Uploading photo and posting work...",
-back:"← Back to Dashboard",
 login:"Please login first.",
 invalidMobile:"Enter a valid 10-digit mobile number.",
 invalidPincode:"Enter a valid 6-digit pincode.",
@@ -453,8 +552,10 @@ successPhoto:"Work and photo posted successfully!",
 workId:"Work ID",
 error:"Unable to post work. Please try again."
 },
+
 ta:{
-tagline:"வேலை கொடு. வாய்ப்புகளை உருவாக்கு.",
+tagline:"Work for Everyone",
+back:"← Owner Dashboard செல்லவும்",
 pageTitle:"வேலை பதிவு செய்",
 titleLabel:"வேலையின் பெயர்",
 titlePlaceholder:"உதாரணம்: டெலிவரி நபர் தேவை",
@@ -499,7 +600,6 @@ mobileLabel:"மொபைல் எண்",
 mobilePlaceholder:"10 இலக்க மொபைல் எண்",
 submit:"வேலையை பதிவு செய்",
 posting:"புகைப்படம் பதிவேற்றம் மற்றும் வேலை பதிவு நடைபெறுகிறது...",
-back:"← Dashboard-க்கு திரும்பு",
 login:"முதலில் Login செய்யவும்.",
 invalidMobile:"சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடு.",
 invalidPincode:"சரியான 6 இலக்க PIN Code உள்ளிடு.",
@@ -514,13 +614,16 @@ successPhoto:"வேலையும் புகைப்படமும் வ�
 workId:"வேலை ID",
 error:"பதிவு செய்ய முடியவில்லை. மீண்டும் முயற்சி செய்."
 }
+
 };
 
 window.translations=translations;
 
+
 /* LANGUAGE SYNC */
 
 function getSavedLanguage(){
+
  const saved=
   localStorage.getItem("smartwork26Language")||
   localStorage.getItem("sw26_language")||
@@ -543,7 +646,7 @@ function changeLanguage(language){
  document.documentElement.lang=language;
 
  const ids=[
-  "tagline","pageTitle","titleLabel","categoryLabel",
+  "pageTitle","backLink","titleLabel","categoryLabel",
   "descriptionLabel","paymentSectionTitle","paymentTypeLabel",
   "negotiableNote","paymentLabel","workersLabel","durationLabel",
   "publicTitle","publicNote","areaLabel","cityLabel",
@@ -577,27 +680,41 @@ function changeLanguage(language){
  });
 
  document.querySelector('#category option[value=""]').textContent=t.categoryDefault;
+
  document.querySelector('#category option[value="Field Work"]').textContent=t.field;
+
  document.querySelector('#category option[value="Remote Work"]').textContent=t.remote;
 
  document.getElementById("paymentType").options[0].textContent=t.negotiable;
+
  document.getElementById("submitButton").textContent=t.submit;
- document.getElementById("backLink").textContent=t.back;
 }
 
 window.changeLanguage=changeLanguage;
 
-/* THEME SYNC */
+
+/* THEME */
 
 function applyTheme(){
+
  const theme=localStorage.getItem("sw26_theme")||"light";
+
  document.body.classList.toggle("dark",theme==="dark");
 }
 
-/* INITIAL LANGUAGE AND THEME */
+window.toggleTheme=function(){
+
+ const dark=document.body.classList.toggle("dark");
+
+ localStorage.setItem("sw26_theme",dark?"dark":"light");
+};
+
+
+/* INITIAL SETTINGS */
 
 changeLanguage(window.currentLanguage);
 applyTheme();
+
 
 /* CATEGORY */
 
@@ -612,14 +729,18 @@ document.getElementById("category").addEventListener("change",function(){
  });
 
  if(!isField){
+
   ["area","city","street","district","pincode"].forEach(id=>{
    document.getElementById(id).value="";
   });
 
   document.getElementById("workPhoto").value="";
   document.getElementById("photoPreview").style.display="none";
+
  }
+
 });
+
 
 /* PHOTO PREVIEW */
 
@@ -640,7 +761,11 @@ document.getElementById("workPhoto").addEventListener("change",function(){
   return;
  }
 
- const allowedTypes=["image/jpeg","image/png","image/webp"];
+ const allowedTypes=[
+  "image/jpeg",
+  "image/png",
+  "image/webp"
+ ];
 
  if(!allowedTypes.includes(file.type)){
   this.value="";
@@ -659,12 +784,16 @@ document.getElementById("workPhoto").addEventListener("change",function(){
  photoPreviewURL=URL.createObjectURL(file);
  preview.src=photoPreviewURL;
  preview.style.display="block";
+
 });
+
 
 function currentText(){
  return window.translations[window.currentLanguage];
 }
+
 </script>
+
 
 <script type="module">
 
@@ -682,6 +811,9 @@ import {
  serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+/* FIREBASE CONFIG */
 
 const firebaseConfig={
  apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
@@ -706,6 +838,9 @@ function currentText(){
  return window.translations[window.currentLanguage];
 }
 
+
+/* AUTH */
+
 onAuthStateChanged(auth,user=>{
 
  currentUser=user;
@@ -713,13 +848,21 @@ onAuthStateChanged(auth,user=>{
  const button=document.getElementById("submitButton");
 
  if(!user){
+
   document.getElementById("message").textContent=currentText().login;
   button.disabled=true;
+
  }else{
+
   button.disabled=false;
   document.getElementById("message").textContent="";
+
  }
+
 });
+
+
+/* PHOTO UPLOAD */
 
 async function uploadWorkPhoto(file,user){
 
@@ -746,11 +889,15 @@ async function uploadWorkPhoto(file,user){
  return result.key;
 }
 
+
+/* PHOTO DELETE CLEANUP */
+
 async function deleteUploadedPhoto(key,user){
 
  if(!key||!user)return;
 
  try{
+
   const token=await user.getIdToken();
 
   await fetch(
@@ -764,9 +911,13 @@ async function deleteUploadedPhoto(key,user){
   );
 
  }catch(error){
+
   console.error("Photo cleanup error:",error);
+
  }
+
 }
+
 
 /* POST WORK */
 
@@ -806,10 +957,16 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
 
  const photoFile=document.getElementById("workPhoto").files[0];
 
+
+ /* MOBILE VALIDATION */
+
  if(!/^[6-9][0-9]{9}$/.test(mobile)){
   message.textContent=t.invalidMobile;
   return;
  }
+
+
+ /* FIELD WORK VALIDATION */
 
  if(category==="Field Work"){
 
@@ -827,17 +984,27 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
    message.textContent=t.invalidPincode;
    return;
   }
+
  }
+
+
+ /* BUDGET VALIDATION */
 
  if(paymentText!==""&&(!Number.isFinite(budgetAmount)||budgetAmount<0)){
   message.textContent=t.error;
   return;
  }
 
+
+ /* WORKER COUNT VALIDATION */
+
  if(numberText!==""&&(!Number.isInteger(numberOfWorkers)||numberOfWorkers<1)){
   message.textContent=t.error;
   return;
  }
+
+
+ /* PHOTO VALIDATION */
 
  if(photoFile){
 
@@ -850,7 +1017,9 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
    message.textContent=t.photoTooLarge;
    return;
   }
+
  }
+
 
  button.disabled=true;
  message.textContent="";
@@ -859,29 +1028,40 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
 
  try{
 
-  /* Upload photo first, if selected */
+  /* UPLOAD PHOTO */
 
   if(photoFile){
+
    button.textContent=t.uploading;
 
    uploadedPhotoKey=await uploadWorkPhoto(
     photoFile,
     currentUser
    );
+
   }
 
+
   button.textContent=t.posting;
+
+
+  /* FIRESTORE REFERENCES */
 
   const workRef=doc(collection(db,"works"));
   const privateRef=doc(db,"workPrivate",workRef.id);
   const counterRef=doc(db,"counters","workIdCounter");
 
+
   const publicLocation=
    category==="Field Work"?`${area}, ${city}`:"";
+
 
   const photoUrl=uploadedPhotoKey
    ?MEDIA_API+"/public-file?key="+encodeURIComponent(uploadedPhotoKey)
    :null;
+
+
+  /* TRANSACTION */
 
   const newWorkId=await runTransaction(db,async transaction=>{
 
@@ -896,10 +1076,14 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
    const generatedWorkId=
     "W"+String(nextNumber).padStart(4,"0");
 
+
    transaction.set(counterRef,{
     lastNumber:nextNumber,
     updatedAt:serverTimestamp()
    });
+
+
+   /* PUBLIC WORK DOCUMENT */
 
    transaction.set(workRef,{
 
@@ -929,6 +1113,9 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
 
    });
 
+
+   /* PRIVATE DOCUMENT */
+
    transaction.set(privateRef,{
 
     createdBy:currentUser.uid,
@@ -947,16 +1134,26 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
 
    });
 
+
    return generatedWorkId;
+
   });
+
+
+  /* SUCCESS */
 
   message.textContent=
    (photoFile?t.successPhoto:t.success)+
    " "+t.workId+": "+newWorkId;
 
+
   document.getElementById("workForm").reset();
 
   document.getElementById("fieldGroup").classList.add("hidden");
+
+  ["area","city","street","district","pincode"].forEach(id=>{
+   document.getElementById(id).required=false;
+  });
 
   document.getElementById("photoPreview").style.display="none";
 
@@ -970,10 +1167,12 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
   console.error("Work posting error:",error);
 
   if(uploadedPhotoKey){
+
    await deleteUploadedPhoto(
     uploadedPhotoKey,
     currentUser
    );
+
   }
 
   message.textContent=
@@ -986,6 +1185,7 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
   button.textContent=currentText().submit;
 
  }
+
 });
 
 </script>
