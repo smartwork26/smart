@@ -26,7 +26,7 @@
 
 body{
  margin:0;
- padding:20px 15px;
+ padding:0 15px 20px;
  font-family:'Inter','Noto Sans Tamil',sans-serif;
  background:var(--bg);
  color:var(--text);
@@ -48,52 +48,54 @@ a{text-decoration:none;color:inherit}
 /* HEADER */
 
 .header{
- max-width:650px;
- margin:0 auto;
- background:linear-gradient(110deg,#102b52,#2864df);
+ width:calc(100% + 30px);
+ margin:0 -15px;
+ padding:22px 25px;
+ background:linear-gradient(110deg,#102b52,#0865df);
  color:white;
- padding:22px 20px;
- border-radius:15px;
- text-align:center;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
 }
 
 .brand{
- font-size:23px;
+ font-size:24px;
  font-weight:800;
  letter-spacing:.3px;
 }
 
 .tagline{
- font-size:12px;
+ font-size:14px;
  opacity:.85;
- margin-top:6px;
+ margin-top:5px;
 }
 
 /* MAIN FORM CARD */
 
 .container{
- max-width:600px;
- margin:20px auto;
+ max-width:850px;
+ margin:28px auto 20px;
  background:var(--card);
  color:var(--text);
- padding:24px;
- border-radius:16px;
+ padding:28px;
+ border-radius:22px;
  border:1px solid var(--line);
  box-shadow:var(--shadow);
 }
 
 h2{
  text-align:center;
- margin:0 0 22px;
- font-size:21px;
+ margin:0 0 25px;
+ font-size:25px;
  font-weight:800;
 }
 
 .section-title{
- margin-top:25px;
- padding-bottom:9px;
+ margin-top:30px;
+ padding-bottom:12px;
  border-bottom:1px solid var(--line);
- font-size:15px;
+ font-size:18px;
  font-weight:800;
 }
 
@@ -101,18 +103,18 @@ h2{
 
 label{
  display:block;
- margin:16px 0 7px;
- font-size:12px;
+ margin:19px 0 9px;
+ font-size:14px;
  font-weight:700;
  color:var(--text);
 }
 
 input,textarea,select{
  width:100%;
- padding:12px 13px;
+ padding:15px 16px;
  border:1px solid var(--line);
- border-radius:9px;
- font-size:13px;
+ border-radius:13px;
+ font-size:15px;
  font-family:inherit;
  background:var(--bg);
  color:var(--text);
@@ -131,20 +133,18 @@ input::placeholder,textarea::placeholder{
 }
 
 textarea{
- min-height:110px;
+ min-height:150px;
  resize:vertical;
  line-height:1.6;
 }
 
-select{
- cursor:pointer;
-}
+select{cursor:pointer}
 
 .small-note{
- font-size:11px;
+ font-size:13px;
  color:var(--muted);
- line-height:1.6;
- margin-top:7px;
+ line-height:1.7;
+ margin-top:9px;
 }
 
 .photo-preview{
@@ -153,7 +153,7 @@ select{
  max-height:250px;
  object-fit:contain;
  margin-top:12px;
- border-radius:10px;
+ border-radius:12px;
  background:var(--bg);
  border:1px solid var(--line);
 }
@@ -162,13 +162,13 @@ select{
 
 .submit-button{
  width:100%;
- margin-top:23px;
- padding:13px;
+ margin-top:28px;
+ padding:16px;
  background:linear-gradient(110deg,#102b52,#2864df);
  color:white;
  border:none;
- border-radius:10px;
- font-size:13px;
+ border-radius:13px;
+ font-size:15px;
  font-weight:800;
  cursor:pointer;
  transition:.2s;
@@ -190,10 +190,10 @@ select{
 .back{
  display:block;
  text-align:center;
- margin:20px auto;
+ margin:22px auto;
  color:var(--blue);
  font-weight:700;
- font-size:13px;
+ font-size:14px;
 }
 
 /* MESSAGE */
@@ -201,9 +201,9 @@ select{
 #message{
  text-align:center;
  margin-top:15px;
- font-size:12px;
+ font-size:13px;
  font-weight:700;
- line-height:1.6;
+ line-height:1.7;
  overflow-wrap:anywhere;
 }
 
@@ -228,47 +228,74 @@ body.dark .photo-preview{
  background:#20334f;
 }
 
+/* MOBILE */
+
 @media(max-width:600px){
 
- body{padding:15px 12px}
+ body{
+  padding:0 0 15px;
+ }
 
  .header{
-  padding:19px 14px;
-  border-radius:13px;
+  width:100%;
+  margin:0;
+  padding:22px 20px;
+  border-radius:0;
  }
 
- .brand{font-size:19px}
- .tagline{font-size:11px}
+ .brand{font-size:22px}
+ .tagline{font-size:13px}
 
  .container{
-  padding:17px 14px;
-  margin:15px auto;
-  border-radius:13px;
+  width:calc(100% - 30px);
+  margin:22px auto 15px;
+  padding:22px 18px;
+  border-radius:20px;
  }
 
- h2{font-size:19px}
+ h2{
+  font-size:23px;
+  margin-bottom:25px;
+ }
 
- .section-title{font-size:14px}
+ .section-title{
+  font-size:17px;
+  margin-top:28px;
+ }
 
- label{font-size:11px}
+ label{
+  font-size:14px;
+  margin-top:19px;
+ }
 
  input,textarea,select{
-  padding:11px;
-  font-size:13px;
+  padding:14px;
+  font-size:15px;
+  border-radius:12px;
  }
 
- .submit-button{padding:13px}
+ textarea{min-height:145px}
+
+ .small-note{font-size:12px}
+
+ .submit-button{
+  padding:15px;
+  font-size:15px;
+ }
 
 }
-
 </style>
 </head>
 
 <body>
 
 <header class="header">
- <div class="brand">SMARTWORK26</div>
- <div class="tagline" id="tagline">Give Work. Create Opportunities.</div>
+ <div>
+  <div class="brand">SMARTWORK26</div>
+  <div class="tagline" id="tagline">
+   Give Work. Create Opportunities.
+  </div>
+ </div>
 </header>
 
 <div class="container">
@@ -563,9 +590,7 @@ window.changeLanguage=changeLanguage;
 /* THEME SYNC */
 
 function applyTheme(){
-
  const theme=localStorage.getItem("sw26_theme")||"light";
-
  document.body.classList.toggle("dark",theme==="dark");
 }
 
@@ -587,7 +612,6 @@ document.getElementById("category").addEventListener("change",function(){
  });
 
  if(!isField){
-
   ["area","city","street","district","pincode"].forEach(id=>{
    document.getElementById(id).value="";
   });
@@ -595,7 +619,6 @@ document.getElementById("category").addEventListener("change",function(){
   document.getElementById("workPhoto").value="";
   document.getElementById("photoPreview").style.display="none";
  }
-
 });
 
 /* PHOTO PREVIEW */
@@ -617,11 +640,7 @@ document.getElementById("workPhoto").addEventListener("change",function(){
   return;
  }
 
- const allowedTypes=[
-  "image/jpeg",
-  "image/png",
-  "image/webp"
- ];
+ const allowedTypes=["image/jpeg","image/png","image/webp"];
 
  if(!allowedTypes.includes(file.type)){
   this.value="";
@@ -640,13 +659,11 @@ document.getElementById("workPhoto").addEventListener("change",function(){
  photoPreviewURL=URL.createObjectURL(file);
  preview.src=photoPreviewURL;
  preview.style.display="block";
-
 });
 
 function currentText(){
  return window.translations[window.currentLanguage];
 }
-
 </script>
 
 <script type="module">
@@ -702,7 +719,6 @@ onAuthStateChanged(auth,user=>{
   button.disabled=false;
   document.getElementById("message").textContent="";
  }
-
 });
 
 async function uploadWorkPhoto(file,user){
@@ -735,7 +751,6 @@ async function deleteUploadedPhoto(key,user){
  if(!key||!user)return;
 
  try{
-
   const token=await user.getIdToken();
 
   await fetch(
@@ -751,7 +766,6 @@ async function deleteUploadedPhoto(key,user){
  }catch(error){
   console.error("Photo cleanup error:",error);
  }
-
 }
 
 /* POST WORK */
@@ -804,11 +818,15 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
    return;
   }
 
-  if(!street||!district||!/^[0-9]{6}$/.test(pincode)){
-   message.textContent=t.invalidPincode;
+  if(!street||!district){
+   message.textContent=t.addressRequired;
    return;
   }
 
+  if(!/^[0-9]{6}$/.test(pincode)){
+   message.textContent=t.invalidPincode;
+   return;
+  }
  }
 
  if(paymentText!==""&&(!Number.isFinite(budgetAmount)||budgetAmount<0)){
@@ -832,7 +850,6 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
    message.textContent=t.photoTooLarge;
    return;
   }
-
  }
 
  button.disabled=true;
@@ -845,14 +862,12 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
   /* Upload photo first, if selected */
 
   if(photoFile){
-
    button.textContent=t.uploading;
 
    uploadedPhotoKey=await uploadWorkPhoto(
     photoFile,
     currentUser
    );
-
   }
 
   button.textContent=t.posting;
@@ -933,7 +948,6 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
    });
 
    return generatedWorkId;
-
   });
 
   message.textContent=
@@ -972,7 +986,6 @@ document.getElementById("workForm").addEventListener("submit",async event=>{
   button.textContent=currentText().submit;
 
  }
-
 });
 
 </script>
