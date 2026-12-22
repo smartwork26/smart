@@ -501,18 +501,21 @@ body.dark .completed{background:#17483d;color:#8ce5cd}
 
  .filter-card{padding:10px}
 
+@media(max-width:600px){
+
  .details-panel{
   width:100%;
-  height:100vh;
   height:100dvh;
-  right:0;
   top:0;
-  transform:translateY(100%);
+  right:0;
+  transform:translateX(100%);
  }
 
  .details-panel.open{
-  transform:translateY(0);
+  transform:translateX(0);
  }
+
+}
 
  .panel-header{
   padding:15px;
