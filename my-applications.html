@@ -12,258 +12,111 @@
 
 <style>
 :root{
- --bg:#f1f6fd;
- --card:#fff;
- --text:#10213d;
- --muted:#718099;
- --line:#e7edf6;
- --blue:#2864df;
- --green:#07865e;
+ --bg:#f1f6fd;--card:#fff;--text:#10213d;
+ --muted:#718099;--line:#e7edf6;
+ --blue:#2864df;--green:#07865e;
  --shadow:0 5px 18px rgba(24,55,99,.08);
 }
-
 *{box-sizing:border-box}
-
 body{
- margin:0;
- font-family:'Inter','Noto Sans Tamil',sans-serif;
- background:var(--bg);
- color:var(--text);
- transition:background .2s,color .2s;
+ margin:0;font-family:'Inter','Noto Sans Tamil',sans-serif;
+ background:var(--bg);color:var(--text);transition:.2s;
 }
-
 body.dark{
- --bg:#111d30;
- --card:#172944;
- --text:#e8f0fc;
- --muted:#a9bad2;
- --line:#29415f;
+ --bg:#111d30;--card:#172944;--text:#e8f0fc;
+ --muted:#a9bad2;--line:#29415f;
  --shadow:0 5px 18px rgba(0,0,0,.2);
 }
-
-body.panel-open{
- overflow:hidden;
-}
-
+body.panel-open{overflow:hidden}
 a{text-decoration:none;color:inherit}
 
 /* HEADER */
-
 .header{
  background:linear-gradient(110deg,#102b52,#2864df);
- color:white;
- padding:18px 15px;
+ color:white;padding:18px 15px;
 }
-
 .header-inner{
- max-width:1050px;
- margin:auto;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
+ max-width:1050px;margin:auto;display:flex;
+ justify-content:space-between;align-items:center;gap:12px;
 }
-
-.brand{
- font-size:19px;
- font-weight:800;
-}
-
-.tagline{
- font-size:11px;
- opacity:.8;
- margin-top:4px;
-}
+.brand{font-size:19px;font-weight:800}
+.tagline{font-size:11px;opacity:.8;margin-top:4px}
 
 /* CONTAINER */
-
-.container{
- max-width:850px;
- margin:auto;
- padding:20px 15px;
-}
-
+.container{max-width:850px;margin:auto;padding:20px 15px}
 .back{
- display:inline-block;
- color:var(--blue);
- font-weight:700;
- margin-bottom:17px;
- font-size:13px;
+ display:inline-block;color:var(--blue);font-weight:700;
+ margin-bottom:17px;font-size:13px;
 }
-
-.page-title{
- margin:0;
- font-size:22px;
- font-weight:800;
-}
-
-.subtitle{
- color:var(--muted);
- font-size:13px;
- margin:7px 0 18px;
- line-height:1.5;
-}
+.page-title{margin:0;font-size:22px;font-weight:800}
+.subtitle{color:var(--muted);font-size:13px;margin:7px 0 18px;line-height:1.5}
 
 /* SUMMARY */
-
 .summary-card{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:13px;
- padding:13px 16px;
- margin-bottom:15px;
+ background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:13px 16px;margin-bottom:15px;
  box-shadow:var(--shadow);
 }
-
-.summary-card small{
- color:var(--muted);
- font-size:12px;
-}
-
-.summary-card strong{
- display:block;
- font-size:23px;
- margin-top:5px;
-}
+.summary-card small{color:var(--muted);font-size:12px}
+.summary-card strong{display:block;font-size:23px;margin-top:5px}
 
 /* FILTERS */
-
 .filter-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:9px;
- margin-bottom:16px;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:9px;margin-bottom:16px;
 }
-
 .filter-card{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:12px;
- padding:11px 12px;
- text-align:left;
- cursor:pointer;
- box-shadow:var(--shadow);
- transition:.2s;
+ background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:11px 12px;text-align:left;
+ cursor:pointer;box-shadow:var(--shadow);transition:.2s;
 }
-
-.filter-card small{
- display:block;
- font-size:11px;
- font-weight:700;
- margin-bottom:5px;
-}
-
-.filter-card strong{
- display:block;
- font-size:20px;
- color:var(--text);
-}
-
-.filter-card.active-filter{
- border-left:4px solid #2864df;
-}
-
-.filter-card.completed-filter{
- border-left:4px solid #07865e;
-}
-
-.filter-card.rejected-filter{
- border-left:4px solid #d64545;
-}
-
-.filter-card.pending-filter{
- border-left:4px solid #d99a27;
-}
-
-.filter-card.selected{
- outline:2px solid var(--blue);
- background:var(--bg);
-}
-
-#filterLabel{
- font-size:12px;
- font-weight:700;
- color:var(--muted);
- margin:0 0 10px;
-}
+.filter-card small{display:block;font-size:11px;font-weight:700;margin-bottom:5px}
+.filter-card strong{display:block;font-size:20px;color:var(--text)}
+.filter-card.active-filter{border-left:4px solid #2864df}
+.filter-card.completed-filter{border-left:4px solid #07865e}
+.filter-card.rejected-filter{border-left:4px solid #d64545}
+.filter-card.pending-filter{border-left:4px solid #d99a27}
+.filter-card.selected{outline:2px solid var(--blue);background:var(--bg)}
+#filterLabel{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 10px}
 
 /* MESSAGE */
-
 .message{
- text-align:center;
- padding:12px;
- color:var(--muted);
- font-size:13px;
- overflow-wrap:anywhere;
+ text-align:center;padding:12px;color:var(--muted);
+ font-size:13px;overflow-wrap:anywhere;
 }
-
 .error{color:#b42318}
 
-/* COMPACT APPLICATION CARD */
-
+/* APPLICATION CARD */
 .app-card{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:13px;
- padding:12px 14px;
- margin-bottom:10px;
+ background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:12px 14px;margin-bottom:10px;
  box-shadow:var(--shadow);
- transition:border-color .2s;
 }
-
 .app-card h3{
- font-size:14px;
- font-weight:700;
- margin:0 0 5px;
- line-height:1.4;
- overflow-wrap:anywhere;
+ font-size:14px;font-weight:700;margin:0 0 5px;
+ line-height:1.4;overflow-wrap:anywhere;
 }
-
 .id-text{
- color:var(--muted);
- font-size:10px;
- line-height:1.7;
- overflow-wrap:anywhere;
- margin:0;
+ color:var(--muted);font-size:10px;line-height:1.7;
+ overflow-wrap:anywhere;margin:0;
 }
-
-.date-text{
- color:var(--muted);
- font-size:10px;
- margin:5px 0 8px;
-}
-
-/* COMPACT META */
-
+.date-text{color:var(--muted);font-size:10px;margin:5px 0 8px}
 .card-meta{
- display:flex;
- flex-wrap:wrap;
- gap:7px 15px;
- color:var(--muted);
- font-size:11px;
- margin:8px 0;
- line-height:1.5;
+ display:flex;flex-wrap:wrap;gap:7px 15px;
+ color:var(--muted);font-size:11px;margin:8px 0;line-height:1.5;
 }
 
 /* STATUS */
-
 .status{
- display:inline-block;
- padding:5px 10px;
- border-radius:25px;
- margin-top:5px;
- font-size:9px;
- font-weight:800;
- letter-spacing:.3px;
+ display:inline-block;padding:5px 10px;border-radius:25px;
+ margin-top:5px;font-size:9px;font-weight:800;letter-spacing:.3px;
 }
-
 .pending{background:#fff0d9;color:#80521f}
 .accepted{background:#d9f7e9;color:#087b4d}
 .rejected{background:#fde8e7;color:#a33d32}
 .in_progress{background:#e5edff;color:#3156bd}
 .completion_requested{background:#f0e8ff;color:#7041a6}
 .completed{background:#d9f5ed;color:#08775d}
-
 body.dark .pending{background:#493820;color:#ffd38b}
 body.dark .accepted{background:#193f35;color:#8ce2b6}
 body.dark .rejected{background:#4a292b;color:#ffaaa5}
@@ -271,285 +124,144 @@ body.dark .in_progress{background:#20385e;color:#a9c5ff}
 body.dark .completion_requested{background:#3b2b55;color:#d2b2ff}
 body.dark .completed{background:#17483d;color:#8ce5cd}
 
-/* VIEW DETAILS BUTTON */
-
+/* BUTTON */
 .view-details-btn{
- width:100%;
- border:1px solid #2864df;
- background:transparent;
- color:var(--blue);
- border-radius:9px;
- padding:9px;
- margin-top:9px;
- font-family:inherit;
- font-size:12px;
- font-weight:700;
- cursor:pointer;
- transition:.2s;
+ width:100%;border:1px solid #2864df;background:transparent;
+ color:var(--blue);border-radius:9px;padding:9px;margin-top:9px;
+ font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
 }
-
-.view-details-btn:hover{
- background:rgba(40,100,223,.08);
-}
-
-.view-details-btn:active{
- opacity:.7;
-}
-
-/* EMPTY */
-
+.view-details-btn:hover{background:rgba(40,100,223,.08)}
 .empty{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:13px;
- padding:27px 16px;
- text-align:center;
- color:var(--muted);
- line-height:1.7;
- font-size:13px;
+ background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:27px 16px;text-align:center;
+ color:var(--muted);line-height:1.7;font-size:13px;
  box-shadow:var(--shadow);
 }
-
-/* BACK BUTTON */
-
 .back-bottom{
- display:block;
- text-align:center;
- margin:20px auto;
- padding:12px;
- color:var(--blue);
- font-size:13px;
- font-weight:700;
- border:1px solid var(--line);
- background:var(--card);
- border-radius:10px;
+ display:block;text-align:center;margin:20px auto;padding:12px;
+ color:var(--blue);font-size:13px;font-weight:700;
+ border:1px solid var(--line);background:var(--card);border-radius:10px;
 }
 
-/* =================================
-   DETAILS SLIDE PANEL
-================================= */
-
+/* SLIDE PANEL */
 .details-overlay{
- position:fixed;
- inset:0;
- background:rgba(5,15,30,.55);
- z-index:9998;
- opacity:0;
- visibility:hidden;
- transition:.25s;
+ position:fixed;inset:0;background:rgba(5,15,30,.55);
+ z-index:9998;opacity:0;visibility:hidden;transition:.25s;
 }
-
-.details-overlay.open{
- opacity:1;
- visibility:visible;
-}
-
+.details-overlay.open{opacity:1;visibility:visible}
 .details-panel{
- position:fixed;
- top:0;
- right:0;
- width:min(480px,90%);
- height:100vh;
- height:100dvh;
- background:var(--card);
- color:var(--text);
- z-index:9999;
-
- transform:translateX(100%);
- transition:transform .3s ease;
-
- display:flex;
- flex-direction:column;
-
+ position:fixed;top:0;right:0;width:min(480px,90%);
+ height:100vh;height:100dvh;background:var(--card);
+ color:var(--text);z-index:9999;
+ transform:translateX(100%);transition:transform .3s ease;
+ display:flex;flex-direction:column;
  box-shadow:-8px 0 30px rgba(0,0,0,.16);
 }
-
-.details-panel.open{
- transform:translateX(0);
-}
-
-/* PANEL HEADER */
-
+.details-panel.open{transform:translateX(0)}
 .panel-header{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- padding:17px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;padding:17px;
  background:linear-gradient(110deg,#102b52,#2864df);
- color:white;
- flex-shrink:0;
+ color:white;flex-shrink:0;
 }
-
-.panel-header h3{
- font-size:15px;
- margin:0;
- font-weight:700;
-}
-
+.panel-header h3{font-size:15px;margin:0;font-weight:700}
 .panel-close{
- width:34px;
- height:34px;
- border:0;
- border-radius:9px;
- background:rgba(255,255,255,.17);
- color:white;
- font-size:22px;
- cursor:pointer;
- display:flex;
- align-items:center;
- justify-content:center;
+ width:34px;height:34px;border:0;border-radius:9px;
+ background:rgba(255,255,255,.17);color:white;font-size:22px;
+ cursor:pointer;display:flex;align-items:center;justify-content:center;
 }
-
-/* PANEL CONTENT */
-
-.panel-content{
- padding:17px;
- overflow-y:auto;
- flex:1;
- overscroll-behavior:contain;
-}
-
-.panel-work-title{
- font-size:17px;
- font-weight:800;
- line-height:1.5;
- margin:0 0 8px;
- overflow-wrap:anywhere;
-}
-
-.panel-section-title{
- font-size:13px;
- font-weight:800;
- margin:18px 0 9px;
-}
-
-/* OWNER DETAILS */
-
+.panel-content{padding:17px;overflow-y:auto;flex:1;overscroll-behavior:contain}
+.panel-work-title{font-size:17px;font-weight:800;line-height:1.5;margin:0 0 8px;overflow-wrap:anywhere}
+.panel-section-title{font-size:13px;font-weight:800;margin:18px 0 9px}
 .owner-info{
- background:var(--bg);
- border:1px solid var(--line);
- border-radius:10px;
- padding:10px 12px;
- margin-top:8px;
+ background:var(--bg);border:1px solid var(--line);
+ border-radius:10px;padding:10px 12px;margin-top:8px;
 }
-
-.owner-info p{
- font-size:12px;
- line-height:1.6;
- margin:3px 0;
- overflow-wrap:anywhere;
-}
-
-/* DETAIL GRID */
-
-.detail-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:8px;
-}
-
+.owner-info p{font-size:12px;line-height:1.6;margin:3px 0;overflow-wrap:anywhere}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .detail-box{
- min-width:0;
- background:var(--bg);
- border:1px solid var(--line);
- border-radius:10px;
- padding:10px;
- overflow-wrap:anywhere;
+ min-width:0;background:var(--bg);border:1px solid var(--line);
+ border-radius:10px;padding:10px;overflow-wrap:anywhere;
 }
-
-.detail-box small{
- display:block;
- color:var(--muted);
- font-size:10px;
- margin-bottom:5px;
-}
-
+.detail-box small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
 .detail-box strong{
- display:block;
- font-size:12px;
- line-height:1.5;
- font-weight:600;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
+ display:block;font-size:12px;line-height:1.5;font-weight:600;
+ white-space:pre-wrap;overflow-wrap:anywhere;
 }
 
-/* MOBILE */
+/* COMPLETION HISTORY */
+.history-intro{
+ color:var(--muted);font-size:11px;line-height:1.6;margin:0 0 12px;
+}
+.attempt-card{
+ background:var(--bg);border:1px solid var(--line);
+ border-radius:12px;padding:13px;margin-bottom:12px;
+}
+.attempt-top{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;flex-wrap:wrap;margin-bottom:9px;
+}
+.attempt-number{font-size:12px;font-weight:800}
+.attempt-date{font-size:10px;color:var(--muted);margin:5px 0 9px}
+.attempt-description{
+ font-size:12px;line-height:1.7;white-space:pre-wrap;
+ overflow-wrap:anywhere;margin:8px 0;
+}
+.attempt-label{font-size:10px;font-weight:800;color:var(--muted);margin:10px 0 5px}
+.attempt-reason{
+ background:rgba(214,69,69,.08);border:1px solid rgba(214,69,69,.2);
+ color:var(--text);padding:10px;border-radius:9px;
+ font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.attachment-list{display:flex;flex-direction:column;gap:7px;margin-top:7px}
+.attachment-btn{
+ width:100%;text-align:left;border:1px solid var(--line);
+ background:var(--card);color:var(--blue);border-radius:8px;
+ padding:9px 10px;font:600 11px Inter,sans-serif;
+ cursor:pointer;overflow-wrap:anywhere;
+}
+.attachment-btn:disabled{opacity:.5;cursor:wait}
+.no-attachment{font-size:11px;color:var(--muted)}
+.history-empty{
+ padding:14px;background:var(--bg);border:1px dashed var(--line);
+ border-radius:10px;color:var(--muted);font-size:12px;line-height:1.6;
+}
+.approved-note{
+ padding:10px;border-radius:9px;background:rgba(7,134,94,.09);
+ border:1px solid rgba(7,134,94,.22);font-size:12px;line-height:1.6;
+}
+.rejected-note{
+ padding:10px;border-radius:9px;background:rgba(214,69,69,.08);
+ border:1px solid rgba(214,69,69,.2);font-size:12px;line-height:1.6;
+}
 
 @media(max-width:600px){
-
  .header{padding:15px 12px}
-
  .brand{font-size:16px}
-
  .container{padding:17px 12px}
-
  .page-title{font-size:19px}
-
  .subtitle{font-size:12px}
-
  .summary-card{padding:13px}
-
  .summary-card strong{font-size:21px}
-
- .app-card{
-  padding:11px 12px;
-  border-radius:13px;
- }
-
+ .app-card{padding:11px 12px;border-radius:13px}
  .app-card h3{font-size:14px}
-
  .filter-card{padding:10px}
-
-@media(max-width:600px){
-
  .details-panel{
-  width:100%;
-  height:100dvh;
-  top:0;
-  right:0;
+  width:100%;height:100dvh;top:0;right:0;
   transform:translateX(100%);
  }
-
- .details-panel.open{
-  transform:translateX(0);
- }
-
-}
-
- .panel-header{
-  padding:15px;
- }
-
- .panel-content{
-  padding:14px;
- }
-
- .detail-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:7px;
- }
-
+ .details-panel.open{transform:translateX(0)}
+ .panel-header{padding:15px}
+ .panel-content{padding:14px}
+ .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  .detail-box{padding:9px}
-
  .detail-box small{font-size:9px}
-
  .detail-box strong{font-size:11px}
-
  .owner-info p{font-size:11px}
-
 }
-
 @media(max-width:350px){
-
- .detail-grid{
-  grid-template-columns:1fr;
- }
-
- .card-meta{
-  gap:5px 10px;
- }
-
+ .detail-grid{grid-template-columns:1fr}
+ .card-meta{gap:5px 10px}
 }
 </style>
 </head>
@@ -566,106 +278,58 @@ body.dark .completed{background:#17483d;color:#8ce5cd}
 </header>
 
 <main class="container">
-
- <a class="back" href="worker-dashboard.html" id="back">
-  ← Back to Worker Dashboard
- </a>
-
+ <a class="back" href="worker-dashboard.html" id="back">← Back to Worker Dashboard</a>
  <h1 class="page-title" id="pageTitle">My Applications</h1>
-
- <p class="subtitle" id="subtitle">
-  View and track all your submitted work applications.
- </p>
-
- <!-- SUMMARY -->
+ <p class="subtitle" id="subtitle">View and track all your submitted work applications.</p>
 
  <section class="summary-card">
   <small id="totalLabel">Total Applications</small>
   <strong id="totalCount">0</strong>
  </section>
 
- <!-- FILTERS -->
-
  <section class="filter-grid">
-
   <button class="filter-card completed-filter" data-filter="completed">
-   <small>✓ Completed</small>
-   <strong id="completedCount">0</strong>
+   <small>✓ Completed</small><strong id="completedCount">0</strong>
   </button>
-
   <button class="filter-card active-filter" data-filter="active">
-   <small>● Active</small>
-   <strong id="activeCount">0</strong>
+   <small>● Active</small><strong id="activeCount">0</strong>
   </button>
-
   <button class="filter-card rejected-filter" data-filter="rejected">
-   <small>✕ Rejected</small>
-   <strong id="rejectedCount">0</strong>
+   <small>✕ Rejected</small><strong id="rejectedCount">0</strong>
   </button>
-
   <button class="filter-card pending-filter" data-filter="pending">
-   <small>◷ Pending</small>
-   <strong id="pendingCount">0</strong>
+   <small>◷ Pending</small><strong id="pendingCount">0</strong>
   </button>
-
  </section>
 
  <div id="filterLabel"></div>
-
- <div id="message" class="message">
-  Loading applications...
- </div>
-
+ <div id="message" class="message">Loading applications...</div>
  <section id="applicationList"></section>
-
 </main>
-
-
-<!-- DETAILS SLIDE PANEL -->
 
 <div class="details-overlay" id="detailsOverlay"></div>
 
 <aside class="details-panel" id="detailsPanel">
-
  <div class="panel-header">
-
   <h3 id="panelTitle">Application Details</h3>
-
-  <button
-   class="panel-close"
-   id="panelClose"
-   type="button"
-   aria-label="Close details">
-   ×
-  </button>
-
+  <button class="panel-close" id="panelClose" type="button" aria-label="Close details">×</button>
  </div>
-
  <div class="panel-content" id="panelContent"></div>
-
 </aside>
-
 
 <script type="module">
 
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-import {
- getAuth,
- onAuthStateChanged
-}
+import {getAuth,onAuthStateChanged}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
- getFirestore,
- collection,
- query,
- where,
- onSnapshot
+ getFirestore,collection,query,where,onSnapshot,
+ getDocs,doc,getDoc
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
 
 /* FIREBASE */
 
@@ -683,1125 +347,790 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
+/* MEDIA API */
+
+const MEDIA_API_BASE=
+ "https://smartwork26-media-api.babuv1358.workers.dev";
 
 /* VARIABLES */
 
 const message=document.getElementById("message");
-
-const applicationList=
- document.getElementById("applicationList");
-
-const detailsOverlay=
- document.getElementById("detailsOverlay");
-
-const detailsPanel=
- document.getElementById("detailsPanel");
-
-const panelContent=
- document.getElementById("panelContent");
+const applicationList=document.getElementById("applicationList");
+const detailsOverlay=document.getElementById("detailsOverlay");
+const detailsPanel=document.getElementById("detailsPanel");
+const panelContent=document.getElementById("panelContent");
 
 let lang="en";
 let currentUser=null;
 let unsubscribeApplications=null;
 let applicationRecords=[];
-
 let selectedFilter="all";
-
+let panelRequestNumber=0;
 
 /* TRANSLATIONS */
 
 const words={
-
  en:{
-
   title:"My Applications",
-
   subtitle:"View and track all your submitted work applications.",
-
   total:"Total Applications",
-
   loading:"Loading applications...",
-
   login:"Please login first.",
-
   empty:"You haven't applied for any work yet.",
-
   applicationId:"Application ID",
-
   workId:"Work ID",
-
   owner:"Work Owner",
-
   ownerEmail:"Owner Email",
-
   appliedOn:"Applied On",
-
   expectedRate:"Expected Rate",
-
   duration:"Estimated Duration",
-
   resources:"Required Resources",
-
   pending:"PENDING",
-
   accepted:"ACCEPTED",
-
   rejected:"REJECTED",
-
   in_progress:"IN PROGRESS",
-
   completion_requested:"COMPLETION REQUESTED",
-
   completed:"COMPLETED",
-
   notProvided:"Not provided",
-
   count:" application(s) found.",
-
   back:"← Back to Worker Dashboard",
-
   error:"Unable to load applications: ",
-
   details:"Application Details",
-
   ownerDetails:"Work Owner Details",
-
   all:"All Applications",
-
   completedFilter:"Completed Applications",
-
   activeFilter:"Active Applications",
-
   rejectedFilter:"Rejected Applications",
-
   pendingFilter:"Pending Applications",
-
-  viewDetails:"View Details →"
-
+  viewDetails:"View Details →",
+  status:"Application Status",
+  history:"Completion Request History",
+  historyIntro:"All completion requests submitted for this application are shown below.",
+  noHistory:"No completion request history found.",
+  attempt:"Attempt",
+  submitted:"Submitted On",
+  completionDate:"Completion Date",
+  description:"Worker Description",
+  notes:"Worker Notes",
+  workerFiles:"Worker Attachments",
+  ownerFiles:"Owner Attachments",
+  decision:"Owner Decision",
+  pendingDecision:"PENDING REVIEW",
+  approved:"APPROVED",
+  rejectedDecision:"REJECTED",
+  approvedMessage:"The owner approved this completion request.",
+  rejectedMessage:"The owner rejected this completion request.",
+  rejectionReason:"Rejection Reason",
+  decisionDate:"Decision Date",
+  noFiles:"No attachments.",
+  openFile:"Open",
+  fileError:"Unable to open attachment. Please try again.",
+  loadingHistory:"Loading completion history...",
+  historyError:"Unable to load completion history: ",
+  missingApplication:"Application could not be verified.",
+  attemptNumber:"Attempt #"
  },
-
  ta:{
-
   title:"எனது விண்ணப்பங்கள்",
-
   subtitle:"நீங்கள் சமர்ப்பித்த வேலை விண்ணப்பங்களைப் பார்க்கவும்.",
-
   total:"மொத்த விண்ணப்பங்கள்",
-
   loading:"விண்ணப்பங்கள் ஏற்றப்படுகின்றன...",
-
   login:"முதலில் Login செய்யவும்.",
-
   empty:"நீங்கள் இன்னும் எந்த வேலைக்கும் விண்ணப்பிக்கவில்லை.",
-
   applicationId:"விண்ணப்ப எண்",
-
   workId:"வேலை எண்",
-
   owner:"வேலை வழங்குபவர்",
-
   ownerEmail:"Owner Email",
-
   appliedOn:"விண்ணப்பித்த தேதி",
-
   expectedRate:"எதிர்பார்க்கும் தொகை",
-
   duration:"தேவையான காலம்",
-
   resources:"தேவையான பொருட்கள்",
-
   pending:"நிலுவையில் உள்ளது",
-
   accepted:"ஏற்றுக்கொள்ளப்பட்டது",
-
   rejected:"நிராகரிக்கப்பட்டது",
-
   in_progress:"வேலை நடைபெறுகிறது",
-
   completion_requested:"முடித்ததாக கோரிக்கை",
-
   completed:"முடிக்கப்பட்டது",
-
   notProvided:"வழங்கப்படவில்லை",
-
   count:" விண்ணப்பங்கள் கிடைத்துள்ளன.",
-
   back:"← Worker Dashboard செல்லவும்",
-
   error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை: ",
-
   details:"விண்ணப்ப விவரங்கள்",
-
   ownerDetails:"வேலை வழங்குபவர் விவரங்கள்",
-
   all:"அனைத்து விண்ணப்பங்கள்",
-
   completedFilter:"முடிக்கப்பட்ட வேலைகள்",
-
   activeFilter:"செயலில் உள்ள வேலைகள்",
-
   rejectedFilter:"நிராகரிக்கப்பட்டவை",
-
   pendingFilter:"நிலுவையில் உள்ளவை",
-
-  viewDetails:"விவரங்களைப் பார்க்க →"
-
+  viewDetails:"விவரங்களைப் பார்க்க →",
+  status:"விண்ணப்ப நிலை",
+  history:"Completion Request History",
+  historyIntro:"இந்த விண்ணப்பத்திற்கான அனைத்து Completion Request விவரங்களும் இங்கே காட்டப்படும்.",
+  noHistory:"Completion Request History இல்லை.",
+  attempt:"முயற்சி",
+  submitted:"சமர்ப்பித்த தேதி",
+  completionDate:"வேலை முடித்த தேதி",
+  description:"Worker விவரம்",
+  notes:"Worker குறிப்புகள்",
+  workerFiles:"Worker Attachments",
+  ownerFiles:"Owner Attachments",
+  decision:"Owner முடிவு",
+  pendingDecision:"பரிசீலனையில் உள்ளது",
+  approved:"APPROVED",
+  rejectedDecision:"REJECTED",
+  approvedMessage:"Owner இந்த Completion Request-ஐ ஏற்றுக்கொண்டார்.",
+  rejectedMessage:"Owner இந்த Completion Request-ஐ நிராகரித்தார்.",
+  rejectionReason:"நிராகரித்த காரணம்",
+  decisionDate:"முடிவு செய்த தேதி",
+  noFiles:"Attachments இல்லை.",
+  openFile:"திறக்கவும்",
+  fileError:"Attachment திறக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  loadingHistory:"Completion History ஏற்றப்படுகிறது...",
+  historyError:"Completion History ஏற்ற முடியவில்லை: ",
+  missingApplication:"விண்ணப்பத்தை சரிபார்க்க முடியவில்லை.",
+  attemptNumber:"முயற்சி #"
  }
-
 };
 
-
-/* LANGUAGE SYNC */
+/* LANGUAGE */
 
 function syncLanguage(){
-
  const saved=
   localStorage.getItem("smartwork26Language")||
   localStorage.getItem("sw26_language")||
   "en";
 
- lang=(saved==="ta")?"ta":"en";
-
+ lang=saved==="ta"?"ta":"en";
  const t=words[lang];
 
  document.documentElement.lang=lang;
-
  document.getElementById("pageTitle").textContent=t.title;
-
  document.getElementById("subtitle").textContent=t.subtitle;
-
  document.getElementById("totalLabel").textContent=t.total;
-
  document.getElementById("back").textContent=t.back;
-
  document.getElementById("panelTitle").textContent=t.details;
-
 }
 
-
-/* THEME SYNC */
+/* THEME */
 
 function syncTheme(){
-
- const savedTheme=
-  localStorage.getItem("sw26_theme")||"light";
-
- document.body.classList.toggle(
-  "dark",
-  savedTheme==="dark"
- );
-
+ const savedTheme=localStorage.getItem("sw26_theme")||"light";
+ document.body.classList.toggle("dark",savedTheme==="dark");
 }
-
 
 /* SAFE VALUE */
 
 function safeValue(value){
-
  if(value===undefined||value===null||value===""){
   return words[lang].notProvided;
  }
-
- if(Array.isArray(value)){
-  return value.join(", ");
- }
-
+ if(Array.isArray(value))return value.join(", ");
  if(typeof value==="object"&&value.toDate){
-  return value.toDate().toLocaleDateString(
-   lang==="ta"?"ta-IN":"en-IN"
-  );
+  return value.toDate().toLocaleDateString(lang==="ta"?"ta-IN":"en-IN");
  }
-
  if(typeof value==="object"){
-  return Object.entries(value)
-   .map(([key,val])=>key+": "+val)
-   .join(", ");
+  return Object.entries(value).map(([key,val])=>key+": "+val).join(", ");
  }
-
  return String(value);
-
 }
 
+/* ELEMENT HELPERS */
 
-/* DETAIL BOX */
+function makeElement(tag,className,text){
+ const el=document.createElement(tag);
+ if(className)el.className=className;
+ if(text!==undefined)el.textContent=text;
+ return el;
+}
 
 function addInfoBox(container,label,value){
-
- const box=document.createElement("div");
-
- box.className="detail-box";
-
- const small=document.createElement("small");
-
- small.textContent=label;
-
- const strong=document.createElement("strong");
-
- strong.textContent=safeValue(value);
-
- box.append(small,strong);
-
+ const box=makeElement("div","detail-box");
+ box.append(
+  makeElement("small","",label),
+  makeElement("strong","",safeValue(value))
+ );
  container.appendChild(box);
-
 }
-
 
 /* DATE FORMAT */
 
 function formatDate(value){
-
  if(!value)return words[lang].notProvided;
-
  try{
-
   let date;
-
-  if(value.toDate){
-   date=value.toDate();
-  }
-  else if(value.seconds){
-   date=new Date(value.seconds*1000);
-  }
-  else{
-   date=new Date(value);
-  }
-
-  if(isNaN(date.getTime())){
-   return words[lang].notProvided;
-  }
-
-  return date.toLocaleDateString(
-   lang==="ta"?"ta-IN":"en-IN",
-   {
-    day:"2-digit",
-    month:"short",
-    year:"numeric"
-   }
-  );
-
+  if(value.toDate)date=value.toDate();
+  else if(value.seconds)date=new Date(value.seconds*1000);
+  else date=new Date(value);
+  if(isNaN(date.getTime()))return words[lang].notProvided;
+  return date.toLocaleDateString(lang==="ta"?"ta-IN":"en-IN",{
+   day:"2-digit",month:"short",year:"numeric"
+  });
  }catch(error){
-
   return words[lang].notProvided;
-
  }
-
 }
-
-
-/* DATE SORT */
 
 function getDateSeconds(value){
-
  if(!value)return 0;
-
  if(value.seconds)return value.seconds;
-
- if(value.toDate){
-  return Math.floor(value.toDate().getTime()/1000);
- }
-
+ if(value.toDate)return Math.floor(value.toDate().getTime()/1000);
  const date=new Date(value);
-
- return isNaN(date.getTime())
-  ?0
-  :Math.floor(date.getTime()/1000);
-
+ return isNaN(date.getTime())?0:Math.floor(date.getTime()/1000);
 }
-
 
 /* STATUS */
 
 function getStatus(status){
-
  const value=String(status||"pending").toLowerCase();
-
  const allowed=[
-
-  "pending",
-
-  "accepted",
-
-  "rejected",
-
-  "in_progress",
-
-  "completion_requested",
-
-  "completed"
-
+  "pending","accepted","rejected","in_progress",
+  "completion_requested","completed"
  ];
-
  return allowed.includes(value)?value:"pending";
-
 }
 
-
-/* CLOSE DETAILS PANEL */
+/* CLOSE PANEL */
 
 function closeDetails(){
-
+ panelRequestNumber++;
  detailsOverlay.classList.remove("open");
-
  detailsPanel.classList.remove("open");
-
  document.body.classList.remove("panel-open");
-
 }
 
-
-/* CLOSE EVENTS */
-
-document.getElementById("panelClose")
- .addEventListener("click",closeDetails);
-
-detailsOverlay.addEventListener(
- "click",
- closeDetails
-);
+document.getElementById("panelClose").addEventListener("click",closeDetails);
+detailsOverlay.addEventListener("click",closeDetails);
 
 document.addEventListener("keydown",event=>{
-
- if(event.key==="Escape"){
-  closeDetails();
- }
-
+ if(event.key==="Escape")closeDetails();
 });
 
-
-/* AUTHENTICATION */
+/* AUTH */
 
 onAuthStateChanged(auth,user=>{
-
  if(unsubscribeApplications){
-
   unsubscribeApplications();
-
   unsubscribeApplications=null;
-
  }
 
  closeDetails();
-
  currentUser=user;
-
  applicationRecords=[];
-
  applicationList.innerHTML="";
-
  document.getElementById("totalCount").textContent="0";
 
  if(!user){
-
   message.textContent=words[lang].login;
-
   return;
-
  }
 
  loadApplications(user);
-
 });
-
 
 /* LOAD APPLICATIONS */
 
 function loadApplications(user){
-
  message.className="message";
-
  message.textContent=words[lang].loading;
-
  applicationList.innerHTML="";
 
  try{
-
   const q=query(
-
    collection(db,"applications"),
-
    where("userId","==",user.uid)
-
   );
 
-  unsubscribeApplications=onSnapshot(
+  unsubscribeApplications=onSnapshot(q,snapshot=>{
+   applicationRecords=[];
 
-   q,
+   snapshot.forEach(item=>{
+    applicationRecords.push({id:item.id,data:item.data()});
+   });
 
-   snapshot=>{
+   applicationRecords.sort((a,b)=>{
+    const aDate=getDateSeconds(a.data.appliedAt||a.data.createdAt);
+    const bDate=getDateSeconds(b.data.appliedAt||b.data.createdAt);
+    return bDate-aDate;
+   });
 
-    applicationRecords=[];
+   renderApplications();
 
-    snapshot.forEach(item=>{
-
-     applicationRecords.push({
-
-      id:item.id,
-
-      data:item.data()
-
-     });
-
-    });
-
-
-    /* SORT LATEST FIRST */
-
-    applicationRecords.sort((a,b)=>{
-
-     const aDate=getDateSeconds(
-      a.data.appliedAt||a.data.createdAt
-     );
-
-     const bDate=getDateSeconds(
-      b.data.appliedAt||b.data.createdAt
-     );
-
-     return bDate-aDate;
-
-    });
-
-    renderApplications();
-
-   },
-
-   error=>{
-
-    console.error("My Applications error:",error);
-
-    message.className="message error";
-
-    message.textContent=
-     words[lang].error+error.message;
-
-   }
-
-  );
+  },error=>{
+   console.error("My Applications error:",error);
+   message.className="message error";
+   message.textContent=words[lang].error+error.message;
+  });
 
  }catch(error){
-
   console.error(error);
-
   message.className="message error";
-
-  message.textContent=
-   words[lang].error+error.message;
-
+  message.textContent=words[lang].error+error.message;
  }
-
 }
-
 
 /* FILTER COUNTS */
 
 function updateFilterCounts(){
+ document.getElementById("totalCount").textContent=applicationRecords.length;
 
- document.getElementById("totalCount").textContent=
-  applicationRecords.length;
-
- const counts={
-
-  completed:0,
-
-  active:0,
-
-  rejected:0,
-
-  pending:0
-
- };
+ const counts={completed:0,active:0,rejected:0,pending:0};
 
  applicationRecords.forEach(item=>{
-
   const status=getStatus(item.data.status);
 
-  if(status==="completed"){
-
-   counts.completed++;
-
-  }
-  else if([
-
-   "accepted",
-
-   "in_progress",
-
-   "completion_requested"
-
-  ].includes(status)){
-
-   counts.active++;
-
-  }
-  else if(status==="rejected"){
-
-   counts.rejected++;
-
-  }
-  else{
-
-   counts.pending++;
-
-  }
-
+  if(status==="completed")counts.completed++;
+  else if(["accepted","in_progress","completion_requested"].includes(status))counts.active++;
+  else if(status==="rejected")counts.rejected++;
+  else counts.pending++;
  });
 
- document.getElementById("completedCount").textContent=
-  counts.completed;
-
- document.getElementById("activeCount").textContent=
-  counts.active;
-
- document.getElementById("rejectedCount").textContent=
-  counts.rejected;
-
- document.getElementById("pendingCount").textContent=
-  counts.pending;
-
+ document.getElementById("completedCount").textContent=counts.completed;
+ document.getElementById("activeCount").textContent=counts.active;
+ document.getElementById("rejectedCount").textContent=counts.rejected;
+ document.getElementById("pendingCount").textContent=counts.pending;
 }
-
 
 /* FILTER BUTTONS */
 
 document.querySelectorAll(".filter-card").forEach(button=>{
-
  button.addEventListener("click",()=>{
-
   const filter=button.dataset.filter;
-
-  selectedFilter=
-   selectedFilter===filter?"all":filter;
-
+  selectedFilter=selectedFilter===filter?"all":filter;
   renderApplications();
-
  });
-
 });
-
 
 /* RENDER APPLICATIONS */
 
 function renderApplications(){
-
  const t=words[lang];
-
  applicationList.innerHTML="";
-
  updateFilterCounts();
 
-
- /* SELECTED FILTER STYLE */
-
  document.querySelectorAll(".filter-card").forEach(button=>{
-
-  button.classList.toggle(
-
-   "selected",
-
-   button.dataset.filter===selectedFilter
-
-  );
-
+  button.classList.toggle("selected",button.dataset.filter===selectedFilter);
  });
-
-
- /* FILTER RECORDS */
 
  let filteredRecords=applicationRecords;
 
  if(selectedFilter!=="all"){
-
   filteredRecords=applicationRecords.filter(item=>{
-
    const status=getStatus(item.data.status);
 
-   if(selectedFilter==="completed"){
-
-    return status==="completed";
-
-   }
+   if(selectedFilter==="completed")return status==="completed";
 
    if(selectedFilter==="active"){
-
-    return [
-
-     "accepted",
-
-     "in_progress",
-
-     "completion_requested"
-
-    ].includes(status);
-
+    return ["accepted","in_progress","completion_requested"].includes(status);
    }
 
    return status===selectedFilter;
-
   });
-
  }
 
-
- /* FILTER LABEL */
-
  const filterLabels={
-
   completed:t.completedFilter,
-
   active:t.activeFilter,
-
   rejected:t.rejectedFilter,
-
   pending:t.pendingFilter
-
  };
 
  document.getElementById("filterLabel").textContent=
-
-  selectedFilter==="all"
-
-   ?t.all
-
-   :filterLabels[selectedFilter];
-
-
- /* EMPTY STATE */
+  selectedFilter==="all"?t.all:filterLabels[selectedFilter];
 
  if(filteredRecords.length===0){
-
-  const emptyMessage=
-
-   applicationRecords.length===0
-
-    ?t.empty
-
-    :(lang==="ta"
-
-      ?"இந்த பிரிவில் விண்ணப்பங்கள் இல்லை."
-
-      :"No applications found in this category.");
+  const emptyMessage=applicationRecords.length===0
+   ?t.empty
+   :(lang==="ta"?"இந்த பிரிவில் விண்ணப்பங்கள் இல்லை.":"No applications found in this category.");
 
   message.textContent=emptyMessage;
-
-  const empty=document.createElement("div");
-
-  empty.className="empty";
-
-  empty.textContent=emptyMessage;
-
-  applicationList.appendChild(empty);
-
+  applicationList.appendChild(makeElement("div","empty",emptyMessage));
   return;
-
  }
 
+ message.textContent=filteredRecords.length+t.count;
 
- /* COUNT MESSAGE */
-
- message.textContent=
-  filteredRecords.length+t.count;
-
-
- /* SHOW CARDS */
-
- filteredRecords.forEach(item=>{
-
-  showApplication(item.id,item.data);
-
- });
-
+ filteredRecords.forEach(item=>showApplication(item.id,item.data));
 }
 
-
-/* =================================
-   COMPACT APPLICATION CARD
-================================= */
+/* APPLICATION CARD */
 
 function showApplication(applicationId,data){
-
  const t=words[lang];
+ const card=makeElement("article","app-card");
 
- const card=document.createElement("article");
+ const title=makeElement("h3","",data.workTitle||data.title||"Work Application");
 
- card.className="app-card";
+ const ids=makeElement("p","id-text",
+  t.applicationId+": "+(data.applicationId||applicationId)+
+  " | "+t.workId+": "+(data.workId||t.notProvided));
 
+ const date=makeElement("p","date-text",
+  t.appliedOn+": "+formatDate(data.appliedAt||data.createdAt));
 
- /* WORK TITLE */
+ const meta=makeElement("div","card-meta");
 
- const title=document.createElement("h3");
-
- title.textContent=
-
-  data.workTitle||
-
-  data.title||
-
-  "Work Application";
-
-
- /* APPLICATION ID + WORK ID */
-
- const ids=document.createElement("p");
-
- ids.className="id-text";
-
- ids.textContent=
-
-  t.applicationId+": "+
-
-  (data.applicationId||applicationId)+
-
-  " | "+
-
-  t.workId+": "+
-
-  (data.workId||t.notProvided);
-
-
- /* APPLICATION DATE */
-
- const date=document.createElement("p");
-
- date.className="date-text";
-
- date.textContent=
-
-  t.appliedOn+": "+
-
-  formatDate(data.appliedAt||data.createdAt);
-
-
- /* COMPACT META */
-
- const meta=document.createElement("div");
-
- meta.className="card-meta";
-
-
- const rate=document.createElement("span");
-
- rate.textContent=
-
-  t.expectedRate+": "+
-
-  safeValue(
-
-   data.expectedRate??
-
-   data.expectedRateAmount??
-
-   data.proposedRate
-
-  );
-
-
- const duration=document.createElement("span");
-
- duration.textContent=
-
-  t.duration+": "+
-
-  safeValue(
-
-   data.estimatedDuration??
-
-   data.estimatedTime??
-
-   data.workDuration
-
-  );
-
-
- meta.append(rate,duration);
-
-
- /* STATUS */
-
- const statusValue=getStatus(data.status);
-
- const status=document.createElement("span");
-
- status.className="status "+statusValue;
-
- status.textContent=t[statusValue];
-
-
- /* VIEW DETAILS BUTTON */
-
- const viewButton=document.createElement("button");
-
- viewButton.className="view-details-btn";
-
- viewButton.type="button";
-
- viewButton.textContent=t.viewDetails;
-
- viewButton.addEventListener("click",()=>{
-
-  openApplicationDetails(applicationId,data);
-
- });
-
-
- /* APPEND CARD */
-
- card.append(
-
-  title,
-
-  ids,
-
-  date,
-
-  meta,
-
-  status,
-
-  viewButton
-
+ meta.append(
+  makeElement("span","",t.expectedRate+": "+safeValue(
+   data.expectedRate??data.expectedRateAmount??data.proposedRate
+  )),
+  makeElement("span","",t.duration+": "+safeValue(
+   data.estimatedDuration??data.estimatedTime??data.workDuration
+  ))
  );
 
- applicationList.appendChild(card);
+ const statusValue=getStatus(data.status);
+ const status=makeElement("span","status "+statusValue,t[statusValue]);
 
+ const viewButton=makeElement("button","view-details-btn",t.viewDetails);
+ viewButton.type="button";
+ viewButton.addEventListener("click",()=>openApplicationDetails(applicationId,data));
+
+ card.append(title,ids,date,meta,status,viewButton);
+ applicationList.appendChild(card);
 }
 
+/* APPLICATION DETAILS */
 
-/* =================================
-   APPLICATION DETAILS SLIDE PANEL
-================================= */
-
-function openApplicationDetails(applicationId,data){
-
+async function openApplicationDetails(applicationId,data){
  const t=words[lang];
+ const requestNumber=++panelRequestNumber;
 
  panelContent.innerHTML="";
 
+ const title=makeElement("h3","panel-work-title",
+  data.workTitle||data.title||"Work Application");
 
- /* WORK TITLE */
+ const ids=makeElement("p","id-text",
+  t.applicationId+": "+(data.applicationId||applicationId)+
+  " | "+t.workId+": "+(data.workId||t.notProvided));
 
- const title=document.createElement("h3");
+ const date=makeElement("p","date-text",
+  t.appliedOn+": "+formatDate(data.appliedAt||data.createdAt));
 
- title.className="panel-work-title";
+ panelContent.append(title,ids,date);
 
- title.textContent=
+ const ownerHeading=makeElement("h4","panel-section-title",t.ownerDetails);
+ const ownerBox=makeElement("div","owner-info");
 
-  data.workTitle||
-
-  data.title||
-
-  "Work Application";
-
- panelContent.appendChild(title);
-
-
- /* APPLICATION ID + WORK ID */
-
- const ids=document.createElement("p");
-
- ids.className="id-text";
-
- ids.textContent=
-
-  t.applicationId+": "+
-
-  (data.applicationId||applicationId)+
-
-  " | "+
-
-  t.workId+": "+
-
-  (data.workId||t.notProvided);
-
- panelContent.appendChild(ids);
-
-
- /* APPLICATION DATE */
-
- const date=document.createElement("p");
-
- date.className="date-text";
-
- date.textContent=
-
-  t.appliedOn+": "+
-
-  formatDate(data.appliedAt||data.createdAt);
-
- panelContent.appendChild(date);
-
-
- /* OWNER DETAILS HEADING */
-
- const ownerHeading=document.createElement("h4");
-
- ownerHeading.className="panel-section-title";
-
- ownerHeading.textContent=t.ownerDetails;
-
- panelContent.appendChild(ownerHeading);
-
-
- /* OWNER DETAILS */
-
- const ownerBox=document.createElement("div");
-
- ownerBox.className="owner-info";
-
-
- const owner=document.createElement("p");
-
- owner.textContent=
-
-  t.owner+": "+
-
-  safeValue(data.ownerName);
-
-
- const email=document.createElement("p");
-
- email.textContent=
-
-  t.ownerEmail+": "+
-
-  safeValue(data.ownerEmail);
-
-
- ownerBox.append(owner,email);
-
- panelContent.appendChild(ownerBox);
-
-
- /* APPLICATION DETAILS HEADING */
-
- const detailTitle=document.createElement("h4");
-
- detailTitle.className="panel-section-title";
-
- detailTitle.textContent=t.details;
-
- panelContent.appendChild(detailTitle);
-
-
- /* APPLICATION DETAIL GRID */
-
- const grid=document.createElement("div");
-
- grid.className="detail-grid";
-
-
- addInfoBox(
-
-  grid,
-
-  t.applicationId,
-
-  data.applicationId||applicationId
-
+ ownerBox.append(
+  makeElement("p","",t.owner+": "+safeValue(data.ownerName)),
+  makeElement("p","",t.ownerEmail+": "+safeValue(data.ownerEmail))
  );
 
+ panelContent.append(ownerHeading,ownerBox);
 
- addInfoBox(
+ const detailTitle=makeElement("h4","panel-section-title",t.details);
+ const grid=makeElement("div","detail-grid");
 
-  grid,
+ addInfoBox(grid,t.applicationId,data.applicationId||applicationId);
+ addInfoBox(grid,t.workId,data.workId);
+ addInfoBox(grid,t.expectedRate,data.expectedRate??data.expectedRateAmount??data.proposedRate);
+ addInfoBox(grid,t.duration,data.estimatedDuration??data.estimatedTime??data.workDuration);
+ addInfoBox(grid,t.resources,data.requiredResources??data.resources??data.materials);
 
-  t.workId,
+ panelContent.append(detailTitle,grid);
 
-  data.workId
-
- );
-
-
- addInfoBox(
-
-  grid,
-
-  t.expectedRate,
-
-  data.expectedRate??
-
-  data.expectedRateAmount??
-
-  data.proposedRate
-
- );
-
-
- addInfoBox(
-
-  grid,
-
-  t.duration,
-
-  data.estimatedDuration??
-
-  data.estimatedTime??
-
-  data.workDuration
-
- );
-
-
- addInfoBox(
-
-  grid,
-
-  t.resources,
-
-  data.requiredResources??
-
-  data.resources??
-
-  data.materials
-
- );
-
-
- panelContent.appendChild(grid);
-
-
- /* APPLICATION STATUS */
-
- const statusHeading=document.createElement("h4");
-
- statusHeading.className="panel-section-title";
-
- statusHeading.textContent=
-
-  lang==="ta"?"விண்ணப்ப நிலை":"Application Status";
-
- panelContent.appendChild(statusHeading);
-
-
+ const statusHeading=makeElement("h4","panel-section-title",t.status);
  const statusValue=getStatus(data.status);
+ const status=makeElement("span","status "+statusValue,t[statusValue]);
 
- const status=document.createElement("span");
+ panelContent.append(statusHeading,status);
 
- status.className="status "+statusValue;
+ const historyHeading=makeElement("h4","panel-section-title",t.history);
+ const historyIntro=makeElement("p","history-intro",t.historyIntro);
+ const historyContainer=makeElement("div","");
 
- status.textContent=t[statusValue];
+ panelContent.append(historyHeading,historyIntro,historyContainer);
 
- panelContent.appendChild(status);
-
-
- /* OPEN PANEL */
-
- document.getElementById("panelTitle").textContent=t.details;
+ const loading=makeElement("div","message",t.loadingHistory);
+ historyContainer.appendChild(loading);
 
  detailsOverlay.classList.add("open");
-
  detailsPanel.classList.add("open");
-
  document.body.classList.add("panel-open");
+ document.getElementById("panelTitle").textContent=t.details;
 
+ try{
+  /* Verify this application belongs to the logged-in worker */
+  const applicationRef=doc(db,"applications",applicationId);
+  const applicationSnapshot=await getDoc(applicationRef);
+
+  if(requestNumber!==panelRequestNumber)return;
+
+  if(!applicationSnapshot.exists()||
+     applicationSnapshot.data().userId!==currentUser?.uid){
+   throw new Error(t.missingApplication);
+  }
+
+  /* Read every completion attempt */
+  const attemptsSnapshot=await getDocs(
+   collection(db,"applications",applicationId,"completionAttempts")
+  );
+
+  if(requestNumber!==panelRequestNumber)return;
+
+  const attempts=[];
+
+  attemptsSnapshot.forEach(item=>{
+   attempts.push({id:item.id,data:item.data()});
+  });
+
+  /* Oldest attempt first */
+  attempts.sort((a,b)=>{
+   const aDate=getDateSeconds(a.data.submittedAt||a.data.createdAt);
+   const bDate=getDateSeconds(b.data.submittedAt||b.data.createdAt);
+   return aDate-bDate;
+  });
+
+  historyContainer.innerHTML="";
+
+  if(attempts.length===0){
+   historyContainer.appendChild(makeElement("div","history-empty",t.noHistory));
+   return;
+  }
+
+  attempts.forEach((attempt,index)=>{
+   renderCompletionAttempt(
+    historyContainer,
+    attempt.data,
+    index+1
+   );
+  });
+
+ }catch(error){
+  if(requestNumber!==panelRequestNumber)return;
+  console.error("Completion history error:",error);
+  historyContainer.innerHTML="";
+  historyContainer.appendChild(
+   makeElement("div","message error",t.historyError+error.message)
+  );
+ }
 }
 
+/* COMPLETION ATTACHMENT PREVIEW */
+
+async function previewPrivateFile(file){
+ const t=words[lang];
+
+ if(!file||!file.key){
+  alert(t.fileError);
+  return;
+ }
+
+ /* Open a blank tab immediately to avoid popup blocking */
+ const previewWindow=window.open("about:blank","_blank");
+
+ try{
+  if(!currentUser)throw new Error("Login required");
+
+  const token=await currentUser.getIdToken();
+
+  const response=await fetch(
+   MEDIA_API_BASE+"/file?key="+encodeURIComponent(file.key),
+   {
+    method:"GET",
+    headers:{
+     "Authorization":"Bearer "+token
+    }
+   }
+  );
+
+  if(!response.ok){
+   throw new Error("File request failed: "+response.status);
+  }
+
+  const blob=await response.blob();
+  const objectUrl=URL.createObjectURL(blob);
+
+  if(previewWindow){
+   previewWindow.location.href=objectUrl;
+  }else{
+   window.open(objectUrl,"_blank");
+  }
+
+  /* Keep the URL alive while the preview is being used */
+  setTimeout(()=>URL.revokeObjectURL(objectUrl),10*60*1000);
+
+ }catch(error){
+  console.error("Attachment preview error:",error);
+  if(previewWindow)previewWindow.close();
+  alert(t.fileError);
+ }
+}
+
+/* ATTACHMENT SECTION */
+
+function renderAttachmentSection(container,label,files){
+ const t=words[lang];
+
+ container.appendChild(makeElement("div","attempt-label",label));
+
+ if(!Array.isArray(files)||files.length===0){
+  container.appendChild(makeElement("div","no-attachment",t.noFiles));
+  return;
+ }
+
+ const list=makeElement("div","attachment-list");
+
+ files.forEach(file=>{
+  if(!file||!file.key)return;
+
+  const fileName=file.name||"Attachment";
+  const button=makeElement(
+   "button",
+   "attachment-btn",
+   "📎 "+fileName+" — "+t.openFile
+  );
+
+  button.type="button";
+
+  button.addEventListener("click",()=>{
+   button.disabled=true;
+   previewPrivateFile(file).finally(()=>{
+    button.disabled=false;
+   });
+  });
+
+  list.appendChild(button);
+ });
+
+ container.appendChild(list);
+}
+
+/* RENDER ONE COMPLETION ATTEMPT */
+
+function renderCompletionAttempt(container,data,index){
+ const t=words[lang];
+
+ const card=makeElement("div","attempt-card");
+
+ const decision=String(data.decision||"pending").toLowerCase();
+
+ const top=makeElement("div","attempt-top");
+
+ top.appendChild(makeElement(
+  "strong",
+  "attempt-number",
+  t.attemptNumber+index
+ ));
+
+ let decisionText=t.pendingDecision;
+ let decisionClass="pending";
+
+ if(decision==="approved"){
+  decisionText=t.approved;
+  decisionClass="completed";
+ }else if(decision==="rejected"){
+  decisionText=t.rejectedDecision;
+  decisionClass="rejected";
+ }
+
+ top.appendChild(makeElement(
+  "span",
+  "status "+decisionClass,
+  decisionText
+ ));
+
+ card.appendChild(top);
+
+ card.appendChild(makeElement(
+  "p","attempt-date",
+  t.submitted+": "+formatDate(data.submittedAt)
+ ));
+
+ if(data.completionDate){
+  card.appendChild(makeElement(
+   "p","attempt-date",
+   t.completionDate+": "+formatDate(data.completionDate)
+  ));
+ }
+
+ if(data.description){
+  card.appendChild(makeElement("div","attempt-label",t.description));
+  card.appendChild(makeElement("p","attempt-description",data.description));
+ }
+
+ if(data.notes){
+  card.appendChild(makeElement("div","attempt-label",t.notes));
+  card.appendChild(makeElement("p","attempt-description",data.notes));
+ }
+
+ /* Worker uploaded attachments */
+ renderAttachmentSection(
+  card,
+  t.workerFiles,
+  data.workerPhotoFiles
+ );
+
+ renderAttachmentSection(
+  card,
+  t.workerFiles+" (PDF)",
+  data.workerPdfFiles
+ );
+
+ /* Owner decision information */
+ if(decision==="approved"){
+  card.appendChild(makeElement(
+   "div","attempt-label",t.decision
+  ));
+
+  card.appendChild(makeElement(
+   "div","approved-note",t.approvedMessage
+  ));
+
+  card.appendChild(makeElement(
+   "p","attempt-date",
+   t.decisionDate+": "+formatDate(data.ownerDecisionAt)
+  ));
+ }
+
+ if(decision==="rejected"){
+  card.appendChild(makeElement(
+   "div","attempt-label",t.rejectionReason
+  ));
+
+  card.appendChild(makeElement(
+   "div","attempt-reason",
+   safeValue(data.rejectionReason)
+  ));
+
+  card.appendChild(makeElement(
+   "p","attempt-date",
+   t.decisionDate+": "+formatDate(data.ownerDecisionAt)
+  ));
+
+  /* Owner uploaded rejection attachments */
+  renderAttachmentSection(
+   card,
+   t.ownerFiles,
+   data.ownerPhotoFiles
+  );
+
+  renderAttachmentSection(
+   card,
+   t.ownerFiles+" (PDF)",
+   data.ownerPdfFiles
+  );
+ }
+
+ if(decision==="pending"){
+  card.appendChild(makeElement(
+   "div","attempt-label",t.decision
+  ));
+
+  card.appendChild(makeElement(
+   "div","history-empty",t.pendingDecision
+  ));
+ }
+
+ container.appendChild(card);
+}
 
 /* INITIAL SETTINGS */
 
 syncLanguage();
-
 syncTheme();
 
 </script>
-
 </body>
 </html>
