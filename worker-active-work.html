@@ -65,12 +65,65 @@ a{text-decoration:none;color:inherit}
 .modal-header h2{margin:0;font-size:18px;line-height:1.5}
 .close-btn{border:0;border-radius:9px;padding:9px 12px;background:var(--line);color:var(--text);font-weight:700;cursor:pointer}
 .section-heading{font-size:13px;font-weight:800;margin:18px 0 10px}
-.details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.detail{background:var(--bg);border:1px solid var(--line);padding:11px;border-radius:10px;overflow-wrap:anywhere;min-width:0}
-.detail small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
-.detail strong{font-size:13px;line-height:1.5;font-weight:700}
-.description-box{padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
 
+ .details-grid{display:grid;
+              grid-template-columns:repeat(2,minmax(0,1fr));
+              gap:9px
+             }
+
+ .detail{background:var(--bg);
+        border:1px solid var(--line);
+        padding:11px;
+        border-radius:10px;
+        overflow-wrap:anywhere;
+        min-width:0
+       }
+ 
+.detail small{display:block;
+              color:var(--muted);
+              font-size:10px;
+              margin-bottom:5px
+             }
+ 
+.detail strong{font-size:13px;
+               line-height:1.5;font-weight:700
+              }
+
+ .description-box{padding:12px;
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:10px;
+ font-size:13px;
+ line-height:1.7;
+ white-space:pre-line;
+ overflow-wrap:anywhere}
+.work-photo-section{
+ margin-top:10px;
+}
+
+.work-photo-preview{
+ display:block;
+ width:100%;
+ max-height:320px;
+ object-fit:contain;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:var(--bg);
+ margin-top:8px;
+}
+
+.photo-message{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+ padding:10px;
+ background:var(--bg);
+ border-radius:9px;
+}
+
+body.dark .work-photo-preview{
+ background:#20334f;
+}
 /* Timeline */
 .timeline{position:relative;margin:12px 0 5px;padding-left:23px}
 .timeline:before{content:"";position:absolute;left:7px;top:8px;bottom:10px;width:2px;background:var(--line)}
@@ -295,7 +348,10 @@ const words={
   submitted:"Submitted",notRecorded:"Date not recorded",
   payment:"Payment Details",agreedAmount:"Agreed Amount",
   ownerInfo:"Owner Information",workInfo:"Work Information",
-  noTimeline:"Timeline dates will appear when recorded."
+  noTimeline:"Timeline dates will appear when recorded.",
+  workPhoto:"Work Photo",
+  noWorkPhoto:"No work photo uploaded.",
+  photoLoadError:"Unable to load work photo."
  },
  ta:{
   back:"← Worker Dashboard செல்லவும்",
@@ -334,7 +390,10 @@ const words={
   submitted:"சமர்ப்பிக்கப்பட்டது",notRecorded:"தேதி பதிவு செய்யப்படவில்லை",
   payment:"கட்டண விவரங்கள்",agreedAmount:"ஒப்புக்கொண்ட தொகை",
   ownerInfo:"Owner விவரங்கள்",workInfo:"வேலை விவரங்கள்",
-  noTimeline:"பதிவு செய்யப்பட்ட தேதிகள் இங்கே தோன்றும்."
+  noTimeline:"பதிவு செய்யப்பட்ட தேதிகள் இங்கே தோன்றும்.",
+  workPhoto:"வேலை புகைப்படம்",
+  noWorkPhoto:"வேலை புகைப்படம் பதிவேற்றப்படவில்லை.",
+  photoLoadError:"வேலை புகைப்படத்தை ஏற்ற முடியவில்லை."
  }
 };
 
@@ -550,22 +609,31 @@ async function startWork(work,button){
 
 /* View Details + Timeline */
 async function openWorkDetails(work){
+
  const t=words[lang];
  const content=$("detailsContent");
+
  content.innerHTML='<p class="message">Loading details...</p>';
  $("detailsHeading").textContent=t.details;
  $("detailsModal").classList.add("show");
 
  try{
-  // Fetch latest application and work values for accurate timeline.
+
   const [appSnap,workSnap]=await Promise.all([
    getDoc(doc(db,"applications",work.applicationDocId)),
-   work.workDocId?getDoc(doc(db,"works",work.workDocId)):Promise.resolve(null)
+   work.workDocId
+    ?getDoc(doc(db,"works",work.workDocId))
+    :Promise.resolve(null)
   ]);
 
   const a=appSnap?.exists()?appSnap.data():work;
   const w=workSnap?.exists()?workSnap.data():work;
+
   const merged={...w,...a};
+
+  content.innerHTML="";
+
+  /* WORK INFORMATION */
 
   const grid=document.createElement("div");
   grid.className="details-grid";
@@ -573,14 +641,13 @@ async function openWorkDetails(work){
   addDetail(grid,t.workId,work.workId);
   addDetail(grid,t.appId,work.applicationId);
   addDetail(grid,t.status,work.status.replaceAll("_"," ").toUpperCase());
-  addDetail(grid,t.category,merged.category);
-  addDetail(grid,t.location,merged.location||merged.area||merged.city);
-  addDetail(grid,t.rate,merged.expectedRate||merged.expectedRateAmount||merged.proposedRate);
-  addDetail(grid,t.duration,merged.estimatedDuration||merged.estimatedTime||merged.workDuration);
-  addDetail(grid,t.resources,merged.requiredResources||merged.requiredTools||merged.resources||merged.materials);
+  addDetail(grid,t.category,w.category);
+  addDetail(grid,t.location,w.location||w.area||w.city);
+  addDetail(grid,t.duration,w.workDuration);
 
-  content.innerHTML="";
   content.appendChild(grid);
+
+  /* PAYMENT DETAILS */
 
   const paymentHeading=document.createElement("div");
   paymentHeading.className="section-heading";
@@ -589,11 +656,32 @@ async function openWorkDetails(work){
 
   const paymentGrid=document.createElement("div");
   paymentGrid.className="details-grid";
-  addDetail(paymentGrid,t.agreedAmount,
-   merged.agreedAmount||merged.finalAmount||merged.acceptedAmount||
-   merged.expectedRate||merged.expectedRateAmount||merged.proposedRate);
-  addDetail(paymentGrid,"Payment Rate",merged.paymentRate||merged.rateType);
+
+  addDetail(
+   paymentGrid,
+   "Payment Rate",
+   w.paymentType||"Negotiable"
+  );
+
+  addDetail(
+   paymentGrid,
+   "Budget Amount",
+   w.budgetAmount!=null
+    ?"₹ "+w.budgetAmount
+    :w.payment!=null
+     ?"₹ "+w.payment
+     :t.noValue
+  );
+
+  addDetail(
+   paymentGrid,
+   "Number of Workers",
+   w.numberOfWorkers
+  );
+
   content.appendChild(paymentGrid);
+
+  /* OWNER INFORMATION */
 
   const ownerHeading=document.createElement("div");
   ownerHeading.className="section-heading";
@@ -602,10 +690,13 @@ async function openWorkDetails(work){
 
   const ownerGrid=document.createElement("div");
   ownerGrid.className="details-grid";
+
   addDetail(ownerGrid,t.owner,work.ownerName);
   addDetail(ownerGrid,t.ownerEmail,work.ownerEmail);
-  if(work.ownerPhone)addDetail(ownerGrid,"Owner Contact",work.ownerPhone);
+
   content.appendChild(ownerGrid);
+
+  /* WORK DESCRIPTION */
 
   const descriptionHeading=document.createElement("div");
   descriptionHeading.className="section-heading";
@@ -614,10 +705,89 @@ async function openWorkDetails(work){
 
   const description=document.createElement("div");
   description.className="description-box";
-  description.textContent=safeText(merged.description);
+  description.textContent=safeText(w.description);
+
   content.appendChild(description);
 
-  // Build timeline only from fields that actually exist.
+  /* ORIGINAL WORK PHOTO */
+
+  const photoHeading=document.createElement("div");
+  photoHeading.className="section-heading";
+  photoHeading.textContent=t.workPhoto;
+
+  content.appendChild(photoHeading);
+
+  const photoSection=document.createElement("div");
+  photoSection.className="work-photo-section";
+
+  if(w.photoKey){
+
+   const photoMessage=document.createElement("div");
+   photoMessage.className="photo-message";
+   photoMessage.textContent="Loading work photo...";
+
+   photoSection.appendChild(photoMessage);
+   content.appendChild(photoSection);
+
+   try{
+
+    const response=await fetch(
+     `${MEDIA_API_BASE}/file?key=${encodeURIComponent(w.photoKey)}`,
+     {
+      method:"GET",
+      headers:await mediaHeaders()
+     }
+    );
+
+    if(!response.ok){
+     throw new Error("Photo access failed: "+response.status);
+    }
+
+    const blob=await response.blob();
+
+    if(!blob.type.startsWith("image/")){
+     throw new Error("Invalid image response.");
+    }
+
+    const imageURL=URL.createObjectURL(blob);
+
+    const image=document.createElement("img");
+    image.className="work-photo-preview";
+    image.alt="Owner uploaded work photo";
+    image.src=imageURL;
+
+    image.addEventListener("error",()=>{
+     photoMessage.textContent=t.photoLoadError;
+     image.remove();
+     URL.revokeObjectURL(imageURL);
+    });
+
+    photoMessage.remove();
+    photoSection.appendChild(image);
+
+    // Keep the object URL alive while the modal is open.
+    image.dataset.objectUrl=imageURL;
+
+   }catch(photoError){
+
+    console.error("Work photo loading error:",photoError);
+    photoMessage.textContent=t.photoLoadError;
+
+   }
+
+  }else{
+
+   const noPhoto=document.createElement("div");
+   noPhoto.className="photo-message";
+   noPhoto.textContent=t.noWorkPhoto;
+
+   photoSection.appendChild(noPhoto);
+   content.appendChild(photoSection);
+
+  }
+
+  /* WORK TIMELINE */
+
   const events=[];
 
   const addEvent=(label,value)=>{
@@ -629,58 +799,100 @@ async function openWorkDetails(work){
   addEvent(t.acceptedEvent,a.acceptedAt||w.acceptedAt);
   addEvent(t.started,a.startedAt||w.startedAt);
 
-  // Completion attempts provide the real submitted/decision timestamps.
   let attempts=[];
+
   try{
+
    const snap=await getDocs(collection(
-    db,"applications",work.applicationDocId,"completionAttempts"
+    db,
+    "applications",
+    work.applicationDocId,
+    "completionAttempts"
    ));
-   attempts=snap.docs.map(d=>({id:d.id,...d.data()}))
-    .sort((x,y)=>(x.submittedAt?.toMillis?.()||0)-(y.submittedAt?.toMillis?.()||0));
+
+   attempts=snap.docs.map(d=>({
+    id:d.id,
+    ...d.data()
+   })).sort((x,y)=>
+    (x.submittedAt?.toMillis?.()||0)-
+    (y.submittedAt?.toMillis?.()||0)
+   );
+
   }catch(e){
+
    console.warn("Timeline attempts unavailable:",e);
+
   }
 
   attempts.forEach(attempt=>{
+
    addEvent(t.completionSent,attempt.submittedAt);
+
    if(attempt.decision==="approved"){
     addEvent(t.approved,attempt.approvedAt||attempt.decidedAt);
    }
+
    if(attempt.decision==="rejected"){
     addEvent(t.rejected,attempt.rejectedAt||attempt.decidedAt);
    }
+
   });
 
   const timelineHeading=document.createElement("div");
   timelineHeading.className="section-heading";
   timelineHeading.textContent=t.timeline;
+
   content.appendChild(timelineHeading);
 
   const timeline=document.createElement("div");
   timeline.className="timeline";
 
   if(!events.length){
-   timeline.innerHTML=`<div class="timeline-date">${escapeHTML(t.noTimeline)}</div>`;
+
+   const noDate=document.createElement("div");
+   noDate.className="timeline-date";
+   noDate.textContent=t.noTimeline;
+   timeline.appendChild(noDate);
+
   }else{
-   events.forEach((event,index)=>{
+
+   events.forEach(event=>{
+
     const item=document.createElement("div");
     item.className="timeline-item done";
-    item.innerHTML=`
-     <span class="timeline-dot"></span>
-     <div class="timeline-title">${escapeHTML(event.label)}</div>
-     <div class="timeline-date">${escapeHTML(event.date)}</div>
-    `;
+
+    const dot=document.createElement("span");
+    dot.className="timeline-dot";
+
+    const title=document.createElement("div");
+    title.className="timeline-title";
+    title.textContent=event.label;
+
+    const date=document.createElement("div");
+    date.className="timeline-date";
+    date.textContent=event.date;
+
+    item.append(dot,title,date);
     timeline.appendChild(item);
+
    });
+
   }
 
   content.appendChild(timeline);
 
  }catch(error){
-  console.error(error);
-  content.innerHTML=`<p class="message error">${escapeHTML(error.message)}</p>`;
+
+  console.error("Work details error:",error);
+
+  content.innerHTML=
+   `<p class="message error">${escapeHTML(error.message)}</p>`;
+
  }
+
 }
+
+// clear 
 
 $("closeDetails").addEventListener("click",()=>$("detailsModal").classList.remove("show"));
 $("detailsModal").addEventListener("click",e=>{
