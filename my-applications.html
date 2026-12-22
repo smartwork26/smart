@@ -41,9 +41,13 @@ body.dark{
  --shadow:0 5px 18px rgba(0,0,0,.2);
 }
 
+body.panel-open{
+ overflow:hidden;
+}
+
 a{text-decoration:none;color:inherit}
 
-/* HEADER - OWNER COMPLETED WORKS STYLE */
+/* HEADER */
 
 .header{
  background:linear-gradient(110deg,#102b52,#2864df);
@@ -70,6 +74,8 @@ a{text-decoration:none;color:inherit}
  opacity:.8;
  margin-top:4px;
 }
+
+/* CONTAINER */
 
 .container{
  max-width:850px;
@@ -103,9 +109,9 @@ a{text-decoration:none;color:inherit}
 .summary-card{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:16px;
- padding:14px 17px;
- margin-bottom:17px;
+ border-radius:13px;
+ padding:13px 16px;
+ margin-bottom:15px;
  box-shadow:var(--shadow);
 }
 
@@ -120,19 +126,20 @@ a{text-decoration:none;color:inherit}
  margin-top:5px;
 }
 
- 
+/* FILTERS */
+
 .filter-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:9px;
- margin-bottom:17px;
+ margin-bottom:16px;
 }
 
 .filter-card{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:14px;
- padding:12px;
+ border-radius:12px;
+ padding:11px 12px;
  text-align:left;
  cursor:pointer;
  box-shadow:var(--shadow);
@@ -143,12 +150,12 @@ a{text-decoration:none;color:inherit}
  display:block;
  font-size:11px;
  font-weight:700;
- margin-bottom:6px;
+ margin-bottom:5px;
 }
 
 .filter-card strong{
  display:block;
- font-size:21px;
+ font-size:20px;
  color:var(--text);
 }
 
@@ -180,9 +187,6 @@ a{text-decoration:none;color:inherit}
  margin:0 0 10px;
 }
 
-@media(max-width:350px){
- .filter-card{padding:10px}
-}
 /* MESSAGE */
 
 .message{
@@ -195,28 +199,29 @@ a{text-decoration:none;color:inherit}
 
 .error{color:#b42318}
 
-/* APPLICATION CARD */
+/* COMPACT APPLICATION CARD */
 
 .app-card{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:16px;
- padding:13px;
- margin-bottom:11px;
+ border-radius:13px;
+ padding:12px 14px;
+ margin-bottom:10px;
  box-shadow:var(--shadow);
+ transition:border-color .2s;
 }
 
 .app-card h3{
- font-size:15px;
- font-weight:800;
- margin:0 0 6px;
+ font-size:14px;
+ font-weight:700;
+ margin:0 0 5px;
  line-height:1.4;
  overflow-wrap:anywhere;
 }
 
 .id-text{
  color:var(--muted);
- font-size:11px;
+ font-size:10px;
  line-height:1.7;
  overflow-wrap:anywhere;
  margin:0;
@@ -224,73 +229,30 @@ a{text-decoration:none;color:inherit}
 
 .date-text{
  color:var(--muted);
- font-size:11px;
- margin:5px 0 9px;
-}
-
-/* OWNER DETAILS */
-
-.owner-info{
- background:var(--bg);
- border:1px solid var(--line);
- border-radius:10px;
- padding:9px 11px;
- margin-top:9px;
-}
-
-.owner-info p{
- font-size:12px;
- line-height:1.5;
- margin:3px 0;
- overflow-wrap:anywhere;
-}
-
-/* APPLICATION DETAILS */
-
-.detail-title{
- font-size:13px;
- font-weight:800;
- margin:12px 0 8px;
-}
-
-.detail-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:8px;
-}
-
-.detail-box{
- min-width:0;
- background:var(--bg);
- border:1px solid var(--line);
- border-radius:10px;
- padding:9px 10px;
- overflow-wrap:anywhere;
-}
-
-.detail-box small{
- display:block;
- color:var(--muted);
  font-size:10px;
- margin-bottom:5px;
+ margin:5px 0 8px;
 }
 
-.detail-box strong{
- display:block;
- font-size:12px;
+/* COMPACT META */
+
+.card-meta{
+ display:flex;
+ flex-wrap:wrap;
+ gap:7px 15px;
+ color:var(--muted);
+ font-size:11px;
+ margin:8px 0;
  line-height:1.5;
- font-weight:600;
- white-space:pre-wrap;
 }
 
 /* STATUS */
 
 .status{
  display:inline-block;
- padding:7px 12px;
+ padding:5px 10px;
  border-radius:25px;
- margin-top:11px;
- font-size:10px;
+ margin-top:5px;
+ font-size:9px;
  font-weight:800;
  letter-spacing:.3px;
 }
@@ -309,13 +271,38 @@ body.dark .in_progress{background:#20385e;color:#a9c5ff}
 body.dark .completion_requested{background:#3b2b55;color:#d2b2ff}
 body.dark .completed{background:#17483d;color:#8ce5cd}
 
+/* VIEW DETAILS BUTTON */
+
+.view-details-btn{
+ width:100%;
+ border:1px solid #2864df;
+ background:transparent;
+ color:var(--blue);
+ border-radius:9px;
+ padding:9px;
+ margin-top:9px;
+ font-family:inherit;
+ font-size:12px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.view-details-btn:hover{
+ background:rgba(40,100,223,.08);
+}
+
+.view-details-btn:active{
+ opacity:.7;
+}
+
 /* EMPTY */
 
 .empty{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:15px;
- padding:30px 18px;
+ border-radius:13px;
+ padding:27px 16px;
  text-align:center;
  color:var(--muted);
  line-height:1.7;
@@ -338,7 +325,154 @@ body.dark .completed{background:#17483d;color:#8ce5cd}
  border-radius:10px;
 }
 
-.back-bottom:active{opacity:.7}
+/* =================================
+   DETAILS SLIDE PANEL
+================================= */
+
+.details-overlay{
+ position:fixed;
+ inset:0;
+ background:rgba(5,15,30,.55);
+ z-index:9998;
+ opacity:0;
+ visibility:hidden;
+ transition:.25s;
+}
+
+.details-overlay.open{
+ opacity:1;
+ visibility:visible;
+}
+
+.details-panel{
+ position:fixed;
+ top:0;
+ right:0;
+ width:min(480px,90%);
+ height:100vh;
+ height:100dvh;
+ background:var(--card);
+ color:var(--text);
+ z-index:9999;
+
+ transform:translateX(100%);
+ transition:transform .3s ease;
+
+ display:flex;
+ flex-direction:column;
+
+ box-shadow:-8px 0 30px rgba(0,0,0,.16);
+}
+
+.details-panel.open{
+ transform:translateX(0);
+}
+
+/* PANEL HEADER */
+
+.panel-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:17px;
+ background:linear-gradient(110deg,#102b52,#2864df);
+ color:white;
+ flex-shrink:0;
+}
+
+.panel-header h3{
+ font-size:15px;
+ margin:0;
+ font-weight:700;
+}
+
+.panel-close{
+ width:34px;
+ height:34px;
+ border:0;
+ border-radius:9px;
+ background:rgba(255,255,255,.17);
+ color:white;
+ font-size:22px;
+ cursor:pointer;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+/* PANEL CONTENT */
+
+.panel-content{
+ padding:17px;
+ overflow-y:auto;
+ flex:1;
+ overscroll-behavior:contain;
+}
+
+.panel-work-title{
+ font-size:17px;
+ font-weight:800;
+ line-height:1.5;
+ margin:0 0 8px;
+ overflow-wrap:anywhere;
+}
+
+.panel-section-title{
+ font-size:13px;
+ font-weight:800;
+ margin:18px 0 9px;
+}
+
+/* OWNER DETAILS */
+
+.owner-info{
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:10px 12px;
+ margin-top:8px;
+}
+
+.owner-info p{
+ font-size:12px;
+ line-height:1.6;
+ margin:3px 0;
+ overflow-wrap:anywhere;
+}
+
+/* DETAIL GRID */
+
+.detail-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;
+}
+
+.detail-box{
+ min-width:0;
+ background:var(--bg);
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:10px;
+ overflow-wrap:anywhere;
+}
+
+.detail-box small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ margin-bottom:5px;
+}
+
+.detail-box strong{
+ display:block;
+ font-size:12px;
+ line-height:1.5;
+ font-weight:600;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
 
 /* MOBILE */
 
@@ -359,18 +493,41 @@ body.dark .completed{background:#17483d;color:#8ce5cd}
  .summary-card strong{font-size:21px}
 
  .app-card{
-  padding:12px;
-  border-radius:14px;
+  padding:11px 12px;
+  border-radius:13px;
  }
 
  .app-card h3{font-size:14px}
+
+ .filter-card{padding:10px}
+
+ .details-panel{
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  right:0;
+  top:0;
+  transform:translateY(100%);
+ }
+
+ .details-panel.open{
+  transform:translateY(0);
+ }
+
+ .panel-header{
+  padding:15px;
+ }
+
+ .panel-content{
+  padding:14px;
+ }
 
  .detail-grid{
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:7px;
  }
 
- .detail-box{padding:8px}
+ .detail-box{padding:9px}
 
  .detail-box small{font-size:9px}
 
@@ -381,7 +538,15 @@ body.dark .completed{background:#17483d;color:#8ce5cd}
 }
 
 @media(max-width:350px){
- .detail-grid{grid-template-columns:1fr}
+
+ .detail-grid{
+  grid-template-columns:1fr;
+ }
+
+ .card-meta{
+  gap:5px 10px;
+ }
+
 }
 </style>
 </head>
@@ -409,35 +574,41 @@ body.dark .completed{background:#17483d;color:#8ce5cd}
   View and track all your submitted work applications.
  </p>
 
+ <!-- SUMMARY -->
+
  <section class="summary-card">
   <small id="totalLabel">Total Applications</small>
   <strong id="totalCount">0</strong>
  </section>
-  <section class="filter-grid">
 
- <button class="filter-card completed-filter" data-filter="completed">
-  <small>✓ Completed</small>
-  <strong id="completedCount">0</strong>
- </button>
+ <!-- FILTERS -->
 
- <button class="filter-card active-filter" data-filter="active">
-  <small>● Active</small>
-  <strong id="activeCount">0</strong>
- </button>
+ <section class="filter-grid">
 
- <button class="filter-card rejected-filter" data-filter="rejected">
-  <small>✕ Rejected</small>
-  <strong id="rejectedCount">0</strong>
- </button>
+  <button class="filter-card completed-filter" data-filter="completed">
+   <small>✓ Completed</small>
+   <strong id="completedCount">0</strong>
+  </button>
 
- <button class="filter-card pending-filter" data-filter="pending">
-  <small>◷ Pending</small>
-  <strong id="pendingCount">0</strong>
- </button>
+  <button class="filter-card active-filter" data-filter="active">
+   <small>● Active</small>
+   <strong id="activeCount">0</strong>
+  </button>
 
-</section>
+  <button class="filter-card rejected-filter" data-filter="rejected">
+   <small>✕ Rejected</small>
+   <strong id="rejectedCount">0</strong>
+  </button>
 
-<div id="filterLabel"></div>
+  <button class="filter-card pending-filter" data-filter="pending">
+   <small>◷ Pending</small>
+   <strong id="pendingCount">0</strong>
+  </button>
+
+ </section>
+
+ <div id="filterLabel"></div>
+
  <div id="message" class="message">
   Loading applications...
  </div>
@@ -445,6 +616,32 @@ body.dark .completed{background:#17483d;color:#8ce5cd}
  <section id="applicationList"></section>
 
 </main>
+
+
+<!-- DETAILS SLIDE PANEL -->
+
+<div class="details-overlay" id="detailsOverlay"></div>
+
+<aside class="details-panel" id="detailsPanel">
+
+ <div class="panel-header">
+
+  <h3 id="panelTitle">Application Details</h3>
+
+  <button
+   class="panel-close"
+   id="panelClose"
+   type="button"
+   aria-label="Close details">
+   ×
+  </button>
+
+ </div>
+
+ <div class="panel-content" id="panelContent"></div>
+
+</aside>
+
 
 <script type="module">
 
@@ -487,12 +684,25 @@ const db=getFirestore(app);
 /* VARIABLES */
 
 const message=document.getElementById("message");
-const applicationList=document.getElementById("applicationList");
+
+const applicationList=
+ document.getElementById("applicationList");
+
+const detailsOverlay=
+ document.getElementById("detailsOverlay");
+
+const detailsPanel=
+ document.getElementById("detailsPanel");
+
+const panelContent=
+ document.getElementById("panelContent");
 
 let lang="en";
 let currentUser=null;
 let unsubscribeApplications=null;
 let applicationRecords=[];
+
+let selectedFilter="all";
 
 
 /* TRANSLATIONS */
@@ -500,59 +710,139 @@ let applicationRecords=[];
 const words={
 
  en:{
+
   title:"My Applications",
+
   subtitle:"View and track all your submitted work applications.",
+
   total:"Total Applications",
+
   loading:"Loading applications...",
+
   login:"Please login first.",
+
   empty:"You haven't applied for any work yet.",
+
   applicationId:"Application ID",
+
   workId:"Work ID",
+
   owner:"Work Owner",
+
   ownerEmail:"Owner Email",
+
   appliedOn:"Applied On",
+
   expectedRate:"Expected Rate",
+
   duration:"Estimated Duration",
+
   resources:"Required Resources",
+
   pending:"PENDING",
+
   accepted:"ACCEPTED",
+
   rejected:"REJECTED",
+
   in_progress:"IN PROGRESS",
+
   completion_requested:"COMPLETION REQUESTED",
+
   completed:"COMPLETED",
+
   notProvided:"Not provided",
+
   count:" application(s) found.",
+
   back:"← Back to Worker Dashboard",
+
   error:"Unable to load applications: ",
-  details:"Application Details"
+
+  details:"Application Details",
+
+  ownerDetails:"Work Owner Details",
+
+  all:"All Applications",
+
+  completedFilter:"Completed Applications",
+
+  activeFilter:"Active Applications",
+
+  rejectedFilter:"Rejected Applications",
+
+  pendingFilter:"Pending Applications",
+
+  viewDetails:"View Details →"
+
  },
 
  ta:{
+
   title:"எனது விண்ணப்பங்கள்",
+
   subtitle:"நீங்கள் சமர்ப்பித்த வேலை விண்ணப்பங்களைப் பார்க்கவும்.",
+
   total:"மொத்த விண்ணப்பங்கள்",
+
   loading:"விண்ணப்பங்கள் ஏற்றப்படுகின்றன...",
+
   login:"முதலில் Login செய்யவும்.",
+
   empty:"நீங்கள் இன்னும் எந்த வேலைக்கும் விண்ணப்பிக்கவில்லை.",
+
   applicationId:"விண்ணப்ப எண்",
+
   workId:"வேலை எண்",
+
   owner:"வேலை வழங்குபவர்",
+
   ownerEmail:"Owner Email",
+
   appliedOn:"விண்ணப்பித்த தேதி",
+
   expectedRate:"எதிர்பார்க்கும் தொகை",
+
   duration:"தேவையான காலம்",
+
   resources:"தேவையான பொருட்கள்",
+
   pending:"நிலுவையில் உள்ளது",
+
   accepted:"ஏற்றுக்கொள்ளப்பட்டது",
+
   rejected:"நிராகரிக்கப்பட்டது",
+
   in_progress:"வேலை நடைபெறுகிறது",
+
   completion_requested:"முடித்ததாக கோரிக்கை",
+
   completed:"முடிக்கப்பட்டது",
+
   notProvided:"வழங்கப்படவில்லை",
+
   count:" விண்ணப்பங்கள் கிடைத்துள்ளன.",
+
   back:"← Worker Dashboard செல்லவும்",
+
   error:"விண்ணப்பங்களை ஏற்ற முடியவில்லை: ",
-  details:"விண்ணப்ப விவரங்கள்"
+
+  details:"விண்ணப்ப விவரங்கள்",
+
+  ownerDetails:"வேலை வழங்குபவர் விவரங்கள்",
+
+  all:"அனைத்து விண்ணப்பங்கள்",
+
+  completedFilter:"முடிக்கப்பட்ட வேலைகள்",
+
+  activeFilter:"செயலில் உள்ள வேலைகள்",
+
+  rejectedFilter:"நிராகரிக்கப்பட்டவை",
+
+  pendingFilter:"நிலுவையில் உள்ளவை",
+
+  viewDetails:"விவரங்களைப் பார்க்க →"
+
  }
 
 };
@@ -574,9 +864,14 @@ function syncLanguage(){
  document.documentElement.lang=lang;
 
  document.getElementById("pageTitle").textContent=t.title;
+
  document.getElementById("subtitle").textContent=t.subtitle;
+
  document.getElementById("totalLabel").textContent=t.total;
+
  document.getElementById("back").textContent=t.back;
+
+ document.getElementById("panelTitle").textContent=t.details;
 
 }
 
@@ -585,7 +880,8 @@ function syncLanguage(){
 
 function syncTheme(){
 
- const savedTheme=localStorage.getItem("sw26_theme")||"light";
+ const savedTheme=
+  localStorage.getItem("sw26_theme")||"light";
 
  document.body.classList.toggle(
   "dark",
@@ -629,15 +925,19 @@ function safeValue(value){
 function addInfoBox(container,label,value){
 
  const box=document.createElement("div");
+
  box.className="detail-box";
 
  const small=document.createElement("small");
+
  small.textContent=label;
 
  const strong=document.createElement("strong");
+
  strong.textContent=safeValue(value);
 
  box.append(small,strong);
+
  container.appendChild(box);
 
 }
@@ -655,9 +955,11 @@ function formatDate(value){
 
   if(value.toDate){
    date=value.toDate();
-  }else if(value.seconds){
+  }
+  else if(value.seconds){
    date=new Date(value.seconds*1000);
-  }else{
+  }
+  else{
    date=new Date(value);
   }
 
@@ -667,7 +969,11 @@ function formatDate(value){
 
   return date.toLocaleDateString(
    lang==="ta"?"ta-IN":"en-IN",
-   {day:"2-digit",month:"short",year:"numeric"}
+   {
+    day:"2-digit",
+    month:"short",
+    year:"numeric"
+   }
   );
 
  }catch(error){
@@ -693,7 +999,9 @@ function getDateSeconds(value){
 
  const date=new Date(value);
 
- return isNaN(date.getTime())?0:Math.floor(date.getTime()/1000);
+ return isNaN(date.getTime())
+  ?0
+  :Math.floor(date.getTime()/1000);
 
 }
 
@@ -705,12 +1013,19 @@ function getStatus(status){
  const value=String(status||"pending").toLowerCase();
 
  const allowed=[
+
   "pending",
+
   "accepted",
+
   "rejected",
+
   "in_progress",
+
   "completion_requested",
+
   "completed"
+
  ];
 
  return allowed.includes(value)?value:"pending";
@@ -718,24 +1033,64 @@ function getStatus(status){
 }
 
 
+/* CLOSE DETAILS PANEL */
+
+function closeDetails(){
+
+ detailsOverlay.classList.remove("open");
+
+ detailsPanel.classList.remove("open");
+
+ document.body.classList.remove("panel-open");
+
+}
+
+
+/* CLOSE EVENTS */
+
+document.getElementById("panelClose")
+ .addEventListener("click",closeDetails);
+
+detailsOverlay.addEventListener(
+ "click",
+ closeDetails
+);
+
+document.addEventListener("keydown",event=>{
+
+ if(event.key==="Escape"){
+  closeDetails();
+ }
+
+});
+
+
 /* AUTHENTICATION */
 
 onAuthStateChanged(auth,user=>{
 
  if(unsubscribeApplications){
+
   unsubscribeApplications();
+
   unsubscribeApplications=null;
+
  }
 
+ closeDetails();
+
  currentUser=user;
+
  applicationRecords=[];
 
  applicationList.innerHTML="";
+
  document.getElementById("totalCount").textContent="0";
 
  if(!user){
 
   message.textContent=words[lang].login;
+
   return;
 
  }
@@ -750,17 +1105,23 @@ onAuthStateChanged(auth,user=>{
 function loadApplications(user){
 
  message.className="message";
+
  message.textContent=words[lang].loading;
+
  applicationList.innerHTML="";
 
  try{
 
   const q=query(
+
    collection(db,"applications"),
+
    where("userId","==",user.uid)
+
   );
 
   unsubscribeApplications=onSnapshot(
+
    q,
 
    snapshot=>{
@@ -770,11 +1131,17 @@ function loadApplications(user){
     snapshot.forEach(item=>{
 
      applicationRecords.push({
+
       id:item.id,
+
       data:item.data()
+
      });
 
     });
+
+
+    /* SORT LATEST FIRST */
 
     applicationRecords.sort((a,b)=>{
 
@@ -799,7 +1166,9 @@ function loadApplications(user){
     console.error("My Applications error:",error);
 
     message.className="message error";
-    message.textContent=words[lang].error+error.message;
+
+    message.textContent=
+     words[lang].error+error.message;
 
    }
 
@@ -810,25 +1179,32 @@ function loadApplications(user){
   console.error(error);
 
   message.className="message error";
-  message.textContent=words[lang].error+error.message;
+
+  message.textContent=
+   words[lang].error+error.message;
 
  }
 
 }
 
 
-/* RENDER APPLICATIONS */
-let selectedFilter="all";
+/* FILTER COUNTS */
 
 function updateFilterCounts(){
-document.getElementById("totalCount").textContent =
- applicationRecords.length;
- 
+
+ document.getElementById("totalCount").textContent=
+  applicationRecords.length;
+
  const counts={
+
   completed:0,
+
   active:0,
+
   rejected:0,
+
   pending:0
+
  };
 
  applicationRecords.forEach(item=>{
@@ -836,28 +1212,52 @@ document.getElementById("totalCount").textContent =
   const status=getStatus(item.data.status);
 
   if(status==="completed"){
+
    counts.completed++;
+
   }
-  else if(
-   ["accepted","in_progress","completion_requested"].includes(status)
-  ){
+  else if([
+
+   "accepted",
+
+   "in_progress",
+
+   "completion_requested"
+
+  ].includes(status)){
+
    counts.active++;
+
   }
   else if(status==="rejected"){
+
    counts.rejected++;
+
   }
   else{
+
    counts.pending++;
+
   }
 
  });
 
- document.getElementById("completedCount").textContent=counts.completed;
- document.getElementById("activeCount").textContent=counts.active;
- document.getElementById("rejectedCount").textContent=counts.rejected;
- document.getElementById("pendingCount").textContent=counts.pending;
+ document.getElementById("completedCount").textContent=
+  counts.completed;
+
+ document.getElementById("activeCount").textContent=
+  counts.active;
+
+ document.getElementById("rejectedCount").textContent=
+  counts.rejected;
+
+ document.getElementById("pendingCount").textContent=
+  counts.pending;
 
 }
+
+
+/* FILTER BUTTONS */
 
 document.querySelectorAll(".filter-card").forEach(button=>{
 
@@ -873,7 +1273,9 @@ document.querySelectorAll(".filter-card").forEach(button=>{
  });
 
 });
- 
+
+
+/* RENDER APPLICATIONS */
 
 function renderApplications(){
 
@@ -883,12 +1285,23 @@ function renderApplications(){
 
  updateFilterCounts();
 
+
+ /* SELECTED FILTER STYLE */
+
  document.querySelectorAll(".filter-card").forEach(button=>{
+
   button.classList.toggle(
+
    "selected",
+
    button.dataset.filter===selectedFilter
+
   );
+
  });
+
+
+ /* FILTER RECORDS */
 
  let filteredRecords=applicationRecords;
 
@@ -899,15 +1312,23 @@ function renderApplications(){
    const status=getStatus(item.data.status);
 
    if(selectedFilter==="completed"){
+
     return status==="completed";
+
    }
 
    if(selectedFilter==="active"){
+
     return [
+
      "accepted",
+
      "in_progress",
+
      "completion_requested"
+
     ].includes(status);
+
    }
 
    return status===selectedFilter;
@@ -916,50 +1337,88 @@ function renderApplications(){
 
  }
 
+
+ /* FILTER LABEL */
+
  const filterLabels={
-  completed:lang==="ta"?"முடிக்கப்பட்ட வேலைகள்":"Completed Applications",
-  active:lang==="ta"?"செயலில் உள்ள வேலைகள்":"Active Applications",
-  rejected:lang==="ta"?"நிராகரிக்கப்பட்டவை":"Rejected Applications",
-  pending:lang==="ta"?"நிலுவையில் உள்ளவை":"Pending Applications"
+
+  completed:t.completedFilter,
+
+  active:t.activeFilter,
+
+  rejected:t.rejectedFilter,
+
+  pending:t.pendingFilter
+
  };
 
  document.getElementById("filterLabel").textContent=
+
   selectedFilter==="all"
-   ?(lang==="ta"?"அனைத்து விண்ணப்பங்கள்":"All Applications")
+
+   ?t.all
+
    :filterLabels[selectedFilter];
+
+
+ /* EMPTY STATE */
 
  if(filteredRecords.length===0){
 
-  message.textContent=
-   lang==="ta"
-    ?"இந்த பிரிவில் விண்ணப்பங்கள் இல்லை."
-    :"No applications found in this category.";
+  const emptyMessage=
+
+   applicationRecords.length===0
+
+    ?t.empty
+
+    :(lang==="ta"
+
+      ?"இந்த பிரிவில் விண்ணப்பங்கள் இல்லை."
+
+      :"No applications found in this category.");
+
+  message.textContent=emptyMessage;
 
   const empty=document.createElement("div");
+
   empty.className="empty";
-  empty.textContent=message.textContent;
+
+  empty.textContent=emptyMessage;
 
   applicationList.appendChild(empty);
 
   return;
+
  }
+
+
+ /* COUNT MESSAGE */
 
  message.textContent=
   filteredRecords.length+t.count;
 
+
+ /* SHOW CARDS */
+
  filteredRecords.forEach(item=>{
+
   showApplication(item.id,item.data);
+
  });
 
 }
 
-/* SHOW APPLICATION CARD */
+
+/* =================================
+   COMPACT APPLICATION CARD
+================================= */
 
 function showApplication(applicationId,data){
 
  const t=words[lang];
 
  const card=document.createElement("article");
+
  card.className="app-card";
 
 
@@ -968,105 +1427,134 @@ function showApplication(applicationId,data){
  const title=document.createElement("h3");
 
  title.textContent=
+
   data.workTitle||
+
   data.title||
+
   "Work Application";
 
 
- /* IDS */
+ /* APPLICATION ID + WORK ID */
 
  const ids=document.createElement("p");
+
  ids.className="id-text";
 
  ids.textContent=
+
   t.applicationId+": "+
+
   (data.applicationId||applicationId)+
+
   " | "+
+
   t.workId+": "+
+
   (data.workId||t.notProvided);
 
 
- /* DATE */
+ /* APPLICATION DATE */
 
  const date=document.createElement("p");
+
  date.className="date-text";
 
  date.textContent=
+
   t.appliedOn+": "+
+
   formatDate(data.appliedAt||data.createdAt);
 
 
- /* OWNER DETAILS */
+ /* COMPACT META */
 
- const ownerBox=document.createElement("div");
- ownerBox.className="owner-info";
+ const meta=document.createElement("div");
 
- const owner=document.createElement("p");
-
- owner.textContent=
-  t.owner+": "+safeValue(data.ownerName);
-
- const ownerEmail=document.createElement("p");
-
- ownerEmail.textContent=
-  t.ownerEmail+": "+safeValue(data.ownerEmail);
-
- ownerBox.append(owner,ownerEmail);
+ meta.className="card-meta";
 
 
- /* APPLICATION DETAILS */
+ const rate=document.createElement("span");
 
- const detailTitle=document.createElement("h4");
- detailTitle.className="detail-title";
- detailTitle.textContent=t.details;
+ rate.textContent=
 
- const tender=document.createElement("div");
- tender.className="detail-grid";
+  t.expectedRate+": "+
 
- addInfoBox(
-  tender,
-  t.expectedRate,
-  data.expectedRate??
-  data.expectedRateAmount??
-  data.proposedRate
- );
+  safeValue(
 
- addInfoBox(
-  tender,
-  t.duration,
-  data.estimatedDuration??
-  data.estimatedTime??
-  data.workDuration
- );
+   data.expectedRate??
 
- addInfoBox(
-  tender,
-  t.resources,
-  data.requiredResources??
-  data.resources??
-  data.materials
- );
+   data.expectedRateAmount??
+
+   data.proposedRate
+
+  );
+
+
+ const duration=document.createElement("span");
+
+ duration.textContent=
+
+  t.duration+": "+
+
+  safeValue(
+
+   data.estimatedDuration??
+
+   data.estimatedTime??
+
+   data.workDuration
+
+  );
+
+
+ meta.append(rate,duration);
 
 
  /* STATUS */
 
  const statusValue=getStatus(data.status);
 
- const status=document.createElement("div");
+ const status=document.createElement("span");
+
  status.className="status "+statusValue;
+
  status.textContent=t[statusValue];
 
 
- /* APPEND */
+ /* VIEW DETAILS BUTTON */
+
+ const viewButton=document.createElement("button");
+
+ viewButton.className="view-details-btn";
+
+ viewButton.type="button";
+
+ viewButton.textContent=t.viewDetails;
+
+ viewButton.addEventListener("click",()=>{
+
+  openApplicationDetails(applicationId,data);
+
+ });
+
+
+ /* APPEND CARD */
 
  card.append(
+
   title,
+
   ids,
+
   date,
-  ownerBox,
-  detailTitle,
-  tender,
-  status
+
+  meta,
+
+  status,
+
+  viewButton
+
  );
 
  applicationList.appendChild(card);
@@ -1074,9 +1562,240 @@ function showApplication(applicationId,data){
 }
 
 
+/* =================================
+   APPLICATION DETAILS SLIDE PANEL
+================================= */
+
+function openApplicationDetails(applicationId,data){
+
+ const t=words[lang];
+
+ panelContent.innerHTML="";
+
+
+ /* WORK TITLE */
+
+ const title=document.createElement("h3");
+
+ title.className="panel-work-title";
+
+ title.textContent=
+
+  data.workTitle||
+
+  data.title||
+
+  "Work Application";
+
+ panelContent.appendChild(title);
+
+
+ /* APPLICATION ID + WORK ID */
+
+ const ids=document.createElement("p");
+
+ ids.className="id-text";
+
+ ids.textContent=
+
+  t.applicationId+": "+
+
+  (data.applicationId||applicationId)+
+
+  " | "+
+
+  t.workId+": "+
+
+  (data.workId||t.notProvided);
+
+ panelContent.appendChild(ids);
+
+
+ /* APPLICATION DATE */
+
+ const date=document.createElement("p");
+
+ date.className="date-text";
+
+ date.textContent=
+
+  t.appliedOn+": "+
+
+  formatDate(data.appliedAt||data.createdAt);
+
+ panelContent.appendChild(date);
+
+
+ /* OWNER DETAILS HEADING */
+
+ const ownerHeading=document.createElement("h4");
+
+ ownerHeading.className="panel-section-title";
+
+ ownerHeading.textContent=t.ownerDetails;
+
+ panelContent.appendChild(ownerHeading);
+
+
+ /* OWNER DETAILS */
+
+ const ownerBox=document.createElement("div");
+
+ ownerBox.className="owner-info";
+
+
+ const owner=document.createElement("p");
+
+ owner.textContent=
+
+  t.owner+": "+
+
+  safeValue(data.ownerName);
+
+
+ const email=document.createElement("p");
+
+ email.textContent=
+
+  t.ownerEmail+": "+
+
+  safeValue(data.ownerEmail);
+
+
+ ownerBox.append(owner,email);
+
+ panelContent.appendChild(ownerBox);
+
+
+ /* APPLICATION DETAILS HEADING */
+
+ const detailTitle=document.createElement("h4");
+
+ detailTitle.className="panel-section-title";
+
+ detailTitle.textContent=t.details;
+
+ panelContent.appendChild(detailTitle);
+
+
+ /* APPLICATION DETAIL GRID */
+
+ const grid=document.createElement("div");
+
+ grid.className="detail-grid";
+
+
+ addInfoBox(
+
+  grid,
+
+  t.applicationId,
+
+  data.applicationId||applicationId
+
+ );
+
+
+ addInfoBox(
+
+  grid,
+
+  t.workId,
+
+  data.workId
+
+ );
+
+
+ addInfoBox(
+
+  grid,
+
+  t.expectedRate,
+
+  data.expectedRate??
+
+  data.expectedRateAmount??
+
+  data.proposedRate
+
+ );
+
+
+ addInfoBox(
+
+  grid,
+
+  t.duration,
+
+  data.estimatedDuration??
+
+  data.estimatedTime??
+
+  data.workDuration
+
+ );
+
+
+ addInfoBox(
+
+  grid,
+
+  t.resources,
+
+  data.requiredResources??
+
+  data.resources??
+
+  data.materials
+
+ );
+
+
+ panelContent.appendChild(grid);
+
+
+ /* APPLICATION STATUS */
+
+ const statusHeading=document.createElement("h4");
+
+ statusHeading.className="panel-section-title";
+
+ statusHeading.textContent=
+
+  lang==="ta"?"விண்ணப்ப நிலை":"Application Status";
+
+ panelContent.appendChild(statusHeading);
+
+
+ const statusValue=getStatus(data.status);
+
+ const status=document.createElement("span");
+
+ status.className="status "+statusValue;
+
+ status.textContent=t[statusValue];
+
+ panelContent.appendChild(status);
+
+
+ /* OPEN PANEL */
+
+ document.getElementById("panelTitle").textContent=t.details;
+
+ detailsOverlay.classList.add("open");
+
+ detailsPanel.classList.add("open");
+
+ document.body.classList.add("panel-open");
+
+}
+
+
 /* INITIAL SETTINGS */
 
 syncLanguage();
+
 syncTheme();
 
 </script>
