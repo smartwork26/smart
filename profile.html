@@ -17,86 +17,133 @@
  --line:#e7edf6;
  --blue:#2864df;
  --green:#07865e;
- --shadow:0 7px 24px rgba(24,55,99,.09);
+ --shadow:0 5px 18px rgba(24,55,99,.08);
 }
 
 *{box-sizing:border-box}
 
 body{
  margin:0;
- padding:18px;
+ padding:18px 15px;
  background:var(--bg);
  color:var(--text);
  font-family:'Inter','Noto Sans Tamil',sans-serif;
 }
 
-.container{
- max-width:650px;
- margin:20px auto;
+body.dark{
+ --bg:#111d30;
+ --card:#172944;
+ --text:#e8f0fc;
+ --muted:#a9bad2;
+ --line:#29415f;
+ --shadow:0 5px 18px rgba(0,0,0,.2);
 }
 
-header{
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+
+.container{
+ max-width:850px;
+ margin:0 auto;
+}
+
+.header{
+ background:linear-gradient(110deg,#102b52,#2864df);
+ color:white;
+ padding:18px 20px;
+ border-radius:14px;
+ box-shadow:var(--shadow);
+ margin-bottom:20px;
+}
+
+.brand{
+ font-size:19px;
+ font-weight:800;
+ letter-spacing:.4px;
+}
+
+.tagline{
+ font-size:11px;
+ opacity:.8;
+ margin-top:4px;
+}
+
+.back-row{
  display:flex;
  justify-content:space-between;
  align-items:center;
  gap:10px;
- margin-bottom:20px;
- padding:20px;
- background:linear-gradient(110deg,#102b52,#2864df);
- color:white;
- border-radius:14px;
- box-shadow:var(--shadow);
+ margin-bottom:16px;
 }
 
-.logo{
- font-size:21px;
- font-weight:800;
- letter-spacing:.5px;
-}
-
-.language{
- display:flex;
- gap:4px;
- background:#ffffff20;
- padding:4px;
- border-radius:25px;
-}
-
-.language button{
- border:0;
+.back-btn{
  background:transparent;
- color:white;
- padding:8px 12px;
- border-radius:20px;
+ border:1px solid var(--blue);
+ color:var(--blue);
+ padding:9px 13px;
+ border-radius:9px;
  font-size:12px;
- cursor:pointer;
+ font-weight:700;
 }
 
-.language button.active{
- background:white;
- color:#164b9d;
+.back-btn:hover{
+ background:#eaf1fc;
+}
+
+.edit-btn{
+ background:var(--blue);
+ color:white;
+ border:0;
+ padding:10px 16px;
+ border-radius:10px;
+ font-size:12px;
+ font-weight:700;
+}
+
+.edit-btn:hover{background:#174eb9}
+
+.cancel-btn{
+ background:var(--bg);
+ color:var(--text);
+ border:1px solid var(--line);
+ padding:10px 15px;
+ border-radius:10px;
+ font-size:12px;
+ font-weight:700;
+}
+
+.page-heading{
+ font-size:22px;
  font-weight:800;
+ margin:0 0 6px;
+}
+
+.page-subtitle{
+ font-size:13px;
+ color:var(--muted);
+ margin:0 0 17px;
+ line-height:1.6;
 }
 
 .card{
  background:var(--card);
- padding:23px;
- margin-bottom:16px;
  border:1px solid var(--line);
- border-radius:15px;
+ border-radius:16px;
+ padding:20px;
+ margin-bottom:14px;
  box-shadow:var(--shadow);
 }
 
 .profile-top{
  text-align:center;
- padding:28px 20px;
+ padding:25px 20px;
 }
 
 .avatar-wrap{
  width:92px;
  height:92px;
  position:relative;
- margin:0 auto 14px;
+ margin:0 auto 12px;
 }
 
 .avatar{
@@ -111,14 +158,13 @@ header{
  font-size:34px;
  font-weight:700;
  overflow:hidden;
- margin:0 auto;
+ margin:auto;
 }
 
 .avatar img{
  width:100%;
  height:100%;
  object-fit:cover;
- border-radius:50%;
 }
 
 .photo-edit{
@@ -146,25 +192,28 @@ header{
 .photo-hint{
  font-size:11px;
  color:var(--muted);
- margin-top:4px;
+ margin-top:5px;
 }
 
 h1{
- font-size:22px;
- margin:8px 0;
- color:var(--text);
+ font-size:21px;
+ margin:9px 0 5px;
 }
 
-h2{
- font-size:17px;
- margin:0 0 18px;
- color:var(--text);
-}
-
-p{
+.profession-text{
+ font-size:13px;
  color:var(--muted);
- line-height:1.6;
- font-size:14px;
+ margin:0;
+}
+
+.progress-area{
+ text-align:left;
+ margin-top:22px;
+}
+
+.progress-heading{
+ font-size:12px;
+ font-weight:800;
 }
 
 .progress{
@@ -172,7 +221,7 @@ p{
  background:#e7edf6;
  border-radius:20px;
  overflow:hidden;
- margin-top:12px;
+ margin-top:10px;
 }
 
 .progress-bar{
@@ -183,29 +232,36 @@ p{
 }
 
 .progress-text{
- font-size:12px;
+ font-size:11px;
  color:var(--muted);
- margin-top:8px;
+ margin-top:7px;
+}
+
+.section-title{
+ font-size:16px;
+ font-weight:800;
+ margin:0 0 17px;
 }
 
 label{
  display:block;
- font-size:13px;
- font-weight:600;
+ font-size:12px;
+ font-weight:700;
  margin:15px 0 7px;
  color:var(--text);
 }
 
 input,select,textarea{
  width:100%;
- padding:13px;
+ padding:12px 13px;
  border:1px solid #dce4ef;
  border-radius:9px;
- font-size:14px;
+ font-size:13px;
  font-family:inherit;
  background:#fff;
  color:var(--text);
  outline:none;
+ transition:.2s;
 }
 
 input:focus,select:focus,textarea:focus{
@@ -213,67 +269,38 @@ input:focus,select:focus,textarea:focus{
  box-shadow:0 0 0 2px rgba(40,100,223,.10);
 }
 
-input[readonly]{
+input[readonly],
+select:disabled,
+textarea[readonly]{
  background:#f1f6fd;
- color:var(--muted);
- cursor:not-allowed;
+ color:var(--text);
+ opacity:1;
+ cursor:default;
+ border-color:var(--line);
 }
 
 textarea{
- min-height:95px;
+ min-height:90px;
  resize:vertical;
+ line-height:1.6;
 }
 
-button{
- cursor:pointer;
- font-family:inherit;
-}
-
-.save-btn{
- width:100%;
- background:#2864df;
- color:white;
- border:0;
- padding:15px;
- border-radius:10px;
- font-weight:700;
- font-size:15px;
- margin-top:15px;
-}
-
-.save-btn:hover{
- background:#174eb9;
-}
-
-.save-btn:disabled{
- opacity:.6;
- cursor:not-allowed;
-}
-
-.back-btn{
- background:transparent;
- border:1px solid #2864df;
- color:#2864df;
- padding:9px 13px;
- border-radius:8px;
- font-weight:600;
- margin-bottom:16px;
-}
-
-.back-btn:hover{
- background:#eaf1fc;
+.field-row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:13px;
 }
 
 .stats{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:12px;
+ gap:10px;
 }
 
 .stat{
- background:#f1f6fd;
+ background:var(--bg);
  border:1px solid var(--line);
- padding:17px;
+ padding:15px;
  border-radius:12px;
 }
 
@@ -286,70 +313,65 @@ button{
 
 .stat span{
  color:var(--muted);
- font-size:12px;
+ font-size:11px;
 }
 
-#message{
- font-size:14px;
- text-align:center;
- margin-top:12px;
- overflow-wrap:anywhere;
+.rating-stat{
+ cursor:pointer;
+}
+
+.rating-stat:hover{
+ border-color:var(--blue);
+}
+
+.rating-link{
+ display:block;
+ color:var(--blue);
+ font-size:11px;
+ font-weight:700;
+ margin-top:8px;
 }
 
 .note{
- background:#f1f6fd;
+ background:var(--bg);
  border:1px solid var(--line);
  padding:12px;
  border-radius:9px;
- font-size:12px;
- color:#526580;
+ font-size:11px;
+ color:var(--muted);
  line-height:1.6;
+ margin-top:14px;
 }
 
-@media(max-width:480px){
- body{padding:13px}
-
- .container{
-  margin:10px auto;
- }
-
- header{
-  padding:16px;
- }
-
- .card{
-  padding:19px;
- }
-
- .logo{
-  font-size:18px;
- }
-
- .language button{
-  padding:8px 10px;
-  font-size:11px;
- }
-
- .profile-top{
-  padding:24px 15px;
- }
-
- .stats{
-  gap:9px;
- }
-
- .stat{
-  padding:14px;
- }
+.form-actions{
+ display:flex;
+ gap:10px;
 }
 
-body.dark{
- --bg:#111d30;
- --card:#172944;
- --text:#e8f0fc;
- --muted:#a9bad2;
- --line:#29415f;
- --shadow:0 5px 18px rgba(0,0,0,.2);
+.save-btn{
+ flex:1;
+ background:#2864df;
+ color:white;
+ border:0;
+ padding:14px;
+ border-radius:10px;
+ font-weight:800;
+ font-size:13px;
+}
+
+.save-btn:hover{background:#174eb9}
+
+.save-btn:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+}
+
+#message{
+ font-size:12px;
+ text-align:center;
+ margin-top:12px;
+ line-height:1.6;
+ overflow-wrap:anywhere;
 }
 
 body.dark .card{
@@ -366,15 +388,12 @@ body.dark textarea{
 }
 
 body.dark input[readonly],
+body.dark select:disabled,
+body.dark textarea[readonly],
 body.dark .stat,
 body.dark .note,
 body.dark .progress{
  background:#20334f;
-}
-
-body.dark .stat span,
-body.dark .note{
- color:var(--muted);
 }
 
 body.dark .back-btn{
@@ -389,53 +408,156 @@ body.dark .back-btn:hover{
 body.dark .photo-edit{
  border-color:var(--card);
 }
+
+@media(max-width:600px){
+ body{padding:14px 12px}
+
+ .header{
+  padding:16px;
+ }
+
+ .brand{font-size:17px}
+
+ .page-heading{font-size:19px}
+
+ .card{
+  padding:16px;
+  border-radius:15px;
+ }
+
+ .profile-top{padding:22px 15px}
+
+ .section-title{font-size:15px}
+
+ .field-row{grid-template-columns:1fr;gap:0}
+
+ input,select,textarea{
+  font-size:13px;
+  padding:12px;
+ }
+
+ .stats{gap:8px}
+
+ .stat{padding:12px}
+
+ .stat strong{font-size:20px}
+
+ .back-btn,.edit-btn,.cancel-btn{
+  font-size:11px;
+  padding:9px 11px;
+ }
+
+ .form-actions{flex-direction:column}
+}
+
+@media(max-width:350px){
+ .back-row{align-items:flex-start}
+ .stats{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 
 <body>
+
 <div class="container">
 
-<header>
- <div class="logo">SMARTWORK26</div>
- <div class="language">
-  <button id="englishBtn" onclick="changeLanguage('en')">EN</button>
-  <button id="tamilBtn" onclick="changeLanguage('ta')">தமிழ்</button>
- </div>
+<header class="header">
+ <div class="brand">SMARTWORK26</div>
+ <div class="tagline">Work for Everyone</div>
 </header>
 
-<button class="back-btn" id="backDashboard">
- ← <span data-en="Back to Dashboard" data-ta="டாஷ்போர்டுக்குத் திரும்பு">Back to Dashboard</span>
-</button>
+<div class="back-row">
+ <button class="back-btn" id="backDashboard">
+  ← <span data-en="Back to Dashboard" data-ta="டாஷ்போர்டுக்குத் திரும்பு">Back to Dashboard</span>
+ </button>
+
+ <div style="display:flex;gap:7px">
+  <button class="cancel-btn" id="cancelBtn" hidden>
+   <span data-en="Cancel" data-ta="ரத்து செய்">Cancel</span>
+  </button>
+
+  <button class="edit-btn" id="editBtn">
+   ✎ <span data-en="Edit Profile" data-ta="சுயவிவரத்தைத் திருத்து">Edit Profile</span>
+  </button>
+ </div>
+</div>
+
+<h1 class="page-heading" data-en="My Profile" data-ta="எனது சுயவிவரம்">My Profile</h1>
+
+<p class="page-subtitle"
+ data-en="Manage your personal and professional information."
+ data-ta="உங்களுடைய தனிப்பட்ட மற்றும் தொழில் விவரங்களை நிர்வகிக்கவும்.">
+ Manage your personal and professional information.
+</p>
+
+<!-- PROFILE TOP -->
 
 <div class="card profile-top">
+
  <div class="avatar-wrap">
+
   <div class="avatar" id="avatar">U</div>
-  <button type="button" class="photo-edit" id="photoEditBtn" title="Change profile photo">✎</button>
-  <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+  <button type="button"
+   class="photo-edit"
+   id="photoEditBtn"
+   title="Change profile photo"
+   disabled>✎</button>
+
+  <input type="file"
+   id="photoInput"
+   accept="image/jpeg,image/png,image/webp"
+   hidden>
+
  </div>
 
- <div class="photo-hint" data-en="Tap pencil to change photo (Max 2 MB)" data-ta="புகைப்படத்தை மாற்ற பென்சிலை அழுத்தவும் (அதிகபட்சம் 2 MB)">Tap pencil to change photo (Max 2 MB)</div>
+ <div class="photo-hint"
+ data-en="Enable Edit Profile to change photo (Max 2 MB)"
+ data-ta="புகைப்படத்தை மாற்ற Edit Profile அழுத்தவும் (அதிகபட்சம் 2 MB)">
+ Enable Edit Profile to change photo (Max 2 MB)
+ </div>
 
  <h1 id="displayName">Loading...</h1>
- <p id="displayProfession">SMARTWORK26 Member</p>
 
- <div style="text-align:left;margin-top:22px">
-  <strong id="progressLabel">Profile Completion</strong>
-  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
-  <div class="progress-text" id="progressText">0% completed</div>
+ <p class="profession-text" id="displayProfession">
+ SMARTWORK26 Member
+ </p>
+
+ <div class="progress-area">
+
+  <strong class="progress-heading" id="progressLabel">
+   Profile Completion
+  </strong>
+
+  <div class="progress">
+   <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="progress-text" id="progressText">
+   0% completed
+  </div>
+
  </div>
+
 </div>
 
 <form id="profileForm">
 
+<!-- PERSONAL INFORMATION -->
+
 <div class="card">
- <h2 data-en="Personal Information" data-ta="தனிப்பட்ட விவரங்கள்">Personal Information</h2>
+
+ <h2 class="section-title"
+ data-en="Personal Information"
+ data-ta="தனிப்பட்ட விவரங்கள்">
+ Personal Information
+ </h2>
 
  <label data-en="Full Name *" data-ta="முழுப் பெயர் *">Full Name *</label>
  <input id="name" required maxlength="70">
 
  <label data-en="Mobile Number" data-ta="கைபேசி எண்">Mobile Number</label>
- <input id="mobile" type="tel" maxlength="15">
+ <input id="mobile" type="tel" maxlength="15" readonly>
 
  <label>Email</label>
  <input id="email" type="email" readonly>
@@ -444,53 +566,85 @@ body.dark .photo-edit{
  <input id="city" maxlength="80">
 
  <label data-en="Languages Known" data-ta="தெரிந்த மொழிகள்">Languages Known</label>
- <input id="languages" maxlength="100" placeholder="Tamil, English">
+ <input id="languages" maxlength="100"
+ placeholder="Tamil, English"
+ data-en-placeholder="Tamil, English"
+ data-ta-placeholder="தமிழ், ஆங்கிலம்">
+
 </div>
 
+<!-- PROFESSIONAL INFORMATION -->
+
 <div class="card">
- <h2 data-en="Professional Information" data-ta="தொழில் விவரங்கள்">Professional Information</h2>
+
+ <h2 class="section-title"
+ data-en="Professional Information"
+ data-ta="தொழில் விவரங்கள்">
+ Professional Information
+ </h2>
 
  <label data-en="Profession *" data-ta="தொழில் *">Profession *</label>
- <input id="profession" required maxlength="80" placeholder="Electrician, Driver, Designer...">
+ <input id="profession" required maxlength="80"
+ placeholder="Electrician, Driver, Designer..."
+ data-en-placeholder="Electrician, Driver, Designer..."
+ data-ta-placeholder="எலக்ட்ரீஷியன், ஓட்டுநர், வடிவமைப்பாளர்...">
 
  <label data-en="Work Category" data-ta="வேலை வகை">Work Category</label>
+
  <select id="workCategory">
-  <option value="">Select Category</option>
-  <option value="Field Work">Field Work</option>
-  <option value="Remote Work">Remote Work</option>
+  <option value="" data-en="Select Category" data-ta="வகையைத் தேர்ந்தெடுக்கவும்">Select Category</option>
+  <option value="Field Work" data-en="Field Work" data-ta="நேரடி வேலை">Field Work</option>
+  <option value="Remote Work" data-en="Remote Work" data-ta="தொலைதூர வேலை">Remote Work</option>
+  <option value="Both" data-en="Both" data-ta="இரண்டும்">Both</option>
  </select>
 
  <label data-en="Skills" data-ta="திறமைகள்">Skills</label>
- <textarea id="skills" maxlength="500" placeholder="Enter your skills"></textarea>
+ <textarea id="skills" maxlength="500"
+ placeholder="Enter your skills"
+ data-en-placeholder="Enter your skills"
+ data-ta-placeholder="உங்கள் திறமைகளை உள்ளிடவும்"></textarea>
 
  <label data-en="Experience" data-ta="அனுபவம்">Experience</label>
+
  <select id="experience">
-  <option value="">Select Experience</option>
-  <option value="Fresher">Fresher</option>
-  <option value="Less than 1 year">Less than 1 year</option>
-  <option value="1–2 years">1–2 years</option>
-  <option value="3–5 years">3–5 years</option>
-  <option value="5+ years">5+ years</option>
+  <option value="" data-en="Select Experience" data-ta="அனுபவத்தைத் தேர்ந்தெடுக்கவும்">Select Experience</option>
+  <option value="Fresher" data-en="Fresher" data-ta="புதியவர்">Fresher</option>
+  <option value="Less than 1 year" data-en="Less than 1 year" data-ta="1 வருடத்திற்கும் குறைவு">Less than 1 year</option>
+  <option value="1–2 years" data-en="1–2 years" data-ta="1–2 ஆண்டுகள்">1–2 years</option>
+  <option value="3–5 years" data-en="3–5 years" data-ta="3–5 ஆண்டுகள்">3–5 years</option>
+  <option value="5+ years" data-en="5+ years" data-ta="5+ ஆண்டுகள்">5+ years</option>
  </select>
 
  <label data-en="About Me" data-ta="என்னைப் பற்றி">About Me</label>
- <textarea id="about" maxlength="700" placeholder="Tell people about yourself"></textarea>
+ <textarea id="about" maxlength="700"
+ placeholder="Tell people about yourself"
+ data-en-placeholder="Tell people about yourself"
+ data-ta-placeholder="உங்களைப் பற்றி எழுதவும்"></textarea>
+
 </div>
 
+<!-- EDUCATION -->
+
 <div class="card">
- <h2 data-en="Education Details" data-ta="கல்வி விவரங்கள்">Education Details</h2>
+
+ <h2 class="section-title"
+ data-en="Education Details"
+ data-ta="கல்வி விவரங்கள்">
+ Education Details
+ </h2>
 
  <label data-en="Education Level" data-ta="கல்வித் தகுதி">Education Level</label>
+
  <select id="education">
-  <option value="">Select Education</option>
-  <option value="Below 10th">Below 10th</option>
-  <option value="10th">10th</option>
-  <option value="12th">12th</option>
+  <option value="" data-en="Select Education" data-ta="கல்வியைத் தேர்ந்தெடுக்கவும்">Select Education</option>
+  <option value="Below 10th" data-en="Below 10th" data-ta="10ஆம் வகுப்பிற்குக் கீழ்">Below 10th</option>
+  <option value="10th" data-en="10th" data-ta="10ஆம் வகுப்பு">10th</option>
+  <option value="12th" data-en="12th" data-ta="12ஆம் வகுப்பு">12th</option>
   <option value="ITI">ITI</option>
   <option value="Diploma">Diploma</option>
-  <option value="UG">Undergraduate</option>
-  <option value="PG">Postgraduate</option>
-  <option value="Other">Other</option>
+  <option value="UG" data-en="Undergraduate" data-ta="இளங்கலை">Undergraduate</option>
+  <option value="PG" data-en="Postgraduate" data-ta="முதுகலை">Postgraduate</option>
+  <option value="Other" data-en="Other" data-ta="மற்றவை">Other</option>
  </select>
 
  <label data-en="Course / Qualification" data-ta="படிப்பு / பாடநெறி">Course / Qualification</label>
@@ -501,10 +655,18 @@ body.dark .photo-edit{
 
  <label data-en="Passing Year" data-ta="தேர்ச்சி பெற்ற ஆண்டு">Passing Year</label>
  <input id="passingYear" type="number" min="1950" max="2100">
+
 </div>
 
+<!-- WORK EXPERIENCE -->
+
 <div class="card">
- <h2 data-en="Work Experience Details" data-ta="பணி அனுபவ விவரங்கள்">Work Experience Details</h2>
+
+ <h2 class="section-title"
+ data-en="Work Experience Details"
+ data-ta="பணி அனுபவ விவரங்கள்">
+ Work Experience Details
+ </h2>
 
  <label data-en="Previous Job Role" data-ta="முந்தைய வேலை">Previous Job Role</label>
  <input id="previousRole" maxlength="100">
@@ -514,10 +676,18 @@ body.dark .photo-edit{
 
  <label data-en="Previous Work Description" data-ta="முந்தைய பணி விளக்கம்">Previous Work Description</label>
  <textarea id="previousDescription" maxlength="500"></textarea>
+
 </div>
 
+<!-- PERFORMANCE -->
+
 <div class="card">
- <h2 data-en="Work Performance" data-ta="பணி செயல்திறன்">Work Performance</h2>
+
+ <h2 class="section-title"
+ data-en="Work Performance"
+ data-ta="பணி செயல்திறன்">
+ Work Performance
+ </h2>
 
  <div class="stats" id="statsContainer">
 
@@ -525,49 +695,61 @@ body.dark .photo-edit{
    <strong id="completedWorks">—</strong>
    <span data-en="Completed Works" data-ta="முடித்த வேலைகள்">Completed Works</span>
   </div>
-  
-  <div class="stat" id="ratingStat"
-     onclick="openRatingHistory()"
-     style="cursor:pointer">
 
- <strong id="rating">—</strong>
+  <div class="stat rating-stat" id="ratingStat">
 
- <span data-en="Average Rating ⭐"
-       data-ta="சராசரி மதிப்பீடு ⭐">
- Average Rating ⭐
- </span>
+   <strong id="rating">—</strong>
 
- <small style="display:block;color:#2864df;margin-top:7px">
-  View Rating History →
- </small>
+   <span data-en="Average Rating ⭐" data-ta="சராசரி மதிப்பீடு ⭐">
+    Average Rating ⭐
+   </span>
 
-</div>
-  
+   <small class="rating-link"
+    data-en="View Rating History →"
+    data-ta="மதிப்பீட்டு வரலாற்றைப் பார்க்க →">
+    View Rating History →
+   </small>
+
+  </div>
+
  </div>
 
- <p class="note" id="performanceNote"
+ <p class="note"
  data-en="Performance details are calculated from verified work records."
  data-ta="செயல்திறன் விவரங்கள் சரிபார்க்கப்பட்ட வேலைப் பதிவுகளிலிருந்து கணக்கிடப்படும்.">
  Performance details are calculated from verified work records.
  </p>
+
 </div>
 
-<div class="card">
- <button class="save-btn" id="saveBtn" type="submit">Save Profile</button>
+<!-- SAVE -->
+
+<div class="card" id="saveCard" hidden>
+
+ <button class="save-btn" id="saveBtn" type="submit">
+  Save Profile
+ </button>
+
  <div id="message"></div>
+
 </div>
+
+<div id="viewMessage"></div>
 
 </form>
+
 </div>
 
 <script type="module">
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
  getAuth,
  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 import {
  getFirestore,
@@ -579,58 +761,60 @@ import {
  query,
  where,
  getDocs
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig = {
- apiKey: "AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
- authDomain: "smartwork26.firebaseapp.com",
- projectId: "smartwork26",
- storageBucket: "smartwork26.firebasestorage.app",
- messagingSenderId: "616191630483",
- appId: "1:616191630483:web:6a6e4d58719c21fc744166",
- measurementId: "G-C6E06WXKSY"
+
+/* FIREBASE */
+
+const firebaseConfig={
+ apiKey:"AIzaSyDj7BrUGMWWAe_CgYsXOr4U_HKLcKBo9zU",
+ authDomain:"smartwork26.firebaseapp.com",
+ projectId:"smartwork26",
+ storageBucket:"smartwork26.firebasestorage.app",
+ messagingSenderId:"616191630483",
+ appId:"1:616191630483:web:6a6e4d58719c21fc744166",
+ measurementId:"G-C6E06WXKSY"
 };
 
-const MEDIA_API = "https://smartwork26-media-api.babuv1358.workers.dev";
+const MEDIA_API=
+ "https://smartwork26-media-api.babuv1358.workers.dev";
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-let currentUser = null;
-let currentPhotoKey = "";
-let currentPhotoURL = "";
-let language = localStorage.getItem("sw26_language") || "en";
 
-const params = new URLSearchParams(location.search);
-const from = params.get("from");
-const isOwner = from === "owner";
+/* VARIABLES */
 
-// Owner sees completed works only.
-// Worker sees completed works and average rating.
+let currentUser=null;
+let currentPhotoKey="";
+let currentPhotoURL="";
+let language="en";
+let editMode=false;
+let originalValues={};
 
-if(isOwner){
- $("ratingStat").style.display = "none";
- $("statsContainer").style.gridTemplateColumns = "1fr";
-}else{
- $("ratingStat").style.display = "";
- $("statsContainer").style.gridTemplateColumns = "1fr 1fr";
-}
+const params=new URLSearchParams(location.search);
+const from=params.get("from");
+const isOwner=from==="owner";
 
-if(language !== "en" && language !== "ta"){
- language = "en";
-}
 
-const fields = [
+/* PROFILE FIELDS */
+
+const fields=[
  "name","mobile","city","languages",
  "profession","workCategory","skills","experience","about",
  "education","course","institution","passingYear",
  "previousRole","previousEmployer","previousDescription"
 ];
 
-const translations = {
+
+/* TRANSLATIONS */
+
+const translations={
+
  en:{
   saved:"Profile saved successfully!",
   error:"Unable to load/save profile: ",
@@ -642,8 +826,14 @@ const translations = {
   photoUploaded:"Profile photo uploaded successfully!",
   photoError:"Photo upload failed: ",
   invalidPhoto:"Choose JPG, PNG or WebP image under 2 MB.",
-  login:"Please login again."
+  login:"Please login again.",
+  edit:"Edit Profile",
+  cancel:"Cancel",
+  view:"Profile information",
+  completed:"% completed",
+  noValue:"Not provided"
  },
+
  ta:{
   saved:"சுயவிவரம் வெற்றிகரமாக சேமிக்கப்பட்டது!",
   error:"சுயவிவரத்தை ஏற்ற/சேமிக்க முடியவில்லை: ",
@@ -655,44 +845,179 @@ const translations = {
   photoUploaded:"சுயவிவரப் புகைப்படம் வெற்றிகரமாக பதிவேற்றப்பட்டது!",
   photoError:"புகைப்படப் பதிவேற்றம் தோல்வியடைந்தது: ",
   invalidPhoto:"2 MB-க்கு குறைவான JPG, PNG அல்லது WebP புகைப்படத்தைத் தேர்ந்தெடுக்கவும்.",
-  login:"மீண்டும் Login செய்யவும்."
+  login:"மீண்டும் Login செய்யவும்.",
+  edit:"சுயவிவரத்தைத் திருத்து",
+  cancel:"ரத்து செய்",
+  view:"சுயவிவர விவரங்கள்",
+  completed:"% நிறைவு",
+  noValue:"வழங்கப்படவில்லை"
  }
+
 };
 
 function t(key){
  return translations[language][key];
 }
 
-function setMessage(message,color="#52645D"){
- $("message").style.color=color;
- $("message").textContent=message;
-}
 
-window.changeLanguage = function(lang){
+/* LANGUAGE FROM DASHBOARD / FIRESTORE */
 
- if(lang!=="en" && lang!=="ta") return;
+function applyLanguage(){
 
- language=lang;
- localStorage.setItem("sw26_language",lang);
-
- document.documentElement.lang=lang;
+ document.documentElement.lang=language;
 
  document.querySelectorAll("[data-en]").forEach(el=>{
-  el.textContent=el.getAttribute("data-"+lang);
+
+  const value=el.getAttribute("data-"+language);
+
+  if(value!==null){
+   el.textContent=value;
+  }
+
  });
 
- $("englishBtn").classList.toggle("active",lang==="en");
- $("tamilBtn").classList.toggle("active",lang==="ta");
+ document.querySelectorAll("[data-en-placeholder]").forEach(el=>{
+
+  const value=el.getAttribute("data-"+language+"-placeholder");
+
+  if(value!==null){
+   el.placeholder=value;
+  }
+
+ });
 
  $("progressLabel").textContent=t("complete");
+
+ $("editBtn").querySelector("span").textContent=
+  editMode?t("cancel")=== "Cancel" ? "Edit Profile" : "சுயவிவரத்தைத் திருத்து" : t("edit");
+
+ $("cancelBtn").querySelector("span").textContent=t("cancel");
+
  $("saveBtn").textContent=t("save");
 
  updateProgress();
-};
+
+}
+
+function setLanguage(value){
+
+ language=value==="ta"?"ta":"en";
+
+ localStorage.setItem("sw26_language",language);
+
+ applyLanguage();
+
+}
+
+
+/* THEME FROM DASHBOARD */
+
+function applyTheme(){
+
+ const theme=localStorage.getItem("sw26_theme")||"light";
+
+ document.body.classList.toggle("dark",theme==="dark");
+
+}
+
+
+/* EDIT MODE */
+
+function saveOriginalValues(){
+
+ originalValues={};
+
+ fields.forEach(id=>{
+  originalValues[id]=$(id).value;
+ });
+
+ originalValues.photoKey=currentPhotoKey;
+ originalValues.photoURL=currentPhotoURL;
+
+}
+
+function setEditMode(enabled){
+
+ editMode=enabled;
+
+ fields.forEach(id=>{
+
+  const element=$(id);
+
+  if(id==="mobile"){
+   element.readOnly=true;
+   return;
+  }
+
+  if(element.tagName==="SELECT"){
+   element.disabled=!enabled;
+  }else{
+   element.readOnly=!enabled;
+  }
+
+ });
+
+ $("editBtn").hidden=enabled;
+ $("cancelBtn").hidden=!enabled;
+ $("saveCard").hidden=!enabled;
+ $("photoEditBtn").disabled=!enabled;
+
+ $("photoEditBtn").style.opacity=enabled?"1":".5";
+
+ updateProgress();
+
+}
+
+$("editBtn").addEventListener("click",()=>{
+
+ if(!currentUser)return;
+
+ saveOriginalValues();
+
+ setEditMode(true);
+
+});
+
+$("cancelBtn").addEventListener("click",()=>{
+
+ fields.forEach(id=>{
+  $(id).value=originalValues[id]??"";
+ });
+
+ currentPhotoKey=originalValues.photoKey||"";
+ currentPhotoURL=originalValues.photoURL||"";
+
+ if(currentPhotoURL){
+  showPhoto(currentPhotoURL);
+ }else{
+  updateHeader();
+ }
+
+ setEditMode(false);
+ updateHeader();
+ updateProgress();
+
+ setMessage("");
+
+});
+
+
+/* MESSAGE */
+
+function setMessage(message,color="#52645D"){
+
+ $("viewMessage").style.color=color;
+ $("viewMessage").textContent=message;
+
+}
+
+
+/* PHOTO */
 
 function showPhoto(url){
 
  const avatar=$("avatar");
+
  avatar.innerHTML="";
 
  const img=document.createElement("img");
@@ -701,10 +1026,12 @@ function showPhoto(url){
  img.alt="Profile Photo";
 
  img.onerror=()=>{
-  avatar.textContent=($("name").value.trim()||"U").charAt(0).toUpperCase();
+  avatar.textContent=
+   ($("name").value.trim()||"U").charAt(0).toUpperCase();
  };
 
  avatar.appendChild(img);
+
 }
 
 function updateHeader(){
@@ -719,7 +1046,11 @@ function updateHeader(){
 
  $("displayProfession").textContent=
   $("profession").value.trim()||"SMARTWORK26 Member";
+
 }
+
+
+/* PROGRESS */
 
 function updateProgress(){
 
@@ -730,7 +1061,8 @@ function updateProgress(){
  $("progressBar").style.width=percent+"%";
 
  $("progressText").textContent=
-  percent+(language==="ta"?"% நிறைவு":"% completed");
+  percent+t("completed");
+
 }
 
 fields.forEach(id=>{
@@ -742,17 +1074,19 @@ fields.forEach(id=>{
   }
 
   updateProgress();
+
  });
 
  $(id).addEventListener("change",updateProgress);
 
 });
 
-// ---------------------------------
-// PHOTO PICKER
-// ---------------------------------
+
+/* PROFILE PHOTO UPLOAD */
 
 $("photoEditBtn").addEventListener("click",()=>{
+
+ if(!editMode)return;
 
  if(!currentUser){
   setMessage(t("login"),"#A33D32");
@@ -760,13 +1094,14 @@ $("photoEditBtn").addEventListener("click",()=>{
  }
 
  $("photoInput").click();
+
 });
 
 $("photoInput").addEventListener("change",async()=>{
 
  const file=$("photoInput").files[0];
 
- if(!file) return;
+ if(!file)return;
 
  const allowedTypes=[
   "image/jpeg",
@@ -784,11 +1119,7 @@ $("photoInput").addEventListener("change",async()=>{
  }
 
  if(!currentUser){
-
   setMessage(t("login"),"#A33D32");
-
-  $("photoInput").value="";
-
   return;
  }
 
@@ -805,15 +1136,11 @@ $("photoInput").addEventListener("change",async()=>{
 
  try{
 
-  // Get Firebase authentication token
-
   token=await currentUser.getIdToken();
 
   if(!token){
    throw new Error("Firebase authentication token unavailable");
   }
-
-  // Upload image to Cloudflare R2
 
   const response=await fetch(
    MEDIA_API+"/upload?purpose=profile-photo",
@@ -842,6 +1169,7 @@ $("photoInput").addEventListener("change",async()=>{
    throw new Error(
     result.error||"Cloudflare upload failed (HTTP "+response.status+")"
    );
+
   }
 
   newKey=result.key;
@@ -853,8 +1181,6 @@ $("photoInput").addEventListener("change",async()=>{
   }
 
   uploadedSuccessfully=true;
-
-  // Save photo details in Firestore
 
   await setDoc(
    doc(db,"users",currentUser.uid),
@@ -868,8 +1194,6 @@ $("photoInput").addEventListener("change",async()=>{
 
   firestoreSaved=true;
 
-  // Update current profile photo
-
   const oldKey=currentPhotoKey;
 
   currentPhotoKey=newKey;
@@ -879,9 +1203,7 @@ $("photoInput").addEventListener("change",async()=>{
 
   setMessage(t("photoUploaded"),"#159B70");
 
-  // Delete old photo after successful Firestore save
-
-  if(oldKey && oldKey!==newKey){
+  if(oldKey&&oldKey!==newKey){
 
    try{
 
@@ -896,10 +1218,7 @@ $("photoInput").addEventListener("change",async()=>{
     );
 
     if(!deleteResponse.ok){
-     console.warn(
-      "Old profile photo could not be deleted:",
-      await deleteResponse.text()
-     );
+     console.warn("Old profile photo could not be deleted");
     }
 
    }catch(deleteError){
@@ -907,6 +1226,7 @@ $("photoInput").addEventListener("change",async()=>{
     console.warn("Old photo cleanup failed:",deleteError);
 
    }
+
   }
 
  }catch(error){
@@ -915,9 +1235,7 @@ $("photoInput").addEventListener("change",async()=>{
 
   setMessage(t("photoError")+error.message,"#A33D32");
 
-  // Clean up new upload if Firestore did not save it
-
-  if(newKey && uploadedSuccessfully && !firestoreSaved && token){
+  if(newKey&&uploadedSuccessfully&&!firestoreSaved&&token){
 
    try{
 
@@ -936,6 +1254,7 @@ $("photoInput").addEventListener("change",async()=>{
     console.warn("New photo cleanup failed:",cleanupError);
 
    }
+
   }
 
  }finally{
@@ -944,11 +1263,11 @@ $("photoInput").addEventListener("change",async()=>{
   $("photoInput").value="";
 
  }
+
 });
 
-// ---------------------------------
-// COMPLETED WORKS + AVERAGE RATING
-// ---------------------------------
+
+/* COMPLETED WORKS AND RATINGS */
 
 async function loadPerformance(user){
 
@@ -976,22 +1295,17 @@ async function loadPerformance(user){
 
  $("completedWorks").textContent=completedSnapshot.size;
 
- // Owner does not receive worker rating display.
-
  if(isOwner){
 
   $("ratingStat").style.display="none";
-
   $("statsContainer").style.gridTemplateColumns="1fr";
 
   return;
+
  }
 
  $("ratingStat").style.display="";
-
  $("statsContainer").style.gridTemplateColumns="1fr 1fr";
-
- // Read ownerRating from each completed application.
 
  const ratingResults=await Promise.all(
 
@@ -1009,26 +1323,16 @@ async function loadPerformance(user){
 
     const ratingSnap=await getDoc(ratingRef);
 
-    if(!ratingSnap.exists()) return null;
+    if(!ratingSnap.exists())return null;
 
     const ratingData=ratingSnap.data();
 
-    // Confirm this rating belongs to the logged-in worker.
-
-    if(ratingData.workerUid!==user.uid){
-     return null;
-    }
+    if(ratingData.workerUid!==user.uid)return null;
 
     const stars=Number(ratingData.stars);
 
-    if(
-     Number.isInteger(stars) &&
-     stars>=1 &&
-     stars<=5
-    ){
-
+    if(Number.isInteger(stars)&&stars>=1&&stars<=5){
      return stars;
-
     }
 
     return null;
@@ -1036,7 +1340,7 @@ async function loadPerformance(user){
    }catch(error){
 
     console.warn(
-     "Unable to load rating for application:",
+     "Unable to load rating:",
      application.id,
      error
     );
@@ -1049,31 +1353,27 @@ async function loadPerformance(user){
 
  );
 
- const validRatings=ratingResults.filter(
-  value=>value!==null
- );
+ const validRatings=ratingResults.filter(value=>value!==null);
 
- if(validRatings.length>0){
+ if(validRatings.length){
 
   const totalStars=validRatings.reduce(
-   (total,stars)=>total+stars,
-   0
+   (total,stars)=>total+stars,0
   );
 
-  const average=totalStars/validRatings.length;
-
-  $("rating").textContent=average.toFixed(1)+" ⭐";
+  $("rating").textContent=
+   (totalStars/validRatings.length).toFixed(1)+" ⭐";
 
  }else{
 
   $("rating").textContent="—";
 
  }
+
 }
 
-// ---------------------------------
-// LOAD PROFILE
-// ---------------------------------
+
+/* LOAD PROFILE */
 
 onAuthStateChanged(auth,async user=>{
 
@@ -1082,6 +1382,7 @@ onAuthStateChanged(auth,async user=>{
   location.href="login.html";
 
   return;
+
  }
 
  currentUser=user;
@@ -1096,22 +1397,21 @@ onAuthStateChanged(auth,async user=>{
 
   const userSnap=await getDoc(userRef);
 
+  let data={};
+
   if(userSnap.exists()){
 
-   const data=userSnap.data();
+   data=userSnap.data();
 
    fields.forEach(id=>{
 
-    if(data[id]!==undefined && data[id]!==null){
-
+    if(data[id]!==undefined&&data[id]!==null){
      $(id).value=String(data[id]);
-
     }
 
    });
 
    currentPhotoKey=data.photoKey||"";
-
    currentPhotoURL=data.photoURL||"";
 
    if(currentPhotoURL){
@@ -1120,13 +1420,32 @@ onAuthStateChanged(auth,async user=>{
 
   }
 
-  // Load completed works and average rating.
+  // Dashboard language preference is the source of truth.
+  // Keep local storage as a cache for navigation.
+
+  const savedLanguage=data.languagePreference;
+
+  if(savedLanguage==="en"||savedLanguage==="ta"){
+
+   language=savedLanguage;
+
+  }else{
+
+   language="en";
+
+  }
+
+  localStorage.setItem("sw26_language",language);
+
+  applyTheme();
+  applyLanguage();
 
   await loadPerformance(user);
 
   updateHeader();
-
   updateProgress();
+
+  setEditMode(false);
 
   setMessage("");
 
@@ -1146,25 +1465,26 @@ onAuthStateChanged(auth,async user=>{
 
 });
 
-// ---------------------------------
-// SAVE PROFILE
-// ---------------------------------
+
+/* SAVE PROFILE */
 
 $("profileForm").addEventListener("submit",async event=>{
 
  event.preventDefault();
+
+ if(!editMode)return;
 
  if(!currentUser){
 
   setMessage(t("login"),"#A33D32");
 
   return;
+
  }
 
  const saveBtn=$("saveBtn");
 
  saveBtn.disabled=true;
-
  saveBtn.textContent=t("saving");
 
  setMessage("");
@@ -1172,11 +1492,11 @@ $("profileForm").addEventListener("submit",async event=>{
  const profileData={};
 
  fields.forEach(id=>{
-
   profileData[id]=$(id).value.trim();
-
  });
 
+ // Mobile number and email remain unchanged.
+ profileData.mobile=$("mobile").value;
  profileData.email=currentUser.email||"";
 
  profileData.updatedAt=serverTimestamp();
@@ -1189,9 +1509,12 @@ $("profileForm").addEventListener("submit",async event=>{
    {merge:true}
   );
 
-  setMessage(t("saved"),"#159B70");
-
   updateHeader();
+  updateProgress();
+
+  setEditMode(false);
+
+  setMessage(t("saved"),"#159B70");
 
  }catch(error){
 
@@ -1202,16 +1525,14 @@ $("profileForm").addEventListener("submit",async event=>{
  }finally{
 
   saveBtn.disabled=false;
-
   saveBtn.textContent=t("save");
 
  }
 
 });
 
-// ---------------------------------
-// BACK TO DASHBOARD
-// ---------------------------------
+
+/* BACK TO DASHBOARD */
 
 $("backDashboard").onclick=()=>{
 
@@ -1220,21 +1541,24 @@ $("backDashboard").onclick=()=>{
   :"worker-dashboard.html";
 
 };
- 
-window.openRatingHistory = function(){
 
- if(isOwner) return;
 
- location.href = "rating-history.html";
+/* RATING HISTORY */
 
-};
- 
-// ---------------------------------
-// INITIAL LANGUAGE
-// ---------------------------------
+$("ratingStat").addEventListener("click",()=>{
 
-changeLanguage(language);
+ if(isOwner)return;
+
+ location.href="rating-history.html";
+
+});
+
+
+/* INITIAL THEME */
+
+applyTheme();
 
 </script>
+
 </body>
 </html>
