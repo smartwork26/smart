@@ -1,6 +1,8 @@
+
 <!--________________________________________|
-|____WORKER REJECTED APLICATION PAGE.       |
+|____WORKER REJECTED APPLICATION PAGE.      |
 |___________________________________________|-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -46,69 +48,73 @@ a{text-decoration:none;color:inherit}
 .header{
  background:linear-gradient(110deg,#102b52,#2864df);
  color:white;
- padding:24px 18px;
+ padding:18px 15px;
+ width:100%;
 }
 
 .header-inner{
- max-width:950px;
+ max-width:850px;
  margin:auto;
  display:flex;
  justify-content:space-between;
  align-items:center;
- gap:15px;
+ gap:12px;
 }
 
-.brand{font-size:20px;font-weight:800}
-.tagline{font-size:12px;opacity:.8;margin-top:5px}
+.brand{
+ font-size:19px;
+ font-weight:800;
+ letter-spacing:.4px;
+}
 
-.header-actions{display:flex;gap:8px}
-
-.header-actions button{
- padding:9px 12px;
- border:1px solid #ffffff55;
- border-radius:9px;
- background:#ffffff18;
- color:white;
- cursor:pointer;
+.tagline{
+ font-size:11px;
+ opacity:.8;
+ margin-top:4px;
 }
 
 .container{
- max-width:950px;
+ max-width:850px;
  margin:auto;
- padding:25px 18px;
+ padding:20px 15px;
 }
 
 .back{
  display:inline-block;
  color:var(--blue);
  font-weight:700;
- margin-bottom:22px;
- font-size:14px;
+ margin-bottom:17px;
+ font-size:13px;
 }
+
+.back:hover{text-decoration:underline}
 
 .page-title{
  margin:0;
- font-size:25px;
+ font-size:22px;
  font-weight:800;
 }
 
 .subtitle{
  color:var(--muted);
- font-size:14px;
- margin:9px 0 22px;
+ font-size:13px;
+ margin:7px 0 18px;
  line-height:1.6;
 }
 
 .summary{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:15px;
+ border-radius:16px;
  padding:17px;
  margin-bottom:20px;
  box-shadow:var(--shadow);
 }
 
-.summary small{color:var(--muted);font-size:12px}
+.summary small{
+ color:var(--muted);
+ font-size:12px;
+}
 
 .summary strong{
  display:block;
@@ -119,9 +125,9 @@ a{text-decoration:none;color:inherit}
 .work-card{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:14px;
- padding:12px 15px;
- margin-bottom:10px;
+ border-radius:15px;
+ padding:13px 15px;
+ margin-bottom:11px;
  box-shadow:var(--shadow);
 }
 
@@ -140,8 +146,8 @@ a{text-decoration:none;color:inherit}
 }
 
 .status{
- padding:5px 9px;
- border-radius:30px;
+ padding:6px 10px;
+ border-radius:25px;
  background:#fde2e2;
  color:#b42318;
  font-size:10px;
@@ -155,7 +161,7 @@ a{text-decoration:none;color:inherit}
  align-items:center;
  justify-content:space-between;
  gap:10px;
- margin-top:9px;
+ margin-top:10px;
 }
 
 .compact-id{
@@ -166,12 +172,12 @@ a{text-decoration:none;color:inherit}
 
 .view-details{
  border:0;
- border-radius:8px;
- padding:8px 12px;
+ border-radius:9px;
+ padding:9px 12px;
  background:#eaf1fc;
  color:#164b9d;
  font-size:12px;
- font-weight:700;
+ font-weight:800;
  cursor:pointer;
  white-space:nowrap;
 }
@@ -217,13 +223,13 @@ a{text-decoration:none;color:inherit}
 }
 
 .rejection-box h3{
- font-size:15px;
+ font-size:14px;
  margin:0 0 10px;
  color:#b42318;
 }
 
 .rejection-description{
- font-size:14px;
+ font-size:13px;
  line-height:1.7;
  white-space:pre-wrap;
  overflow-wrap:anywhere;
@@ -244,6 +250,8 @@ body.dark .rejection-box{
 body.dark .rejection-box h3{color:#ff9b9b}
 body.dark .rejection-description{color:#ffd4d4}
 body.dark .rejection-date{color:#e9aaaa}
+
+/* DRAWER */
 
 .drawer-overlay{
  position:fixed;
@@ -267,7 +275,8 @@ body.dark .rejection-date{color:#e9aaaa}
  width:min(540px,100%);
  height:100vh;
  height:100dvh;
- background:var(--bg);
+ background:var(--card);
+ color:var(--text);
  z-index:101;
  transform:translateX(100%);
  transition:transform .3s ease;
@@ -283,19 +292,22 @@ body.dark .rejection-date{color:#e9aaaa}
  align-items:center;
  justify-content:space-between;
  gap:12px;
- padding:18px 20px;
+ padding:17px 18px;
  background:var(--card);
  border-bottom:1px solid var(--line);
  flex-shrink:0;
 }
 
-.drawer-header h2{margin:0;font-size:18px}
+.drawer-header h2{
+ margin:0;
+ font-size:16px;
+}
 
 .drawer-close{
  width:36px;
  height:36px;
  border:0;
- border-radius:50%;
+ border-radius:10px;
  background:var(--bg);
  color:var(--text);
  font-size:22px;
@@ -303,7 +315,7 @@ body.dark .rejection-date{color:#e9aaaa}
 }
 
 .drawer-content{
- padding:17px;
+ padding:16px;
  overflow-y:auto;
  flex:1;
  min-height:0;
@@ -324,7 +336,7 @@ body.dark .rejection-date{color:#e9aaaa}
 
 body.drawer-open{overflow:hidden}
 
-/* RE-APPLY BUTTON */
+/* RE-APPLY */
 
 .reapply-section{
  margin-top:20px;
@@ -341,6 +353,7 @@ body.drawer-open{overflow:hidden}
 
 .reapply-btn{
  width:100%;
+ min-height:46px;
  border:0;
  border-radius:10px;
  padding:14px;
@@ -349,31 +362,48 @@ body.drawer-open{overflow:hidden}
  font-size:14px;
  font-weight:800;
  cursor:pointer;
+ transition:all .2s ease;
 }
 
-.reapply-btn:hover{background:#1954bd}
+.reapply-btn:not(:disabled):hover{
+ background:#1954bd;
+}
 
 .reapply-btn:disabled{
- opacity:.5;
+ background:#dce6f5;
+ color:#8798b2;
+ opacity:1;
  cursor:not-allowed;
 }
+
+body.dark .reapply-btn:disabled{
+ background:#263b58;
+ color:#8296b3;
+}
+
+/* EMPTY */
 
 .empty{
  background:var(--card);
  border:1px solid var(--line);
  border-radius:16px;
- padding:38px 20px;
+ padding:35px 18px;
  text-align:center;
  color:var(--muted);
  line-height:1.7;
+ font-size:13px;
 }
 
-.empty-icon{font-size:38px;margin-bottom:12px}
+.empty-icon{
+ font-size:35px;
+ margin-bottom:10px;
+}
 
 .message{
  text-align:center;
- padding:15px;
+ padding:12px;
  color:var(--muted);
+ font-size:13px;
  overflow-wrap:anywhere;
 }
 
@@ -396,28 +426,28 @@ body.dark .view-details{
 
 @media(max-width:600px){
 
- .header-inner{align-items:flex-start}
+ .header{padding:16px 15px}
  .brand{font-size:17px}
 
- .header-actions{
-  flex-wrap:wrap;
-  justify-content:flex-end;
+ .container{padding:17px 12px}
+
+ .page-title{font-size:19px}
+ .subtitle{font-size:12px}
+
+ .summary{padding:14px}
+ .summary strong{font-size:22px}
+
+ .work-card{
+  padding:12px;
+  border-radius:14px;
  }
 
- .header-actions button{
-  font-size:11px;
-  padding:8px;
- }
-
- .container{padding:19px 13px}
- .page-title{font-size:21px}
- .work-card{padding:12px}
  .work-title{font-size:14px}
  .compact-id{font-size:10px}
 
  .view-details{
   font-size:11px;
-  padding:8px 10px;
+  padding:9px 10px;
  }
 
  .drawer-header{padding:14px 16px}
@@ -425,6 +455,18 @@ body.dark .view-details{
 
  .drawer-content .details-grid{
   grid-template-columns:1fr;
+ }
+}
+
+@media(max-width:350px){
+
+ .card-top{align-items:flex-start}
+ .compact-bottom{align-items:center}
+ .work-card{padding:11px}
+
+ .view-details{
+  padding:8px;
+  font-size:10px;
  }
 }
 </style>
@@ -438,13 +480,7 @@ body.dark .view-details{
    <div class="brand">SMARTWORK26</div>
    <div class="tagline">Work for Everyone</div>
   </div>
-
- <!-- <div class="header-actions">
-   <button onclick="changeLanguage('en')">English</button>
-   <button onclick="changeLanguage('ta')">தமிழ்</button>
-   <button onclick="toggleTheme()">◐ Theme</button>
-  </div> -->
- </div> 
+ </div>
 </header>
 
 <main class="container">
@@ -512,6 +548,7 @@ import {
  getDoc
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 /* FIREBASE */
 
 const firebaseConfig={
@@ -528,21 +565,16 @@ const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
-
 /* ELEMENTS */
 
 const message=document.getElementById("message");
 const workList=document.getElementById("workList");
 
 let currentUser=null;
+let lang="en";
+let currentDrawerVersion=0;
 
-let lang=
- localStorage.getItem("smartwork26Language")||
- localStorage.getItem("sw26_language")||
- "en";
-
-
-/* LANGUAGE */
+/* TRANSLATIONS */
 
 const words={
 
@@ -572,8 +604,13 @@ const words={
   error:"Unable to load rejected applications: ",
   noValue:"Not provided",
   reapply:"↻ Re-Apply for This Work",
-  reapplyInfo:"You will be redirected to Find Work with this Work ID already filtered.",
+  reapplyInfo:"Re-Apply is available only while the original work is open.",
   missingWorkId:"Work ID is missing. Unable to re-apply.",
+  unavailable:"This work is no longer available for applications.",
+  verifyError:"Unable to verify work availability. Please try again.",
+  checking:"Checking work availability...",
+  openInfo:"This work is currently open. You can apply again.",
+  closedInfo:"This work is not currently open for applications."
  },
 
  ta:{
@@ -602,42 +639,35 @@ const words={
   error:"நிராகரிக்கப்பட்ட விண்ணப்பங்களை ஏற்ற முடியவில்லை: ",
   noValue:"வழங்கப்படவில்லை",
   reapply:"↻ மீண்டும் விண்ணப்பிக்கவும்",
-  reapplyInfo:"இந்த வேலை எண்ணுடன் Find Work பக்கத்திற்கு அழைத்துச் செல்லப்படுவீர்கள்.",
-  missingWorkId:"வேலை எண் இல்லை. மீண்டும் விண்ணப்பிக்க முடியவில்லை."
+  reapplyInfo:"அசல் வேலை திறந்திருக்கும் போது மட்டுமே மீண்டும் விண்ணப்பிக்க முடியும்.",
+  missingWorkId:"வேலை எண் இல்லை. மீண்டும் விண்ணப்பிக்க முடியவில்லை.",
+  unavailable:"இந்த வேலை தற்போது விண்ணப்பங்களுக்கு திறக்கப்படவில்லை.",
+  verifyError:"வேலை நிலையைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  checking:"வேலை நிலை சரிபார்க்கப்படுகிறது...",
+  openInfo:"இந்த வேலை தற்போது திறந்துள்ளது. மீண்டும் விண்ணப்பிக்கலாம்.",
+  closedInfo:"இந்த வேலை தற்போது விண்ணப்பங்களுக்கு திறக்கப்படவில்லை."
  }
 
 };
 
+function t(key){
+ return words[lang][key] || words.en[key] || key;
+}
 
-/* LANGUAGE UPDATE */
+/* LANGUAGE */
 
 function applyLanguage(){
 
- const t=words[lang];
+ const w=words[lang];
 
  document.documentElement.lang=lang==="ta"?"ta":"en";
 
- document.getElementById("back").textContent=t.back;
- document.getElementById("pageTitle").textContent=t.title;
- document.getElementById("subtitle").textContent=t.subtitle;
- document.getElementById("totalLabel").textContent=t.total;
- document.getElementById("drawerTitle").textContent=t.drawerTitle;
+ document.getElementById("back").textContent=w.back;
+ document.getElementById("pageTitle").textContent=w.title;
+ document.getElementById("subtitle").textContent=w.subtitle;
+ document.getElementById("totalLabel").textContent=w.total;
+ document.getElementById("drawerTitle").textContent=w.drawerTitle;
 }
-
-//window.changeLanguage=function(value){
-
- //lang=value;
-
-// localStorage.setItem("smartwork26Language",value);
-// localStorage.setItem("sw26_language",value);
-
-// applyLanguage();
-
-// if(currentUser){
- // loadRejectedWork(currentUser);
-// }
-//};
-
 
 /* THEME */
 
@@ -648,26 +678,12 @@ function applyTheme(){
  document.body.classList.toggle("dark",theme==="dark");
 }
 
-window.toggleTheme=function(){
-
- const dark=document.body.classList.toggle("dark");
-
- localStorage.setItem(
-  "sw26_theme",
-  dark?"dark":"light"
- );
-};
-
-applyTheme();
-applyLanguage();
-
-
 /* HELPERS */
 
 function safeText(value){
 
  if(value===undefined||value===null||value===""){
-  return words[lang].noValue;
+  return t("noValue");
  }
 
  if(Array.isArray(value)){
@@ -698,7 +714,7 @@ function addDetail(container,label,value){
 
 function formatDate(value){
 
- if(!value)return words[lang].noDate;
+ if(!value)return t("noDate");
 
  if(value.toDate){
   return value.toDate().toLocaleDateString(
@@ -722,7 +738,6 @@ function formatDate(value){
 
  return safeText(value);
 }
-
 
 /* REJECTION INFORMATION */
 
@@ -756,7 +771,7 @@ function getRejectionReason(data){
   }
  }
 
- return words[lang].noReason;
+ return t("noReason");
 }
 
 function getRejectionDate(data){
@@ -768,63 +783,121 @@ function getRejectionDate(data){
         null;
 }
 
+/* CHECK ORIGINAL WORK STATUS */
 
-/* RE-APPLY NAVIGATION */
-async function goToReApply(data){
+async function checkWorkIsOpen(data){
 
- const workDocId = String(data.workDocId || "").trim();
+ const workDocId=String(data.workDocId||"").trim();
 
  if(!workDocId){
-  alert(words[lang].missingWorkId);
-  return;
+  return false;
  }
 
  try{
 
-  const workSnap = await getDoc(
+  const workSnap=await getDoc(
    doc(db,"works",workDocId)
   );
 
   if(!workSnap.exists()){
-   alert("This work is no longer available.");
-   return;
+   return false;
   }
 
-  const workData = workSnap.data();
+  const workData=workSnap.data();
 
-  if(String(workData.status || "").toLowerCase() !== "open"){
-   alert("This work is no longer open for applications.");
-   return;
-  }
-
-  const url =
-   "find-work.html?workId="+encodeURIComponent(
-    data.workId || workData.workId
-   );
-
-  window.location.href = url;
+  return String(workData.status||"")
+   .trim()
+   .toLowerCase()==="open";
 
  }catch(error){
 
-  console.error("Re-Apply check error:",error);
-  alert("Unable to verify work availability. Please try again.");
+  console.error("Work status check error:",error);
+  return false;
 
  }
 
 }
 
+/* RE-APPLY NAVIGATION */
 
+async function goToReApply(data,button){
+
+ if(button.disabled)return;
+
+ const workDocId=String(data.workDocId||"").trim();
+
+ if(!workDocId){
+  alert(t("missingWorkId"));
+  button.disabled=true;
+  return;
+ }
+
+ button.disabled=true;
+
+ try{
+
+  // Verify status again at click time
+
+  const workSnap=await getDoc(
+   doc(db,"works",workDocId)
+  );
+
+  if(!workSnap.exists()){
+   alert(t("unavailable"));
+   return;
+  }
+
+  const workData=workSnap.data();
+
+  const status=String(workData.status||"")
+   .trim()
+   .toLowerCase();
+
+  if(status!=="open"){
+   alert(t("unavailable"));
+   return;
+  }
+
+  const workId=data.workId||workData.workId;
+
+  if(!workId){
+   alert(t("missingWorkId"));
+   return;
+  }
+
+  window.location.href=
+   "find-work.html?workId="+encodeURIComponent(workId);
+
+ }catch(error){
+
+  console.error("Re-Apply verification error:",error);
+  alert(t("verifyError"));
+
+ }finally{
+
+  // Keep disabled if the work is no longer open.
+  // Navigation will happen if verification succeeds.
+
+  const stillOpen=await checkWorkIsOpen(data);
+
+  if(stillOpen){
+   button.disabled=false;
+  }
+
+ }
+
+}
 
 /* OPEN AND CLOSE DRAWER */
 
-window.openDetails=function(data){
+window.openDetails=async function(data){
 
- const t=words[lang];
+ const drawerVersion=++currentDrawerVersion;
 
  const content=document.getElementById("drawerContent");
  content.innerHTML="";
 
- document.getElementById("drawerTitle").textContent=t.drawerTitle;
+ document.getElementById("drawerTitle").textContent=t("drawerTitle");
 
  const title=document.createElement("h2");
  title.className="work-title";
@@ -834,7 +907,7 @@ window.openDetails=function(data){
 
  const status=document.createElement("span");
  status.className="status";
- status.textContent=t.status;
+ status.textContent=t("status");
 
  content.appendChild(status);
 
@@ -842,25 +915,23 @@ window.openDetails=function(data){
  ids.className="ids";
 
  ids.textContent=
-  t.workId+": "+safeText(data.workId)+
-  "\n"+t.appId+": "+safeText(data.applicationId);
+  t("workId")+": "+safeText(data.workId)+
+  "\n"+t("appId")+": "+safeText(data.applicationId);
 
  content.appendChild(ids);
-
 
  /* WORK DETAILS */
 
  const grid=document.createElement("div");
  grid.className="details-grid";
 
- addDetail(grid,t.category,data.category);
- addDetail(grid,t.location,data.location||data.area||data.city);
- addDetail(grid,t.rate,data.expectedRate||data.proposedRate);
- addDetail(grid,t.duration,data.estimatedDuration||data.estimatedTime);
- addDetail(grid,t.description,data.description);
+ addDetail(grid,t("category"),data.category);
+ addDetail(grid,t("location"),data.location||data.area||data.city);
+ addDetail(grid,t("rate"),data.expectedRate||data.proposedRate);
+ addDetail(grid,t("duration"),data.estimatedDuration||data.estimatedTime);
+ addDetail(grid,t("description"),data.description);
 
  content.appendChild(grid);
-
 
  /* REJECTION DETAILS */
 
@@ -868,10 +939,10 @@ window.openDetails=function(data){
  rejectionBox.className="rejection-box";
 
  const heading=document.createElement("h3");
- heading.textContent="✕ "+t.rejection;
+ heading.textContent="✕ "+t("rejection");
 
  const reasonLabel=document.createElement("small");
- reasonLabel.textContent=t.reason;
+ reasonLabel.textContent=t("reason");
 
  const reason=document.createElement("div");
  reason.className="rejection-description";
@@ -879,11 +950,10 @@ window.openDetails=function(data){
 
  const date=document.createElement("div");
  date.className="rejection-date";
- date.textContent=t.date+": "+formatDate(getRejectionDate(data));
+ date.textContent=t("date")+": "+formatDate(getRejectionDate(data));
 
  rejectionBox.append(heading,reasonLabel,reason,date);
  content.appendChild(rejectionBox);
-
 
  /* RE-APPLY SECTION */
 
@@ -892,35 +962,57 @@ window.openDetails=function(data){
 
  const info=document.createElement("div");
  info.className="reapply-info";
- info.textContent=t.reapplyInfo;
+ info.textContent=t("checking");
 
  const reapplyButton=document.createElement("button");
  reapplyButton.className="reapply-btn";
  reapplyButton.type="button";
- reapplyButton.textContent=t.reapply;
+ reapplyButton.textContent=t("reapply");
+
+ // Initially disabled and light coloured
+ reapplyButton.disabled=true;
 
  reapplyButton.addEventListener("click",()=>{
-  goToReApply(data);
+  goToReApply(data,reapplyButton);
  });
 
  reapplySection.append(info,reapplyButton);
  content.appendChild(reapplySection);
 
-
  document.getElementById("detailsDrawer").classList.add("open");
  document.getElementById("drawerOverlay").classList.add("open");
  document.body.classList.add("drawer-open");
 
+ // Check original work status
+
+ const isOpen=await checkWorkIsOpen(data);
+
+ // Ignore old drawer requests
+ if(drawerVersion!==currentDrawerVersion)return;
+
+ if(isOpen){
+
+  reapplyButton.disabled=false;
+  info.textContent=t("openInfo");
+
+ }else{
+
+  reapplyButton.disabled=true;
+  info.textContent=t("closedInfo");
+
+ }
+
 };
 
 window.closeDetails=function(){
+
+ currentDrawerVersion++;
 
  document.getElementById("detailsDrawer").classList.remove("open");
  document.getElementById("drawerOverlay").classList.remove("open");
  document.body.classList.remove("drawer-open");
 
 };
-
 
 /* COMPACT WORK CARD */
 
@@ -938,7 +1030,7 @@ function renderWorkCard(data){
 
  const status=document.createElement("span");
  status.className="status";
- status.textContent=words[lang].status;
+ status.textContent=t("status");
 
  top.append(title,status);
 
@@ -947,35 +1039,34 @@ function renderWorkCard(data){
 
  const id=document.createElement("div");
  id.className="compact-id";
-
- id.textContent=
-  words[lang].workId+": "+safeText(data.workId);
+ id.textContent=t("workId")+": "+safeText(data.workId);
 
  const button=document.createElement("button");
  button.className="view-details";
  button.type="button";
- button.textContent=words[lang].viewDetails;
+ button.textContent=t("viewDetails");
 
- button.onclick=()=>openDetails(data);
+ button.onclick=()=>window.openDetails(data);
 
  bottom.append(id,button);
-
  card.append(top,bottom);
 
  workList.appendChild(card);
 
 }
 
-
 /* LOAD REJECTED APPLICATIONS */
 
 async function loadRejectedWork(user){
 
- const t=words[lang];
+ const currentLanguage=lang;
+ const w=words[currentLanguage];
 
  message.className="message";
- message.textContent=t.loading;
+ message.textContent=w.loading;
+
  workList.innerHTML="";
+ document.getElementById("totalCount").textContent="0";
 
  try{
 
@@ -1020,8 +1111,7 @@ async function loadRejectedWork(user){
 
   });
 
-  document.getElementById("totalCount").textContent=
-   rejected.length;
+  document.getElementById("totalCount").textContent=rejected.length;
 
   if(rejected.length===0){
 
@@ -1035,19 +1125,19 @@ async function loadRejectedWork(user){
    icon.textContent="✕";
 
    const heading=document.createElement("strong");
-   heading.textContent=t.emptyTitle;
+   heading.textContent=w.emptyTitle;
 
    const text=document.createElement("p");
-   text.textContent=t.emptyText;
+   text.textContent=w.emptyText;
 
    empty.append(icon,heading,text);
    workList.appendChild(empty);
 
    return;
+
   }
 
   message.textContent="";
-
   rejected.forEach(renderWorkCard);
 
  }catch(error){
@@ -1055,14 +1145,11 @@ async function loadRejectedWork(user){
   console.error("Rejected Work error:",error);
 
   message.className="message error";
-  message.textContent=t.error+error.message;
+  message.textContent=w.error+error.message;
 
  }
 
 }
-
-
-/* AUTHENTICATION */
 
 /* AUTHENTICATION + DASHBOARD PREFERENCES */
 
@@ -1080,7 +1167,7 @@ onAuthStateChanged(auth,async user=>{
 
  try{
 
-  // Load language preference from Firestore
+  // Read account language preference
 
   const userSnap=await getDoc(
    doc(db,"users",user.uid)
@@ -1102,16 +1189,10 @@ onAuthStateChanged(auth,async user=>{
 
   }
 
-  // Synchronize dashboard language
-
   localStorage.setItem("smartwork26Language",lang);
-
-  // Apply dashboard theme and language
 
   applyTheme();
   applyLanguage();
-
-  // Load rejected applications
 
   await loadRejectedWork(user);
 
@@ -1129,12 +1210,13 @@ onAuthStateChanged(auth,async user=>{
  }
 
 });
+
 /* KEYBOARD SUPPORT */
 
 document.addEventListener("keydown",event=>{
 
  if(event.key==="Escape"){
-  closeDetails();
+  window.closeDetails();
  }
 
 });
