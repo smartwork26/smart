@@ -16,15 +16,19 @@
  --muted:#718099;
  --line:#e7edf6;
  --blue:#2864df;
- --shadow:0 7px 24px rgba(24,55,99,.09);
+ --green:#07865e;
+ --shadow:0 5px 18px rgba(24,55,99,.08);
 }
+
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:'Inter','Noto Sans Tamil',sans-serif;
  background:var(--bg);
  color:var(--text);
 }
+
 body.dark{
  --bg:#111d30;
  --card:#172944;
@@ -33,86 +37,123 @@ body.dark{
  --line:#29415f;
  --shadow:0 5px 18px rgba(0,0,0,.2);
 }
+
 button,a{font:inherit}
 a{text-decoration:none;color:inherit}
+
+/* HEADER */
 
 .header{
  background:linear-gradient(110deg,#102b52,#2864df);
  color:white;
- padding:24px 18px;
+ padding:18px 15px;
+ width:100%;
 }
+
 .header-inner{
- max-width:950px;
+ max-width:850px;
  margin:auto;
  display:flex;
  justify-content:space-between;
  align-items:center;
- gap:15px;
+ gap:12px;
 }
-.brand{font-size:20px;font-weight:800}
-.tagline{font-size:12px;opacity:.8;margin-top:5px}
-.header-actions{display:flex;gap:8px}
-.header-actions button{
- padding:9px 12px;
- border:1px solid #ffffff55;
- border-radius:9px;
- background:#ffffff18;
- color:white;
- cursor:pointer;
+
+.brand{
+ font-size:19px;
+ font-weight:800;
+ letter-spacing:.4px;
 }
+
+.tagline{
+ font-size:11px;
+ opacity:.8;
+ margin-top:4px;
+}
+
+/* MAIN */
+
 .container{
- max-width:950px;
+ max-width:850px;
  margin:auto;
- padding:25px 18px;
+ padding:20px 15px;
 }
+
 .back{
  display:inline-block;
  color:var(--blue);
  font-weight:700;
- margin-bottom:22px;
- font-size:14px;
+ margin-bottom:17px;
+ font-size:13px;
 }
-.page-title{margin:0;font-size:25px;font-weight:800}
+
+.back:hover{
+ text-decoration:underline;
+}
+
+.page-title{
+ margin:0;
+ font-size:22px;
+ font-weight:800;
+}
+
 .subtitle{
  color:var(--muted);
- font-size:14px;
- margin:9px 0 22px;
+ font-size:13px;
+ margin:7px 0 18px;
  line-height:1.6;
 }
+
+/* SUMMARY */
+
 .summary{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:15px;
+ border-radius:16px;
  padding:17px;
  margin-bottom:20px;
  box-shadow:var(--shadow);
 }
-.summary small{color:var(--muted);font-size:12px}
-.summary strong{display:block;font-size:25px;margin-top:7px}
+
+.summary small{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.summary strong{
+ display:block;
+ font-size:25px;
+ margin-top:7px;
+}
+
+/* WORK CARD */
 
 .work-card{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:14px;
- padding:12px 15px;
- margin-bottom:10px;
+ border-radius:15px;
+ padding:13px 15px;
+ margin-bottom:11px;
  box-shadow:var(--shadow);
 }
+
 .card-top{
  display:flex;
  justify-content:space-between;
  align-items:center;
  gap:10px;
 }
+
 .work-title{
  font-size:15px;
  font-weight:800;
  margin:0;
  overflow-wrap:anywhere;
 }
+
 .status{
- padding:5px 9px;
- border-radius:30px;
+ padding:6px 10px;
+ border-radius:25px;
  background:#d9f7e9;
  color:#087b4d;
  font-size:10px;
@@ -120,35 +161,46 @@ a{text-decoration:none;color:inherit}
  white-space:nowrap;
  flex-shrink:0;
 }
+
 .compact-bottom{
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:10px;
- margin-top:9px;
+ margin-top:10px;
 }
+
 .compact-id{
  color:var(--muted);
  font-size:11px;
  overflow-wrap:anywhere;
 }
+
 .view-details{
  border:0;
- border-radius:8px;
- padding:8px 12px;
+ border-radius:9px;
+ padding:9px 12px;
  background:#eaf1fc;
  color:#164b9d;
  font-size:12px;
- font-weight:700;
+ font-weight:800;
  cursor:pointer;
  white-space:nowrap;
 }
+
+.view-details:hover{
+ background:#dce9fc;
+}
+
+/* DETAILS */
+
 .details-grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
  gap:9px;
  margin:12px 0;
 }
+
 .detail{
  background:var(--bg);
  border:1px solid var(--line);
@@ -157,18 +209,21 @@ a{text-decoration:none;color:inherit}
  overflow-wrap:anywhere;
  min-width:0;
 }
+
 .detail small{
  display:block;
  color:var(--muted);
  font-size:11px;
  margin-bottom:6px;
 }
+
 .detail strong{
  font-size:13px;
  line-height:1.5;
  white-space:pre-wrap;
  overflow-wrap:anywhere;
 }
+
 .completion-box{
  background:var(--bg);
  border:1px solid var(--line);
@@ -176,40 +231,66 @@ a{text-decoration:none;color:inherit}
  padding:13px;
  margin-top:13px;
 }
-.completion-box h3{font-size:15px;margin:0 0 12px}
-.description{
+
+.completion-box h3{
  font-size:14px;
+ margin:0 0 12px;
+}
+
+.description{
+ font-size:13px;
  line-height:1.7;
  white-space:pre-wrap;
  overflow-wrap:anywhere;
 }
+
+/* FILES */
+
 .files-button{
  width:100%;
- min-height:45px;
+ min-height:43px;
  border:0;
  border-radius:10px;
  background:#eaf1fc;
  color:#164b9d;
- font-weight:700;
+ font-weight:800;
+ font-size:12px;
  cursor:pointer;
  margin-top:13px;
 }
-.files-panel{display:none;margin-top:12px}
+
+.files-panel{
+ display:none;
+ margin-top:12px;
+}
+
 .files-panel.show{display:block}
-.file-heading{font-size:14px;font-weight:800;margin:14px 0 8px}
+
+.file-heading{
+ font-size:13px;
+ font-weight:800;
+ margin:14px 0 8px;
+}
+
 .photo-grid{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
  gap:9px;
 }
-.photo-grid a{display:block}
+
+.photo-grid a{
+ display:block;
+ min-width:0;
+}
+
 .photo-grid img{
  width:100%;
  height:120px;
  object-fit:cover;
- border-radius:9px;
+ border-radius:10px;
  border:1px solid var(--line);
 }
+
 .pdf-link{
  display:block;
  padding:11px;
@@ -218,22 +299,32 @@ a{text-decoration:none;color:inherit}
  border-radius:9px;
  color:var(--blue);
  background:var(--card);
- font-size:13px;
+ font-size:12px;
  font-weight:700;
  overflow-wrap:anywhere;
 }
-.no-files{color:var(--muted);font-size:13px}
-.file-loading{color:var(--muted);font-size:13px;padding:10px}
 
-/* COMPACT OWNER RATING */
+.no-files{
+ color:var(--muted);
+ font-size:12px;
+}
+
+.file-loading{
+ color:var(--muted);
+ font-size:12px;
+ padding:10px;
+}
+
+/* OWNER RATING */
 
 .owner-rating-box{
  background:var(--card);
  border:1px solid var(--line);
- border-radius:10px;
- padding:10px 12px;
- margin-top:12px;
+ border-radius:11px;
+ padding:12px;
+ margin-top:13px;
 }
+
 .owner-rating-head{
  display:flex;
  align-items:center;
@@ -241,22 +332,27 @@ a{text-decoration:none;color:inherit}
  gap:8px;
  margin-bottom:5px;
 }
+
 .owner-rating-title{
  font-size:12px;
  font-weight:800;
 }
+
 .owner-rating-stars{
  color:#e5a000;
- font-size:15px;
+ font-size:14px;
  letter-spacing:1px;
  white-space:nowrap;
 }
+
 .owner-rating-comment{
  color:var(--muted);
  font-size:12px;
- line-height:1.5;
+ line-height:1.6;
  overflow-wrap:anywhere;
 }
+
+/* DETAILS DRAWER */
 
 .drawer-overlay{
  position:fixed;
@@ -267,15 +363,21 @@ a{text-decoration:none;color:inherit}
  visibility:hidden;
  transition:.25s;
 }
-.drawer-overlay.open{opacity:1;visibility:visible}
+
+.drawer-overlay.open{
+ opacity:1;
+ visibility:visible;
+}
+
 .details-drawer{
  position:fixed;
  top:0;
  right:0;
- width:min(540px,100%);
+ width:min(520px,100%);
  height:100vh;
  height:100dvh;
- background:var(--bg);
+ background:var(--card);
+ color:var(--text);
  z-index:101;
  transform:translateX(100%);
  transition:transform .3s ease;
@@ -283,35 +385,50 @@ a{text-decoration:none;color:inherit}
  flex-direction:column;
  box-shadow:-8px 0 30px rgba(0,0,0,.15);
 }
-.details-drawer.open{transform:translateX(0)}
+
+.details-drawer.open{
+ transform:translateX(0);
+}
+
 .drawer-header{
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:12px;
- padding:18px 20px;
+ padding:17px 18px;
  background:var(--card);
  border-bottom:1px solid var(--line);
  flex-shrink:0;
 }
-.drawer-header h2{margin:0;font-size:18px}
+
+.drawer-header h2{
+ margin:0;
+ font-size:16px;
+}
+
 .drawer-close{
  width:36px;
  height:36px;
  border:0;
- border-radius:50%;
+ border-radius:10px;
  background:var(--bg);
  color:var(--text);
  font-size:22px;
  cursor:pointer;
 }
+
 .drawer-content{
- padding:17px;
+ padding:16px;
  overflow-y:auto;
  flex:1;
  min-height:0;
 }
-.drawer-content .work-title{font-size:19px;margin-bottom:12px}
+
+.drawer-content .work-title{
+ font-size:19px;
+ margin-bottom:12px;
+}
+
 .drawer-content .ids{
  color:var(--muted);
  font-size:12px;
@@ -319,60 +436,149 @@ a{text-decoration:none;color:inherit}
  white-space:pre-line;
  margin:12px 0;
 }
-body.drawer-open{overflow:hidden}
+
+body.drawer-open{
+ overflow:hidden;
+}
+
+/* EMPTY */
 
 .empty{
  background:var(--card);
  border:1px solid var(--line);
  border-radius:16px;
- padding:38px 20px;
+ padding:35px 18px;
  text-align:center;
  color:var(--muted);
  line-height:1.7;
+ font-size:13px;
 }
-.empty-icon{font-size:38px;margin-bottom:12px}
+
+.empty-icon{
+ font-size:35px;
+ margin-bottom:10px;
+}
+
 .message{
  text-align:center;
- padding:15px;
+ padding:12px;
  color:var(--muted);
+ font-size:13px;
  overflow-wrap:anywhere;
 }
+
 .error{color:#b42318}
+
+/* DARK THEME */
 
 body.dark .detail,
 body.dark .completion-box{
  background:#20334f;
  border-color:var(--line);
 }
-body.dark .status{background:#123f32;color:#56e4a2}
+
+body.dark .status{
+ background:#123f32;
+ color:#56e4a2;
+}
+
 body.dark .files-button,
 body.dark .view-details{
  background:#203e68;
  color:#c5dcff;
 }
-body.dark .pdf-link{background:var(--card)}
+
+body.dark .pdf-link{
+ background:var(--card);
+}
 
 @media(max-width:600px){
- .header-inner{align-items:flex-start}
+
+ .header{
+  padding:16px 15px;
+ }
+
  .brand{font-size:17px}
- .header-actions{flex-wrap:wrap;justify-content:flex-end}
- .header-actions button{font-size:11px;padding:8px}
- .container{padding:19px 13px}
- .page-title{font-size:21px}
- .work-card{padding:12px}
+
+ .container{
+  padding:17px 12px;
+ }
+
+ .page-title{font-size:19px}
+
+ .subtitle{
+  font-size:12px;
+ }
+
+ .summary{
+  padding:14px;
+ }
+
+ .summary strong{
+  font-size:22px;
+ }
+
+ .work-card{
+  padding:12px;
+  border-radius:14px;
+ }
+
  .work-title{font-size:14px}
+
  .compact-id{font-size:10px}
- .view-details{font-size:11px;padding:8px 10px}
- .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+ .status{
+  font-size:10px;
+  padding:6px 8px;
+ }
+
+ .view-details{
+  font-size:11px;
+  padding:9px 10px;
+ }
+
+ .photo-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+
  .photo-grid img{height:115px}
+
  .drawer-header{padding:14px 16px}
+
  .drawer-content{padding:13px}
- .drawer-content .details-grid{grid-template-columns:1fr}
+
+ .drawer-content .details-grid{
+  grid-template-columns:1fr;
+ }
+
+}
+
+@media(max-width:350px){
+
+ .card-top{
+  align-items:flex-start;
+ }
+
+ .compact-bottom{
+  align-items:center;
+ }
+
+ .work-card{
+  padding:11px;
+ }
+
+ .view-details{
+  padding:8px;
+  font-size:10px;
+ }
+
 }
 </style>
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header class="header">
  <div class="header-inner">
@@ -380,13 +586,10 @@ body.dark .pdf-link{background:var(--card)}
    <div class="brand">SMARTWORK26</div>
    <div class="tagline">Work for Everyone</div>
   </div>
-  <div class="header-actions">
-   <button onclick="changeLanguage('en')">English</button>
-   <button onclick="changeLanguage('ta')">தமிழ்</button>
-   <button onclick="toggleTheme()">◐ Theme</button>
-  </div>
  </div>
 </header>
+
+<!-- MAIN -->
 
 <main class="container">
 
@@ -405,21 +608,33 @@ body.dark .pdf-link{background:var(--card)}
   <strong id="totalCount">0</strong>
  </section>
 
- <div id="message" class="message">Loading completed work...</div>
+ <div id="message" class="message">
+  Loading completed work...
+ </div>
+
  <section id="workList"></section>
 
 </main>
+
+<!-- DRAWER -->
 
 <div class="drawer-overlay" id="drawerOverlay"
      onclick="closeDetails()"></div>
 
 <aside class="details-drawer" id="detailsDrawer">
+
  <div class="drawer-header">
+
   <h2 id="drawerTitle">Work Details</h2>
-  <button class="drawer-close" onclick="closeDetails()"
+
+  <button class="drawer-close"
+          onclick="closeDetails()"
           aria-label="Close details">×</button>
+
  </div>
+
  <div class="drawer-content" id="drawerContent"></div>
+
 </aside>
 
 <script type="module">
@@ -475,14 +690,11 @@ const workList=document.getElementById("workList");
 
 let currentUser=null;
 let activeObjectUrls=[];
-
-let lang=
- localStorage.getItem("smartwork26Language")||
- localStorage.getItem("sw26_language")||
- "en";
+let lang="en";
+let loadVersion=0;
 
 
-/* LANGUAGE */
+/* TRANSLATIONS */
 
 const words={
 
@@ -494,6 +706,7 @@ const words={
   loading:"Loading completed work...",
   emptyTitle:"No Completed Work Yet",
   emptyText:"Your owner-confirmed completed work will appear here.",
+  completed:"✓ COMPLETED",
   workId:"Work ID",
   appId:"Application ID",
   category:"Category",
@@ -533,6 +746,7 @@ const words={
   loading:"முடிக்கப்பட்ட வேலைகள் ஏற்றப்படுகின்றன...",
   emptyTitle:"முடிக்கப்பட்ட வேலைகள் இல்லை",
   emptyText:"Owner உறுதிப்படுத்திய வேலைகள் இங்கே தோன்றும்.",
+  completed:"✓ முடிக்கப்பட்டது",
   workId:"வேலை எண்",
   appId:"விண்ணப்ப எண்",
   category:"வகை",
@@ -561,53 +775,39 @@ const words={
   fileError:"கோப்பைத் திறக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
   openPdf:"PDF திறக்க",
   rating:"Owner மதிப்பீடு",
-  noComment:"கருத்து எதுவும் வழங்கப்படவில்லை"
+  noComment:"கருத்து எதுவும் வழங்கப்படவில்லை."
  }
 
 };
 
+function t(key){
+ return words[lang][key];
+}
+
+
+/* LANGUAGE AND THEME */
 
 function applyLanguage(){
 
- const t=words[lang];
+ const w=words[lang];
 
  document.documentElement.lang=lang==="ta"?"ta":"en";
- document.getElementById("back").textContent=t.back;
- document.getElementById("pageTitle").textContent=t.title;
- document.getElementById("subtitle").textContent=t.subtitle;
- document.getElementById("totalLabel").textContent=t.total;
- document.getElementById("drawerTitle").textContent=t.drawerTitle;
+
+ document.getElementById("back").textContent=w.back;
+ document.getElementById("pageTitle").textContent=w.title;
+ document.getElementById("subtitle").textContent=w.subtitle;
+ document.getElementById("totalLabel").textContent=w.total;
+ document.getElementById("drawerTitle").textContent=w.drawerTitle;
+
 }
-
-window.changeLanguage=function(value){
-
- lang=value;
- localStorage.setItem("smartwork26Language",value);
- localStorage.setItem("sw26_language",value);
-
- applyLanguage();
-
- if(currentUser) loadCompletedWork(currentUser);
-};
-
-
-/* THEME */
 
 function applyTheme(){
 
  const theme=localStorage.getItem("sw26_theme")||"light";
+
  document.body.classList.toggle("dark",theme==="dark");
+
 }
-
-window.toggleTheme=function(){
-
- const dark=document.body.classList.toggle("dark");
-
- localStorage.setItem("sw26_theme",dark?"dark":"light");
-};
-
-applyTheme();
-applyLanguage();
 
 
 /* HELPERS */
@@ -615,7 +815,7 @@ applyLanguage();
 function safeText(value){
 
  if(value===undefined||value===null||value===""){
-  return words[lang].noValue;
+  return t("noValue");
  }
 
  if(Array.isArray(value)){
@@ -641,6 +841,7 @@ function addDetail(container,label,value){
  strong.textContent=safeText(value);
 
  box.append(small,strong);
+
  container.appendChild(box);
 }
 
@@ -649,19 +850,24 @@ function getFileArray(value){
 }
 
 function getFileKey(file){
- if(typeof file==="string") return file;
- return file?.key||file?.r2Key||file?.storageKey||"";
+
+ if(typeof file==="string")return file;
+
+ return file?.key||
+        file?.r2Key||
+        file?.storageKey||
+        "";
+
 }
 
 function getFileName(file,index){
- if(typeof file==="object" && file?.name) return file.name;
- return "Document "+(index+1);
-}
 
-function isPdf(file){
- const type=String(file?.contentType||"").toLowerCase();
- const name=getFileName(file,0).toLowerCase();
- return type.includes("pdf") || name.endsWith(".pdf");
+ if(typeof file==="object"&&file?.name){
+  return file.name;
+ }
+
+ return "Document "+(index+1);
+
 }
 
 
@@ -688,19 +894,24 @@ async function fetchPrivateFile(file){
  });
 
  if(!response.ok){
+
   const errorText=await response.text().catch(()=>"");
+
   throw new Error(
    "R2 file request failed ("+
    response.status+"): "+errorText
   );
+
  }
 
  const blob=await response.blob();
+
  const objectUrl=URL.createObjectURL(blob);
 
  activeObjectUrls.push(objectUrl);
 
  return objectUrl;
+
 }
 
 function clearObjectUrls(){
@@ -710,6 +921,7 @@ function clearObjectUrls(){
  });
 
  activeObjectUrls=[];
+
 }
 
 
@@ -717,15 +929,13 @@ function clearObjectUrls(){
 
 function renderOwnerRating(ratingData){
 
- if(!ratingData) return null;
+ if(!ratingData)return null;
 
  const stars=Number(ratingData.stars);
 
  if(!Number.isInteger(stars)||stars<1||stars>5){
   return null;
  }
-
- const t=words[lang];
 
  const box=document.createElement("section");
  box.className="owner-rating-box";
@@ -735,10 +945,11 @@ function renderOwnerRating(ratingData){
 
  const title=document.createElement("strong");
  title.className="owner-rating-title";
- title.textContent="⭐ "+t.rating;
+ title.textContent="⭐ "+t("rating");
 
  const starText=document.createElement("span");
  starText.className="owner-rating-stars";
+
  starText.textContent=
   "★".repeat(stars)+"☆".repeat(5-stars)+
   " "+stars+"/5";
@@ -762,6 +973,7 @@ function renderOwnerRating(ratingData){
  }
 
  return box;
+
 }
 
 
@@ -771,63 +983,90 @@ window.openDetails=async function(data){
 
  clearObjectUrls();
 
- const t=words[lang];
  const content=document.getElementById("drawerContent");
 
  content.innerHTML="";
- document.getElementById("drawerTitle").textContent=t.drawerTitle;
+
+ document.getElementById("drawerTitle").textContent=t("drawerTitle");
 
  const title=document.createElement("h2");
  title.className="work-title";
  title.textContent=safeText(data.workTitle||data.title);
+
  content.appendChild(title);
 
  const status=document.createElement("span");
  status.className="status";
- status.textContent="✓ COMPLETED";
+ status.textContent=t("completed");
+
  content.appendChild(status);
 
  const ids=document.createElement("div");
  ids.className="ids";
+
  ids.textContent=
-  t.workId+": "+safeText(data.workId)+
-  "\n"+t.appId+": "+safeText(data.applicationId);
+  t("workId")+": "+safeText(data.workId)+
+  "\n"+t("appId")+": "+safeText(data.applicationId);
 
  content.appendChild(ids);
 
  const grid=document.createElement("div");
  grid.className="details-grid";
 
- addDetail(grid,t.category,data.category);
- addDetail(grid,t.location,data.location||data.area||data.city);
- addDetail(grid,t.rate,data.expectedRate||data.proposedRate);
- addDetail(grid,t.duration,data.estimatedDuration||data.estimatedTime);
- addDetail(grid,t.description,data.description);
+ addDetail(grid,t("category"),data.category);
+
+ addDetail(
+  grid,
+  t("location"),
+  data.location||data.area||data.city
+ );
+
+ addDetail(
+  grid,
+  t("rate"),
+  data.expectedRate||data.proposedRate
+ );
+
+ addDetail(
+  grid,
+  t("duration"),
+  data.estimatedDuration||data.estimatedTime
+ );
+
+ addDetail(
+  grid,
+  t("description"),
+  data.description
+ );
 
  content.appendChild(grid);
 
  content.appendChild(renderCompletion(data));
 
- // Open drawer immediately
+ const thisApplicationId=data.applicationDocId;
+
  document.getElementById("detailsDrawer").classList.add("open");
  document.getElementById("drawerOverlay").classList.add("open");
  document.body.classList.add("drawer-open");
 
- // Load this particular work's Owner Rating
+ // Load owner rating
+
  try{
 
   const ratingSnap=await getDoc(
    doc(
     db,
     "applications",
-    data.applicationDocId,
+    thisApplicationId,
     "ratings",
     "ownerRating"
    )
   );
 
-  // Do not update a drawer that has already been closed or changed
-  if(!document.getElementById("detailsDrawer").classList.contains("open")){
+  if(
+   !document.getElementById("detailsDrawer").classList.contains("open")||
+   document.getElementById("drawerContent")!==content
+  ){
    return;
   }
 
@@ -858,10 +1097,13 @@ window.openDetails=async function(data){
 window.closeDetails=function(){
 
  document.getElementById("detailsDrawer").classList.remove("open");
+
  document.getElementById("drawerOverlay").classList.remove("open");
+
  document.body.classList.remove("drawer-open");
 
  clearObjectUrls();
+
 };
 
 
@@ -869,36 +1111,40 @@ window.closeDetails=function(){
 
 function createFileSection(title,files,panel,isPhoto){
 
- const t=words[lang];
-
  const heading=document.createElement("h4");
  heading.className="file-heading";
  heading.textContent=title;
+
  panel.appendChild(heading);
 
- const usable=getFileArray(files).filter(file=>getFileKey(file));
+ const usable=getFileArray(files).filter(
+  file=>getFileKey(file)
+ );
 
  if(!usable.length){
+
   const empty=document.createElement("p");
   empty.className="no-files";
-  empty.textContent=isPhoto?t.noPhotos:t.noPDFs;
+  empty.textContent=isPhoto?t("noPhotos"):t("noPDFs");
+
   panel.appendChild(empty);
+
   return;
+
  }
 
  if(isPhoto){
 
   const grid=document.createElement("div");
   grid.className="photo-grid";
+
   panel.appendChild(grid);
 
   usable.forEach((file,index)=>{
 
    const link=document.createElement("a");
    link.href="#";
-   link.textContent="Loading...";
-   link.style.color="var(--blue)";
-   link.style.fontSize="12px";
+   link.textContent=t("fileLoading");
 
    const img=document.createElement("img");
    img.alt=getFileName(file,index);
@@ -912,8 +1158,10 @@ function createFileSection(title,files,panel,isPhoto){
 
     img.src=url;
     img.style.display="block";
+
     link.textContent="";
     link.appendChild(img);
+
     link.href=url;
     link.target="_blank";
     link.rel="noopener noreferrer";
@@ -921,7 +1169,8 @@ function createFileSection(title,files,panel,isPhoto){
    }).catch(error=>{
 
     console.error("Photo load error:",error);
-    link.textContent=t.fileError;
+
+    link.textContent=t("fileError");
 
    });
 
@@ -932,9 +1181,12 @@ function createFileSection(title,files,panel,isPhoto){
   usable.forEach((file,index)=>{
 
    const link=document.createElement("a");
+
    link.className="pdf-link";
    link.href="#";
-   link.textContent="📄 "+getFileName(file,index)+" — "+t.fileLoading;
+
+   link.textContent=
+    "📄 "+getFileName(file,index)+" — "+t("fileLoading");
 
    panel.appendChild(link);
 
@@ -943,17 +1195,23 @@ function createFileSection(title,files,panel,isPhoto){
     link.href=url;
     link.target="_blank";
     link.rel="noopener noreferrer";
-    link.textContent="📄 "+getFileName(file,index)+" — "+t.openPdf;
+
+    link.textContent=
+     "📄 "+getFileName(file,index)+" — "+t("openPdf");
 
    }).catch(error=>{
 
     console.error("PDF load error:",error);
-    link.textContent="📄 "+getFileName(file,index)+" — "+t.fileError;
+
+    link.textContent=
+     "📄 "+getFileName(file,index)+" — "+t("fileError");
 
    });
 
   });
+
  }
+
 }
 
 
@@ -961,18 +1219,18 @@ function createFileSection(title,files,panel,isPhoto){
 
 function renderCompletion(work){
 
- const t=words[lang];
  const completion=work.completionRequest||{};
 
  const box=document.createElement("section");
  box.className="completion-box";
 
  const heading=document.createElement("h3");
- heading.textContent="✓ "+t.completion;
+ heading.textContent="✓ "+t("completion");
+
  box.appendChild(heading);
 
  const descriptionLabel=document.createElement("small");
- descriptionLabel.textContent=t.completedDescription;
+ descriptionLabel.textContent=t("completedDescription");
 
  const description=document.createElement("div");
  description.className="description";
@@ -983,50 +1241,75 @@ function renderCompletion(work){
  const grid=document.createElement("div");
  grid.className="details-grid";
 
- addDetail(grid,t.date,completion.completionDate);
- addDetail(grid,t.notes,completion.additionalNotes||t.noNotes);
+ addDetail(grid,t("date"),completion.completionDate);
+
+ addDetail(
+  grid,
+  t("notes"),
+  completion.additionalNotes||t("noNotes")
+ );
 
  box.appendChild(grid);
 
  const workerPhotos=getFileArray(completion.workerPhotoFiles);
  const workerPdfs=getFileArray(completion.workerPdfFiles);
+
  const ownerPhotos=getFileArray(completion.ownerPhotoFiles);
  const ownerPdfs=getFileArray(completion.ownerPdfFiles);
 
  const hasFiles=
-  workerPhotos.length||workerPdfs.length||
-  ownerPhotos.length||ownerPdfs.length;
+  workerPhotos.length||
+  workerPdfs.length||
+  ownerPhotos.length||
+  ownerPdfs.length;
 
  if(hasFiles){
 
   const button=document.createElement("button");
   button.className="files-button";
-  button.textContent=t.files;
+  button.textContent=t("files");
 
   const panel=document.createElement("div");
   panel.className="files-panel";
 
+  let filesLoaded=false;
+
   button.addEventListener("click",()=>{
 
    const isOpen=panel.classList.toggle("show");
-   button.textContent=isOpen?t.hideFiles:t.files;
+
+   button.textContent=isOpen?t("hideFiles"):t("files");
+
+   if(isOpen&&!filesLoaded){
+
+    filesLoaded=true;
+
+    if(workerPhotos.length){
+     createFileSection(t("photos"),workerPhotos,panel,true);
+    }
+
+    if(workerPdfs.length){
+     createFileSection(t("pdfs"),workerPdfs,panel,false);
+    }
+
+    if(ownerPhotos.length){
+     createFileSection(t("ownerPhotos"),ownerPhotos,panel,true);
+    }
+
+    if(ownerPdfs.length){
+     createFileSection(t("ownerPdfs"),ownerPdfs,panel,false);
+    }
+
+   }
 
   });
 
-  if(workerPhotos.length||workerPdfs.length){
-   createFileSection(t.photos,workerPhotos,panel,true);
-   createFileSection(t.pdfs,workerPdfs,panel,false);
-  }
-
-  if(ownerPhotos.length||ownerPdfs.length){
-   createFileSection(t.ownerPhotos,ownerPhotos,panel,true);
-   createFileSection(t.ownerPdfs,ownerPdfs,panel,false);
-  }
-
   box.append(button,panel);
+
  }
 
  return box;
+
 }
 
 
@@ -1046,7 +1329,7 @@ function renderWorkCard(data){
 
  const status=document.createElement("span");
  status.className="status";
- status.textContent="✓ COMPLETED";
+ status.textContent=t("completed");
 
  top.append(title,status);
 
@@ -1055,16 +1338,22 @@ function renderWorkCard(data){
 
  const id=document.createElement("div");
  id.className="compact-id";
- id.textContent="Work ID: "+safeText(data.workId);
+
+ id.textContent=
+  t("workId")+": "+safeText(data.workId);
 
  const button=document.createElement("button");
  button.className="view-details";
- button.textContent=words[lang].viewDetails;
+ button.textContent=t("viewDetails");
+
  button.onclick=()=>openDetails(data);
 
  bottom.append(id,button);
+
  card.append(top,bottom);
+
  workList.appendChild(card);
+
 }
 
 
@@ -1072,11 +1361,15 @@ function renderWorkCard(data){
 
 async function loadCompletedWork(user){
 
- const t=words[lang];
+ const thisLoad=++loadVersion;
+
+ const w=words[lang];
 
  message.className="message";
- message.textContent=t.loading;
+ message.textContent=w.loading;
+
  workList.innerHTML="";
+
  document.getElementById("totalCount").textContent="0";
 
  try{
@@ -1090,7 +1383,6 @@ async function loadCompletedWork(user){
 
   const completed=[];
 
-  // IMPORTANT: Use for...of here because we need await inside the loop.
   for(const item of snapshot.docs){
 
    const data=item.data();
@@ -1100,6 +1392,7 @@ async function loadCompletedWork(user){
    }
 
    const attemptId=data.latestCompletionAttemptId;
+
    let completionData={};
 
    if(attemptId){
@@ -1133,6 +1426,7 @@ async function loadCompletedWork(user){
        };
 
       }
+
      }
 
     }catch(error){
@@ -1144,16 +1438,26 @@ async function loadCompletedWork(user){
      );
 
     }
+
    }
 
    completed.push({
+
     ...data,
+
     completionRequest:completionData,
+
     applicationDocId:item.id,
+
     applicationId:data.applicationId||item.id
+
    });
 
   }
+
+  // Ignore stale results from an earlier load.
+
+  if(thisLoad!==loadVersion)return;
 
   completed.sort((a,b)=>{
 
@@ -1161,6 +1465,7 @@ async function loadCompletedWork(user){
    const bTime=b.updatedAt?.toMillis?.()||0;
 
    return bTime-aTime;
+
   });
 
   document.getElementById("totalCount").textContent=
@@ -1178,43 +1483,108 @@ async function loadCompletedWork(user){
    icon.textContent="✓";
 
    const heading=document.createElement("strong");
-   heading.textContent=t.emptyTitle;
+   heading.textContent=w.emptyTitle;
 
    const text=document.createElement("p");
-   text.textContent=t.emptyText;
+   text.textContent=w.emptyText;
 
    empty.append(icon,heading,text);
+
    workList.appendChild(empty);
 
    return;
+
   }
 
   message.textContent="";
+
   completed.forEach(renderWorkCard);
 
  }catch(error){
 
+  if(thisLoad!==loadVersion)return;
+
   console.error("Completed Work error:",error);
 
   message.className="message error";
-  message.textContent=t.error+error.message;
+  message.textContent=w.error+error.message;
 
  }
+
 }
 
 
-/* AUTHENTICATION */
+/* AUTHENTICATION + DASHBOARD PREFERENCES */
 
 onAuthStateChanged(auth,async user=>{
 
  if(!user){
+
   currentUser=null;
+
   window.location.replace("login.html");
+
   return;
+
  }
 
  currentUser=user;
- await loadCompletedWork(user);
+
+ try{
+
+  // Load account language preference from Firestore.
+
+  const userSnap=await getDoc(
+   doc(db,"users",user.uid)
+  );
+
+  if(userSnap.exists()){
+
+   const userData=userSnap.data();
+
+   if(
+    userData.languagePreference==="en"||
+    userData.languagePreference==="ta"
+   ){
+
+    lang=userData.languagePreference;
+
+   }else{
+
+    lang="en";
+
+   }
+
+  }else{
+
+   lang="en";
+
+  }
+
+  localStorage.setItem("sw26_language",lang);
+
+  // Use dashboard-selected theme.
+
+  applyTheme();
+
+  applyLanguage();
+
+  await loadCompletedWork(user);
+
+ }catch(error){
+
+  console.error("User preference loading error:",error);
+
+  // Keep the page usable if preference loading fails.
+
+  lang="en";
+
+  applyTheme();
+  applyLanguage();
+
+  await loadCompletedWork(user);
+
+ }
 
 });
 
@@ -1230,5 +1600,6 @@ document.addEventListener("keydown",event=>{
 });
 
 </script>
+
 </body>
 </html>
