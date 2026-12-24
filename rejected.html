@@ -1,4 +1,6 @@
-
+<!--________________________________________|
+|____WORKER REJECTED APLICATION PAGE.       |
+|___________________________________________|-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -437,12 +439,12 @@ body.dark .view-details{
    <div class="tagline">Work for Everyone</div>
   </div>
 
-  <div class="header-actions">
+ <!-- <div class="header-actions">
    <button onclick="changeLanguage('en')">English</button>
    <button onclick="changeLanguage('ta')">தமிழ்</button>
    <button onclick="toggleTheme()">◐ Theme</button>
-  </div>
- </div>
+  </div> -->
+ </div> 
 </header>
 
 <main class="container">
@@ -505,11 +507,11 @@ import {
  collection,
  getDocs,
  query,
- where
+ where,
+ doc,
+ getDoc
 }
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-
 /* FIREBASE */
 
 const firebaseConfig={
@@ -622,19 +624,19 @@ function applyLanguage(){
  document.getElementById("drawerTitle").textContent=t.drawerTitle;
 }
 
-window.changeLanguage=function(value){
+//window.changeLanguage=function(value){
 
- lang=value;
+ //lang=value;
 
- localStorage.setItem("smartwork26Language",value);
- localStorage.setItem("sw26_language",value);
+// localStorage.setItem("smartwork26Language",value);
+// localStorage.setItem("sw26_language",value);
 
- applyLanguage();
+// applyLanguage();
 
- if(currentUser){
-  loadRejectedWork(currentUser);
- }
-};
+// if(currentUser){
+ // loadRejectedWork(currentUser);
+// }
+//};
 
 
 /* THEME */
@@ -1034,6 +1036,8 @@ async function loadRejectedWork(user){
 
 /* AUTHENTICATION */
 
+/* AUTHENTICATION + DASHBOARD PREFERENCES */
+
 onAuthStateChanged(auth,async user=>{
 
  if(!user){
@@ -1046,11 +1050,57 @@ onAuthStateChanged(auth,async user=>{
 
  currentUser=user;
 
- await loadRejectedWork(user);
+ try{
+
+  // Load language preference from Firestore
+
+  const userSnap=await getDoc(
+   doc(db,"users",user.uid)
+  );
+
+  if(userSnap.exists()){
+
+   const preference=userSnap.data().languagePreference;
+
+   if(preference==="ta" || preference==="en"){
+    lang=preference;
+   }else{
+    lang=localStorage.getItem("smartwork26Language")||"en";
+   }
+
+  }else{
+
+   lang=localStorage.getItem("smartwork26Language")||"en";
+
+  }
+
+  // Synchronize dashboard language
+
+  localStorage.setItem("smartwork26Language",lang);
+
+  // Apply dashboard theme and language
+
+  applyTheme();
+  applyLanguage();
+
+  // Load rejected applications
+
+  await loadRejectedWork(user);
+
+ }catch(error){
+
+  console.error("Rejected page preference error:",error);
+
+  lang=localStorage.getItem("smartwork26Language")||"en";
+
+  applyTheme();
+  applyLanguage();
+
+  await loadRejectedWork(user);
+
+ }
 
 });
-
-
 /* KEYBOARD SUPPORT */
 
 document.addEventListener("keydown",event=>{
