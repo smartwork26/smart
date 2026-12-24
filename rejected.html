@@ -770,21 +770,49 @@ function getRejectionDate(data){
 
 
 /* RE-APPLY NAVIGATION */
+async function goToReApply(data){
 
-function goToReApply(data){
+ const workDocId = String(data.workDocId || "").trim();
 
- const workId=String(data.workId||"").trim();
-
- if(!workId){
+ if(!workDocId){
   alert(words[lang].missingWorkId);
   return;
  }
 
- const url=
-  "find-work.html?workId="+encodeURIComponent(workId);
+ try{
 
- window.location.href=url;
+  const workSnap = await getDoc(
+   doc(db,"works",workDocId)
+  );
+
+  if(!workSnap.exists()){
+   alert("This work is no longer available.");
+   return;
+  }
+
+  const workData = workSnap.data();
+
+  if(String(workData.status || "").toLowerCase() !== "open"){
+   alert("This work is no longer open for applications.");
+   return;
+  }
+
+  const url =
+   "find-work.html?workId="+encodeURIComponent(
+    data.workId || workData.workId
+   );
+
+  window.location.href = url;
+
+ }catch(error){
+
+  console.error("Re-Apply check error:",error);
+  alert("Unable to verify work availability. Please try again.");
+
+ }
+
 }
+
 
 
 /* OPEN AND CLOSE DRAWER */
