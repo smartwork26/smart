@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,34 +9,171 @@
 
 <style>
 :root{
- --bg:#f1f6fd;--card:#fff;--text:#10213d;--muted:#718099;
- --line:#e7edf6;--blue:#2864df;--green:#07865e;--red:#b42318;
- --blue-light:#eaf1ff;--shadow:0 5px 18px rgba(24,55,99,.08);
+ --bg:#f1f6fd;
+ --card:#fff;
+ --text:#10213d;
+ --muted:#718099;
+ --line:#e7edf6;
+ --blue:#2864df;
+ --green:#07865e;
+ --red:#b42318;
+ --blue-light:#eaf1ff;
+ --shadow:0 5px 18px rgba(24,55,99,.08);
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,'Noto Sans Tamil',sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+*{box-sizing:border-box
+ }
+ 
+body{margin:0;
+     font-family:Inter,'Noto Sans Tamil',sans-serif;
+     background:var(--bg);
+     color:var(--text);
+     font-size:14px
+    }
+ 
 button,input,textarea,select{font:inherit}
-a{text-decoration:none;color:inherit}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:258px;background:linear-gradient(180deg,#071a36,#0b2345);color:#fff;padding:22px 14px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20;display:flex;flex-direction:column}
-.brand{font-size:19px;font-weight:800;padding:8px 8px 30px}
-.brand span{color:#70b5ff}
-.nav-label{color:#9fb1c8;font-size:11px;font-weight:700;letter-spacing:1px;padding:12px}
-.nav-link{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:4px 0;border-radius:12px;color:#dce7f5;font-size:14px;font-weight:500}
-.nav-link:hover,.nav-link.active{background:#ffffff17;color:#fff}
-.nav-link.active{background:linear-gradient(100deg,#2868e8,#315bd1);font-weight:700}
-.sidebar-bottom{border-top:1px solid #ffffff36;margin-top:auto;padding-top:15px}
-.main{width:calc(100% - 258px);margin-left:258px;min-width:0}
-.topbar{min-height:76px;background:linear-gradient(110deg,#102b52,#2864df);display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 30px;color:#fff;box-shadow:0 4px 14px rgba(16,43,82,.16)}
-.topbar-left{display:flex;align-items:center;gap:13px;min-width:0}
-.header-brand{min-width:0}
-.header-brand-name{font-size:19px;font-weight:800;letter-spacing:.3px;color:#fff;line-height:1.3}
-.header-tagline{font-size:11px;font-weight:500;color:#d6e5ff;margin-top:3px}
-.user-info{font-weight:700;font-size:13px;color:#fff;overflow-wrap:anywhere}
-.user-id{font-size:11px;color:#d6e5ff;margin-top:4px}
-.menu-btn{display:none;background:#ffffff20;color:#fff;border:1px solid #ffffff35;border-radius:9px;padding:9px 12px;cursor:pointer}
-.content{padding:28px 30px 45px;max-width:1240px;margin:auto}
-.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+a{text-decoration:none;
+  color:inherit
+ }
+ 
+.layout{display:flex;
+        min-height:100vh
+       }
+ 
+.sidebar{width:258px;
+         background:linear-gradient(180deg,#071a36,#0b2345);
+         color:#fff;
+         padding:22px 14px;
+         position:fixed;
+         inset:0 auto 0 0;
+         overflow-y:auto;
+         z-index:20;
+         display:flex;
+         flex-direction:column
+        }
+ 
+.brand{font-size:19px;
+       font-weight:800;
+       padding:8px 8px 30px
+      }
+ 
+.brand span{color:#70b5ff
+           }
+ 
+.nav-label{color:#9fb1c8;
+           font-size:11px;
+           font-weight:700;
+           letter-spacing:1px;
+           padding:12px
+          }
+ 
+.nav-link{display:flex;
+          align-items:center;
+          gap:12px;
+          padding:12px 14px;
+          margin:4px 0;
+          border-radius:12px;
+          color:#dce7f5;
+          font-size:14px;
+          font-weight:500
+         }
+ 
+.nav-link:hover,.nav-link.active{
+ background:#ffffff17;
+ color:#fff
+}
+ 
+.nav-link.active{
+ background:linear-gradient(
+  100deg,#2868e8,#315bd1);
+ font-weight:700
+}
+ 
+.sidebar-bottom{
+ border-top:1px solid #ffffff36;
+ margin-top:auto;
+ padding-top:15px
+}
+ 
+.main{
+ width:calc(100% - 258px);
+ margin-left:258px;
+ min-width:0
+}
+ 
+.topbar{
+ min-height:76px;
+ background:linear-gradient(
+  110deg,#102b52,#2864df);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ padding:12px 30px;
+ color:#fff;
+ box-shadow:0 4px 14px rgba(16,43,82,.16)
+}
+ 
+.topbar-left{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ min-width:0
+}
+ 
+.header-brand{
+ min-width:0
+}
+ 
+.header-brand-name{
+ font-size:19px;
+ font-weight:800;
+ letter-spacing:.3px;
+ color:#fff;
+ line-height:1.3
+}
+ 
+.header-tagline{
+ font-size:11px;
+ font-weight:500;
+ color:#d6e5ff;
+ margin-top:3px
+}
+ 
+.user-info{
+ font-weight:700;
+ font-size:13px;
+ color:#fff;
+ overflow-wrap:anywhere
+}
+ 
+.user-id{
+ font-size:11px;
+ color:#d6e5ff;
+ margin-top:4px
+}
+ 
+.menu-btn{
+ display:none;    
+ background:#ffffff20;
+ color:#fff;
+ border:1px solid #ffffff35;
+ border-radius:9px;
+  padding:9px 12px;
+ cursor:pointer
+  }
+ 
+.content{
+ padding:28px 30px 45px;
+ max-width:1240px;
+ margin:auto
+}
+ 
+.page-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-bottom:22px}
 .page-heading h1{font-size:25px;font-weight:700;margin:0 0 7px}
 .page-heading p{color:var(--muted);margin:0;font-size:13px;line-height:1.5}
 .back-link{color:var(--blue);font-weight:700;font-size:13px}
@@ -64,7 +202,7 @@ a{text-decoration:none;color:inherit}
 .apply-btn,.view-photo-btn{width:100%;border:0;border-radius:10px;padding:12px;font-weight:700;margin-top:14px;cursor:pointer;transition:.2s}
 .apply-btn{background:var(--blue);color:#fff}
 .apply-btn:hover{background:#1959b3}
-.apply-btn:disabled{opacity:.55;cursor:not-allowed}
+.apply-btn:disabled{background:#dbe5f4;color:#7b8ba5;opacity:1;cursor:not-allowed}
 .view-photo-btn{background:var(--blue-light);color:#245daa;border:1px solid #c9dbf8;margin-top:12px}
 .empty-state{background:var(--card);border:1px dashed #c9d5e5;border-radius:16px;padding:40px 20px;text-align:center;color:var(--muted);grid-column:1/-1;line-height:1.6}
 .empty-state strong{display:block;color:var(--text);margin-bottom:8px}
@@ -94,6 +232,7 @@ body.dark .reapply-banner{background:#203e68;color:#c5dcff;border-color:#294f7e}
 body.dark .close-btn,body.dark .cancel-btn{background:#263d5b;color:#dce8f8}
 body.dark .search-panel input,body.dark .search-panel select,body.dark .form-group input,body.dark .form-group textarea{background:#172944;color:#e8f0fc;border-color:#29415f}
 body.dark .empty-state{border-color:#29415f}
+body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
 @media(max-width:850px){
  .sidebar{transform:translateX(-100%);transition:transform .25s}
  .sidebar.open{transform:translateX(0)}
@@ -124,6 +263,7 @@ body.dark .empty-state{border-color:#29415f}
 }
 </style>
 </head>
+
 <body>
 <div class="layout">
 <aside class="sidebar" id="sidebar">
@@ -256,8 +396,8 @@ reapplyBanner:"Re-applying for Work ID:",
 unavailable:"This work is no longer available.",
 oldActive:"You already have an application that is not rejected for this work.",
 reapplySuccess:"Your new application was submitted successfully!",
-profileCheckError:"Unable to verify your profile. Please try again.",
-invalidPhoto:"Invalid photo URL.",popupBlocked:"Please allow pop-ups to view the photo."
+invalidPhoto:"Invalid photo URL.",popupBlocked:"Please allow pop-ups to view the photo.",
+reapplyNotAllowed:"You can re-apply only when your previous application is rejected."
 },
 ta:{
 mainMenu:"முக்கிய மெனு",account:"கணக்கு",navHome:"முகப்பு",
@@ -296,9 +436,9 @@ reapplyBanner:"மீண்டும் விண்ணப்பிக்கு�
 unavailable:"இந்த வேலை தற்போது கிடைக்கவில்லை.",
 oldActive:"இந்த வேலைக்கு நிராகரிக்கப்படாத விண்ணப்பம் ஏற்கனவே உள்ளது.",
 reapplySuccess:"உங்கள் புதிய விண்ணப்பம் வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது!",
-profileCheckError:"சுயவிவரத்தைச் சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
 invalidPhoto:"புகைப்பட URL தவறானது.",
-popupBlocked:"புகைப்படத்தைப் பார்க்க Pop-up அனுமதிக்கவும்."
+popupBlocked:"புகைப்படத்தைப் பார்க்க Pop-up அனுமதிக்கவும்.",
+reapplyNotAllowed:"முந்தைய விண்ணப்பம் நிராகரிக்கப்பட்டிருந்தால் மட்டுமே மீண்டும் விண்ணப்பிக்க முடியும்."
 }
 };
 
@@ -310,6 +450,8 @@ let selectedWork=null;
 let appliedWorkIds=new Set();
 let applicationStatusByWork=new Map();
 let selectedCategory="all";
+let worksUnsubscribe=null;
+let isSubmitting=false;
 
 const requestedWorkId=new URLSearchParams(location.search).get("workId")?.trim()||"";
 const t=()=>translations[language]||translations.en;
@@ -322,24 +464,17 @@ function setMessage(message,type=""){
  el.textContent=message;
  el.className=type;
 }
-
-/* FILTER STATE: dropdown and buttons share this function */
 function applyCategoryFilter(category){
  selectedCategory=category||"all";
- const select=document.getElementById("categoryFilter");
- select.value=selectedCategory;
-
+ document.getElementById("categoryFilter").value=selectedCategory;
  document.querySelectorAll(".filter-btn").forEach(button=>{
   button.classList.toggle("active",button.dataset.filter===selectedCategory);
  });
-
  renderWorks();
 }
-
 function changeLanguage(){
  const x=t();
  document.documentElement.lang=language;
-
  const map={
  mainMenuLabel:x.mainMenu,accountLabel:x.account,
  navHome:x.navHome,navFind:x.navFind,
@@ -353,20 +488,16 @@ function changeLanguage(){
  detailsLabel:x.details,cancelApply:x.cancel,
  submitApplication:x.submit
  };
-
  Object.entries(map).forEach(([id,value])=>{
   const el=document.getElementById(id);
   if(el)el.textContent=value;
  });
-
  document.getElementById("searchInput").placeholder=x.search;
-
  const categorySelect=document.getElementById("categoryFilter");
  categorySelect.options[0].textContent=x.allCategories;
  categorySelect.options[1].textContent=x.field;
  categorySelect.options[2].textContent=x.remote;
  categorySelect.value=selectedCategory;
-
  document.getElementById("expectedRate").placeholder=x.ratePlaceholder;
  document.getElementById("duration").placeholder=x.durationPlaceholder;
  document.getElementById("requiredTools").placeholder=x.toolsPlaceholder;
@@ -377,16 +508,13 @@ function changeLanguage(){
   document.getElementById("pageSubtitle").textContent=x.reapplySubtitle;
   document.getElementById("reapplyBanner").textContent=x.reapplyBanner+" "+requestedWorkId;
  }
-
  renderWorks();
 }
-
 function syncPreferences(){
  language=localStorage.getItem("smartwork26Language")==="ta"?"ta":"en";
  applyTheme();
  changeLanguage();
 }
-
 window.addEventListener("storage",event=>{
  if(event.key==="smartwork26Language"||event.key==="sw26_theme")syncPreferences();
 });
@@ -406,13 +534,11 @@ document.addEventListener("click",event=>{
  }
 });
 
-/* SEARCH AND FILTER EVENTS */
+/* SEARCH AND FILTER */
 document.getElementById("searchInput").addEventListener("input",renderWorks);
-
 document.getElementById("categoryFilter").addEventListener("change",event=>{
  applyCategoryFilter(event.target.value);
 });
-
 document.querySelectorAll(".filter-btn").forEach(button=>{
  button.addEventListener("click",()=>{
   applyCategoryFilter(button.dataset.filter);
@@ -429,18 +555,14 @@ function escapeHTML(value){
 function openPhotoViewer(photoUrl,workTitle="Work Photo"){
  let url;
  try{url=new URL(photoUrl)}catch(e){alert(t().invalidPhoto);return;}
-
  const allowedOrigin="https://smartwork26-media-api.babuv1358.workers.dev";
  if(url.origin!==allowedOrigin||url.pathname!=="/public-file"||!url.searchParams.get("key")){
   alert(t().invalidPhoto);return;
  }
-
  const photoTab=window.open("","_blank");
  if(!photoTab){alert(t().popupBlocked);return;}
-
  const safeTitle=escapeHTML(workTitle);
  const safePhotoUrl=escapeHTML(url.href);
-
  photoTab.document.open();
  photoTab.document.write(`<!DOCTYPE html>
 <html lang="en"><head>
@@ -492,7 +614,24 @@ document.getElementById("downloadBtn").onclick=async()=>{
  photoTab.document.close();
 }
 
-/* RENDER AVAILABLE WORK */
+/* APPLICATION STATUS HELPERS */
+function getStatusesForWork(workDocId){
+ return applicationStatusByWork.get(workDocId)||[];
+}
+function hasRejectedOnlyHistory(workDocId){
+ const statuses=getStatusesForWork(workDocId);
+ return statuses.length>0&&statuses.every(status=>status==="rejected");
+}
+function hasActiveApplication(workDocId){
+ return getStatusesForWork(workDocId).some(status=>status!=="rejected");
+}
+function canApplyToWork(workDocId){
+ if(hasActiveApplication(workDocId))return false;
+ if(requestedWorkId&&!hasRejectedOnlyHistory(workDocId))return false;
+ return true;
+}
+
+/* RENDER WORK */
 function renderWorks(){
  const grid=document.getElementById("workGrid");
  const search=document.getElementById("searchInput").value.trim().toLowerCase();
@@ -501,11 +640,11 @@ function renderWorks(){
 
  const filtered=allWorks.filter(item=>{
   const w=item.data;
+  if(w.status!=="open")return false;
   const title=String(w.title||w.workTitle||"").toLowerCase();
   const desc=String(w.description||"").toLowerCase();
   const workCategory=String(w.category||"").trim().toLowerCase();
   const selected=String(category||"all").trim().toLowerCase();
-
   return (title.includes(search)||desc.includes(search))&&
    (selected==="all"||workCategory===selected);
  });
@@ -524,7 +663,7 @@ function renderWorks(){
   const id=escapeHTML(w.workId||item.id);
   const payment=w.budgetAmount??w.payment;
   const budget=payment===null||payment===undefined||payment===""?x.negotiable:"₹"+escapeHTML(payment);
-  const isApplied=appliedWorkIds.has(item.id);
+  const isApplied=!canApplyToWork(item.id);
   const hasPhoto=typeof w.photoUrl==="string"&&w.photoUrl.trim()!=="";
   const title=w.title||w.workTitle||"Untitled Work";
 
@@ -555,17 +694,23 @@ function renderWorks(){
    openPhotoViewer(button.dataset.photo,button.dataset.title);
   });
  });
-
  grid.querySelectorAll(".apply-btn:not(:disabled)").forEach(button=>{
   button.addEventListener("click",()=>{
    const item=allWorks.find(w=>w.id===button.dataset.work);
-   if(item)openApplyModal(item);
+   if(item&&item.data.status==="open"&&canApplyToWork(item.id)){
+    openApplyModal(item);
+   }else{
+    setMessage(x.unavailable,"error");
+   }
   });
  });
 }
 
-/* APPLICATION MODAL */
+/* MODAL */
 function openApplyModal(item){
+ if(!item||item.data.status!=="open"||!canApplyToWork(item.id)){
+  setMessage(t().unavailable,"error");return;
+ }
  selectedWork=item;
  document.getElementById("selectedWorkTitle").textContent=
   (item.data.title||item.data.workTitle||"")+" ("+(item.data.workId||item.id)+")";
@@ -607,6 +752,7 @@ function currentText(){return translations[language]||translations.en;}
 
 firebaseAuth.onAuthStateChanged(async user=>{
  currentUser=user;
+
  if(!user){
   document.getElementById("userName").textContent="Guest";
   document.getElementById("userId").textContent="";
@@ -633,29 +779,15 @@ firebaseAuth.onAuthStateChanged(async user=>{
   }
 
   await loadMyApplications();
-  await loadWorks();
+  startLiveWorksListener();
+
  }catch(error){
   console.error("Find Work initialization:",error);
   setMessage(currentText().loadError,"error");
  }
 });
 
-async function loadWorks(){
- const snapshot=await firestore.collection("works").where("status","==","open").get();
-
- allWorks=snapshot.docs.map(doc=>({id:doc.id,data:doc.data()}))
-  .filter(item=>item.data.createdBy!==currentUser.uid);
-
- if(requestedWorkId){
-  allWorks=allWorks.filter(item=>
-   String(item.data.workId||"").toLowerCase()===requestedWorkId.toLowerCase()
-  );
-  if(!allWorks.length)setMessage(currentText().unavailable,"error");
- }
-
- renderWorks();
-}
-
+/* LOAD USER APPLICATIONS */
 async function loadMyApplications(){
  const snapshot=await firestore.collection("applications")
   .where("userId","==",currentUser.uid).get();
@@ -673,10 +805,52 @@ async function loadMyApplications(){
    applicationStatusByWork.set(workDocId,[]);
   }
   applicationStatusByWork.get(workDocId).push(status);
+
   if(status!=="rejected")appliedWorkIds.add(workDocId);
  });
 }
 
+/* LIVE OPEN WORK LISTENER */
+function startLiveWorksListener(){
+ if(worksUnsubscribe)worksUnsubscribe();
+
+ worksUnsubscribe=firestore.collection("works")
+  .where("status","==","open")
+  .onSnapshot(snapshot=>{
+   allWorks=snapshot.docs
+    .map(doc=>({id:doc.id,data:doc.data()}))
+    .filter(item=>item.data.createdBy!==currentUser.uid);
+
+   if(requestedWorkId){
+    allWorks=allWorks.filter(item=>
+     String(item.data.workId||"").toLowerCase()===requestedWorkId.toLowerCase()
+    );
+
+    if(!allWorks.length){
+     setMessage(currentText().unavailable,"error");
+     document.getElementById("workGrid").innerHTML=
+      `<div class="empty-state"><strong>${currentText().unavailable}</strong></div>`;
+     document.getElementById("resultsCount").textContent="0 "+currentText().works;
+     return;
+    }
+
+    const workDocId=allWorks[0].id;
+    if(!hasRejectedOnlyHistory(workDocId)){
+     allWorks=[];
+     setMessage(currentText().reapplyNotAllowed,"error");
+     renderWorks();
+     return;
+    }
+   }
+
+   renderWorks();
+  },error=>{
+   console.error("Live work listener:",error);
+   setMessage(currentText().loadError,"error");
+  });
+}
+
+/* PROFILE VALIDATION */
 function isProfileComplete(profile){
  const name=profile.fullName||profile.name||"";
  const mobile=profile.mobile||profile.mobileNumber||"";
@@ -687,6 +861,8 @@ function isProfileComplete(profile){
 document.getElementById("applicationForm").addEventListener("submit",async event=>{
  event.preventDefault();
 
+ if(isSubmitting)return;
+
  const button=document.getElementById("submitApplication");
  const x=currentText();
 
@@ -696,17 +872,26 @@ document.getElementById("applicationForm").addEventListener("submit",async event
  if(!selectedWork)return;
 
  const selectedItem=selectedWork;
+ const workDocId=selectedItem.id;
 
  try{
+  isSubmitting=true;
+  button.disabled=true;
+  button.textContent=x.submitting;
+
   const profileSnap=await firestore.collection("users").doc(currentUser.uid).get();
 
   if(!profileSnap.exists){
-   setMessage(x.profileIncomplete,"error");closeApplyModal();return;
+   setMessage(x.profileIncomplete,"error");
+   closeApplyModal();
+   return;
   }
 
   const profile=profileSnap.data();
   if(!isProfileComplete(profile)){
-   setMessage(x.profileIncomplete,"error");closeApplyModal();return;
+   setMessage(x.profileIncomplete,"error");
+   closeApplyModal();
+   return;
   }
 
   const expectedRate=document.getElementById("expectedRate").value.trim();
@@ -716,16 +901,8 @@ document.getElementById("applicationForm").addEventListener("submit",async event
 
   if(!expectedRate||!duration)return;
 
-  button.disabled=true;
-  button.textContent=x.submitting;
-
-  const workDocId=selectedItem.id;
-  const workRef=firestore.collection("works").doc(workDocId);
-  const counterRef=firestore.collection("counters").doc("applicationIdCounter");
-  const lockId=workDocId+"_"+currentUser.uid;
-  const lockRef=firestore.collection("applicationLocks").doc(lockId);
-  const applicationRef=firestore.collection("applications").doc();
-
+  /* Check previous application records before transaction.
+     The application lock below is the final concurrency guard. */
   const previousSnapshot=await firestore.collection("applications")
    .where("userId","==",currentUser.uid)
    .where("workDocId","==",workDocId).get();
@@ -739,6 +916,12 @@ document.getElementById("applicationForm").addEventListener("submit",async event
    return;
   }
 
+  const workRef=firestore.collection("works").doc(workDocId);
+  const counterRef=firestore.collection("counters").doc("applicationIdCounter");
+  const lockId=workDocId+"_"+currentUser.uid;
+  const lockRef=firestore.collection("applicationLocks").doc(lockId);
+  const applicationRef=firestore.collection("applications").doc();
+
   const result=await firestore.runTransaction(async transaction=>{
    const workSnapshot=await transaction.get(workRef);
    const counterSnapshot=await transaction.get(counterRef);
@@ -749,8 +932,14 @@ document.getElementById("applicationForm").addEventListener("submit",async event
    if(!workSnapshot.exists)throw new Error("WORK_NOT_FOUND");
 
    const latestWork=workSnapshot.data();
+
    if(latestWork.status!=="open")throw new Error("WORK_NOT_OPEN");
    if(latestWork.createdBy===currentUser.uid)throw new Error("CANNOT_APPLY_OWN_WORK");
+
+   if(requestedWorkId&&
+      String(latestWork.workId||"").toLowerCase()!==requestedWorkId.toLowerCase()){
+    throw new Error("WORK_ID_MISMATCH");
+   }
 
    if(lockSnapshot.exists){
     const lockData=lockSnapshot.data();
@@ -763,6 +952,13 @@ document.getElementById("applicationForm").addEventListener("submit",async event
        lockData.ownerId!==latestWork.createdBy){
      throw new Error("LOCK_DATA_MISMATCH");
     }
+   }else if(previousSnapshot.docs.length>0){
+    /* Existing application records without a matching lock:
+       allow only when every previous application is rejected. */
+    const everyPreviousRejected=previousSnapshot.docs.every(doc=>
+     String(doc.data().status||"").toLowerCase()==="rejected"
+    );
+    if(!everyPreviousRejected)throw new Error("APPLICATION_ALREADY_ACTIVE");
    }
 
    const lastNumber=counterSnapshot.exists?
@@ -814,6 +1010,7 @@ document.getElementById("applicationForm").addEventListener("submit",async event
     updatedAt:firebase.firestore.FieldValue.serverTimestamp()
    });
    transaction.set(applicationRef,newApplication);
+
    if(lockSnapshot.exists)transaction.update(lockRef,newLock);
    else transaction.set(lockRef,newLock);
 
@@ -835,7 +1032,9 @@ document.getElementById("applicationForm").addEventListener("submit",async event
  }catch(error){
   console.error("Application error:",error);
 
-  if(error.message==="WORK_NOT_FOUND"||error.message==="WORK_NOT_OPEN"){
+  if(error.message==="WORK_NOT_FOUND"||
+     error.message==="WORK_NOT_OPEN"||
+     error.message==="WORK_ID_MISMATCH"){
    setMessage(x.unavailable,"error");
   }else if(error.message==="APPLICATION_ALREADY_ACTIVE"){
    setMessage(x.already,"error");
@@ -846,10 +1045,17 @@ document.getElementById("applicationForm").addEventListener("submit",async event
   }else{
    setMessage(x.error+" "+(error.code||error.message||""),"error");
   }
+
  }finally{
+  isSubmitting=false;
   button.disabled=false;
   button.textContent=currentText().submit;
  }
+});
+
+/* CLEANUP */
+window.addEventListener("beforeunload",()=>{
+ if(worksUnsubscribe)worksUnsubscribe();
 });
 </script>
 </body>
