@@ -46,21 +46,24 @@ button{cursor:pointer}
  max-width:850px;
  margin:0 auto;
 }
-
 .header{
  background:linear-gradient(110deg,#102b52,#2864df);
  color:white;
- padding:18px 20px;
- border-radius:14px;
- box-shadow:var(--shadow);
+ padding:18px 15px;
+ border-radius:0;
+ box-shadow:none;
+ margin-top:-18px;
  margin-bottom:20px;
+ width:100vw;
+ margin-left:calc(50% - 50vw);
 }
-
+ 
 .brand{
  font-size:19px;
  font-weight:800;
  letter-spacing:.4px;
 }
+
 
 .tagline{
  font-size:11px;
@@ -409,16 +412,19 @@ body.dark .photo-edit{
  border-color:var(--card);
 }
 
-@media(max-width:600px){
+ @media(max-width:600px){
  body{padding:14px 12px}
 
  .header{
-  padding:16px;
+  padding:16px 15px;
  }
 
  .brand{font-size:17px}
 
  .page-heading{font-size:19px}
+
+ /* Remaining existing mobile CSS */
+}
 
  .card{
   padding:16px;
