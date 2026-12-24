@@ -1535,36 +1535,35 @@ onAuthStateChanged(auth,async user=>{
   // Load account language preference from Firestore.
 // Load Dashboard language preference
 
-const savedLanguage =
- localStorage.getItem("sw26_language") ||
- localStorage.getItem("smartwork26Language");
+// Load the same language preference used by Worker Dashboard
 
-if(savedLanguage==="ta" || savedLanguage==="en"){
+const userSnap = await getDoc(
+ doc(db,"users",user.uid)
+);
 
- lang=savedLanguage;
+if(userSnap.exists()){
+
+ const preference = userSnap.data().languagePreference;
+
+ if(preference==="ta" || preference==="en"){
+  lang = preference;
+ }else{
+  lang = localStorage.getItem("smartwork26Language") || "en";
+ }
 
 }else{
 
- const userSnap=await getDoc(
-  doc(db,"users",user.uid)
- );
-
- if(userSnap.exists()){
-
-  const preference=userSnap.data().languagePreference;
-
-  lang=preference==="ta"?"ta":"en";
-
- }else{
-
-  lang="en";
-
- }
+ lang = localStorage.getItem("smartwork26Language") || "en";
 
 }
 
+// Synchronize dashboard language key
+localStorage.setItem("smartwork26Language",lang);
+
+applyTheme();
 applyLanguage();
-  
+
+await loadCompletedWork(user);
   // Use dashboard-selected theme.
 
   applyTheme();
