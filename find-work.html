@@ -289,6 +289,25 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
   color: var(--text-color, #222);
 } 
 */
+ .application-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+
+.application-label-row label {
+  margin-bottom: 0;
+}
+
+.owner-hint {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  text-align: right;
+}
  
 </style>
 </head>
@@ -382,15 +401,31 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
 
   <div class="owner-info-item">
     <span>Time Allowed</span>
-    <strong id="ownerDurationInfo">Not Specified</strong>
-  </div>
-    </div>-->
+    <strong id="ownerDurationInfo">Not Specified</strong>-->
+<!--  </div>
+    </div>
     <label for="expectedRate" id="rateLabel">Expected Rate *</label>
-    <input id="expectedRate" type="text" required placeholder="Enter your expected rate">
+    <input id="expectedRate" type="text" required placeholder="Enter your expected rate">-->
+  <div class="application-label-row">
+  <label for="expectedRate" id="rateLabel">Expected Rate *</label>
+  <span class="owner-hint" id="ownerBudgetInfo">Budget - Not Specified</span>
+</div>
+<input id="expectedRate" type="text" required placeholder="Enter your expected rate">
+
+    
    </div>
    <div class="form-group">
-    <label for="duration" id="durationLabel">Estimated Time to Complete *</label>
-    <input id="duration" type="text" required placeholder="Example: 2 days">
+
+    
+  <!--  <label for="duration" id="durationLabel">Estimated Time to Complete *</label>
+    <input id="duration" type="text" required placeholder="Example: 2 days">-->
+<div class="application-label-row">
+  <label for="duration" id="durationLabel">Estimated Time to Complete *</label>
+  <span class="owner-hint" id="ownerDurationInfo">Time Allowed - Not Specified</span>
+</div>
+<input id="duration" type="text" required placeholder="Example: 2 days">
+
+    
    </div>
    <div class="form-group">
     <label for="requiredTools" id="toolsLabel">Required Resources / Materials</label>
@@ -767,6 +802,23 @@ function openApplyModal(item){
 
 //document.getElementById("ownerDurationInfo").textContent =
 //  ownerDuration || "Not Specified";
+const ownerBudget =
+  item.data.budgetAmount ?? item.data.payment ?? null;
+
+const ownerDuration = item.data.workDuration || null;
+
+document.getElementById("ownerBudgetInfo").textContent =
+  ownerBudget !== null && ownerBudget !== ""
+    ? "Budget - ₹" + Number(ownerBudget).toLocaleString("en-IN")
+    : "Budget - Not Specified";
+
+document.getElementById("ownerDurationInfo").textContent =
+  ownerDuration
+    ? "Time Allowed - " + ownerDuration
+    : "Time Allowed - Not Specified";
+
+ 
+
  
  document.getElementById("selectedWorkTitle").textContent=
   (item.data.title||item.data.workTitle||"")+" ("+(item.data.workId||item.id)+")";
