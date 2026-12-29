@@ -684,12 +684,7 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
 
  
 
- <div class="filter-row" id="filterRow">
-  <button class="filter-btn active" data-filter="all" id="filterAll" type="button">All Work</button>
-  <button class="filter-btn" data-filter="Field Work" id="filterField" type="button">Field Work</button>
-  <button class="filter-btn" data-filter="Remote Work" id="filterRemote" type="button">Remote Work</button>
- </div>
-
+ 
  <div class="results-heading">
   <h2 id="availableTitle">Available Work</h2>
   <span class="results-count" id="resultsCount">0 works</span>
@@ -865,9 +860,9 @@ function setMessage(message,type=""){
 function applyCategoryFilter(category){
  selectedCategory=category||"all";
  document.getElementById("categoryFilter").value=selectedCategory;
- document.querySelectorAll(".filter-btn").forEach(button=>{
-  button.classList.toggle("active",button.dataset.filter===selectedCategory);
- });
+// document.querySelectorAll(".filter-btn").forEach(button=>{
+//  button.classList.toggle("active",button.dataset.filter===selectedCategory);
+// });
  renderWorks();
 }
 function changeLanguage(){
@@ -969,11 +964,11 @@ document.getElementById("categoryFilter")
   applyCategoryFilter(event.target.value);
  });
 
-document.querySelectorAll(".filter-btn").forEach(button=>{
- button.addEventListener("click",()=>{
-  applyCategoryFilter(button.dataset.filter);
- });
-});
+//document.querySelectorAll(".filter-btn").forEach(button=>{
+ //button.addEventListener("click",()=>{
+//  applyCategoryFilter(button.dataset.filter);
+// });
+//});
 
 [
  "locationFilter",
@@ -1008,9 +1003,9 @@ document.getElementById("clearFilters")
 
   selectedCategory="all";
 
-  document.querySelectorAll(".filter-btn").forEach(button=>{
-   button.classList.toggle("active",button.dataset.filter==="all");
-  });
+ // document.querySelectorAll(".filter-btn").forEach(button=>{
+//   button.classList.toggle("active",button.dataset.filter==="all");
+//  });
 
   renderWorks();
  });
