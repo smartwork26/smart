@@ -308,6 +308,82 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
   color: var(--green);
   text-align: right;
 }
+ /* FIND WORK FILTER DESIGN */
+
+.search-panel {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  align-items: end;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.filter-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.filter-field input,
+.filter-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+  font-size: 12px;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+  border-color: var(--blue);
+}
+
+#clearFilters {
+  min-height: 45px;
+  padding: 11px 16px;
+  border: 1px solid var(--red);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--red);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#clearFilters:hover {
+  background: #fff0ef;
+}
+
+@media(max-width:850px) {
+  .search-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:480px) {
+  .search-panel {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .filter-field input,
+  .filter-field select {
+    min-height: 44px;
+  }
+
+  #clearFilters {
+    width: 100%;
+  }
+}
  
 </style>
 </head>
@@ -684,15 +760,70 @@ document.addEventListener("click",event=>{
 });
 
 /* SEARCH AND FILTER */
-document.getElementById("searchInput").addEventListener("input",renderWorks);
-document.getElementById("categoryFilter").addEventListener("change",event=>{
- applyCategoryFilter(event.target.value);
-});
+//document.getElementById("searchInput").addEventListener("input",renderWorks);
+//document.getElementById("categoryFilter").addEventListener("change",event=>{
+// applyCategoryFilter(event.target.value);
+//});
+//document.querySelectorAll(".filter-btn").forEach(button=>{
+// button.addEventListener("click",()=>{
+//  applyCategoryFilter(button.dataset.filter);
+// });
+//});
+ /* SEARCH AND FILTER */
+
+document.getElementById("searchInput")
+ .addEventListener("input",renderWorks);
+
+document.getElementById("categoryFilter")
+ .addEventListener("change",event=>{
+  applyCategoryFilter(event.target.value);
+ });
+
 document.querySelectorAll(".filter-btn").forEach(button=>{
  button.addEventListener("click",()=>{
   applyCategoryFilter(button.dataset.filter);
  });
 });
+
+[
+ "locationFilter",
+ "durationFilter",
+ "minBudgetFilter",
+ "maxBudgetFilter"
+].forEach(id=>{
+ document.getElementById(id)
+  .addEventListener("input",renderWorks);
+});
+
+[
+ "paymentTypeFilter",
+ "datePostedFilter",
+ "sortFilter"
+].forEach(id=>{
+ document.getElementById(id)
+  .addEventListener("change",renderWorks);
+});
+
+document.getElementById("clearFilters")
+ .addEventListener("click",()=>{
+  document.getElementById("searchInput").value="";
+  document.getElementById("categoryFilter").value="all";
+  document.getElementById("locationFilter").value="";
+  document.getElementById("durationFilter").value="";
+  document.getElementById("minBudgetFilter").value="";
+  document.getElementById("maxBudgetFilter").value="";
+  document.getElementById("paymentTypeFilter").value="all";
+  document.getElementById("datePostedFilter").value="";
+  document.getElementById("sortFilter").value="latest";
+
+  selectedCategory="all";
+
+  document.querySelectorAll(".filter-btn").forEach(button=>{
+   button.classList.toggle("active",button.dataset.filter==="all");
+  });
+
+  renderWorks();
+ });
 
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,char=>({
@@ -784,26 +915,93 @@ function canApplyToWork(workDocId){
 function renderWorks(){
  const grid=document.getElementById("workGrid");
  const search=document.getElementById("searchInput").value.trim().toLowerCase();
- const category=selectedCategory;
+ const category=document.getElementById("categoryFilter").value;
+ const locationValue=document.getElementById("locationFilter").value.trim().toLowerCase();
+ const durationValue=document.getElementById("durationFilter").value.trim().toLowerCase();
+ const minBudget=document.getElementById("minBudgetFilter").value;
+ const maxBudget=document.getElementById("maxBudgetFilter").value;
+ const paymentType=document.getElementById("paymentTypeFilter").value;
+ const datePosted=document.getElementById("datePostedFilter").value;
+ const sortBy=document.getElementById("sortFilter").value;
  const x=t();
 
- const filtered=allWorks.filter(item=>{
+ let filtered=allWorks.filter(item=>{
   const w=item.data;
+
   if(w.status!=="open")return false;
+
   const title=String(w.title||w.workTitle||"").toLowerCase();
   const desc=String(w.description||"").toLowerCase();
-  const workCategory=String(w.category||"").trim().toLowerCase();
-  const selected=String(category||"all").trim().toLowerCase();
-  return (title.includes(search)||desc.includes(search))&&
-   (selected==="all"||workCategory===selected);
+  const workId=String(w.workId||item.id).toLowerCase();
+  const workCategory=String(w.category||"").toLowerCase();
+  const workLocation=String(w.location||"").toLowerCase();
+  const workDuration=String(w.workDuration||"").toLowerCase();
+  const type=String(w.paymentType||"negotiable").toLowerCase();
+
+  const budgetValue=w.budgetAmount??w.payment;
+  const budget=Number(budgetValue);
+  const hasBudget=budgetValue!==null&&budgetValue!==undefined&&budgetValue!==""&&Number.isFinite(budget);
+
+  if(search&&!title.includes(search)&&!desc.includes(search)&&!workId.includes(search))return false;
+
+  if(category!=="all"&&workCategory!==category.toLowerCase())return false;
+
+  if(locationValue&&!workLocation.includes(locationValue))return false;
+
+  if(durationValue&&!workDuration.includes(durationValue))return false;
+
+  if(minBudget!==""&&(!hasBudget||budget<Number(minBudget)))return false;
+
+  if(maxBudget!==""&&(!hasBudget||budget>Number(maxBudget)))return false;
+
+  if(paymentType!=="all"&&type!==paymentType)return false;
+
+  if(datePosted){
+   const posted=w.createdAt?.toDate?w.createdAt.toDate():new Date(w.createdAt);
+   if(isNaN(posted.getTime()))return false;
+
+   const selectedDate=new Date(datePosted+"T00:00:00");
+   const nextDate=new Date(selectedDate);
+   nextDate.setDate(nextDate.getDate()+1);
+
+   if(posted<selectedDate||posted>=nextDate)return false;
+  }
+
+  return true;
+ });
+
+ function getBudget(item){
+  const value=item.data.budgetAmount??item.data.payment;
+  return value===null||value===undefined||value===""?null:Number(value);
+ }
+
+ function getPostedDate(item){
+  const value=item.data.createdAt;
+  if(value?.toDate)return value.toDate().getTime();
+  const date=new Date(value);
+  return isNaN(date.getTime())?0:date.getTime();
+ }
+
+ filtered.sort((a,b)=>{
+  if(sortBy==="lowest"||sortBy==="highest"){
+   const av=getBudget(a);
+   const bv=getBudget(b);
+
+   if(av===null&&bv===null)return 0;
+   if(av===null)return 1;
+   if(bv===null)return -1;
+
+   return sortBy==="lowest"?av-bv:bv-av;
+  }
+
+  return getPostedDate(b)-getPostedDate(a);
  });
 
  document.getElementById("resultsCount").textContent=
   filtered.length+" "+(filtered.length===1?x.work:x.works);
 
  if(!filtered.length){
-  const none=allWorks.length===0;
-  grid.innerHTML=`<div class="empty-state"><strong>${none?x.noWorks:x.noMatch}</strong>${none?x.noWorksText:x.noMatchText}</div>`;
+  grid.innerHTML=`<div class="empty-state"><strong>${x.noMatch}</strong>${x.noMatchText}</div>`;
   return;
  }
 
@@ -843,6 +1041,7 @@ function renderWorks(){
    openPhotoViewer(button.dataset.photo,button.dataset.title);
   });
  });
+
  grid.querySelectorAll(".apply-btn:not(:disabled)").forEach(button=>{
   button.addEventListener("click",()=>{
    const item=allWorks.find(w=>w.id===button.dataset.work);
@@ -854,6 +1053,7 @@ function renderWorks(){
   });
  });
 }
+  
 
 /* MODAL */
 function openApplyModal(item){
