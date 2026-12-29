@@ -384,6 +384,102 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
     width: 100%;
   }
 }
+ /* COMPACT SMART SEARCH */
+
+.search-panel {
+  display: block;
+  padding: 14px;
+}
+
+.main-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.main-search-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 0 13px;
+}
+
+.main-search-box span {
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.main-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  min-height: 46px;
+  padding: 10px 0;
+  background: transparent;
+  color: var(--text);
+}
+
+#toggleMoreFilters {
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--blue);
+  border-radius: 10px;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.advanced-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.advanced-filters.hidden {
+  display: none !important;
+}
+
+.advanced-filters #clearFilters {
+  min-height: 45px;
+  border: 1px solid var(--red);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--red);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media(max-width:700px) {
+  .advanced-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:450px) {
+  .main-search-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #toggleMoreFilters {
+    width: 100%;
+  }
+
+  .advanced-filters {
+    grid-template-columns: 1fr;
+  }
+}
  
 </style>
 </head>
@@ -439,7 +535,7 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
    <option value="Remote Work">Remote Work</option>
   </select>
  </div>-->
-<div class="search-panel" id="searchPanel">
+   <!--<div class="search-panel" id="searchPanel">
 
   <div class="filter-field">
     <label for="searchInput">Search Work</label>
@@ -507,6 +603,83 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
     Clear All Filters
   </button>
 
+</div>  -->
+ <div class="search-panel" id="searchPanel">
+
+  <div class="main-search-row">
+    <div class="main-search-box">
+      <span>⌕</span>
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search work, budget, duration, location..."
+      >
+    </div>
+
+    <button type="button" id="toggleMoreFilters">
+      ☷ More Filters
+    </button>
+  </div>
+
+  <div id="advancedFilters" class="advanced-filters hidden">
+
+    <div class="filter-field">
+      <label for="categoryFilter">Work Category</label>
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="Field Work">Field Work</option>
+        <option value="Remote Work">Remote Work</option>
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label for="locationFilter">Area / Location</label>
+      <input id="locationFilter" type="text">
+    </div>
+
+    <div class="filter-field">
+      <label for="durationFilter">Work Duration</label>
+      <input id="durationFilter" type="text">
+    </div>
+
+    <div class="filter-field">
+      <label for="minBudgetFilter">Minimum Budget (₹)</label>
+      <input id="minBudgetFilter" type="number" min="0">
+    </div>
+
+    <div class="filter-field">
+      <label for="maxBudgetFilter">Maximum Budget (₹)</label>
+      <input id="maxBudgetFilter" type="number" min="0">
+    </div>
+
+    <div class="filter-field">
+      <label for="paymentTypeFilter">Payment Rate</label>
+      <select id="paymentTypeFilter">
+        <option value="all">All Payment Rates</option>
+        <option value="fixed">Fixed</option>
+        <option value="negotiable">Negotiable</option>
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label for="datePostedFilter">Date Posted</label>
+      <input id="datePostedFilter" type="date">
+    </div>
+
+    <div class="filter-field">
+      <label for="sortFilter">Sort By</label>
+      <select id="sortFilter">
+        <option value="latest">Latest Posted</option>
+        <option value="lowest">Lowest Amount</option>
+        <option value="highest">Highest Amount</option>
+      </select>
+    </div>
+
+    <button type="button" id="clearFilters">
+      Clear All Filters
+    </button>
+
+  </div>
 </div>
 
  
@@ -769,7 +942,24 @@ document.addEventListener("click",event=>{
 //  applyCategoryFilter(button.dataset.filter);
 // });
 //});
+
+
+ 
  /* SEARCH AND FILTER */
+ /* MORE FILTERS TOGGLE */
+
+const toggleMoreFilters =
+ document.getElementById("toggleMoreFilters");
+
+const advancedFilters =
+ document.getElementById("advancedFilters");
+
+toggleMoreFilters.addEventListener("click",()=>{
+ const isHidden=advancedFilters.classList.toggle("hidden");
+
+ toggleMoreFilters.textContent =
+  isHidden ? "☷ More Filters" : "✕ Hide Filters";
+});
 
 document.getElementById("searchInput")
  .addEventListener("input",renderWorks);
