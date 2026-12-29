@@ -261,7 +261,7 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
  .status-badge{font-size:9px;padding:5px 7px}
  .modal-actions{flex-direction:column}
 }
- .owner-work-info {
+/* .owner-work-info {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
@@ -287,7 +287,8 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
   font-size: 16px;
   font-weight: 700;
   color: var(--text-color, #222);
-}
+} 
+*/
  
 </style>
 </head>
@@ -368,9 +369,12 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
    <button class="close-btn" id="closeModal" type="button">×</button>
   </div>
   <p class="modal-subtitle" id="selectedWorkTitle"></p>
+  
   <form id="applicationForm">
+   
    <div class="form-group">
-    <div class="owner-work-info">
+    
+  <!--  <div class="owner-work-info">
   <div class="owner-info-item">
     <span>Budget</span>
     <strong id="ownerBudgetInfo">Not Specified</strong>
@@ -380,7 +384,7 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
     <span>Time Allowed</span>
     <strong id="ownerDurationInfo">Not Specified</strong>
   </div>
-    </div>
+    </div>-->
     <label for="expectedRate" id="rateLabel">Expected Rate *</label>
     <input id="expectedRate" type="text" required placeholder="Enter your expected rate">
    </div>
@@ -751,18 +755,19 @@ function openApplyModal(item){
   setMessage(t().unavailable,"error");return;
  }
  selectedWork=item;
- const ownerBudget =
-  item.data.budgetAmount ?? item.data.payment ?? null;
+// const ownerBudget =
+//  item.data.budgetAmount ?? item.data.payment ?? null;
+//
+//const ownerDuration = item.data.workDuration || null;
+//
+//document.getElementById("ownerBudgetInfo").textContent =
+//  ownerBudget !== null && ownerBudget !== ""
+//    ? "₹" + Number(ownerBudget).toLocaleString("en-IN")
+//    : "Not Specified";
 
-const ownerDuration = item.data.workDuration || null;
-
-document.getElementById("ownerBudgetInfo").textContent =
-  ownerBudget !== null && ownerBudget !== ""
-    ? "₹" + Number(ownerBudget).toLocaleString("en-IN")
-    : "Not Specified";
-
-document.getElementById("ownerDurationInfo").textContent =
-  ownerDuration || "Not Specified";
+//document.getElementById("ownerDurationInfo").textContent =
+//  ownerDuration || "Not Specified";
+ 
  document.getElementById("selectedWorkTitle").textContent=
   (item.data.title||item.data.workTitle||"")+" ("+(item.data.workId||item.id)+")";
  document.getElementById("applicationForm").reset();
