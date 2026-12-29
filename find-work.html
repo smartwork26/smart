@@ -355,14 +355,85 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
  <div id="reapplyBanner" class="reapply-banner hidden"></div>
  <div id="message"></div>
 
- <div class="search-panel" id="searchPanel">
+<!-- <div class="search-panel" id="searchPanel">
   <input id="searchInput" type="search" placeholder="Search by work title or description">
   <select id="categoryFilter">
    <option value="all">All Categories</option>
    <option value="Field Work">Field Work</option>
    <option value="Remote Work">Remote Work</option>
   </select>
- </div>
+ </div>-->
+<div class="search-panel" id="searchPanel">
+
+  <div class="filter-field">
+    <label for="searchInput">Search Work</label>
+    <input id="searchInput" type="search"
+      placeholder="Work Title or Work ID">
+  </div>
+
+  <div class="filter-field">
+    <label for="categoryFilter">Work Category</label>
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+      <option value="Field Work">Field Work</option>
+      <option value="Remote Work">Remote Work</option>
+    </select>
+  </div>
+
+  <div class="filter-field">
+    <label for="locationFilter">Area / Location</label>
+    <input id="locationFilter" type="text"
+      placeholder="Enter area or location">
+  </div>
+
+  <div class="filter-field">
+    <label for="durationFilter">Work Duration</label>
+    <input id="durationFilter" type="text"
+      placeholder="Example: 5 days">
+  </div>
+
+  <div class="filter-field">
+    <label for="minBudgetFilter">Minimum Budget (₹)</label>
+    <input id="minBudgetFilter" type="number"
+      min="0" placeholder="Minimum amount">
+  </div>
+
+  <div class="filter-field">
+    <label for="maxBudgetFilter">Maximum Budget (₹)</label>
+    <input id="maxBudgetFilter" type="number"
+      min="0" placeholder="Maximum amount">
+  </div>
+
+  <div class="filter-field">
+    <label for="paymentTypeFilter">Payment Rate</label>
+    <select id="paymentTypeFilter">
+      <option value="all">All Payment Rates</option>
+      <option value="fixed">Fixed</option>
+      <option value="negotiable">Negotiable</option>
+    </select>
+  </div>
+
+  <div class="filter-field">
+    <label for="datePostedFilter">Date Posted</label>
+    <input id="datePostedFilter" type="date">
+  </div>
+
+  <div class="filter-field">
+    <label for="sortFilter">Sort By</label>
+    <select id="sortFilter">
+      <option value="latest">Latest Posted</option>
+      <option value="lowest">Lowest Amount</option>
+      <option value="highest">Highest Amount</option>
+    </select>
+  </div>
+
+  <button type="button" id="clearFilters">
+    Clear All Filters
+  </button>
+
+</div>
+
+ 
 
  <div class="filter-row" id="filterRow">
   <button class="filter-btn active" data-filter="all" id="filterAll" type="button">All Work</button>
