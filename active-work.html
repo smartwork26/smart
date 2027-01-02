@@ -115,6 +115,30 @@ body.dark .history.rejected{border-left-color:#e45b62}
  .summary-card h2{font-size:19px}
  .row{gap:8px}
 }
+ /* PAY NOW BUTTON */
+.pay-now{
+ background:linear-gradient(110deg,#b86a16,#e59a32);
+ color:#fff;
+ border:0;
+ border-radius:25px;
+ padding:10px 20px;
+ font-size:13px;
+ font-weight:700;
+ box-shadow:0 4px 10px rgba(184,106,22,.22);
+ transition:transform .15s ease,box-shadow .15s ease;
+ position:relative;
+ overflow:hidden;
+}
+
+.pay-now:active{
+ transform:scale(.93);
+ box-shadow:0 2px 5px rgba(184,106,22,.2);
+}
+
+.pay-now:focus-visible{
+ outline:3px solid #f5bd75;
+ outline-offset:3px;
+}
 </style>
 </head>
 
@@ -359,7 +383,30 @@ async function loadWorks(){
       </div>
       <span class="status">${escapeHTML(status.toUpperCase())}</span>
      </div>
-     <button class="primary" onclick="openCompletion('${item.applicationId}','${item.workDocId}')">View Details</button>
+
+
+
+<div class="row" style="margin-top:8px">
+ <button class="primary"
+  onclick="openCompletion('${item.applicationId}','${item.workDocId}')">
+  View Details
+ </button>
+
+ ${String(item.application.status||"").toLowerCase()==="accepted" ? `
+ <button class="pay-now"
+  onclick="openPaymentPage('${item.workDocId}')">
+  Pay Now →
+ </button>
+ ` : ""}
+</div>
+
+
+
+
+
+
+
+     
     </div>
    `;
   }).join("");
@@ -421,6 +468,20 @@ async function openCompletion(applicationId,workDocId){
  }
 }
 window.openCompletion=openCompletion;
+ function openPaymentPage(workDocId){
+ const button=document.activeElement;
+
+ if(button){
+  button.style.transform="scale(.93)";
+  button.style.opacity=".75";
+ }
+
+ setTimeout(()=>{
+  location.href="payment.html?workId="+encodeURIComponent(workDocId);
+ },180);
+}
+
+window.openPaymentPage=openPaymentPage;
 
 /* PRIVATE ATTACHMENT BUTTONS */
 function renderFileButtons(files,type){
