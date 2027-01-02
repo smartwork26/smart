@@ -1232,7 +1232,18 @@ function openApplyModal(item){
 
  // Hide Expected Rate completely for Fixed payment.
  document.getElementById("expectedRateGroup").classList.toggle("hidden",isFixed);
- document.getElementById("expectedRate").required=!isFixed;
+// document.getElementById("expectedRate").required=!isFixed;
+ 
+ const hasOwnerAmount =
+ ownerBudget!==null &&
+ ownerBudget!==undefined &&
+ ownerBudget!=="" &&
+ Number.isFinite(Number(ownerBudget)) &&
+ Number(ownerBudget)>0;
+
+document.getElementById("expectedRate").required =
+ !isFixed && !hasOwnerAmount;
+ 
 
  // Show fixed amount and agreement checkbox only for Fixed.
  document.getElementById("fixedAgreementGroup").classList.toggle("hidden",!isFixed);
@@ -1446,10 +1457,28 @@ document.getElementById("applicationForm").addEventListener("submit",async event
   }
 
   // Negotiable payment: expected rate remains compulsory.
-  if(paymentType==="negotiable"&&!expectedRate){
-   document.getElementById("applicationFormMessage").textContent=x.rate;
-   return;
-  }
+//1//  if(paymentType==="negotiable"&&!expectedRate){
+ //2//  document.getElementById("applicationFormMessage").textContent=x.rate;
+ //3//  return;
+//4//  }
+const ownerAmount =
+ selectedItem.data.budgetAmount ??
+ selectedItem.data.payment ??
+ null;
+
+const hasOwnerAmount =
+ ownerAmount!==null &&
+ ownerAmount!==undefined &&
+ ownerAmount!=="" &&
+ Number.isFinite(Number(ownerAmount)) &&
+ Number(ownerAmount)>0;
+
+if(paymentType==="negotiable"&&!hasOwnerAmount&&!expectedRate){
+ document.getElementById("applicationFormMessage").textContent=x.rate;
+ return;
+}
+  
+  
 
   // Estimated time is compulsory for both payment types.
   if(!duration){
