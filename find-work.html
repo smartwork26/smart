@@ -1243,7 +1243,28 @@ function openApplyModal(item){
 
 document.getElementById("expectedRate").required =
  !isFixed && !hasOwnerAmount;
- 
+ const rateLabel = document.getElementById("rateLabel");
+const expectedRateInput = document.getElementById("expectedRate");
+const isTamil = /[அ-ஹ]/.test(t().rate);
+
+if (!isFixed && hasOwnerAmount) {
+  rateLabel.textContent = isTamil
+    ? "எதிர்பார்க்கும் தொகை (விருப்பம்)"
+    : "Expected Rate (Optional)";
+
+  expectedRateInput.placeholder = isTamil
+    ? "விருப்பப்பட்டால் தொகையை உள்ளிடுங்கள்"
+    : "Enter your expected rate (Optional)";
+
+} else if (!isFixed) {
+  rateLabel.textContent = isTamil
+    ? "எதிர்பார்க்கும் தொகை *"
+    : "Expected Rate *";
+
+  expectedRateInput.placeholder = isTamil
+    ? "எதிர்பார்க்கும் தொகையை உள்ளிடுங்கள் (கட்டாயம்)"
+    : "Enter your expected rate (Required)";
+}
 
  // Show fixed amount and agreement checkbox only for Fixed.
  document.getElementById("fixedAgreementGroup").classList.toggle("hidden",!isFixed);
