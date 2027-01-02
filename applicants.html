@@ -5,8 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Applicants - SMARTWORK26</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
- 
 :root{
  --bg:#f1f6fd;
  --card:#fff;
@@ -40,8 +42,6 @@ body.dark{
 a{text-decoration:none;color:inherit}
 button{font:inherit}
 
-/* HEADER */
-
 .header{
  background:linear-gradient(110deg,#102b52,#2864df);
  color:white;
@@ -64,8 +64,6 @@ button{font:inherit}
  opacity:.8;
  margin-top:4px;
 }
-
-/* MAIN */
 
 .container{
  max-width:850px;
@@ -93,15 +91,11 @@ button{font:inherit}
  margin:0 0 22px;
 }
 
-/* SUBHEADING */
-
 #subheading{
  font-size:16px;
  font-weight:800;
  margin:0 0 13px;
 }
-
-/* MESSAGE */
 
 #message{
  text-align:center;
@@ -113,8 +107,6 @@ button{font:inherit}
 }
 
 .error{color:#b42318}
-
-/* APPLICANT CARD */
 
 .app-card{
  background:var(--card);
@@ -143,8 +135,6 @@ button{font:inherit}
  color:var(--muted);
 }
 
-/* STATUS */
-
 .status{
  padding:8px 12px;
  border-radius:20px;
@@ -157,8 +147,6 @@ button{font:inherit}
 }
 
 .pending{background:#fff0d9;color:#80521f}
-
-/* ACTIONS */
 
 .actions{
  display:flex;
@@ -187,8 +175,6 @@ button{font:inherit}
  cursor:not-allowed;
 }
 
-/* PROFILE BUTTON */
-
 .profile-btn{
  width:100%;
  padding:11px;
@@ -201,8 +187,6 @@ button{font:inherit}
  font-weight:800;
  cursor:pointer;
 }
-
-/* PROFILE DETAILS */
 
 .profile-details{
  display:none;
@@ -217,8 +201,6 @@ button{font:inherit}
  margin:7px 0;
  font-size:12px;
 }
-
-/* TENDER DETAILS */
 
 .detail-grid{
  display:grid;
@@ -248,8 +230,6 @@ button{font:inherit}
  font-size:12px;
 }
 
-/* RATING */
-
 .applicant-rating{
  display:flex;
  align-items:center;
@@ -274,8 +254,6 @@ button{font:inherit}
  font-weight:800;
 }
 
-/* EMPTY */
-
 .empty{
  text-align:center;
  padding:25px 12px;
@@ -286,7 +264,25 @@ button{font:inherit}
  font-size:13px;
 }
 
-/* DARK MODE */
+.final-budget-box{
+ margin-top:12px;
+ padding:12px;
+ border-radius:10px;
+ border:1px solid #b9e5d2;
+ background:#edfaf4;
+ color:#08734f;
+}
+
+.final-budget-box small{
+ display:block;
+ font-size:11px;
+ margin-bottom:5px;
+}
+
+.final-budget-box strong{
+ font-size:18px;
+ font-weight:800;
+}
 
 body.dark .profile-btn{
  background:#203a60;
@@ -298,48 +294,40 @@ body.dark .detail-box{
  background:#20334f;
 }
 
+body.dark .final-budget-box{
+ background:#173b34;
+ color:#9be6c4;
+ border-color:#28644f;
+}
+
 @media(max-width:600px){
-
  .header{padding:15px 12px}
-
  .brand{font-size:16px}
-
  .container{padding:17px 12px}
-
  .page-heading{font-size:19px}
-
  #subheading{font-size:14px}
-
  .app-card{
   padding:14px;
   border-radius:15px;
  }
-
  .app-card h3{font-size:15px}
-
  .detail-grid{gap:6px}
-
  .detail-box{padding:8px}
-
  .detail-box strong{font-size:11px}
-
  .actions button{
   padding:10px 6px;
   min-width:75px;
   font-size:11px;
  }
-
  .profile-btn{font-size:11px}
 }
 
 @media(max-width:350px){
  .detail-grid{grid-template-columns:1fr}
 }
-
 </style>
-
 </head>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <body>
 
 <header class="header">
@@ -372,11 +360,6 @@ body.dark .detail-box{
  <div id="applicationList"></div>
 
 </main>
- 
-
-<!--<a class="back" href="owner-dashboard.html" id="back">
- ← Back to Owner Dashboard
-</a> -->
 
 <script type="module">
 
@@ -418,15 +401,14 @@ const db=getFirestore(app);
 const message=document.getElementById("message");
 const applicationList=document.getElementById("applicationList");
 
-//let lang=localStorage.getItem("sw26_language")||"en";
 let lang=
  localStorage.getItem("smartwork26Language")||
  localStorage.getItem("sw26_language")||
  "en";
 
 lang=lang==="ta"?"ta":"en";
- 
- let currentUser=null;
+
+let currentUser=null;
 let isLoading=false;
 
 const workerRatingCache=new Map();
@@ -488,7 +470,11 @@ en:{
  newWorker:"New Worker",
  ratingLoading:"Loading rating...",
  reviews:"Reviews",
- completed:"Completed Works"
+ completed:"Completed Works",
+ finalBudget:"Final Project Budget",
+ budgetSourceOwner:"Owner Budget",
+ budgetSourceWorker:"Worker Expected Rate",
+ budgetUnavailable:"Final budget is unavailable."
 },
 
 ta:{
@@ -543,12 +529,18 @@ ta:{
  newWorker:"புதிய Worker",
  ratingLoading:"Rating ஏற்றப்படுகிறது...",
  reviews:"மதிப்பீடுகள்",
- completed:"முடித்த வேலைகள்"
+ completed:"முடித்த வேலைகள்",
+ finalBudget:"இறுதி வேலைத் தொகை",
+ budgetSourceOwner:"Owner நிர்ணயித்த தொகை",
+ budgetSourceWorker:"Worker கேட்ட தொகை",
+ budgetUnavailable:"இறுதித் தொகை கிடைக்கவில்லை."
 }
 
 };
 
-function t(){return words[lang]||words.en;}
+function t(){
+ return words[lang]||words.en;
+}
 
 function updatePageLanguage(){
 
@@ -557,9 +549,7 @@ function updatePageLanguage(){
  document.documentElement.lang=lang==="ta"?"ta":"en";
 
  document.getElementById("heading").textContent=x.heading;
-
  document.getElementById("subheading").textContent=x.subheading;
-
  document.getElementById("back").textContent=x.back;
 
  document.getElementById("pageDescription").textContent=
@@ -567,11 +557,11 @@ function updatePageLanguage(){
   ?"விண்ணப்பங்களைப் பார்த்து சரியான பணியாளரைத் தேர்வு செய்யவும்."
   :"Review applications and select the right worker.";
 }
- 
 
 window.changeLanguage=function(value){
- lang=value;
+ lang=value==="ta"?"ta":"en";
  localStorage.setItem("sw26_language",lang);
+ localStorage.setItem("smartwork26Language",lang);
  updatePageLanguage();
  if(currentUser)loadApplications(currentUser);
 };
@@ -580,25 +570,68 @@ window.changeLanguage=function(value){
 /* VALUE FORMAT */
 
 function safeValue(value){
+
  if(value===undefined||value===null||value===""){
   return t().notProvided;
  }
+
  if(Array.isArray(value))return value.join(", ");
+
  if(typeof value==="object"){
   return Object.entries(value)
    .map(([key,val])=>key+": "+val)
    .join(", ");
  }
+
  return String(value);
 }
 
+function validAmount(value){
+
+ if(value===undefined||value===null||value===""){
+  return null;
+ }
+
+ const amount=Number(value);
+
+ return Number.isFinite(amount)&&amount>0
+  ?amount
+  :null;
+}
+
+function formatRupees(value){
+
+ const amount=validAmount(value);
+
+ if(amount===null){
+  return t().notProvided;
+ }
+
+ return "₹"+amount.toLocaleString("en-IN");
+}
+
+function getOwnerBudget(work){
+
+ return validAmount(work.budgetAmount) ??
+        validAmount(work.payment);
+}
+
+function getWorkerRate(application){
+
+ return validAmount(application.expectedRate) ??
+        validAmount(application.expectedRateAmount) ??
+        validAmount(application.proposedRate);
+}
+
 function addDetail(container,label,value){
+
  const p=document.createElement("p");
  p.textContent=label+": "+safeValue(value);
  container.appendChild(p);
 }
 
 function addInfoBox(container,label,value){
+
  const box=document.createElement("div");
  box.className="detail-box";
 
@@ -613,9 +646,7 @@ function addInfoBox(container,label,value){
 }
 
 
-/* WORKER RATING + COMPLETED WORKS
-   Reads aggregate stats from workerRatingStats.
-*/
+/* WORKER RATING + COMPLETED WORKS */
 
 async function getWorkerAverageRating(workerUid){
 
@@ -653,35 +684,21 @@ async function getWorkerAverageRating(workerUid){
 
    const stats=statsSnap.data();
 
-   const ratingCount=Number(
-    stats.ratingCount||0
-   );
-
-   const completedCount=Number(
-    stats.completedWorks||0
-   );
-
-   const ratingAverage=Number(
-    stats.ratingAverage||0
-   );
+   const ratingCount=Number(stats.ratingCount||0);
+   const completedCount=Number(stats.completedWorks||0);
+   const ratingAverage=Number(stats.ratingAverage||0);
 
    return {
     average:ratingCount>0
-     ? Number(ratingAverage.toFixed(1))
-     : null,
-
+     ?Number(ratingAverage.toFixed(1))
+     :null,
     count:ratingCount,
-
     completedCount:completedCount
    };
 
   }catch(error){
 
-   console.error(
-    "Worker stats load error:",
-    workerUid,
-    error
-   );
+   console.error("Worker stats load error:",workerUid,error);
 
    return {
     average:null,
@@ -694,10 +711,7 @@ async function getWorkerAverageRating(workerUid){
 
  })();
 
- workerRatingCache.set(
-  workerUid,
-  ratingPromise
- );
+ workerRatingCache.set(workerUid,ratingPromise);
 
  return ratingPromise;
 }
@@ -827,9 +841,7 @@ async function rejectApplication(
   }
 
   const lockId=workDocId+"_"+workerUid;
-
   const lockRef=doc(db,"applicationLocks",lockId);
-
   const lockSnap=await transaction.get(lockRef);
 
   transaction.update(applicationRef,{
@@ -865,7 +877,7 @@ async function rejectApplication(
 }
 
 
-/* ACCEPT APPLICATION */
+/* ACCEPT APPLICATION + FINAL PROJECT BUDGET */
 
 async function acceptApplication(applicationId){
 
@@ -873,7 +885,7 @@ async function acceptApplication(applicationId){
   db,"applications",applicationId
  );
 
- await runTransaction(db,async transaction=>{
+ return await runTransaction(db,async transaction=>{
 
   const applicationSnap=
    await transaction.get(applicationRef);
@@ -915,19 +927,82 @@ async function acceptApplication(applicationId){
    throw new Error("WORK_NOT_OPEN");
   }
 
+  // PAYMENT TYPE
+  const paymentType=String(
+   work.paymentType||"negotiable"
+  ).toLowerCase();
+
+  // OWNER ORIGINAL BUDGET
+  const ownerAmount=getOwnerBudget(work);
+
+  // WORKER EXPECTED RATE
+  const workerRate=getWorkerRate(application);
+
+  // FINAL PROJECT BUDGET
+  let finalProjectBudget=null;
+  let finalBudgetSource="";
+
+  if(paymentType==="fixed"){
+
+   if(ownerAmount===null){
+    throw new Error("FINAL_BUDGET_NOT_AVAILABLE");
+   }
+
+   finalProjectBudget=ownerAmount;
+   finalBudgetSource="owner_budget";
+
+  }else if(workerRate!==null){
+
+   finalProjectBudget=workerRate;
+   finalBudgetSource="worker_expected_rate";
+
+  }else if(ownerAmount!==null){
+
+   finalProjectBudget=ownerAmount;
+   finalBudgetSource="owner_budget";
+
+  }else{
+
+   throw new Error("FINAL_BUDGET_NOT_AVAILABLE");
+
+  }
+
+  // SAVE FINAL BUDGET IN WORK
   transaction.update(workRef,{
+
    status:"accepted",
+
    selectedWorkerUid:application.userId,
    selectedWorkerId:application.userId,
    selectedApplicationId:applicationId,
+
+   finalProjectBudget:finalProjectBudget,
+   finalBudgetSource:finalBudgetSource,
+   finalBudgetConfirmedAt:serverTimestamp(),
+
    acceptedAt:serverTimestamp(),
    updatedAt:serverTimestamp()
+
   });
 
+  // SAVE AGREED AMOUNT IN APPLICATION
   transaction.update(applicationRef,{
+
    status:"accepted",
+
+   agreedPaymentAmount:finalProjectBudget,
+   finalProjectBudget:finalProjectBudget,
+   paymentAgreed:true,
+   paymentAgreedAt:serverTimestamp(),
+
    updatedAt:serverTimestamp()
+
   });
+
+  return {
+   amount:finalProjectBudget,
+   source:finalBudgetSource
+  };
 
  });
 
@@ -967,9 +1042,7 @@ async function rejectOtherPendingApplications(
    const lockId=workDocId+"_"+data.userId;
 
    const lockRef=doc(
-    db,
-    "applicationLocks",
-    lockId
+    db,"applicationLocks",lockId
    );
 
    const lockSnap=await getDoc(lockRef);
@@ -1042,6 +1115,7 @@ function readableError(error){
   WORK_NOT_FOUND:x.workMissing,
   WORK_NOT_OPEN:x.workNotOpen,
   WORKER_OR_WORK_ID_MISSING:x.workerMissing,
+  FINAL_BUDGET_NOT_AVAILABLE:x.budgetUnavailable,
   UNAUTHORIZED:"You are not authorized to perform this action."
  };
 
@@ -1129,7 +1203,6 @@ function showApplication(applicationId,data){
   if(result.count===0){
 
    ratingValue.textContent=t().newWorker;
-
    ratingValue.className="rating-new";
 
    ratingInfo.textContent=
@@ -1158,9 +1231,11 @@ function showApplication(applicationId,data){
  addInfoBox(
   tender,
   x.expectedRate,
-  data.expectedRate??
-  data.expectedRateAmount??
-  data.proposedRate
+  formatRupees(
+   data.expectedRate??
+   data.expectedRateAmount??
+   data.proposedRate
+  )
  );
 
  addInfoBox(
@@ -1254,7 +1329,9 @@ async function handleAction(newStatus){
  let rejectionReason="";
 
  if(newStatus==="accepted"){
+
   if(!confirm(currentWords.acceptConfirm))return;
+
  }
 
  if(newStatus==="rejected"){
@@ -1282,7 +1359,8 @@ async function handleAction(newStatus){
 
   if(newStatus==="accepted"){
 
-   await acceptApplication(applicationId);
+   const finalBudget=
+    await acceptApplication(applicationId);
 
    await rejectOtherPendingApplications(
     applicationId,
@@ -1291,6 +1369,15 @@ async function handleAction(newStatus){
 
    alert(
     t().acceptedSuccess+
+    "\n"+
+    t().finalBudget+": ₹"+
+    Number(finalBudget.amount).toLocaleString("en-IN")+
+    "\n"+
+    (
+     finalBudget.source==="worker_expected_rate"
+      ?t().budgetSourceWorker
+      :t().budgetSourceOwner
+    )+
     "\n"+
     t().autoRejected
    );
