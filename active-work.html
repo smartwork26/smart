@@ -467,7 +467,16 @@ async function openCompletion(applicationId,workDocId){
   $("completionDetails").innerHTML='<div class="empty">Unable to load work details.</div>';
  }
 }
+ 
 window.openCompletion=openCompletion;
+// Reset Pay Now button when returning to this page
+window.addEventListener("pageshow",()=>{
+ document.querySelectorAll(".pay-now").forEach(button=>{
+  button.style.transform="";
+  button.style.opacity="";
+ });
+});
+ 
  function openPaymentPage(workDocId){
  const button=document.activeElement;
 
