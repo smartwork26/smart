@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,90 +19,63 @@
  --blue-light:#eaf1ff;
  --shadow:0 5px 18px rgba(24,55,99,.08);
 }
-*{box-sizing:border-box
- }
- 
-body{margin:0;
-     font-family:Inter,'Noto Sans Tamil',sans-serif;
-     background:var(--bg);
-     color:var(--text);
-     font-size:14px
-    }
- 
-button,input,textarea,select{font:inherit}
-a{text-decoration:none;
-  color:inherit
- }
- 
-.layout{display:flex;
-        min-height:100vh
-       }
- 
-.sidebar{width:258px;
-         background:linear-gradient(180deg,#071a36,#0b2345);
-         color:#fff;
-         padding:22px 14px;
-         position:fixed;
-         inset:0 auto 0 0;
-         overflow-y:auto;
-         z-index:20;
-         display:flex;
-         flex-direction:column
-        }
- 
-.brand{font-size:19px;
-       font-weight:800;
-       padding:8px 8px 30px
-      }
- 
-.brand span{color:#70b5ff
-           }
- 
-.nav-label{color:#9fb1c8;
-           font-size:11px;
-           font-weight:700;
-           letter-spacing:1px;
-           padding:12px
-          }
- 
-.nav-link{display:flex;
-          align-items:center;
-          gap:12px;
-          padding:12px 14px;
-          margin:4px 0;
-          border-radius:12px;
-          color:#dce7f5;
-          font-size:14px;
-          font-weight:500
-         }
- 
-.nav-link:hover,.nav-link.active{
- background:#ffffff17;
- color:#fff
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Inter,'Noto Sans Tamil',sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ font-size:14px
 }
- 
+button,input,textarea,select{font:inherit}
+a{text-decoration:none;color:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+ width:258px;
+ background:linear-gradient(180deg,#071a36,#0b2345);
+ color:#fff;
+ padding:22px 14px;
+ position:fixed;
+ inset:0 auto 0 0;
+ overflow-y:auto;
+ z-index:20;
+ display:flex;
+ flex-direction:column
+}
+.brand{font-size:19px;font-weight:800;padding:8px 8px 30px}
+.brand span{color:#70b5ff}
+.nav-label{
+ color:#9fb1c8;
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:1px;
+ padding:12px
+}
+.nav-link{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px 14px;
+ margin:4px 0;
+ border-radius:12px;
+ color:#dce7f5;
+ font-size:14px;
+ font-weight:500
+}
+.nav-link:hover,.nav-link.active{background:#ffffff17;color:#fff}
 .nav-link.active{
- background:linear-gradient(
-  100deg,#2868e8,#315bd1);
+ background:linear-gradient(100deg,#2868e8,#315bd1);
  font-weight:700
 }
- 
 .sidebar-bottom{
  border-top:1px solid #ffffff36;
  margin-top:auto;
  padding-top:15px
 }
- 
-.main{
- width:calc(100% - 258px);
- margin-left:258px;
- min-width:0
-}
- 
+.main{width:calc(100% - 258px);margin-left:258px;min-width:0}
 .topbar{
  min-height:76px;
- background:linear-gradient(
-  110deg,#102b52,#2864df);
+ background:linear-gradient(110deg,#102b52,#2864df);
  display:flex;
  align-items:center;
  justify-content:space-between;
@@ -112,18 +84,8 @@ a{text-decoration:none;
  color:#fff;
  box-shadow:0 4px 14px rgba(16,43,82,.16)
 }
- 
-.topbar-left{
- display:flex;
- align-items:center;
- gap:13px;
- min-width:0
-}
- 
-.header-brand{
- min-width:0
-}
- 
+.topbar-left{display:flex;align-items:center;gap:13px;min-width:0}
+.header-brand{min-width:0}
 .header-brand-name{
  font-size:19px;
  font-weight:800;
@@ -131,108 +93,417 @@ a{text-decoration:none;
  color:#fff;
  line-height:1.3
 }
- 
-.header-tagline{
- font-size:11px;
- font-weight:500;
- color:#d6e5ff;
- margin-top:3px
-}
- 
+.header-tagline{font-size:11px;font-weight:500;color:#d6e5ff;margin-top:3px}
 .user-info{
  font-weight:700;
  font-size:13px;
  color:#fff;
  overflow-wrap:anywhere
 }
- 
-.user-id{
- font-size:11px;
- color:#d6e5ff;
- margin-top:4px
-}
- 
+.user-id{font-size:11px;color:#d6e5ff;margin-top:4px}
 .menu-btn{
- display:none;    
+ display:none;
  background:#ffffff20;
  color:#fff;
  border:1px solid #ffffff35;
  border-radius:9px;
-  padding:9px 12px;
+ padding:9px 12px;
  cursor:pointer
-  }
- 
-.content{
- padding:28px 30px 45px;
- max-width:1240px;
- margin:auto
 }
- 
+.content{padding:28px 30px 45px;max-width:1240px;margin:auto}
 .page-heading{
  display:flex;
  justify-content:space-between;
  align-items:center;
  gap:15px;
- margin-bottom:22px}
+ margin-bottom:22px
+}
 .page-heading h1{font-size:25px;font-weight:700;margin:0 0 7px}
 .page-heading p{color:var(--muted);margin:0;font-size:13px;line-height:1.5}
 .back-link{color:var(--blue);font-weight:700;font-size:13px}
-.search-panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:18px;display:grid;grid-template-columns:1fr 220px;gap:12px;box-shadow:var(--shadow)}
-.search-panel input,.search-panel select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;outline:none;background:var(--card);color:var(--text);font-size:13px;min-height:48px}
-.search-panel input:focus,.search-panel select:focus,.form-group input:focus,.form-group textarea:focus{border-color:var(--blue)}
+.search-panel{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:17px;
+ padding:14px;
+ margin-bottom:18px;
+ display:block;
+ box-shadow:var(--shadow)
+}
+.search-panel input,.search-panel select{
+ width:100%;
+ padding:13px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ outline:none;
+ background:var(--card);
+ color:var(--text);
+ font-size:13px;
+ min-height:48px
+}
+.search-panel input:focus,.search-panel select:focus,
+.form-group input:focus,.form-group textarea:focus{border-color:var(--blue)}
 .filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
-.filter-btn{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:9px 16px;border-radius:22px;cursor:pointer;font-size:12px;font-weight:600;transition:.2s}
+.filter-btn{
+ border:1px solid var(--line);
+ background:var(--card);
+ color:var(--muted);
+ padding:9px 16px;
+ border-radius:22px;
+ cursor:pointer;
+ font-size:12px;
+ font-weight:600;
+ transition:.2s
+}
 .filter-btn:hover{border-color:var(--blue);color:var(--blue)}
 .filter-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
-.results-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.results-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:14px
+}
 .results-heading h2{font-size:17px;font-weight:700;margin:0}
 .results-count{font-size:12px;color:var(--muted)}
 .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.work-card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;min-width:0}
+.work-card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:17px;
+ padding:19px;
+ box-shadow:var(--shadow);
+ transition:transform .2s,box-shadow .2s;
+ min-width:0
+}
 .work-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(24,55,99,.11)}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.work-card h3{font-size:17px;font-weight:700;margin:0 0 10px;line-height:1.45;overflow-wrap:anywhere}
-.category-badge{display:inline-block;background:var(--blue-light);color:#245daa;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:700}
-.status-badge{background:#d9f7e9;color:#07834e;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
-.work-description{color:var(--muted);font-size:13px;line-height:1.6;margin:15px 0;overflow-wrap:anywhere}
-.work-meta{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.work-card h3{
+ font-size:17px;
+ font-weight:700;
+ margin:0 0 10px;
+ line-height:1.45;
+ overflow-wrap:anywhere
+}
+.category-badge{
+ display:inline-block;
+ background:var(--blue-light);
+ color:#245daa;
+ padding:6px 10px;
+ border-radius:20px;
+ font-size:11px;
+ font-weight:700
+}
+.status-badge{
+ background:#d9f7e9;
+ color:#07834e;
+ padding:6px 10px;
+ border-radius:20px;
+ font-size:10px;
+ font-weight:700;
+ white-space:nowrap
+}
+.work-description{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+ margin:15px 0;
+ overflow-wrap:anywhere
+}
+.work-meta{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:11px;
+ padding:13px 0;
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line)
+}
 .meta-item{font-size:11px;color:var(--muted);min-width:0}
-.meta-item strong{display:block;color:var(--text);font-size:13px;font-weight:600;margin-top:5px;overflow-wrap:anywhere}
+.meta-item strong{
+ display:block;
+ color:var(--text);
+ font-size:13px;
+ font-weight:600;
+ margin-top:5px;
+ overflow-wrap:anywhere
+}
 .work-id{color:var(--muted);font-size:11px;margin-top:13px}
-.apply-btn,.view-photo-btn{width:100%;border:0;border-radius:10px;padding:12px;font-weight:700;margin-top:14px;cursor:pointer;transition:.2s}
+.apply-btn,.view-photo-btn{
+ width:100%;
+ border:0;
+ border-radius:10px;
+ padding:12px;
+ font-weight:700;
+ margin-top:14px;
+ cursor:pointer;
+ transition:.2s
+}
 .apply-btn{background:var(--blue);color:#fff}
 .apply-btn:hover{background:#1959b3}
-.apply-btn:disabled{background:#dbe5f4;color:#7b8ba5;opacity:1;cursor:not-allowed}
-.view-photo-btn{background:var(--blue-light);color:#245daa;border:1px solid #c9dbf8;margin-top:12px}
-.empty-state{background:var(--card);border:1px dashed #c9d5e5;border-radius:16px;padding:40px 20px;text-align:center;color:var(--muted);grid-column:1/-1;line-height:1.6}
+.apply-btn:disabled{
+ background:#dbe5f4;
+ color:#7b8ba5;
+ opacity:1;
+ cursor:not-allowed
+}
+.view-photo-btn{
+ background:var(--blue-light);
+ color:#245daa;
+ border:1px solid #c9dbf8;
+ margin-top:12px
+}
+.empty-state{
+ background:var(--card);
+ border:1px dashed #c9d5e5;
+ border-radius:16px;
+ padding:40px 20px;
+ text-align:center;
+ color:var(--muted);
+ grid-column:1/-1;
+ line-height:1.6
+}
 .empty-state strong{display:block;color:var(--text);margin-bottom:8px}
 #message{margin:0 0 18px;font-size:13px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
-.success{color:var(--green)}.error{color:var(--red)}.hidden{display:none!important}
-.reapply-banner{background:var(--blue-light);border:1px solid #c9dbf8;color:#214e89;border-radius:12px;padding:13px 15px;margin-bottom:18px;font-size:13px;line-height:1.6}
-.modal{position:fixed;inset:0;background:rgba(10,25,45,.62);display:none;align-items:center;justify-content:center;padding:15px;z-index:50}
+.success{color:var(--green)}
+.error{color:var(--red)}
+.hidden{display:none!important}
+.reapply-banner{
+ background:var(--blue-light);
+ border:1px solid #c9dbf8;
+ color:#214e89;
+ border-radius:12px;
+ padding:13px 15px;
+ margin-bottom:18px;
+ font-size:13px;
+ line-height:1.6
+}
+.modal{
+ position:fixed;
+ inset:0;
+ background:rgba(10,25,45,.62);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+ z-index:50
+}
 .modal.show{display:flex}
-.modal-box{background:var(--card);color:var(--text);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;border-radius:18px;padding:24px;border:1px solid var(--line);box-shadow:var(--shadow)}
-.modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.modal-box{
+ background:var(--card);
+ color:var(--text);
+ width:100%;
+ max-width:520px;
+ max-height:90vh;
+ overflow-y:auto;
+ border-radius:18px;
+ padding:24px;
+ border:1px solid var(--line);
+ box-shadow:var(--shadow)
+}
+.modal-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-bottom:8px
+}
 .modal-header h2{font-size:19px;font-weight:700;margin:0}
-.close-btn{background:#edf2f8;color:#25364d;border:0;border-radius:9px;width:34px;height:34px;cursor:pointer;font-size:20px}
+.close-btn{
+ background:#edf2f8;
+ color:#25364d;
+ border:0;
+ border-radius:9px;
+ width:34px;
+ height:34px;
+ cursor:pointer;
+ font-size:20px
+}
 .modal-subtitle{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.5}
 .form-group{margin:15px 0}
 .form-group label{display:block;font-weight:700;font-size:12px;margin-bottom:7px}
-.form-group input,.form-group textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;outline:none;background:var(--card);color:var(--text);font-size:13px}
+.form-group input,.form-group textarea{
+ width:100%;
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:12px;
+ outline:none;
+ background:var(--card);
+ color:var(--text);
+ font-size:13px
+}
 .form-group textarea{min-height:85px;resize:vertical}
 .modal-actions{display:flex;gap:10px;margin-top:20px}
-.cancel-btn,.send-btn{flex:1;border:0;border-radius:10px;padding:13px;cursor:pointer;font-weight:700}
+.cancel-btn,.send-btn{
+ flex:1;
+ border:0;
+ border-radius:10px;
+ padding:13px;
+ cursor:pointer;
+ font-weight:700
+}
 .cancel-btn{background:#edf1f6;color:#43546a}
 .send-btn{background:var(--blue);color:#fff}
 .send-btn:disabled{opacity:.6;cursor:not-allowed}
-body.dark{--bg:#111d30;--card:#172944;--text:#e8f0fc;--muted:#a9bad2;--line:#29415f;--blue-light:#203e68;--shadow:0 5px 18px rgba(0,0,0,.2)}
-body.dark .category-badge,body.dark .view-photo-btn{background:#203e68;color:#c5dcff;border-color:#294f7e}
+
+/* APPLICATION FORM DETAILS */
+.application-label-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-bottom:7px
+}
+.application-label-row label{margin-bottom:0}
+.owner-hint{
+ font-size:12px;
+ font-weight:700;
+ color:var(--green);
+ text-align:right
+}
+
+/* FIXED PAYMENT AGREEMENT */
+.fixed-payment-box{
+ background:var(--blue-light);
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:15px;
+ margin:15px 0
+}
+.fixed-payment-heading{
+ font-size:12px;
+ font-weight:700;
+ margin-bottom:9px;
+ color:var(--text)
+}
+.fixed-payment-amount{
+ font-size:22px;
+ font-weight:800;
+ color:var(--green);
+ margin-bottom:15px;
+ overflow-wrap:anywhere
+}
+.fixed-agreement-label{
+ display:flex;
+ align-items:flex-start;
+ gap:10px;
+ font-size:13px;
+ font-weight:600;
+ line-height:1.6;
+ cursor:pointer
+}
+.fixed-agreement-label input{
+ width:17px;
+ height:17px;
+ flex-shrink:0;
+ margin:2px 0 0;
+ accent-color:var(--blue)
+}
+.application-form-error{
+ color:var(--red);
+ font-size:12px;
+ font-weight:600;
+ margin-top:12px;
+ line-height:1.5
+}
+
+body.dark{
+ --bg:#111d30;
+ --card:#172944;
+ --text:#e8f0fc;
+ --muted:#a9bad2;
+ --line:#29415f;
+ --blue-light:#203e68;
+ --shadow:0 5px 18px rgba(0,0,0,.2)
+}
+body.dark .category-badge,body.dark .view-photo-btn{
+ background:#203e68;
+ color:#c5dcff;
+ border-color:#294f7e
+}
 body.dark .status-badge{background:#123f32;color:#56e4a2}
 body.dark .reapply-banner{background:#203e68;color:#c5dcff;border-color:#294f7e}
 body.dark .close-btn,body.dark .cancel-btn{background:#263d5b;color:#dce8f8}
-body.dark .search-panel input,body.dark .search-panel select,body.dark .form-group input,body.dark .form-group textarea{background:#172944;color:#e8f0fc;border-color:#29415f}
+body.dark .search-panel input,body.dark .search-panel select,
+body.dark .form-group input,body.dark .form-group textarea{
+ background:#172944;
+ color:#e8f0fc;
+ border-color:#29415f
+}
 body.dark .empty-state{border-color:#29415f}
 body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
+body.dark .fixed-payment-box{background:#203e68}
+body.dark .fixed-payment-heading{color:#e8f0fc}
+
+.filter-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.filter-field label{font-size:12px;font-weight:700;color:var(--text)}
+.filter-field input,.filter-field select{
+ width:100%;
+ min-width:0;
+ min-height:45px;
+ padding:11px;
+ border:1px solid var(--line);
+ border-radius:9px;
+ background:var(--card);
+ color:var(--text);
+ outline:none;
+ font-size:12px
+}
+.filter-field input:focus,.filter-field select:focus{border-color:var(--blue)}
+.main-search-row{display:flex;align-items:center;gap:10px}
+.main-search-box{
+ flex:1;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ min-width:0;
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:11px;
+ padding:0 13px
+}
+.main-search-box span{font-size:22px;color:var(--muted)}
+.main-search-box input{
+ flex:1;
+ min-width:0;
+ border:0;
+ outline:none;
+ min-height:46px;
+ padding:10px 0;
+ background:transparent;
+ color:var(--text)
+}
+#toggleMoreFilters{
+ min-height:46px;
+ padding:0 14px;
+ border:1px solid var(--blue);
+ border-radius:10px;
+ background:var(--blue-light);
+ color:var(--blue);
+ font-weight:700;
+ cursor:pointer;
+ white-space:nowrap
+}
+.advanced-filters{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px;
+ margin-top:16px;
+ padding-top:16px;
+ border-top:1px solid var(--line)
+}
+.advanced-filters.hidden{display:none!important}
+#clearFilters{
+ min-height:45px;
+ padding:11px 16px;
+ border:1px solid var(--red);
+ border-radius:9px;
+ background:transparent;
+ color:var(--red);
+ font-weight:700;
+ cursor:pointer
+}
+#clearFilters:hover{background:#fff0ef}
+
 @media(max-width:850px){
  .sidebar{transform:translateX(-100%);transition:transform .25s}
  .sidebar.open{transform:translateX(0)}
@@ -241,9 +512,11 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
  .topbar{padding:12px 17px}
  .content{padding:23px 17px 35px}
 }
+@media(max-width:700px){
+ .advanced-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:600px){
  .work-grid{grid-template-columns:1fr}
- .search-panel{grid-template-columns:1fr}
  .page-heading h1{font-size:22px}
  .page-heading{align-items:flex-start}
  .work-card{padding:17px}
@@ -254,6 +527,15 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
  .modal-box{padding:19px}
  .results-heading h2{font-size:16px}
 }
+@media(max-width:480px){
+ .advanced-filters{grid-template-columns:1fr}
+ .filter-field input,.filter-field select{min-height:44px}
+ #clearFilters{width:100%}
+}
+@media(max-width:450px){
+ .main-search-row{flex-direction:column;align-items:stretch}
+ #toggleMoreFilters{width:100%}
+}
 @media(max-width:360px){
  .content{padding-left:12px;padding-right:12px}
  .work-card{padding:14px}
@@ -261,226 +543,6 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
  .status-badge{font-size:9px;padding:5px 7px}
  .modal-actions{flex-direction:column}
 }
-/* .owner-work-info {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.owner-info-item {
-  background: var(--card-bg, #f3f4f6);
-  border: 1px solid var(--border-color, #e5e7eb);
-  border-radius: 10px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.owner-info-item span {
-  font-size: 12px;
-  color: var(--text-secondary, #777);
-}
-
-.owner-info-item strong {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text-color, #222);
-} 
-*/
- .application-label-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 7px;
-}
-
-.application-label-row label {
-  margin-bottom: 0;
-}
-
-.owner-hint {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--green);
-  text-align: right;
-}
- /* FIND WORK FILTER DESIGN */
-
-.search-panel {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
-  align-items: end;
-}
-
-.filter-field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-}
-
-.filter-field label {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.filter-field input,
-.filter-field select {
-  width: 100%;
-  min-width: 0;
-  min-height: 45px;
-  padding: 11px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--card);
-  color: var(--text);
-  outline: none;
-  font-size: 12px;
-}
-
-.filter-field input:focus,
-.filter-field select:focus {
-  border-color: var(--blue);
-}
-
-#clearFilters {
-  min-height: 45px;
-  padding: 11px 16px;
-  border: 1px solid var(--red);
-  border-radius: 9px;
-  background: transparent;
-  color: var(--red);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-#clearFilters:hover {
-  background: #fff0ef;
-}
-
-@media(max-width:850px) {
-  .search-panel {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media(max-width:480px) {
-  .search-panel {
-    grid-template-columns: 1fr;
-    padding: 14px;
-  }
-
-  .filter-field input,
-  .filter-field select {
-    min-height: 44px;
-  }
-
-  #clearFilters {
-    width: 100%;
-  }
-}
- /* COMPACT SMART SEARCH */
-
-.search-panel {
-  display: block;
-  padding: 14px;
-}
-
-.main-search-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.main-search-box {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 0 13px;
-}
-
-.main-search-box span {
-  font-size: 22px;
-  color: var(--muted);
-}
-
-.main-search-box input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: none;
-  min-height: 46px;
-  padding: 10px 0;
-  background: transparent;
-  color: var(--text);
-}
-
-#toggleMoreFilters {
-  min-height: 46px;
-  padding: 0 14px;
-  border: 1px solid var(--blue);
-  border-radius: 10px;
-  background: var(--blue-light);
-  color: var(--blue);
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.advanced-filters {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-
-.advanced-filters.hidden {
-  display: none !important;
-}
-
-.advanced-filters #clearFilters {
-  min-height: 45px;
-  border: 1px solid var(--red);
-  border-radius: 9px;
-  background: transparent;
-  color: var(--red);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-@media(max-width:700px) {
-  .advanced-filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media(max-width:450px) {
-  .main-search-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  #toggleMoreFilters {
-    width: 100%;
-  }
-
-  .advanced-filters {
-    grid-template-columns: 1fr;
-  }
-}
- 
 </style>
 </head>
 
@@ -527,164 +589,64 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
  <div id="reapplyBanner" class="reapply-banner hidden"></div>
  <div id="message"></div>
 
-<!-- <div class="search-panel" id="searchPanel">
-  <input id="searchInput" type="search" placeholder="Search by work title or description">
-  <select id="categoryFilter">
-   <option value="all">All Categories</option>
-   <option value="Field Work">Field Work</option>
-   <option value="Remote Work">Remote Work</option>
-  </select>
- </div>-->
-   <!--<div class="search-panel" id="searchPanel">
-
-  <div class="filter-field">
-    <label for="searchInput">Search Work</label>
-    <input id="searchInput" type="search"
-      placeholder="Work Title or Work ID">
-  </div>
-
-  <div class="filter-field">
-    <label for="categoryFilter">Work Category</label>
-    <select id="categoryFilter">
-      <option value="all">All Categories</option>
-      <option value="Field Work">Field Work</option>
-      <option value="Remote Work">Remote Work</option>
-    </select>
-  </div>
-
-  <div class="filter-field">
-    <label for="locationFilter">Area / Location</label>
-    <input id="locationFilter" type="text"
-      placeholder="Enter area or location">
-  </div>
-
-  <div class="filter-field">
-    <label for="durationFilter">Work Duration</label>
-    <input id="durationFilter" type="text"
-      placeholder="Example: 5 days">
-  </div>
-
-  <div class="filter-field">
-    <label for="minBudgetFilter">Minimum Budget (₹)</label>
-    <input id="minBudgetFilter" type="number"
-      min="0" placeholder="Minimum amount">
-  </div>
-
-  <div class="filter-field">
-    <label for="maxBudgetFilter">Maximum Budget (₹)</label>
-    <input id="maxBudgetFilter" type="number"
-      min="0" placeholder="Maximum amount">
-  </div>
-
-  <div class="filter-field">
-    <label for="paymentTypeFilter">Payment Rate</label>
-    <select id="paymentTypeFilter">
-      <option value="all">All Payment Rates</option>
-      <option value="fixed">Fixed</option>
-      <option value="negotiable">Negotiable</option>
-    </select>
-  </div>
-
-  <div class="filter-field">
-    <label for="datePostedFilter">Date Posted</label>
-    <input id="datePostedFilter" type="date">
-  </div>
-
-  <div class="filter-field">
-    <label for="sortFilter">Sort By</label>
-    <select id="sortFilter">
-      <option value="latest">Latest Posted</option>
-      <option value="lowest">Lowest Amount</option>
-      <option value="highest">Highest Amount</option>
-    </select>
-  </div>
-
-  <button type="button" id="clearFilters">
-    Clear All Filters
-  </button>
-
-</div>  -->
  <div class="search-panel" id="searchPanel">
-
   <div class="main-search-row">
-    <div class="main-search-box">
-      <span>⌕</span>
-      <input
-        id="searchInput"
-        type="search"
-        placeholder="Search work, budget, duration, location..."
-      >
-    </div>
-
-    <button type="button" id="toggleMoreFilters">
-      ☷ More Filters
-    </button>
+   <div class="main-search-box">
+    <span>⌕</span>
+    <input id="searchInput" type="search" placeholder="Search work, budget, duration, location...">
+   </div>
+   <button type="button" id="toggleMoreFilters">☷ More Filters</button>
   </div>
 
   <div id="advancedFilters" class="advanced-filters hidden">
-
-    <div class="filter-field">
-      <label for="categoryFilter">Work Category</label>
-      <select id="categoryFilter">
-        <option value="all">All Categories</option>
-        <option value="Field Work">Field Work</option>
-        <option value="Remote Work">Remote Work</option>
-      </select>
-    </div>
-
-    <div class="filter-field">
-      <label for="locationFilter">Area / Location</label>
-      <input id="locationFilter" type="text">
-    </div>
-
-    <div class="filter-field">
-      <label for="durationFilter">Work Duration</label>
-      <input id="durationFilter" type="text">
-    </div>
-
-    <div class="filter-field">
-      <label for="minBudgetFilter">Minimum Budget (₹)</label>
-      <input id="minBudgetFilter" type="number" min="0">
-    </div>
-
-    <div class="filter-field">
-      <label for="maxBudgetFilter">Maximum Budget (₹)</label>
-      <input id="maxBudgetFilter" type="number" min="0">
-    </div>
-
-    <div class="filter-field">
-      <label for="paymentTypeFilter">Payment Rate</label>
-      <select id="paymentTypeFilter">
-        <option value="all">All Payment Rates</option>
-        <option value="fixed">Fixed</option>
-        <option value="negotiable">Negotiable</option>
-      </select>
-    </div>
-
-    <div class="filter-field">
-      <label for="datePostedFilter">Date Posted</label>
-      <input id="datePostedFilter" type="date">
-    </div>
-
-    <div class="filter-field">
-      <label for="sortFilter">Sort By</label>
-      <select id="sortFilter">
-        <option value="latest">Latest Posted</option>
-        <option value="lowest">Lowest Amount</option>
-        <option value="highest">Highest Amount</option>
-      </select>
-    </div>
-
-    <button type="button" id="clearFilters">
-      Clear All Filters
-    </button>
-
+   <div class="filter-field">
+    <label for="categoryFilter">Work Category</label>
+    <select id="categoryFilter">
+     <option value="all">All Categories</option>
+     <option value="Field Work">Field Work</option>
+     <option value="Remote Work">Remote Work</option>
+    </select>
+   </div>
+   <div class="filter-field">
+    <label for="locationFilter">Area / Location</label>
+    <input id="locationFilter" type="text">
+   </div>
+   <div class="filter-field">
+    <label for="durationFilter">Work Duration</label>
+    <input id="durationFilter" type="text">
+   </div>
+   <div class="filter-field">
+    <label for="minBudgetFilter">Minimum Budget (₹)</label>
+    <input id="minBudgetFilter" type="number" min="0">
+   </div>
+   <div class="filter-field">
+    <label for="maxBudgetFilter">Maximum Budget (₹)</label>
+    <input id="maxBudgetFilter" type="number" min="0">
+   </div>
+   <div class="filter-field">
+    <label for="paymentTypeFilter">Payment Rate</label>
+    <select id="paymentTypeFilter">
+     <option value="all">All Payment Rates</option>
+     <option value="fixed">Fixed</option>
+     <option value="negotiable">Negotiable</option>
+    </select>
+   </div>
+   <div class="filter-field">
+    <label for="datePostedFilter">Date Posted</label>
+    <input id="datePostedFilter" type="date">
+   </div>
+   <div class="filter-field">
+    <label for="sortFilter">Sort By</label>
+    <select id="sortFilter">
+     <option value="latest">Latest Posted</option>
+     <option value="lowest">Lowest Amount</option>
+     <option value="highest">Highest Amount</option>
+    </select>
+   </div>
+   <button type="button" id="clearFilters">Clear All Filters</button>
   </div>
-</div>
+ </div>
 
- 
-
- 
  <div class="results-heading">
   <h2 id="availableTitle">Available Work</h2>
   <span class="results-count" id="resultsCount">0 works</span>
@@ -703,53 +665,51 @@ body.dark .apply-btn:disabled{background:#263d5b;color:#93a7c3}
    <button class="close-btn" id="closeModal" type="button">×</button>
   </div>
   <p class="modal-subtitle" id="selectedWorkTitle"></p>
-  
+
   <form id="applicationForm">
-   
-   <div class="form-group">
-    
-  <!--  <div class="owner-work-info">
-  <div class="owner-info-item">
-    <span>Budget</span>
-    <strong id="ownerBudgetInfo">Not Specified</strong>
-  </div>
 
-  <div class="owner-info-item">
-    <span>Time Allowed</span>
-    <strong id="ownerDurationInfo">Not Specified</strong>-->
-<!--  </div>
+   <!-- NEGOTIABLE PAYMENT -->
+   <div class="form-group" id="expectedRateGroup">
+    <div class="application-label-row">
+     <label for="expectedRate" id="rateLabel">Expected Rate *</label>
+     <span class="owner-hint" id="ownerBudgetInfo">Budget - Not Specified</span>
     </div>
-    <label for="expectedRate" id="rateLabel">Expected Rate *</label>
-    <input id="expectedRate" type="text" required placeholder="Enter your expected rate">-->
-  <div class="application-label-row">
-  <label for="expectedRate" id="rateLabel">Expected Rate *</label>
-  <span class="owner-hint" id="ownerBudgetInfo">Budget - Not Specified</span>
-</div>
-<input id="expectedRate" type="text" required placeholder="Enter your expected rate">
-
-    
+    <input id="expectedRate" type="text" required placeholder="Enter your expected rate">
    </div>
+
+   <!-- FIXED PAYMENT AGREEMENT -->
+   <div class="form-group hidden" id="fixedAgreementGroup">
+    <div class="fixed-payment-box">
+     <div class="fixed-payment-heading" id="fixedPaymentTitle">Owner Fixed Payment</div>
+     <div class="fixed-payment-amount" id="fixedPaymentInfo">₹0</div>
+     <label class="fixed-agreement-label">
+      <input type="checkbox" id="agreeToFixedAmount">
+      <span id="agreeFixedLabel">I agree to the fixed payment amount.</span>
+     </label>
+    </div>
+   </div>
+
+   <!-- COMMON APPLICATION DETAILS -->
    <div class="form-group">
-
-    
-  <!--  <label for="duration" id="durationLabel">Estimated Time to Complete *</label>
-    <input id="duration" type="text" required placeholder="Example: 2 days">-->
-<div class="application-label-row">
-  <label for="duration" id="durationLabel">Estimated Time to Complete *</label>
-  <span class="owner-hint" id="ownerDurationInfo">Time Allowed - Not Specified</span>
-</div>
-<input id="duration" type="text" required placeholder="Example: 2 days">
-
-    
+    <div class="application-label-row">
+     <label for="duration" id="durationLabel">Estimated Time to Complete *</label>
+     <span class="owner-hint" id="ownerDurationInfo">Time Allowed - Not Specified</span>
+    </div>
+    <input id="duration" type="text" required placeholder="Example: 2 days">
    </div>
+
    <div class="form-group">
     <label for="requiredTools" id="toolsLabel">Required Resources / Materials</label>
     <textarea id="requiredTools" placeholder="Mention tools or materials required"></textarea>
    </div>
+
    <div class="form-group">
     <label for="additionalDetails" id="detailsLabel">Additional Details</label>
     <textarea id="additionalDetails" placeholder="Write any additional information"></textarea>
    </div>
+
+   <div id="applicationFormMessage" class="application-form-error"></div>
+
    <div class="modal-actions">
     <button class="cancel-btn" type="button" id="cancelApply">Cancel</button>
     <button class="send-btn" type="submit" id="submitApplication">Submit Application</button>
@@ -790,7 +750,13 @@ unavailable:"This work is no longer available.",
 oldActive:"You already have an application that is not rejected for this work.",
 reapplySuccess:"Your new application was submitted successfully!",
 invalidPhoto:"Invalid photo URL.",popupBlocked:"Please allow pop-ups to view the photo.",
-reapplyNotAllowed:"You can re-apply only when your previous application is rejected."
+reapplyNotAllowed:"You can re-apply only when your previous application is rejected.",
+fixedPaymentTitle:"Owner Fixed Payment",
+agreeFixed:"I agree to the fixed payment amount.",
+agreeFixedRequired:"Please agree to the fixed payment amount before submitting.",
+fixedPayment:"Fixed Payment",
+budgetLabel:"Budget",
+timeAllowed:"Time Allowed"
 },
 ta:{
 mainMenu:"முக்கிய மெனு",account:"கணக்கு",navHome:"முகப்பு",
@@ -831,7 +797,13 @@ oldActive:"இந்த வேலைக்கு நிராகரிக்க�
 reapplySuccess:"உங்கள் புதிய விண்ணப்பம் வெற்றிகரமாகச் சமர்ப்பிக்கப்பட்டது!",
 invalidPhoto:"புகைப்பட URL தவறானது.",
 popupBlocked:"புகைப்படத்தைப் பார்க்க Pop-up அனுமதிக்கவும்.",
-reapplyNotAllowed:"முந்தைய விண்ணப்பம் நிராகரிக்கப்பட்டிருந்தால் மட்டுமே மீண்டும் விண்ணப்பிக்க முடியும்."
+reapplyNotAllowed:"முந்தைய விண்ணப்பம் நிராகரிக்கப்பட்டிருந்தால் மட்டுமே மீண்டும் விண்ணப்பிக்க முடியும்.",
+fixedPaymentTitle:"உரிமையாளர் நிர்ணயித்த சம்பளம்",
+agreeFixed:"உரிமையாளர் நிர்ணயித்த சம்பளத் தொகைக்கு நான் ஒப்புக்கொள்கிறேன்.",
+agreeFixedRequired:"விண்ணப்பிப்பதற்கு முன்பு நிர்ணயிக்கப்பட்ட சம்பளத்திற்கு ஒப்புதல் அளிக்கவும்.",
+fixedPayment:"நிர்ணயிக்கப்பட்ட சம்பளம்",
+budgetLabel:"பட்ஜெட்",
+timeAllowed:"அனுமதிக்கப்பட்ட காலம்"
 }
 };
 
@@ -860,9 +832,6 @@ function setMessage(message,type=""){
 function applyCategoryFilter(category){
  selectedCategory=category||"all";
  document.getElementById("categoryFilter").value=selectedCategory;
-// document.querySelectorAll(".filter-btn").forEach(button=>{
-//  button.classList.toggle("active",button.dataset.filter===selectedCategory);
-// });
  renderWorks();
 }
 function changeLanguage(){
@@ -875,22 +844,25 @@ function changeLanguage(){
  navProfile:x.navProfile,navLogout:"⇥ "+x.navLogout,
  pageTitle:x.pageTitle,pageSubtitle:x.pageSubtitle,
  backLink:x.back,availableTitle:x.available,
- filterAll:x.allWork,filterField:x.field,filterRemote:x.remote,
  modalTitle:x.modalTitle,rateLabel:x.rate,
  durationLabel:x.durationLabel,toolsLabel:x.tools,
  detailsLabel:x.details,cancelApply:x.cancel,
- submitApplication:x.submit
+ submitApplication:x.submit,
+ fixedPaymentTitle:x.fixedPaymentTitle,
+ agreeFixedLabel:x.agreeFixed
  };
  Object.entries(map).forEach(([id,value])=>{
   const el=document.getElementById(id);
   if(el)el.textContent=value;
  });
  document.getElementById("searchInput").placeholder=x.search;
+
  const categorySelect=document.getElementById("categoryFilter");
  categorySelect.options[0].textContent=x.allCategories;
  categorySelect.options[1].textContent=x.field;
  categorySelect.options[2].textContent=x.remote;
  categorySelect.value=selectedCategory;
+
  document.getElementById("expectedRate").placeholder=x.ratePlaceholder;
  document.getElementById("duration").placeholder=x.durationPlaceholder;
  document.getElementById("requiredTools").placeholder=x.toolsPlaceholder;
@@ -928,47 +900,18 @@ document.addEventListener("click",event=>{
 });
 
 /* SEARCH AND FILTER */
-//document.getElementById("searchInput").addEventListener("input",renderWorks);
-//document.getElementById("categoryFilter").addEventListener("change",event=>{
-// applyCategoryFilter(event.target.value);
-//});
-//document.querySelectorAll(".filter-btn").forEach(button=>{
-// button.addEventListener("click",()=>{
-//  applyCategoryFilter(button.dataset.filter);
-// });
-//});
-
-
- 
- /* SEARCH AND FILTER */
- /* MORE FILTERS TOGGLE */
-
-const toggleMoreFilters =
- document.getElementById("toggleMoreFilters");
-
-const advancedFilters =
- document.getElementById("advancedFilters");
+const toggleMoreFilters=document.getElementById("toggleMoreFilters");
+const advancedFilters=document.getElementById("advancedFilters");
 
 toggleMoreFilters.addEventListener("click",()=>{
  const isHidden=advancedFilters.classList.toggle("hidden");
-
- toggleMoreFilters.textContent =
-  isHidden ? "☷ More Filters" : "✕ Hide Filters";
+ toggleMoreFilters.textContent=isHidden?"☷ More Filters":"✕ Hide Filters";
 });
 
-document.getElementById("searchInput")
- .addEventListener("input",renderWorks);
-
-document.getElementById("categoryFilter")
- .addEventListener("change",event=>{
-  applyCategoryFilter(event.target.value);
- });
-
-//document.querySelectorAll(".filter-btn").forEach(button=>{
- //button.addEventListener("click",()=>{
-//  applyCategoryFilter(button.dataset.filter);
-// });
-//});
+document.getElementById("searchInput").addEventListener("input",renderWorks);
+document.getElementById("categoryFilter").addEventListener("change",event=>{
+ applyCategoryFilter(event.target.value);
+});
 
 [
  "locationFilter",
@@ -976,8 +919,7 @@ document.getElementById("categoryFilter")
  "minBudgetFilter",
  "maxBudgetFilter"
 ].forEach(id=>{
- document.getElementById(id)
-  .addEventListener("input",renderWorks);
+ document.getElementById(id).addEventListener("input",renderWorks);
 });
 
 [
@@ -985,30 +927,22 @@ document.getElementById("categoryFilter")
  "datePostedFilter",
  "sortFilter"
 ].forEach(id=>{
- document.getElementById(id)
-  .addEventListener("change",renderWorks);
+ document.getElementById(id).addEventListener("change",renderWorks);
 });
 
-document.getElementById("clearFilters")
- .addEventListener("click",()=>{
-  document.getElementById("searchInput").value="";
-  document.getElementById("categoryFilter").value="all";
-  document.getElementById("locationFilter").value="";
-  document.getElementById("durationFilter").value="";
-  document.getElementById("minBudgetFilter").value="";
-  document.getElementById("maxBudgetFilter").value="";
-  document.getElementById("paymentTypeFilter").value="all";
-  document.getElementById("datePostedFilter").value="";
-  document.getElementById("sortFilter").value="latest";
-
-  selectedCategory="all";
-
- // document.querySelectorAll(".filter-btn").forEach(button=>{
-//   button.classList.toggle("active",button.dataset.filter==="all");
-//  });
-
-  renderWorks();
- });
+document.getElementById("clearFilters").addEventListener("click",()=>{
+ document.getElementById("searchInput").value="";
+ document.getElementById("categoryFilter").value="all";
+ document.getElementById("locationFilter").value="";
+ document.getElementById("durationFilter").value="";
+ document.getElementById("minBudgetFilter").value="";
+ document.getElementById("maxBudgetFilter").value="";
+ document.getElementById("paymentTypeFilter").value="all";
+ document.getElementById("datePostedFilter").value="";
+ document.getElementById("sortFilter").value="latest";
+ selectedCategory="all";
+ renderWorks();
+});
 
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,char=>({
@@ -1096,10 +1030,7 @@ function canApplyToWork(workDocId){
  return true;
 }
 
- 
-
 /* SMART SEARCH - FUZZY MATCHING */
-
 function normalizeSearchText(value){
  return String(value??"")
   .toLowerCase()
@@ -1107,20 +1038,16 @@ function normalizeSearchText(value){
   .replace(/[^\p{L}\p{N}\s]/gu," ")
   .replace(/\s+/g," ");
 }
-
 function levenshteinDistance(a,b){
  const matrix=Array.from(
   {length:a.length+1},
   ()=>Array(b.length+1).fill(0)
  );
-
  for(let i=0;i<=a.length;i++)matrix[i][0]=i;
  for(let j=0;j<=b.length;j++)matrix[0][j]=j;
-
  for(let i=1;i<=a.length;i++){
   for(let j=1;j<=b.length;j++){
    const cost=a[i-1]===b[j-1]?0:1;
-
    matrix[i][j]=Math.min(
     matrix[i-1][j]+1,
     matrix[i][j-1]+1,
@@ -1128,36 +1055,22 @@ function levenshteinDistance(a,b){
    );
   }
  }
-
  return matrix[a.length][b.length];
 }
-
 function fuzzyWordMatch(queryWord,targetWord){
  if(!queryWord||!targetWord)return false;
-
- if(targetWord.includes(queryWord)||
-    queryWord.includes(targetWord))return true;
-
- // Fuzzy matching only for English words
- if(!/^[a-z]+$/.test(queryWord)||
-    !/^[a-z]+$/.test(targetWord))return false;
-
+ if(targetWord.includes(queryWord)||queryWord.includes(targetWord))return true;
+ if(!/^[a-z]+$/.test(queryWord)||!/^[a-z]+$/.test(targetWord))return false;
  const maxDistance=queryWord.length>=6?2:1;
-
  return levenshteinDistance(queryWord,targetWord)<=maxDistance;
 }
-
 function smartTextMatch(query,text){
  const searchWords=normalizeSearchText(query).split(" ");
  const targetWords=normalizeSearchText(text).split(" ");
-
  return searchWords.every(queryWord=>
-  targetWords.some(targetWord=>
-   fuzzyWordMatch(queryWord,targetWord)
-  )
+  targetWords.some(targetWord=>fuzzyWordMatch(queryWord,targetWord))
  );
 }
- 
 
 /* RENDER WORK */
 function renderWorks(){
@@ -1175,7 +1088,6 @@ function renderWorks(){
 
  let filtered=allWorks.filter(item=>{
   const w=item.data;
-
   if(w.status!=="open")return false;
 
   const title=String(w.title||w.workTitle||"").toLowerCase();
@@ -1190,45 +1102,28 @@ function renderWorks(){
   const budget=Number(budgetValue);
   const hasBudget=budgetValue!==null&&budgetValue!==undefined&&budgetValue!==""&&Number.isFinite(budget);
 
-//  if(search&&!title.includes(search)&&!desc.includes(search)&&!workId.includes(search))return false;
-   const searchableText = [
- title,
- desc,
- workId,
- workLocation,
- workDuration,
- String(w.budgetAmount ?? w.payment ?? "").replace(/,/g,""),
- String(w.paymentType || "")
-].join(" ");
+  const searchableText=[
+   title,desc,workId,workLocation,workDuration,
+   String(w.budgetAmount??w.payment??"").replace(/,/g,""),
+   String(w.paymentType||"")
+  ].join(" ");
 
-if(search && !smartTextMatch(search,searchableText))return false;
-
-  
+  if(search&&!smartTextMatch(search,searchableText))return false;
   if(category!=="all"&&workCategory!==category.toLowerCase())return false;
-
- // if(locationValue&&!workLocation.includes(locationValue))return false;
-if(locationValue && !smartTextMatch(locationValue,workLocation))return false;
-
-if(durationValue && !smartTextMatch(durationValue,workDuration))return false;
-//  if(durationValue&&!workDuration.includes(durationValue))return false;
-
+  if(locationValue&&!smartTextMatch(locationValue,workLocation))return false;
+  if(durationValue&&!smartTextMatch(durationValue,workDuration))return false;
   if(minBudget!==""&&(!hasBudget||budget<Number(minBudget)))return false;
-
   if(maxBudget!==""&&(!hasBudget||budget>Number(maxBudget)))return false;
-
   if(paymentType!=="all"&&type!==paymentType)return false;
 
   if(datePosted){
    const posted=w.createdAt?.toDate?w.createdAt.toDate():new Date(w.createdAt);
    if(isNaN(posted.getTime()))return false;
-
    const selectedDate=new Date(datePosted+"T00:00:00");
    const nextDate=new Date(selectedDate);
    nextDate.setDate(nextDate.getDate()+1);
-
    if(posted<selectedDate||posted>=nextDate)return false;
   }
-
   return true;
  });
 
@@ -1236,7 +1131,6 @@ if(durationValue && !smartTextMatch(durationValue,workDuration))return false;
   const value=item.data.budgetAmount??item.data.payment;
   return value===null||value===undefined||value===""?null:Number(value);
  }
-
  function getPostedDate(item){
   const value=item.data.createdAt;
   if(value?.toDate)return value.toDate().getTime();
@@ -1248,14 +1142,11 @@ if(durationValue && !smartTextMatch(durationValue,workDuration))return false;
   if(sortBy==="lowest"||sortBy==="highest"){
    const av=getBudget(a);
    const bv=getBudget(b);
-
    if(av===null&&bv===null)return 0;
    if(av===null)return 1;
    if(bv===null)return -1;
-
    return sortBy==="lowest"?av-bv:bv-av;
   }
-
   return getPostedDate(b)-getPostedDate(a);
  });
 
@@ -1315,52 +1206,57 @@ if(durationValue && !smartTextMatch(durationValue,workDuration))return false;
   });
  });
 }
-  
 
 /* MODAL */
 function openApplyModal(item){
  if(!item||item.data.status!=="open"||!canApplyToWork(item.id)){
-  setMessage(t().unavailable,"error");return;
+  setMessage(t().unavailable,"error");
+  return;
  }
+
  selectedWork=item;
-// const ownerBudget =
-//  item.data.budgetAmount ?? item.data.payment ?? null;
-//
-//const ownerDuration = item.data.workDuration || null;
-//
-//document.getElementById("ownerBudgetInfo").textContent =
-//  ownerBudget !== null && ownerBudget !== ""
-//    ? "₹" + Number(ownerBudget).toLocaleString("en-IN")
-//    : "Not Specified";
 
-//document.getElementById("ownerDurationInfo").textContent =
-//  ownerDuration || "Not Specified";
-const ownerBudget =
-  item.data.budgetAmount ?? item.data.payment ?? null;
+ const paymentType=String(item.data.paymentType||"negotiable").toLowerCase();
+ const isFixed=paymentType==="fixed";
 
-const ownerDuration = item.data.workDuration || null;
+ // Fixed payment uses owner's payment amount.
+ const ownerBudget=isFixed
+  ?(item.data.payment??item.data.budgetAmount??null)
+  :(item.data.budgetAmount??item.data.payment??null);
 
-document.getElementById("ownerBudgetInfo").textContent =
-  ownerBudget !== null && ownerBudget !== ""
-    ? "Budget - ₹" + Number(ownerBudget).toLocaleString("en-IN")
-    : "Budget - Not Specified";
+ const ownerDuration=item.data.workDuration||null;
+ const hasValidAmount=ownerBudget!==null&&ownerBudget!==""&&Number.isFinite(Number(ownerBudget));
 
-document.getElementById("ownerDurationInfo").textContent =
-  ownerDuration
-    ? "Time Allowed - " + ownerDuration
-    : "Time Allowed - Not Specified";
+ document.getElementById("applicationForm").reset();
+ document.getElementById("applicationFormMessage").textContent="";
 
- 
+ // Hide Expected Rate completely for Fixed payment.
+ document.getElementById("expectedRateGroup").classList.toggle("hidden",isFixed);
+ document.getElementById("expectedRate").required=!isFixed;
 
- 
+ // Show fixed amount and agreement checkbox only for Fixed.
+ document.getElementById("fixedAgreementGroup").classList.toggle("hidden",!isFixed);
+ document.getElementById("fixedPaymentInfo").textContent=
+  hasValidAmount?"₹"+Number(ownerBudget).toLocaleString("en-IN"):"Not Specified";
+
+ document.getElementById("agreeToFixedAmount").checked=false;
+
+ document.getElementById("ownerBudgetInfo").textContent=
+  hasValidAmount?"Budget - ₹"+Number(ownerBudget).toLocaleString("en-IN"):"Budget - Not Specified";
+
+ document.getElementById("ownerDurationInfo").textContent=
+  ownerDuration?"Time Allowed - "+ownerDuration:"Time Allowed - Not Specified";
+
  document.getElementById("selectedWorkTitle").textContent=
   (item.data.title||item.data.workTitle||"")+" ("+(item.data.workId||item.id)+")";
- document.getElementById("applicationForm").reset();
+
  document.getElementById("applyModal").classList.add("show");
 }
+
 function closeApplyModal(){
  document.getElementById("applyModal").classList.remove("show");
  selectedWork=null;
+ document.getElementById("applicationFormMessage").textContent="";
 }
 document.getElementById("closeModal").addEventListener("click",closeApplyModal);
 document.getElementById("cancelApply").addEventListener("click",closeApplyModal);
@@ -1414,7 +1310,6 @@ firebaseAuth.onAuthStateChanged(async user=>{
   if(requestedWorkId){
    document.getElementById("reapplyBanner").classList.remove("hidden");
    document.getElementById("searchPanel").classList.add("hidden");
-   document.getElementById("filterRow").classList.add("hidden");
    document.getElementById("reapplyBanner").textContent=
     currentText().reapplyBanner+" "+requestedWorkId;
   }
@@ -1508,7 +1403,9 @@ document.getElementById("applicationForm").addEventListener("submit",async event
  const x=currentText();
 
  if(!currentUser){
-  setMessage(x.login,"error");closeApplyModal();return;
+  setMessage(x.login,"error");
+  closeApplyModal();
+  return;
  }
  if(!selectedWork)return;
 
@@ -1535,12 +1432,30 @@ document.getElementById("applicationForm").addEventListener("submit",async event
    return;
   }
 
+  const paymentType=String(selectedItem.data.paymentType||"negotiable").toLowerCase();
   const expectedRate=document.getElementById("expectedRate").value.trim();
   const duration=document.getElementById("duration").value.trim();
   const requiredTools=document.getElementById("requiredTools").value.trim();
   const additionalDetails=document.getElementById("additionalDetails").value.trim();
+  const agreedToFixedAmount=document.getElementById("agreeToFixedAmount").checked;
 
-  if(!expectedRate||!duration)return;
+  // Fixed payment: agreement checkbox is compulsory.
+  if(paymentType==="fixed"&&!agreedToFixedAmount){
+   document.getElementById("applicationFormMessage").textContent=x.agreeFixedRequired;
+   return;
+  }
+
+  // Negotiable payment: expected rate remains compulsory.
+  if(paymentType==="negotiable"&&!expectedRate){
+   document.getElementById("applicationFormMessage").textContent=x.rate;
+   return;
+  }
+
+  // Estimated time is compulsory for both payment types.
+  if(!duration){
+   document.getElementById("applicationFormMessage").textContent=x.durationLabel;
+   return;
+  }
 
   /* Check previous application records before transaction.
      The application lock below is the final concurrency guard. */
@@ -1580,6 +1495,24 @@ document.getElementById("applicationForm").addEventListener("submit",async event
    if(requestedWorkId&&
       String(latestWork.workId||"").toLowerCase()!==requestedWorkId.toLowerCase()){
     throw new Error("WORK_ID_MISMATCH");
+   }
+
+   // Verify payment type and fixed amount again inside transaction.
+   const latestPaymentType=String(latestWork.paymentType||"negotiable").toLowerCase();
+
+   if(latestPaymentType!==paymentType){
+    throw new Error("PAYMENT_TYPE_CHANGED");
+   }
+
+   const latestFixedAmount=Number(latestWork.payment??latestWork.budgetAmount);
+
+   if(latestPaymentType==="fixed"&&
+      (!Number.isFinite(latestFixedAmount)||latestFixedAmount<=0)){
+    throw new Error("INVALID_FIXED_PAYMENT");
+   }
+
+   if(latestPaymentType==="fixed"&&!agreedToFixedAmount){
+    throw new Error("FIXED_AMOUNT_NOT_ACCEPTED");
    }
 
    if(lockSnapshot.exists){
@@ -1629,7 +1562,14 @@ document.getElementById("applicationForm").addEventListener("submit",async event
     userEmail:currentUser.email||"",
     ownerId:latestWork.createdBy||"",
     applicantProfile,
-    expectedRate,
+
+    // Fixed: save agreed owner amount; do not save an expected rate.
+    // Negotiable: retain worker's expected rate.
+    paymentType:latestPaymentType,
+    expectedRate:latestPaymentType==="fixed"?null:expectedRate,
+    agreedToFixedAmount:latestPaymentType==="fixed"?true:false,
+    agreedPaymentAmount:latestPaymentType==="fixed"?latestFixedAmount:null,
+
     duration,
     requiredTools,
     additionalDetails,
@@ -1683,6 +1623,12 @@ document.getElementById("applicationForm").addEventListener("submit",async event
    setMessage(x.error,"error");
   }else if(error.message==="LOCK_DATA_MISMATCH"){
    setMessage(x.error+" Lock data mismatch.","error");
+  }else if(
+   error.message==="PAYMENT_TYPE_CHANGED"||
+   error.message==="INVALID_FIXED_PAYMENT"||
+   error.message==="FIXED_AMOUNT_NOT_ACCEPTED"
+  ){
+   setMessage(x.error,"error");
   }else{
    setMessage(x.error+" "+(error.code||error.message||""),"error");
   }
